@@ -44,7 +44,15 @@ Path("unpacked.bin").write_bytes(b"".join(chunks))
 
 ## Audio codecs
 
-- A2DP music: SBC (`a2dp_audio_sbc_init`), AAC-LC (`a2dp_audio_aac_lc_init`), LHDC v3/v4 and LLAC (`BES-LLAC-4.0.7`), LHDC 5.0 (`a2dp_audio_lhdcv5_init`, `LHDCAUTH`, `JAS`/`Meta`/`AR` flags). No LDAC or aptX decoders exist in this build.
+A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. No LDAC or aptX decoders exist in this build.
+
+| Codec | Offset | Raw capability bytes | Limits and flags |
+| --- | --- | --- | --- |
+| LHDC 5.0 (`0x4C35`) | `0x209ec0` | `3a 05 00 00 35 4c 35 06 11 f7 80` | `44.1 / 48 / 96 / 192 kHz`, `16 / 24-bit`, up to `1000 kbps` (`5 ms` frames); `LLESS48K`, `LLESS96K`, `LLESS24BIT`, `LLESS_RAW`, `LL`, `META`, `JAS`, `AR` |
+| LHDC v3/v4 (`0x4C33`) | `0x209ecc` | `3a 05 00 00 33 4c 3d c1 a1` | `44.1 / 48 / 96 kHz`, `16 / 24-bit`, up to `900 kbps`; `LL`, `LLAC` (`BES-LLAC-4.0.7`) |
+| AAC-LC | `0x209ed8` | `80 01 8c 84 00 00` | `44.1 / 48 kHz`, mono/stereo, VBR, max `262144 bps` (~`262 kbps`) |
+| SBC | `0x209ebc` | `3f ff 02 27` | `44.1 / 48 kHz`, bitpool `2–39` (~`250 kbps` Joint Stereo) |
+
 - HFP / SCO calls: CVSD (8 kHz), mSBC (16 kHz), plus an LC3 SWB hook (`bt_callback_cfg_hfp_support_lc3_swb_en`). No full LE Audio (`GAF`/`BAP`) stack is compiled in.
 - Voice assistant uplink: Opus encoder (`opus_encoder_run_no_head`) over BLE/SPP (`GSOUND`, `AMA`, `BIXBY`, `BAIDU`, `TENCENT`, `ALI`, `BES`).
 
