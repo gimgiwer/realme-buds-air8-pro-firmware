@@ -2,14 +2,62 @@
 
 Stock OTA binary captured from Realme Link (`com.realme.link`) on Android during an update.
 
-## File details
+## File metadata
 
 - Filename: `realme Buds Air8 Pro&643&1.1.0.90.bin`
 - Version: `1.1.0.90`
-- Size: `1454206` bytes
+- Compressed size: `1454206` bytes
+- Unpacked size: `2377308` bytes (19 LZMA chunks)
 - MD5: `0391f6cc6d41cc6d1f21a5c75cca9e7a`
 - SHA256: `9baddb14dbb6ac945d0191bf41d907a1610528c2357f7919884ed68898a6b61f`
-- Embedded trailer (offset `1454160`):
+- Trailer at offset `0x163050`:
   - `CRC32_OF_IMAGE=0x4E9CC64B`
   - `PRODUCT_ID=0x066C12`
-- Bluetooth manufacturer ID: `688` (`0x02B0`, Bestechnic / BES)
+
+## Container format
+
+The image is not encrypted. It starts with `0xFFFFFFFF`, followed by 19 raw `FORMAT_ALONE` LZMA chunks prefixed with a 4-byte big-endian compressed length (`128 KiB` per full chunk), and ends with the ASCII trailer at `0x163050`.
+
+```python
+import lzma, struct
+from pathlib import Path
+
+data = Path("realme Buds Air8 Pro&643&1.1.0.90.bin").read_bytes()
+end = data.rfind(b"CRC32_OF_IMAGE=")
+pos, chunks = 4, []
+while pos < end:
+    size = struct.unpack(">I", data[pos:pos + 4])[0]
+    pos += 4
+    chunks.append(lzma.LZMADecompressor(lzma.FORMAT_ALONE).decompress(data[pos:pos + size]))
+    pos += size
+
+Path("unpacked.bin").write_bytes(b"".join(chunks))
+```
+
+## Platform and build
+
+- SoC: Bestechnic `best1502p` (BES2700iBP series, ARMv8-M Thumb-2 with `MSPLIM` and FPU, coprocessor `CP`, sensor hub `MCU2SENS`, dual DAC path `hal_codec_dac2_setup_stream`)
+- Bluetooth manufacturer ID: `688` (`0x02B0`, Bestechnic)
+- RTOS: Keil `RTX V5.5.1` (`KERNEL=RTX5`)
+- Project / ODM: `Realme Bach`, built by Tonly (`tonly_anc_*`, `tonly_module_ats_hex_parse`)
+- Build info: `SW_VER=1.1.0.90`, `BUILD_DATE=Jul 28 2026 16:38:59`, `REV_INFO=5dd27352-dirty:best1502p`
+
+## Audio codecs
+
+- A2DP music: SBC (`a2dp_audio_sbc_init`), AAC-LC (`a2dp_audio_aac_lc_init`), LHDC v3/v4 and LLAC (`BES-LLAC-4.0.7`), LHDC 5.0 (`a2dp_audio_lhdcv5_init`, `LHDCAUTH`, `JAS`/`Meta`/`AR` flags). No LDAC or aptX decoders exist in this build.
+- HFP / SCO calls: CVSD (8 kHz), mSBC (16 kHz), plus an LC3 SWB hook (`bt_callback_cfg_hfp_support_lc3_swb_en`). No full LE Audio (`GAF`/`BAP`) stack is compiled in.
+- Voice assistant uplink: Opus encoder (`opus_encoder_run_no_head`) over BLE/SPP (`GSOUND`, `AMA`, `BIXBY`, `BAIDU`, `TENCENT`, `ALI`, `BES`).
+
+## ANC and call ENC
+
+- Hybrid adaptive ANC runs real-time FIR-LMS filters on the coprocessor (`voice_assist_anc_ff_fir_lms_process`, `FIRCHOOSE`, `FIRSWITCH`, `TLANCSETGAIN`) using feedforward (`FF`) and feedback (`FB`) microphones.
+- ANC assist routines handle ambient noise adaptation (`voice_assist_noise_adapt_anc_process`), wind detection (`voice_assist_wd_process`), howling detection (`HOWLING_STATUS_INVALID`), and ear-tip leakage testing (`voice_assist_custom_leak_detect_peocess`).
+- Call noise suppression uses the 4-channel Elevoc VocPlus neural network (`TWS_3MIC_VPU-11M-ep199`, `mdl.elevoc.ns.xtm_vpu_4ch`) on `CP` with `FF`, `FB`, `TALK`, and bone-conduction `VPU` inputs.
+
+## Sound, sensors, and connectivity
+
+- Spatial audio: fixed stereo surround (`stereo_surround_init`, `SPATIALON`/`SPATIALOFF`), with no IMU or gyroscope head-tracking driver.
+- Personalized sound: Oplus/Realme AEQ modules — Hearing Detection (`OPLUS_REALME_HD_V2.6.5`), Hearing Compensation (`OPLUS_REALME_HC_V2.6.5`, levels `0-9`), and Ear Canal Detection (`OPLUS_REALME_AEQ_V2.2.12`), synced via `APP_IBRT_HEARID_EAR_SCAN_START`.
+- EQ and dynamics: multi-band parametric IIR EQ (`PEAK`, `LOWSHELF`, `HIGHSHELF`, `BANDPASS`, `LOWPASS`, `HIGHPASS`, `NOTCH`), DRC (`compress_thresh`, `expand_thresh`), and bass toggle (`LOWEQON`/`LOWEQOFF`).
+- Sensors and controls: BES capacitive sensor (`CAPSENSOR`) for touch (`TOUCHSET`), volume slide (`GETSLIDE`), and in-ear wear detection (`WEAR_UP`/`WEAR_DOWN`); NTC thermal monitoring (`NTCTEMP`); case lid and voltage telemetry (`INBOXSTATE`, `OPENBOX`, `GETBOXLID`, `BOXVOL`).
+- Connectivity: BES IBRT TWS with role switching (`ROLESW`), dual-device multipoint (`bt_callback_is_support_multipoint_ibrt`), low-latency mode (`SET_LATENCYFACTOR`), Google Fast Pair (`GFPS`), and Find My Buds (`FINDE`).
