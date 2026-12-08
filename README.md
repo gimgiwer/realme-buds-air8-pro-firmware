@@ -2,6 +2,8 @@
 
 Stock OTA binary captured from Realme Link (`com.realme.link`) on Android during an update.
 
+For the full reverse-engineering breakdown (boot flow, memory map, dynamic overlays, RTOS/IPC, A2DP/LHDCv5 lossless code path, ANC/ENC DSP, BLE/GATT/OTA, hardware buses, and Tonly ATS commands), see [FIRMWARE_ANALYSIS.md](./FIRMWARE_ANALYSIS.md).
+
 ## File metadata
 
 - Filename: `realme Buds Air8 Pro&643&1.1.0.90.bin`

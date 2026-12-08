@@ -1,0 +1,251 @@
+# realme Buds Air 8 Pro firmware analysis (`1.1.0.90`)
+
+Technical breakdown of the stock OTA firmware (`realme Buds Air8 Pro&643&1.1.0.90.bin`) recovered from Realme Link (`com.realme.link`).
+
+- Target binary: `realme Buds Air8 Pro&643&1.1.0.90.bin` (`1,454,206` bytes compressed, `2,377,308` bytes unpacked)
+- SoC: Bestechnic `best1502p` (BES2700 series, dual Cortex-M33 MCU + CP + embedded `sensor_hub`)
+- Build tag: `SW_VER=1.1.0.90`, `KERNEL=RTX5` (`RTX V5.5.1`), `BUILD_DATE=Jul 28 2026 16:38:59`, `REV_INFO=5dd27352-dirty:best1502p`
+- Project / ODM: `Realme Bach`, built by Tonly
+
+## Contents
+
+1. [Container format and checksum](#1-container-format-and-checksum)
+2. [Boot flow, memory map, and overlays](#2-boot-flow-memory-map-and-overlays)
+3. [RTOS, threads, memory pools, and IPC](#3-rtos-threads-memory-pools-and-ipc)
+4. [Audio codecs and A2DP negotiation](#4-audio-codecs-and-a2dp-negotiation)
+5. [Hybrid ANC, call ENC, and audio DSP](#5-hybrid-anc-call-enc-and-audio-dsp)
+6. [Bluetooth stack, IBRT TWS, BLE/GATT, and OTA](#6-bluetooth-stack-ibrt-tws-blegatt-and-ota)
+7. [Hardware peripherals and Tonly factory ATS](#7-hardware-peripherals-and-tonly-factory-ats)
+
+---
+
+## 1. Container format and checksum
+
+The OTA file is unencrypted:
+
+- `0x000000..0x000004`: `0xffffffff` header marker.
+- `0x000004..0x163050`: 19 concatenated `FORMAT_ALONE` LZMA1 chunks prefixed by a 4-byte big-endian compressed length (`props=0x5d`, `dict=0x4000000`, `uncomp_hdr=0xffffffffffffffff`). Chunks `0..17` unpack to `131,072` bytes each; chunk `18` unpacks to `18,012` bytes (`2,377,308` bytes total).
+- `0x163050..0x16307e`: 46-byte ASCII trailer `CRC32_OF_IMAGE=0x4E9CC64B\nPRODUCT_ID=0x066C12\n`.
+- Checksum formula: `zlib.crc32(ota[0x0:0x163061]) == 0x4E9CC64B` (IEEE-802.3 CRC32 over the compressed stream plus the 17-byte prefix `"CRC32_OF_IMAGE=0x"`). On-device verification (`0x2c0904ee` / `0x2c13b434`) calls `crc32_ieee` (`0x2c1a35f4`, table `0x2c223504`) against the staging region at `0x28275000`.
+
+<details>
+<summary>All 19 LZMA chunks (file offsets, sizes, and unpacked CRC32)</summary>
+
+| # | File offset | Comp (B) | Uncomp (B) | Unpacked CRC32 | # | File offset | Comp (B) | Uncomp (B) | Unpacked CRC32 |
+|---:|---|---:|---:|---|---:|---|---:|---:|---|
+| 0 | `0x000004` | 77,737 | 131,072 | `0xcc19d866` | 10 | `0x0c4471` | 82,257 | 131,072 | `0xe8ecb554` |
+| 1 | `0x012fb1` | 78,877 | 131,072 | `0x4a6a18a1` | 11 | `0x0d85c6` | 85,884 | 131,072 | `0x62c774e9` |
+| 2 | `0x0263d2` | 78,954 | 131,072 | `0xff476e4e` | 12 | `0x0ed546` | 81,224 | 131,072 | `0xfe52ce00` |
+| 3 | `0x039840` | 80,951 | 131,072 | `0x63164a29` | 13 | `0x101292` | 90,544 | 131,072 | `0xf121239c` |
+| 4 | `0x04d47b` | 73,884 | 131,072 | `0x17f0ab20` | 14 | `0x117446` | 78,203 | 131,072 | `0x7d9b3da1` |
+| 5 | `0x05f51b` | 89,121 | 131,072 | `0xf61f975d` | 15 | `0x12a5c5` | 58,980 | 131,072 | `0xba416b6d` |
+| 6 | `0x075140` | 70,674 | 131,072 | `0x20737ab5` | 16 | `0x138c2d` | 87,143 | 131,072 | `0x34f41ca9` |
+| 7 | `0x086556` | 85,966 | 131,072 | `0x003cf19f` | 17 | `0x14e098` | 77,619 | 131,072 | `0x622d7cd9` |
+| 8 | `0x09b528` | 83,576 | 131,072 | `0x0b3dc66f` | 18 | `0x160fcf` | 8,317 | 18,012 | `0x63af4f7d` |
+| 9 | `0x0afba4` | 84,169 | 131,072 | `0xb309d4bc` | | | | | |
+
+</details>
+
+---
+
+## 2. Boot flow, memory map, and overlays
+
+### Main MCU and coprocessor boot
+
+- **BES boot struct (`0x00..0x10`, XIP `0x2c018000`)**: `magic=0xffffffff` in OTA (`0xbe57ec1c` in staged flash, `0xbe57341d` in active flash as seen in the image tail `0x244654`), `flags=0x00000500`, `build_info=0x2825c4c8`.
+- **Reset handler (`0x2c018010`)**:
+  1. Branches to instruction-bus XIP (`0x0c018015`), configures early CMU/PMU (`0x2c01853c`: `[0x40000150]=0x3cff`), and sets `MSP=0x2015c000`, `MSPLIM=0x20159f00` (`8,448` B stack).
+  2. Copies 110 vectors to `0x200b0000` (`SCB->VTOR = 0x200b0000`), enables FPU (`CPACR |= 0xf00000`) and Usage/Bus/MemManage faults (`0x2c019eb0`).
+  3. Initializes SRAM banks (`0x2c019e20`), relocates SRAM text/data and `.data` (`25,540` B), zeroes `.bss` (`514,768` B), runs C++ constructors (`0x0c1af21d`), and enters `main` (`0x2c094920`).
+- **Coprocessor (`CP`, `0x2c0b34f4`)**: sets `VTOR=0x20010000` (110 vectors), loads `2,936` B into RAMX `0x20000000..0x20000b78` (`0x00200000` I-bus alias), `.data` to `0x200101b8..0x20010220`, and clears `.bss` to `0x20010300`.
+- **Sensor hub (`sensor_hub_open`, `0x2c0b301c`)**: copies an embedded `209,252`-byte firmware (`0x2c1e0e10..0x2c213f74`) into `0x202c0000..0x2036fff0` (`0x00540000` / `0x20300000` execution/data space) and writes the reset vector to `0x20387ff0`.
+
+### Unpacked image layout
+
+| File offset | Flash XIP VA | Runtime VA | Size (B) | Region |
+|---|---|---|---:|---|
+| `0x000000..0x0020b0` | `0x2c018000..0x2c01a0b0` | XIP (`0x0c018000`) | 8,368 | Boot header, vectors, early init (`pmu_ntc` at `0x2c019d28`) |
+| `0x0020b0..0x00b5a8` | `0x2c01a0b0..0x2c0235a8` | `0x200b0200..0x200b96f8` | 38,136 | MCU SRAM text/data (`norflash_calib` at `0x200b8914`) |
+| `0x00b5a8..0x019b88` | `0x2c0235a8..0x2c031b88` | `0x200b9b20..0x200c8100` | 58,848 | MCU SRAM fast text/rodata |
+| `0x019b88..0x01d0c8` | `0x2c031b88..0x2c0350c8` | `0x2015c000..0x2015f540` | 13,632 | Upper SRAM code/data (`> MSP`) |
+| `0x01d0c8..0x01dc40` | `0x2c0350c8..0x2c035c40` | `0x20000000..0x20000b78` | 2,936 | CP RAMX base (`0x00200000` alias) |
+| `0x01dc40..0x01dca8` | `0x2c035c40..0x2c035ca8` | `0x200101b8..0x20010220` | 104 | CP `.data` |
+| `0x01dca8..0x05bc6c` | `0x2c035ca8..0x2c073c6c` | `0x20000b80` / `0x20010300` | 253,892 | Overlays `ovl[0..11]` text and data |
+| `0x05bc6c..0x23e104` | `0x2c073c6c..0x2c256104` | XIP (`0x0c073c6c`) | 1,975,448 | Main `.text`, `.rodata`, and embedded `sensor_hub` (`0x1c8e10..0x1fbf74`) |
+| `0x23e104..0x2444c8` | `0x2c256104..0x2c25c4c8` | `0x200c8180..0x200ce544` | 25,540 | Main `.data` (`.bss` `0x200ce544..0x2014c014`, `514,768` B) |
+| `0x2444c8..0x24465c` | `0x2c25c4c8..0x2c25c65c` | Flash RO | 404 | Build ASCII metadata and BES tail (`0xbe57341d`) |
+
+### 4 MB flash partition map (`FLASH_BASE=0x2c000000`, `FLASH_NC_BASE=0x28000000`)
+
+| Flash range | Size | Purpose |
+|---|---:|---|
+| `0x000000..0x018000` | 96 KB | Bootloader |
+| `0x018000..0x25c65c` | ~2.3 MiB | Bank A active firmware (`OTA_CODE_OFFSET=0x18000`) |
+| `0x275000..0x3d807e` | ~1.4 MiB | Compressed OTA staging buffer (`0x28275000`, `0x16f000` B slot before NV) |
+| `0x3de000..0x3e0000` | 8 KB | Tonly dual 4 KB factory/charge limit sectors (`0x283de000`, `0x283df000`) |
+| `0x3e4000..0x3e6000` | 8 KB | `nv_record_extension` main and backup (`0x283e4000`, `0x283e5000`) |
+| `0x3e6000..0x3fe000` | 96 KB | Audio section (`AUD_SEC_SIZE=0x18000` at `0x283e6000`) |
+| `0x3ff000..0x400000` | 4 KB | Factory section (`FACT_SEC_SIZE=0x1000` at `0x283ff000`) |
+
+### Dynamic CP overlays (`hal_overlay_load` at `0x2c098908`)
+
+`hal_overlay_load` copies `text` to `0x20000b80` (executed via RAMX `0x00200b80`, max `55,056` B) and `data` to `0x20010300` from tables at `0x2c1d9414..0x2c1d94dc`. Slots `2, 3, 5, 7, 9, 10, 11` are 4-byte placeholders; slot `12` is zeroed.
+
+| ID | Text flash (size) | Data flash (size) | Module | Key identifiers |
+|---:|---|---|---|---|
+| `0` | `0x2c035ca8` (`55,056` B) | `0x2c05a180` (`59,512` B) | Elevoc 3-MIC+VPU NN ENC | `mdl.elevoc.ns.xtm_vpu_4ch`, `TWS_3MIC_VPU-11M-ep199` |
+| `1` | `0x2c0433b8` (`3,288` B) | `0x2c0689f8` (`632` B) | A2DP SBC CP decoder | `a2dp_audio_sbc_init`, `a2dp_cp_sbc_cp_decode` |
+| `4` | `0x2c044098` (`4,256` B) | `0x2c068c78` (`680` B) | A2DP AAC-LC CP decoder | `a2dp_audio_aac_lc_init`, `aacDecoder_Open` |
+| `6` | `0x2c04513c` (`51,016` B) | `0x2c068f24` (`38,308` B) | A2DP LHDC v3/v4 + LLAC decoder | `BES-LLAC-4.0.7_220722_124943`, `a2dp_cp_lhdc_cp_decode` |
+| `8` | `0x2c051888` (`35,040` B) | `0x2c0724cc` (`6,036` B) | A2DP LHDC 5.0 decoder | `BES-LHDC-5.2.0_231221_115112`, `a2dp_cp_lhdcv5_cp_decode` |
+
+---
+
+## 3. RTOS, threads, memory pools, and IPC
+
+- **Kernel**: CMSIS-RTOS2 `RTX V5.5.1` (`osRtxConfig` at `0x2c25c158`), running **20 threads** (`osThreadDef_t`) and **103 timers** (`osTimerDef_t`):
+  - **High (`48`)**: `BT_SYNC` (`0x0c0faf05`, `0x800` B stack), `audio_flinger` (`0x0c1a5ae5`, `0x2800` B).
+  - **Real-time (`40`)**: `core_bridge_rx_thread` (`0x1200` B), `core_bridge_tx_thread` (`0xa00` B), `app_anc_assist` (`0x800` B), `app_thread` (`0xc00` B), `app_audio_thread` (`0xc00` B), `capsensor_thread` (`0x800` B), `tws_ctrl` (`0xfc0` B), `bes_bt_main` (`0x2200` B), `audio_flinger_cap` (`0x2800` B), `app_prompt_handler` (`0x600` B).
+  - **Normal (`32`)**: `ai_thread` (`0x1000` B), `ai_voice` (`0x3800` B), `voice_share` (`0xc00` B), `ota_rx` (`0x1000` B).
+  - **BelowNormal (`24`)**: `qc_thread` (`0xc00` B), `app_anc` (`0x800` B), `gfps_thread` (`0x1000` B), `communication_server` (`0xa00` B).
+- **Memory pools (`0x2c0ff338..0x2c0ff594`)**: `syspool` total budget `0x3d100` (`250,112` B), `app_media_mempool` (`0x200f9290..0x200fe290`, `20,480` B), dynamic slices for `app_capture_audio_mempool`, `app_anc_assist_mempool`, `app_anc_test_mempool`, `app_ai_if_mempool`, plus the Elevoc CP heap (`0x2c03ccd4`).
+- **Inter-core IPC**:
+  - **`MCU2CP`**: CMU mailbox IRQ registers `0x4000009c` (MCU `0x2c09504c`) and `0x40000098` (CP `0x2c035240`), driving `a2dp_cp` decoders and `elevoc_cp_accel`.
+  - **`MCU2SENS`** (`0x2c099628`): MMIO buses `0x40005000`, `0x40006000`, `0x40060000` (Ch `0` RPC; Ch `1` `"SENS"` remote trace logs).
+  - **`core_bridge` (`0x2c0f45f8` / `0x2c0f4784`)**: runs over `MCU2SENS` Ch `0` with 7 task handlers (`0x2c255f98`: `ping mcu`, `task cmd vad`, `task cmd ai`, `BTH_SENS_TASK_CMD_MCPP_RSP` / `_NO_RSP`) and 1 instant command (`0x011b` at `0x2c256078`).
+
+---
+
+## 4. Audio codecs and A2DP negotiation
+
+### A2DP sink capability table (`0x2c221ebc..0x2c221edf`)
+
+| Codec | Flash VA (file offset) | SEP RAM | Role | Raw descriptor bytes | Limits and flags |
+|---|---|---|---|---|---|
+| SBC | `0x2c221ebc` (`0x209ebc`) | `0x2011e5b4` | `2` | `3f ff 02 27` | 16–48 kHz, all channel modes, 4–16 blocks, 4–8 subbands, bitpool 2–39 |
+| LHDC 5.0 | `0x2c221ec0` (`0x209ec0`) | `0x2011e5c0` | `4` | `3a 05 00 00 35 4c 35 06 11 f7 80` | `0x053a/0x4c35`: 44.1/48/96/192 kHz (`0x35`), 16/24-bit (`0x06`), up to 1000 kbps (5 ms frames, `0x11`); `LLESS48K`, `LLESS96K`, `LLESS24BIT`, `LLESS_RAW`, `LL`, `META`, `JAS`, `AR` |
+| LHDC v3/v4 | `0x2c221ecc` (`0x209ecc`) | `0x2011e5cc` | `5` | `3a 05 00 00 33 4c 3d c1 a1` | `0x053a/0x4c33`: static 44.1/48/96 kHz (`0x3d`), 16/24-bit, up to 900 kbps, `LL`, `LLAC` |
+| AAC-LC | `0x2c221ed8` (`0x209ed8`) | `0x2011e5d8` | `3` | `80 01 8c 84 00 00` | MPEG-2 AAC-LC, 44.1/48 kHz, 1–2 ch, VBR, max `262144 bps` (~262 kbps) |
+
+No LDAC or aptX strings, SEPs, or decoders exist in the binary.
+
+### Dynamic SEP masking and `SetConfiguration`
+
+- **Why live LHDCv3 masks `0x3d -> 0x3c`**: Init loop `0x2c14c026` tail-calls `btif_a2dp_change_codec_freq_capability(0xff, 1, 3)` (`0x2c165940`), writing `sep->flags = 3` (`[0x2011e5cc + 0x18]`). During `avdtp_getcap` (`0x2c16f330`), `a2dp_update_freq_capability` (`0x2c16d154`) clears bit 0 (`96 kHz`) at `0x2c16d1ba`, exposing `0x3c` (44.1/48 kHz) over the air while keeping `96 kHz` off.
+- **Dynamic capability selectors**: `a2dp_select_lhdcv5_capability` (`0x2c16d88c`, template `0x2c222de0`) checks Hi-Res enable (`0x2c14bc71`) and calls a `return 0` stub (`0x2c17d010`) at `0x2c16d958`, keeping mode/frame selectors in `0..7` instead of `0xa0..0xa7`. `a2dp_select_lhdc_capability` (`0x2c16db14`) uses template `0x2c222df0`.
+- **`SetConfiguration` parsers (`0x2c14c558`, event `0xd`)**: Store parsed fields via `0x2c14e750` (`+0x40` lossless, `+0x41` codec id, `+0x42` feature mask mirrored to `0x2011dfe8`, `+0x44` sample rate, `+0x49` bit depth, `+0x4b` channels).
+  - SBC (`0x2c14cf70`) and AAC (`0x2c14d388`) configure 16-bit PCM (`[+0x49]=0x10`) and 1–2 channels.
+  - LHDC v3/v4 (`0x2c14c1a8`) parses 44.1/48/96 kHz, 16/24-bit, and maps `LLAC` / `LHDCv4` / `LHDCv3` (`ovl[6]`, `0x324c` B decoder state, `200 x 512` B frames).
+  - LHDC 5.0 (`0x2c14c2a0`) parses `byte6 & 0x35` (`44.1/48/96/192` kHz via `tbb`), `byte7 & 7` (`16/24/32-bit`), and packs `byte9` (`0x80` `LLESS48K`, `0x40` `LL`, `0x20` `LLESS24BIT`, `0x10` `LLESS96K`, `0x01/0x02/0x04` `AR/JAS/META`) plus `byte10[7]` (`0x08` `LLESS_RAW`) into `[dev + 0x42]`.
+
+### LHDC 5.0 Lossless verification in `ovl[8]` (`BES-LHDC-5.2.0`)
+
+`a2dp_audio_lhdcv5_init` (`0x20001130`) proves lossless decoding is wired end-to-end:
+
+1. Queries `a2dp_lhdc_get_ext_flags(0x80)` (`0x2c14c3ec` via veneer `0x20009410`) for `LLESS48K` and passes `is_lossless` directly to `lhdcv5_util_dec_get_mem_req` (`0x20001178`) and `lhdcv5_util_init_decoder` (`0x200011ac`), which sets lossless decoder mode (`[ctx+0x14]=2`, `[ctx+0x1c]=1` at `0x200063b6`).
+2. Allocates larger 5 ms packet buffers (`0x20001254..0x2000131c`; `120` frames at `192 kHz`, else `200`):
+   - Default / lossy: `626` bytes (`0x272`, ~`1001.6 kbps`).
+   - With `0x80` (`LLESS48K`) set: **`876` B** (`0x36c`, ~`1401.6 kbps`) at `48 kHz / 16-bit`, and **`1314` B** (`0x522`, ~`2102.4 kbps`) at `48 kHz / 24-bit` or `96 kHz / 24-bit`. Other rates keep `626` B.
+3. `lhdcv5_util_dec_process` (`0x2000651c`) validates Savitech MAC authorization (`LHDCAUTH`) and feature flags (`lhdc_flag(3/4)`, `ar`, `jas`, `meta`), zeroing PCM (`ch * 3840` B) on mismatch.
+
+### HFP SCO, LE Audio, and Opus uplink
+
+- **HFP SCO**: `CVSD` (`8 kHz`, `0x2c100e54`) and `mSBC` (`16 kHz`, `0x2c1009e0`, `0x2c1a7ec4`). In `.data` LMA (`0x2c25be90` -> `0x200cdf0c`), `cfg_lhdc_v3` is enabled (`[+0xc]=0x66`, bit 5 = `1`), whereas `cfg_hfp_support_lc3_swb_en` is disabled (`[+0xd]=0x0d`, bit 7 = `0`).
+- **LE Audio**: `bt_callback_set_device_support_le_audio` (`0x2c157f2c`) reads an unpopulated slot `[0x2012c220 + 0x98]`; no GAF/BAP audio streams are active.
+- **Opus voice uplink**: Opus `"1.0.0.6"` (`0x2c2161b0`, `opus_encoder_run_no_head` `0x2c0b3fb4`, `opus_encoder_run_with_head` `0x2c0b4014`, `opus_decoder_run_normal` `0x2c0b40d4`) supports `ai_voice` (`0x2c1382e8`) across `AI_GVA`, `AI_VOC`, `AI_AMA`, `AI_GMA`, and `AI_BIXBY`.
+
+---
+
+## 5. Hybrid ANC, call ENC, and audio DSP
+
+### Hybrid adaptive ANC and `sensor_hub` FIR-LMS
+
+- **14 ANC modes (`APP_ANC_MODE_QTY = 14`, `0..13`)**: Defined in `app_anc_coef_index_cfg` (`0x2c21dafc`, 28 bytes/entry mapping `FF`, `FB`, `TT`/Assist indices, and mode class `0..3`; bounds checks at `0x2c0f9988`/`0x2c0f99c8`). Mode `0` is ANC Off (`all 0xff`), Mode `1` enables `FF=1, FB=1, TT=1` (`class=2`), and Modes `2..13` drive `FB=[2,3,4,5,0,6,7,8,1,7,8,12]` (`class∈{1,3}`).
+- **MCU `app_anc_assist` (`0x2c0f640c`)**: Runs at `16 kHz` (`120` samples / `7.5 ms`) or `32 kHz` (`240` samples / `7.5 ms`), dispatching a 32-bit module mask (`[0x200e7174]`).
+- **`sensor_hub` FIR-LMS engine (`0x00540000` / `0x20300000`)**: `anc_ff_fir_lms_create` (`0x1fa6d0`) accepts `16/32/48 kHz`, `fb_gain`, `mc_gain`, max `2` bands, and `6` coefficients/stage. `anc_ff_fir_lms_process` (`0x1fa751`) tracks `Pz`, `Sz`, `W`, estimates secondary path from playback (`get_sz_from_mc`), and reverts unstable filters (`backtracking_fir_coeff`). `tonly_anc_get_fir_lms_choose_mode` (`0x20302c90`) selects among 10 FSM states (`IDLE`, `SKIP`, `PNC`, `WAITING ANC ON`, `ANC`, `WAITING ADAPTIVE ANC ON`, `ADAPTIVE IIR`, `ADAPTIVE ANC`, `NORMAL ANC`, `WAITING ANC OFF`) and offloads via `fir_lms_cp_init` (`CMU 0x50000098/9c`).
+- **ANC assist routines (`0x2c0f7d38`, 16 kHz)**:
+  - `noise_adapt_anc` (`0x2c0f7b4c`): triggers after `> 9` hits where `res[0x88] * 100.0f > 149`; `sensor_hub` classifies 9 `NOISE_STATUS_*` (`QUIET_EXTREMELY` through `PLANE_ANC`) and 4 `ENV_NOISE_STATUS_*` states.
+  - `wd` (wind, `0x2c0f7c28`): switches mode when `res[0xa4] == 1`; `sensor_hub` `wind_identify` (`0x1f4774`/`0x1f51e0`) evaluates `wind_energy1/2` across 8 `WIND_STATUS_*` levels.
+  - Howling (`sensor_hub`): `event_detection_process` (`0x1fab8c`, `kiss_fft` + `tone_detection_reset`) tracks `INVALID`, `NORMAL`, `HOWLING`, and `DUALPEAK`.
+  - Leakage / ear-tip fit: `fir_anc_open_leak` (`0x2c0f7af0`) drives `ff_energy / fb_energy` leakage check; `custom_leak_detect` (`0x2c0f7de0`) averages 10 bins over 25 frames (`abs(res[0xac]) * 100000.0f`) against threshold `39999` (`0x9c3f`).
+  - `pnc_adapt_anc` (`0x2c0f7d84`) and `kws` (`0x2c0f7c94`) + `near speech detection` (`sensor_hub`).
+
+### Call ENC: 4-channel Elevoc VocPlus (`ovl[0]`)
+
+- **Loader & model**: MCU SRAM (`0x200b2e60`) loads `eve_plugin_xtm_ecns_dc` (`0x200b8078`), calls `elevoc_vocplus_initial` (`0x200b2c58`), and registers `enn_register_model_ops_jieli_11M_ep119_4_4`. `ovl[0]` runs `mdl.elevoc.ns.xtm_vpu_4ch` (`TWS_3MIC_VPU-11M-ep199-UID_20251026_162619_4_4`).
+- **Channel & DSP pipeline**: Enforces 4 near channels `{0=TALK, 1=FF, 2=FB, 0x101=VPU}` (`0x00207698..0x0020780e`), 1 far reference, 1 output, `15/16 ms` frames. `bf_3mic_vpu` (`0x00205678`) runs 3-stage beamforming (`ele_fb_anf`, `ele_tm_fusion_v2`), feeding `ns_3mic_vpu` / `enn_xtm_ns_vpu_4ch` (`257` FFT bins = 512-pt FFT, `0x1000` B tensor buffer) on `CP` via `elevoc_cp_accel_*` (`0x20010214` handshake, `5000`-iter timeout).
+
+### Dual-DAC hardware path, AEQ, EQ, and prompts
+
+- **Dual DAC**: `hal_codec_dac2_setup_stream` (`0x2c09ed54`) drives codec MMIO `0x40300000` (`+0x44`, `+0x80`) across an 18-rate PLL table (`0x2c1d96e0`, `7350..384000 Hz`). `codec_dac_dc_auto_load` (`0x2c0feb40`) checks 4 signed `int16_t` DC calibration offsets (`|val| <= 49`).
+- **Oplus/Realme AEQ**: `OPLUS_REALME_HD_V2.6.5` (`aeq_hd_init`, `0x2c093f40`), `OPLUS_REALME_HC_V2.6.5` (`aeq_hc_init`, `Hear_Comp_Level` in `[0, 9]`), and `OPLUS_REALME_AEQ_V2.2.12` (`aeq_ecd_init`, `0x2c094420`), built on `2024-11-25`.
+- **Spatial surround**: `stereo_surround_init` (`0x2c0df3c0`, `0x218` B state + delay buffers) provides fixed stereo surround; no IMU or gyroscope head-tracking driver is present.
+- **IIR EQ & DRC**: 7 `ELE_IIR_EQ_*` filter types (`PEAK`, `LOWSHELF`, `HIGHSHELF`, `BANDPASS`, `LOWPASS`, `HIGHPASS`, `NOTCH` at `0x2c21eb58..0x2c21eb70`), up to **40 bands** (`0x28` at `0x2c1a3884` in `audio_process_iir_eq_mix`), and DRC (`compress_thresh`, `expand_thresh` at `0x2c1055b0`).
+- **Prompts & tones**: TWS-synced prompts (`SYNC_MIX_PROMPT_REQ` `0x801d`) decode via SBC (`decode_sbc_frame`, `0x2c1aa722`), Opus (`opus_decoder_run_normal`), and tone/ringtone generators.
+
+---
+
+## 6. Bluetooth stack, IBRT TWS, BLE/GATT, and OTA
+
+### BES IBRT TWS and multipoint
+
+- **Role switching**: `app_ibrt_if_customer_role_switch` (`0x0c11f5d4`) verifies TWS link (`0x0c1311d4`), profile-exchange idle (`0x0c12c05c`), and both buds in state `4` (worn) before executing `TWS_SWITCH_ROLE` (`0x8004`) / `TWS_ENHANCED_ROLE_SWITCH` (`0x8031`, 5 s timeout).
+- **Multipoint**: Enabled via `bt_callback_is_support_multipoint_ibrt` (`0x0c157b00`). `APP_MULTIPOINT_TIMER` (`0x2c223d30`, `1500` ms) arms when connected mobiles `> 1`. `app_ibrt_if_switch_streaming_a2dp` (`0x0c11f830`) switches only when active SCO `== 0xff`, SCO count `== 0`, and A2DP streams `> 1`; `app_ibrt_if_switch_streaming_sco` (`0x0c11f7c0`) handles voice takeover.
+- **Extended focus sync (`0x2c21fcf4`, `0xe102..0xe107`)**: `APP_TWS_CMD_MOBILE_PLAYBACK_INFO` (`0xe102`), `APP_TWS_CMD_SET_TRIGGER_TIME` (`0xe103`), `APP_TWS_CMD_SET_ACTIVE_DEVICE` (`0xe104` -> maps 6-byte `BD_ADDR`), `SYNC_FOCUS_INFO` (`0xe105`), `SYNC_SWITCH_INFO` (`0xe106`), `APP_TWS_CMD_SYNC_AUDIO_LIST_INFO` (`0xe107`).
+- **TWS command table**: `100` packed 33-byte `app_tws_cmd_instance_t` entries across BES Core IBRT (`0x8001..0x8056`, `0x807a`), BES Core OTA (`0x8068..0x8075`), Customer/Oplus (`0x8101..0x8114`: QC, keyboard `0x8107`, personalized EQ `0x8108`, `IBRT_OTA_*` `0x8109..0x8111`, HearID `0x8112..0x8114`), GFPS (`0x823e..0x824b`), RSSI (`0x8315`), and AI (`0x8422..0x8423`), plus 8 `TWS_SYNC_USER_*` slots (`0x2c220724..0x2c220740`).
+
+### BLE GATT services and companion protocol
+
+| Service | Table VA | Primary UUID | Characteristics / role |
+|---|---|---|---|
+| GAP / GATT / BAS | `0x2c2216ec`, `0x2c22179c`, `0x2c221a40` | `0x1800`, `0x1801`, `0x180F` | Device name, appearance, service changed, battery level (`0x2A19`) |
+| Oplus Companion #1 | `0x2c1d86bc` | `0000079c-d102-11e1-9b23-00025b00a5a5` | `0100079c-...` (Read + Notify) |
+| Oplus Companion #2 | `0x2c1d8710` | `000008a4-0000-1000-8000-00805f9b34fb` | `00000001` (`QC DP RX Data`, W/WNR), `00000002` (`QC DP TX Data`, R/N), `00000003` (`QC DP RX OTA Data`, W/WNR) |
+| Google Fast Pair | `0x2c22184c` | `0xFE2C` | `fe2c1233..fe2c123a` (Model ID, Key Pairing, Passkey, Account Key, FMDN Beacon Actions `fe2c1238`, FW Rev) |
+| Google FMDN / Spot | `0x2c221484` | `15190001-12f4-c226-88ed-2ac5579f2a85` | `8e0c0001-...` (Write + Indicate, `SPOT_FIND_DEVICES_RING_TIMEOUT`) |
+| BES OTA / TOTA / DataPath | `0x2c221948`, `0x2c2214c4`, `0x2c221534` | `66666666-...`, `86868686-...`, `01000100-...` | `77777777-...` (flash-write opcodes stubbed), `97979797-...`, Data Path RX/TX |
+| Excelpoint Custom | `0x2c221a7c` | `65786365-6c70-6f69-6e74-2e636f820000` | `...0001..0004` |
+
+- **Classic companion SDP (`0x2c1d8628`)**: `"oppointeraction"` (`0000079a-d102-11e1-9b23-00025b00a5a5`), **RFCOMM Channel 15 (`0x0f`)**.
+- **Oplus 21-byte BLE popup/status frame (`0x0c090f38`)**: Sent in BLE advertising (`0xFF`) and GATT Read on `00000002` (`0x0c091634`). Bytes: `[0]=0xff`, `[1..2]=0x08 0xa4`, `[3..9]=12 6c 06 3f 00 03 98` (includes `PRODUCT_ID` `0x066C12` LE), `[10]=fp_flag`, `[11..16]=BD_ADDR`, `[17]=7-bit state` (wear/peer/active/lid), `[18..20]={bat_L, bat_R, bat_case}`.
+
+### OTA state machine
+
+1. **Battery gate (`0x0c08f4a0`)**: Requires both L and R earbuds `> 19%` (`> 0x13`).
+2. **Breakpoint sync (`0x810d` `IBRT_OTA_SYNC_BREAKPIONT`)**: Scans a 16×32-bit block bitmask at `0x200e05c0` (`32 KiB`/bit) and resumes at `0x200d5ccc`.
+3. **Transfer & staging (`0x810a` `IBRT_OTA_UPDATE_SECTION`)**: Receives image over `QC DP RX OTA Data` (`0x00000003`) or RFCOMM Ch.15 into flash staging `0x00275000` (`0x28275000`). (BESOTA `66666666-...` flash-write opcodes are stubbed as `bx lr`).
+4. **Validation (`0x810e` `IBRT_OTA_VALIDATION_DONE`)**: Writes bootinfo at `0x0c0907da` (`magic=0xbe57ec1c`, offset `0x00275000`, `0xaaaaaaaa`); `APP_OTA_CRC_CHECK_TIMER` (`0x0c08f5c5`) polls up to 20 ticks and emits `0x0305` (or `0x0308` via `0x8111` `IBRT_OTA_SYNC_OTA_FAIL`), followed by `0x8109` `IBRT_OTA_UPDATE_NOW` (`0x0c090b68`).
+
+---
+
+## 7. Hardware peripherals and Tonly factory ATS
+
+### Sensors, power, case, and buses
+
+- **Capacitive touch, slide, and wear (`CAPSENSOR`)**: `capsensor_thread` (`0x0c10b724`, stack `0x800` at `0x20102108`) drives BES's integrated 7-channel capacitive controller over ISPI (`0x0c10e470`, regs `0x02, 0x3c, 0x3e, 0x80, 0x84` + `0x06/0x67` trim; mask `0x7f`, baseline window `5.0f..8.0f` at `0x0c10f4e0`). Box/wear states (`0x1a2ca4..0x1a2d88`) track `IN_BOX_CLOSED`, `IN_BOX_OPEN`, `OUT_BOX`, and `OUT_BOX_WEARED`. No IR proximity driver is compiled (`IRDEBUG` returns `0`).
+- **Bone-conduction VPU (`VPU_TEST`)**: External I2C sensor on **I2C4 (`0x40062000`, `400 kHz`) at 7-bit address `0x18`** (`0x0c07f310..0x0c07f536`, regs `0x40, 0x41, 0x42, 0x45, 0x46`; self-test `0x42=0x9b, 0x40=0x27`, `50 ms`, reg `0x46` bit 4), paired with `16 kHz` audio capture stream 4 (`0x0c07c490`).
+- **PMU, NTC thermal, and battery**: `pmu_ntc_monitor_init` (`0x001d28`, `0x0c0a2584`) enables NTC bias (`0x3034 |= 0x10`) and GPADC (`0x3136..0x3145`). `ntc_temp_get` (`0x0c07dd0c`) uses a 91-entry `uint16_t` LUT (`0x2c1d8260`: `-20°C=0x061f` to `+70°C=0x00df`, `25°C=0x0352`). `APP_BATTERY` (`0x0c0fc524`) maps voltage to 10 steps `(mV - 3100) / 136` on a 10 s timer; `bt_temperature_comp_timer` (`0x0c0a6318`) trims RF registers.
+- **Case Hall / lid detection (`APP_BOX_DET`, `0x0c07f584`)**: Polls GPIO `0x51` (`150 ms` in-box / `600 ms` out-box debounce).
+- **NV flash & buses**: `nv_record_extension_*` (`0x0c140df0`) manages dual `4 KB` sectors (`0x283e4000`/`0x283e5000`, `2,924`-byte CRC32-protected payload). ISPI (`0x40009000`) routes PMU/GPADC/RF/CAPSENSOR (`SPI_SLAVE` is compiled out). Active I2C buses out of `I2C0..5`: **I2C4** (`0x18`, VPU) and **I2C5** (`0x40063000`, `400 kHz`, addr `0x1a`, 16-bit BE codec/analog block `0x0c0a2800..0x0c0a368c`).
+
+### Tonly factory ATS dispatch table (`0x2c21c698..0x2c21d258`)
+
+`189` entries × `16` bytes (`166` named commands + `23` binary-only opcodes `0x0030..0x00c4`, `0x080c`), gated by `0x0c0f1f8c` (`0x200e0498`, toggled by `ATS_IN`/`ATSOF`). Supports ASCII (`CMD[=ARG]`, `0x0c0f1750`) and binary frames (`tonly_module_ats_hex_parse` at `0x0c0f1950`: `[0]=0xbb/0xbc`, `[1]='C'/'S'`, `[2]=len`, `[3..4]=opcode`, payload, CRC-16/CCITT-FALSE `init=0xffff` poly `0x1021`).
+
+- In this release build, `FINDE`, `OTAST`, `UINFO`, `LOGOFF` (`0x0c0f16c0..0x0c0f1718`), `IRDEBUG`/`CHTOU`/`CHEBLE` (`0x0c0f1280`), and ATS `SPATIALON`/`SPATIALOFF`/`LOWEQON`/`LOWEQOFF` (`0x0c0edc98..0x0c0edca6`) are stubbed; `GETSLIDE` (`0x0f0d`, `0x0c0e6544`) and `DLALGOOFF` (`0x0f08`, `0x0c0edb8c`) are active handlers.
+
+<details>
+<summary>Complete 189-entry ATS command map grouped by subsystem</summary>
+
+| Subsystem | Commands (`opcode`) |
+|---|---|
+| **Mode / Flags / Boot** | `ATS_IN` (`0x0101`), `ATSOF` (`0x0102`), `GATSTE` (`0x0104`), `FLAGSET` (`0x0105`), `FLAGGET` (`0x0106`), `BTVER` (`0x0601`), `BOOTGET` (`0x0602`), `BMFLSET` (`0x0701`), `BMFLGET` (`0x0702`), `LOGON`/`LOGOFF`/`ASSERT` (`0x0000`) |
+| **RF / DUT / BT / BLE** | `DUTIN` (`0x0201`), `CALIBRATEIN` (`0x0202`), `CALIBRATEOF` (`0x0203`), `TRIMG` (`0x0204`), `TRIMST` (`0x0205`), `NSIN` (`0x0206`), `DUTAUTOPOWOFF` (`0x0208`), `ADAPT` (`0x0000`), `BTMAC` (`0x0801`), `TWSMSET` (`0x0804`), `TWSMGET` (`0x0805`), `BLEMAC` (`0x0806`), `INPAIR` (`0x0807`), `INFPAIR` (`0x0808`), `SIDEGET` (`0x0809`), `SIDESET` (`0x080a`), `STOPPOWOFF` (`0x080b`), `TWSGE` (`0x0d02`), `ROLESW` (`0x0000`), `FHSYNC` (`0x0f01`), `POSSTA` (`0x0f02`), `CHEPOS` (`0x0f03`), `CHETOE` (`0x0f04`), `CHEBLE` (`0x0f05`), `CHKLIC` (`0x0f07`), `LHDCAUTH` (`0x0d13`), `FINDE` (`0x0000`) |
+| **Power / Charge / NTC / Ship** | `CHLIMITSET` (`0x0703`), `CHLIMITGET` (`0x0704`), `CHCRTSET` (`0x0705`), `CHCRTGET` (`0x0706`), `POWOFF` (`0x0901`), `FACIN` (`0x0902`), `REBOOT` (`0x0903`), `BATTS` (`0x0904`), `LINKINFOCLE` (`0x0905`), `LINKINFOGET` (`0x0906`), `FACALL` (`0x0907`), `UPGSG` (`0x0908`), `SHIPMD` (`0x0909`), `ENTERCHTE` (`0x090a`), `NTCTEMP` (`0x090b`), `NOSHIPPOWOF` (`0x090c`/`0x0912`), `COMMONCHARGE` (`0x090d`), `DEFAULTCHARGE` (`0x090e`), `EXITCHTE` (`0x090f`) |
+| **Touch / Slide / Wear / IR** | `TOUST` (`0x0a01`), `TOUCP` (`0x0a02`), `TOUCHSET` (`0x0a04`), `TOUTI` (`0x0a05`), `TOUTO` (`0x0a06`), `TOUSWSET` (`0x0a07`), `TOUBS` (`0x0a08`), `TOUGWP` (`0x0a09`), `TOUGTP` (`0x0a0a`), `TOUOFFSET` (`0x0a0b`), `TOUOFFGET` (`0x0a0c`), `NOWEARREAD` (`0x0a0d`), `TOU_GET_LEARN_OFFSET` (`0x0a0e`), `TOU_GET_RAWDATA` (`0x0a11`), `TOU_GET_CALDATA` (`0x0a12`), `TOU_OFFSET_TEST` (`0x0a13`), `TOU_DIFF_TEST` (`0x0a14`), `TOU_CLEAR_DATA` (`0x0a15`), `TOU_GET_CUR_OFFSET` (`0x0a16`), `TOU_GET_CAPACITANCE` (`0x0a17`), `TOU_GET_FACTORY_OFFSET` (`0x0a18`), `TOU_GET_BASELINE_OFFSET` (`0x0a19`), `TOU_GET_SDM_VALUE` (`0x0a1a`), `TOU_CUR_OFFSET_TEST` (`0x0a1b`), `TOU_SET_GOLD_DIFF` (`0x0a1c`), `TOU_GET_GOLD_DIFF` (`0x0a1d`), `TOU_OFFSET_TEST_TWICE` (`0x0a1e`), `IRDEBUG` (`0x0e0e`), `CHTOU` (`0x0e0f`), `GETSLIDE` (`0x0f0d`), `GETKEYSTATE` (`0x0f0f`), `BTNINFL`/`BTNINFR`/`BTNSETL`/`BTNSETR`/`THSET`/`THGET` (`0x0000`) |
+| **Audio / ANC / VPU / EQ** | `HFPVOLS` (`0x0503`), `HFPVOLG` (`0x0504`), `A2DPVOLS` (`0x0505`), `A2DPVOLG` (`0x0506`), `LOCALVOLS` (`0x0507`), `LOCALVOLG` (`0x0508`), `SET_MICST` (`0x0b01`), `SET_HFMICST` (`0x0b02`), `VPU_TEST` (`0x0b03`), `ANCSW` (`0x0c01`), `ENCCTRL` (`0x0c02`), `ENCSW` (`0x0c03`), `ENCQY` (`0x0c04`), `ANCST` (`0x0c05`), `ENCST` (`0x0c06`), `CHINH` (`0x0c07`), `OUTBOX` (`0x0c09`), `ENCAUTH` (`0x0c0a`), `TLANCST` (`0x0c0b`), `TLANCSETMG` (`0x0c0c`), `TLANCGETMG` (`0x0c0d`), `TLANCSETGAIN` (`0x0c0e`), `TLANCGETGAIN` (`0x0c0f`), `FIRCHOOSE` (`0x0c11`), `FIRSWITCH` (`0x0c12`), `EQCALIBWRITE` (`0x0e01`), `EQCALIBREAD` (`0x0e02`), `EQCALIBCLEAR` (`0x0e03`), `EQBAPASS` (`0x0e04`), `EQBAPASSKG` (`0x0e05`), `SETAUD` (`0x0f06`), `DLALGOOFF` (`0x0f08`), `SPATIALON` (`0x0f09`), `SPATIALOFF` (`0x0f0a`), `LOWEQON` (`0x0f0b`), `LOWEQOFF` (`0x0f0c`), `ANC01`/`ANC02`/`EQISET`/`EQIGET`/`EQSET`/`HEARCAL` (`0x0000`) |
+| **Case / Lid / Hall** | `INBOXSTATE` (`0x0d14`), `OPENBOX` (`0x0d15`), `GETBOXLID` (`0x0d16`), `BOXINGET` (`0x0d19`), `GETBOXSTATE` (`0x0f0e`), `BOXVOL` (`0x0000`) |
+| **Device Info / OTA** | `BLENAME` (`0x0d00`), `STATE` (`0x0d01`), `DEVSNG` (`0x0d03`), `COLSET` (`0x0d04`), `COLGET` (`0x0d05`), `DEVSNS` (`0x0d06`), `DEVNAMEG` (`0x0d07`), `MOIDSET` (`0x0d08`), `MOIDGET` (`0x0d09`), `PROMPTINFO` (`0x0d0a`), `LINKINFO` (`0x0d0b`), `GBDDATE` (`0x0d0d`), `TOWSET` (`0x0d0e`), `TOWGET` (`0x0d0f`), `Model`/`DEVINF`/`DEVIFL`/`DEVIFR`/`UINFO`/`EARFUN`/`OTAST` (`0x0000`) |
+| **Binary-only opcodes** | `0x0030`..`0x0038`, `0x003c`, `0x003f`, `0x0040`, `0x0048`, `0x004d`, `0x004f`, `0x0050`, `0x0054`..`0x0056`, `0x007a`, `0x0095`, `0x00c3`, `0x00c4`, `0x080c` |
+
+</details>
