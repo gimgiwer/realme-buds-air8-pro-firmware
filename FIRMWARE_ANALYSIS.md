@@ -138,15 +138,23 @@ No LDAC or aptX strings, SEPs, or decoders exist in the binary.
   - LHDC v3/v4 (`0x2c14c1a8`) parses 44.1/48/96 kHz, 16/24-bit, and maps `LLAC` / `LHDCv4` / `LHDCv3` (`ovl[6]`, `0x324c` B decoder state, `200 x 512` B frames).
   - LHDC 5.0 (`0x2c14c2a0`) parses `byte6 & 0x35` (`44.1/48/96/192` kHz via `tbb`), `byte7 & 7` (`16/24/32-bit`), and packs `byte9` (`0x80` `LLESS48K`, `0x40` `LL`, `0x20` `LLESS24BIT`, `0x10` `LLESS96K`, `0x01/0x02/0x04` `AR/JAS/META`) plus `byte10[7]` (`0x08` `LLESS_RAW`) into `[dev + 0x42]`.
 
-### LHDC 5.0 Lossless verification in `ovl[8]` (`BES-LHDC-5.2.0`)
+### LHDC 5.0 Lossless verification in `ovl[8]` (`BES-LHDC-5.2.0`) and `1.1.0.90` limits
 
-`a2dp_audio_lhdcv5_init` (`0x20001130`) proves lossless decoding is wired end-to-end:
+`a2dp_audio_lhdcv5_init` (`0x20001130`) wires the decoder-side lossless path:
 
 1. Queries `a2dp_lhdc_get_ext_flags(0x80)` (`0x2c14c3ec` via veneer `0x20009410`) for `LLESS48K` and passes `is_lossless` directly to `lhdcv5_util_dec_get_mem_req` (`0x20001178`) and `lhdcv5_util_init_decoder` (`0x200011ac`), which sets lossless decoder mode (`[ctx+0x14]=2`, `[ctx+0x1c]=1` at `0x200063b6`).
 2. Allocates larger 5 ms packet buffers (`0x20001254..0x2000131c`; `120` frames at `192 kHz`, else `200`):
    - Default / lossy: `626` bytes (`0x272`, ~`1001.6 kbps`).
    - With `0x80` (`LLESS48K`) set: **`876` B** (`0x36c`, ~`1401.6 kbps`) at `48 kHz / 16-bit`, and **`1314` B** (`0x522`, ~`2102.4 kbps`) at `48 kHz / 24-bit` or `96 kHz / 24-bit`. Other rates keep `626` B.
 3. `lhdcv5_util_dec_process` (`0x2000651c`) validates Savitech MAC authorization (`LHDCAUTH`) and feature flags (`lhdc_flag(3/4)`, `ar`, `jas`, `meta`), zeroing PCM (`ch * 3840` B) on mismatch.
+
+Two firmware bottlenecks prevent true lossless streaming on `1.1.0.90` even though `LLESS*` bits appear in the SEP:
+
+- **`EDR 3 Mbps` disabled and `L2CAP MTU: 679` cap**: Unpacked offset `0x1c8b8c` (`XIP 0x2c1e0b8c`) stores the static LMP feature mask `bf ee 4d fa db bd 7b 87` (`EDR 2 Mbps` enabled, `EDR 3 Mbps` bit `0x04 = 0`, disabling `3-DH1`/`3-DH3`/`3-DH5`). Across `0x5bc6c..0x1e0000`, `movw #0x2a7` (`679`) occurs four times (`0x2c15e60e`, `0x2c15ee5e`, `0x2c15f7c2`, `0x2c15fa7c`), while `895`, `1021` (`3-DH5`), and `1691` have zero `movw` matches. On live connections (`btmon`), the earbuds actively send `L2CAP Configure Request: MTU: 679` on both signaling and media channels; usable encoder payload stops at `665` B (`< 888` B needed for `48 kHz / 16-bit` raw or compressed lossless frames).
+- **`syspool` OOM on `24-bit` lossless**: `a2dp_audio_lhdcv5_init` (`0x20001130` -> `0x20006ed4` -> `0x200089c8` -> `a2dp_audio_heap_malloc` at `0x200c3dc8`) loops `200` (`0xc8`) times allocating `(pkt_size + 20)`-byte buffers from `syspool` (`0x3d100 = 250,112` B total budget):
+  - `48 kHz / 24-bit` (`0x522` = `1314` B): `200 x 1334 = 266,800` B > `250,112` B; hits `ASSERT` (`0x200b4a48`) and hangs `AVDTP Start`.
+  - `48 kHz / 16-bit` (`0x36c` = `876` B): `200 x 896 = 179,200` B fits in `syspool`; `SetConfiguration` (`10 04 11 c0 80`) accepts (`8.048` ms) and `AVDTP Start` succeeds, but `MTU: 679` keeps wire frames clamped to `len 640` (`626` B payload = `1000 kbps` lossy).
+  - Standard lossy (`0x272` = `626` B): `200 x 646 = 129,200` B runs at `24-bit / 48 kHz / 1000 kbps`.
 
 ### HFP SCO, LE Audio, and Opus uplink
 
