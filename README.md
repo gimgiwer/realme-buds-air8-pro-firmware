@@ -55,7 +55,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. No LDAC or a
 | AAC-LC | `0x209ed8` | `80 01 8c 84 00 00` | `44.1 / 48 kHz`, mono/stereo, VBR, max `262144 bps` (~`262 kbps`) |
 | SBC | `0x209ebc` | `3f ff 02 27` | `44.1 / 48 kHz`, bitpool `2–39` (~`250 kbps` Joint Stereo) |
 
-- **LHDC 5.0 lossless limits**: The sink SEP advertises `LLESS*` flags, but firmware `1.1.0.90` disables `EDR 3 Mbps` (`0x1c8b8c`), caps `L2CAP MTU` at `679` (`2-DH5`, `665` B usable payload), and overflows `syspool` (`266,800 > 250,112` B) in `24-bit` lossless mode. Practical limit is `1000 kbps` lossy (`24-bit / 48 kHz`); see [FIRMWARE_ANALYSIS.md](./FIRMWARE_ANALYSIS.md).
+- **LHDC 5.0 lossless limits**: The sink SEP advertises `LLESS*` flags, but firmware `1.1.0.90` disables `EDR 3 Mbps` (`0x1c8b8c`), caps `L2CAP MTU` at `679` (`2-DH5`, `665` B usable payload), overflows `syspool` (`266,800 > 250,112` B) in `24-bit` lossless mode, and ships a lossy-only `ovl[8]` binary (`BES-LHDC-5.2.0_231221_115112`) with the lossless range decoder compiled out. Practical ceiling is `1000 kbps` lossy (`24-bit / 48 kHz`); see [FIRMWARE_ANALYSIS.md](./FIRMWARE_ANALYSIS.md).
 - HFP / SCO calls: CVSD (8 kHz), mSBC (16 kHz), plus an LC3 SWB hook (`bt_callback_cfg_hfp_support_lc3_swb_en`). No full LE Audio (`GAF`/`BAP`) stack is compiled in.
 - Voice assistant uplink: Opus encoder (`opus_encoder_run_no_head`) over BLE/SPP (`GSOUND`, `AMA`, `BIXBY`, `BAIDU`, `TENCENT`, `ALI`, `BES`).
 
