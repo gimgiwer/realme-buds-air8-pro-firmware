@@ -11,6 +11,9 @@ OTA image for firmware `1.1.0.90`, reported by the repository author as captured
 - [Firmware map](docs/firmware-map.md): every on-disk region, sensor load directory, and measured static-analysis coverage.
 - [Firmware analysis](docs/firmware-analysis.md): boot, RTOS, audio, Bluetooth and peripherals.
 - [Sensor-hub DSP entry points](docs/sensor-dsp.md): recovered FIR-LMS, event and wind processing routines.
+- [CP audio dispatch](docs/cp-audio.md) and [RTOS thread creation](docs/rtos-threads.md).
+- [Sensor event and wind pipeline](docs/sensor-wind-event.md) and [peripheral state machines](docs/peripherals.md).
+- [Embedded prompt audio](docs/prompt-assets.md): SBC banks and the verified resource catalogue.
 - [Read-only map generator](analysis/map_firmware.py): reproduces the region inventory and optional Thumb census.
 
 ## File metadata
@@ -104,6 +107,9 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Карта образа](docs/firmware-map.ru.md): все области файла, таблица загрузки `sensor_hub`, охват анализа Thumb-кода.
 - [Разбор прошивки](docs/firmware-analysis.ru.md): загрузка, RTOS, аудиотракт, Bluetooth и периферия.
 - [Функции DSP в sensor_hub](docs/sensor-dsp.ru.md): FIR-LMS, детекторы событий и ветра.
+- [Диспетчеризация аудио CP](docs/cp-audio.ru.md) и [создание потоков RTOS](docs/rtos-threads.ru.md).
+- [Детекторы событий и ветра](docs/sensor-wind-event.ru.md) и [состояния периферии](docs/peripherals.ru.md).
+- [Встроенные аудиоподсказки](docs/prompt-assets.ru.md): банки SBC и проверенный каталог ресурсов.
 - [Генератор карты](analysis/map_firmware.py) только читает распакованный файл. Проверка не требует наушников.
 
 OTA: **1 454 206 байт**, 19 потоков LZMA1. После распаковки: **2 377 308 байт**. Идентификатор изделия `0x066C12`, контрольная сумма контейнера `0x4E9CC64B`. [Хеши и проверенный пример распаковки](#file-metadata).

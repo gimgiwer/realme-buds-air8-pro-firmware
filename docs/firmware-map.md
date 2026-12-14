@@ -15,6 +15,8 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 The first command requires only Python 3.10+ and prints separately hashed, non-overlapping regions. The optional second command requires Capstone (results below were measured with 5.0.7). It walks direct Thumb branches and calls from typed roots, using different address views for the main MCU, sensor and each populated CP slot. It does not execute target code. It does not resolve indirect calls, untyped jump tables, synthesized interrupt registrations, or the complete C++ object graph. One independently bounded sensor wind state table is an explicit exception. Consequently, its counts are neither a full function count nor proof of runtime reachability; wrong roots and data decoded as Thumb can still cause false positives. Unknown bytes were not declared code.
 
+Additional entry points: [RTOS thread creation](rtos-threads.md), [CP audio dispatch](cp-audio.md), [sensor event/wind](sensor-wind-event.md), and [peripheral state machines](peripherals.md).
+
 ## Main image
 
 - **Reset and exception initialization.** The header gives a reset veneer at unpacked `0x10`; the literal at `0x54` is the odd Thumb pointer `0x0c018015`. The two stack literals are `0x2015c000` and `0x20159f00`. The routine at XIP `0x0c019d44` fills **110 vector entries**: the first 16 are read from `0x0c01a058`; indices 16–109 receive `0x0c019d39`. VTOR is then set to `0x200b0000`. These are initialization defaults, not a census of live handlers.
@@ -61,18 +63,18 @@ All endpoints are half-open. The overlay text and data banks are summarized here
 
 ## Thumb census
 
-Seeds include reset, visible exception pointers, previously checked audio/DSP and driver entry points, and sampled prologues in the overlays. Each overlay has its own view. CP-local references outside a selected overlay are not followed through the shared window; this is one reason the smaller overlay counts are limited.
+Seeds include reset, visible exception pointers, previously checked audio/DSP and driver entry points, and 14 checked callback pointers in each of the four audio decoder overlays. Each overlay has its own view. CP-local references outside a selected overlay are not followed through the shared window; this is one reason the smaller overlay counts are limited.
 
 | Context | Roots | Roots + distinct direct call targets | Instructions visited | Distinct bytes visited |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 21 | 2031 | 125548 | 343722 |
-| Sensor hub | 10 | 322 | 34894 | 103358 |
-| CP base | 1 | 1 | 84 | 232 |
+| Main MCU | 52 | 2609 | 150054 | 407476 |
+| Sensor hub | 13 | 344 | 36980 | 108888 |
+| CP base | 8 | 8 | 265 | 628 |
 | CP overlay 0 | 3 | 19 | 660 | 1766 |
-| CP overlay 1 | 2 | 2 | 26 | 64 |
-| CP overlay 4 | 2 | 5 | 52 | 126 |
-| CP overlay 6 | 1 | 18 | 9245 | 29876 |
-| CP overlay 8 | 5 | 75 | 11211 | 31976 |
+| CP overlay 1 | 15 | 35 | 1209 | 3094 |
+| CP overlay 4 | 15 | 51 | 1499 | 3862 |
+| CP overlay 6 | 15 | 100 | 16333 | 49430 |
+| CP overlay 8 | 18 | 101 | 12019 | 34006 |
 
 The biggest remaining gaps are indirect call and jump-table recovery, exact function boundaries inside the mixed main XIP regions, and the remainder of the sensor DSP call graph. The [DSP entry-point report](sensor-dsp.md) adds seven grounded entry points and one typed jump table. Runtime feature claims such as LHDC lossless, LE Audio and active ANC behavior still need separate device evidence.
 
@@ -81,7 +83,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 | Workstream | Verified so far | Next evidence to recover |
 | --- | --- | --- |
 | OTA and load map | All physical byte ranges, chunk checks and sensor segment bounds | Cross-image reuse and overlays across releases, only if another image is available |
-| Main MCU | Boot/interrupt defaults, RTOS attributes, documented driver/audio anchors | Registration tables, remaining XIP function boundaries and driver call graph |
-| Sensor hub | Load directory, seven DSP entries, one bounded state table | DSP context structures and indirect callback destinations |
-| CP and codecs | Five slot layouts, A2DP descriptors, selected decoder paths | CP entry/callback graph and actual partition of data versus code in remaining overlays |
+| Main MCU | 52 | 2609 | 150054 | 407476 |
+| Sensor hub | 13 | 344 | 36980 | 108888 |
+| CP and codecs | Five slot layouts; dispatch and shared queues of the four audio decoders | CP entry/callback graph and actual partition of data versus code in remaining overlays |
 | Bluetooth, UI behavior and hardware | Static descriptors and selected control paths | Separate fixture/trace evidence for runtime behavior; no runtime claim from a string alone |

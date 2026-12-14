@@ -132,16 +132,43 @@ def flow(d, rows):
     # The source of the first 16 vector words is a boot literal.
     vec = (unpack_from("<I",d,0x1D84)[0]&~1)-0x0C018000
     main_roots.extend(x for x in unpack_from("<16I",d,vec) if x&1)
+    # Dispatch entries below come from the verified per-slot audio callback lists.
+    # Convert the CP instruction alias (0x00200000) to the existing RAM view.
+    def cp_view(addr):
+        return (addr & ~1) + 0x1FE00000
+
+    # Verified thread entry points (see verify_rtos_threads.py).
+    main_roots += [
+        0x0C07F798, 0x0C0F45F8, 0x0C0F4784, 0x0C0F5E50, 0x0C0F8738,
+        0x0C0FAF04, 0x0C0FF1DC, 0x0C100F74, 0x0C10B724, 0x0C130C7C,
+        0x0C135C70, 0x0C136A28, 0x0C1382E8, 0x0C139428, 0x0C139AD4,
+        0x0C13F424, 0x0C1524F0, 0x2015EEC8, 0x0C1A5AE4, 0x0C1A5B24,
+        0x0C1AC1C0, 0x0C132108, 0x0C094920, 0x200C1338, 0x0C1AC5DC,
+        0x0C1AD27C,
+    ]
+    main_roots += [0x0C1027CC,0x0C1038A8,0x0C1A362C,0x200C3E08,0x200C3EA8,
+                   0x200C4044,0x200C40BC,0x0C078164,0x0C1AA71C,0x0C07DD0C,0x0C07F584]
     contexts = [("Main MCU",main,main_roots),
                 ("Sensor hub",{"Sensor segment 0":0x00540000,"Sensor segment 4":0x004C0000},
                  [0x00540000,0x0054256C,0x004C0000,0x004C2F80,0x004C4560,
-                  0x004C9838,0x004CCE98,0x004CCFE0,0x00549E84,0x0054A43C]),
-                ("CP base",{"CP resident":0x20000000},[0x20000000])]
-    for i, roots in {0:[0x00205678,0x00207698],1:[0x20000B8A],4:[0x20000B88],6:[],
-                     8:[0x20001130,0x200061A4,0x2000651C,0x20008F74]}.items():
+                  0x004C9838,0x004CCE98,0x004CCFE0,0x00549E84,0x0054A43C,
+                  0x004C87CC,0x004CCE4C,0x004C8CAC]),
+                ("CP base",{"CP resident":0x20000000},
+                 [0x20000000,0x20000850,0x200008C0,0x20000900,0x20000958,
+                  0x20000994,0x200009A0,0x200009FC])]
+    tables = {1:(0x50C28,0x002011F8),4:(0x50ED8,0x00201284),
+              6:(0x59C2C,0x00208C6C),8:(0x5A674,0x00200B88)}
+    for i,roots in {0:[0x00200B84,0x00205678,0x00207698],
+                    1:[],4:[],6:[],8:[0x002061A4,0x0020651C,0x00208F74]}.items():
         name = f"CP text {i}"
-        roots = [r+0x1FE00000 if r<0x00300000 else r for r in roots]
-        contexts.append((f"CP overlay {i}",{name:0x20000B80},[0x20000B84]+roots))
+        if i in tables:
+            off,callback = tables[i]
+            raw = unpack_from("<14I",d,off)
+            a,b,_,_ = by_name[name]
+            if not all(word&1 and 0x20000B80<=cp_view(word)<0x20000B80+b-a for word in raw):
+                raise ValueError(f"Outside the loaded text for {name}")
+            roots.extend((callback,*raw))
+        contexts.append((f"CP overlay {i}",{name:0x20000B80},[cp_view(r) for r in roots]))
     print("context\troots\troot_or_direct_call_targets\tinstructions\tdistinct_bytes")
     for label,layout,roots in contexts:
         print(label,*walk(layout,roots)[:4],sep="\t")

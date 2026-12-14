@@ -4,6 +4,8 @@ English | [Русский](sensor-dsp.ru.md) · [Firmware map](firmware-map.md) 
 
 This pass examines audio processing in the `1.1.0.90` sensor image. “Runtime” addresses below are Thumb instruction-view addresses, not offsets in the OTA. Entry status means the target of an observed direct `BL` and a compatible prologue. A diagnostic-name cross-reference ties the code to a subsystem but does not recover the complete original symbol table, ABI, or C source.
 
+The [event and wind pipeline follow-up](sensor-wind-event.md) adds two more named entries and follows the resampler, packed spectrum and wind history in detail.
+
 ## Evidence
 
 | Role supported by bytes | Entry | Unpacked file offset | Direct call site | Name cross-reference |
@@ -22,7 +24,7 @@ This pass examines audio processing in the `1.1.0.90` sensor image. “Runtime�
 
 **FIR-LMS processing.** At entry, the fourth argument is checked against 2 with an unsigned comparison. Values below 2 take a zero-return path. The current context counter at `+0x3c` advances while the previous value is at most `0x45`; that path uses a separate return code rather than the main DSP path. The main path compares the third argument with the value at `ctx+0x2c`. Caller `0x004c0824` passes 240 in the third register. Other control bytes are copied into a per-context block at `+0x1a8`; flags and coefficient-update diagnostics vary with phase selectors including 2, 4 and 7. These are internal field observations, not public settings or a recovered C struct.
 
-**Event detector.** The routine creates multiple scratch/output slots on the stack and branches on flags read from its context and input structure. Three sites in the first processing block call the same helper `0x004d2b44`, consistent with channel-wise work. There are also direct calls to `0x004c8cac` and `0x004cb61c`, whose precise roles need more evidence. Its wrapper calls with 240 in the third argument and tests separate output words for the value 1. The callee also places 120 in a local slot; the two constants alone do not describe the complete FFT/window layout. The adjacent FFT diagnostic string is not itself proof of the FFT size.
+**Event detector.** The wrapper calls with 240 in the third argument, while the callee also uses a local value of 120. Those constants alone do not describe the transform. The [event/wind follow-up](sensor-wind-event.md) independently resolves the 32-to-16 kHz conversion, 120-sample hop and 256-point real-spectrum calculation with 129 bins at the observed caller. It identifies the repeated `0x004d2b44` helper as a callback adapter and `0x004cb61c` as a field getter rather than separate DSP kernels.
 
 **Wind detector.** The create path sets up a small context and uses an indirect allocation callback. The processing path at `0x004ccfe0` loads several state pointers, multiplies and accumulates float values, then calculates and logs wind metrics. The state transition at `0x004cd600` is a seven-byte `TBB` table indexed by `state - 1`. The unsigned `CMP #6; BHI` guard sends out-of-range values to `0x004cd6f0`. The seven destinations are `0x004cd60c`, `0x004cd6f0`, `0x004cd63c`, `0x004cd6f0`, `0x004cd674`, `0x004cd6f0`, and `0x004cd6b0`. These entries are data, not Thumb instructions. The branch at caller `0x004c9002` checks a return value of 1 and sets output fields; it does not identify their wire or user-facing meaning.
 

@@ -125,11 +125,7 @@ The distance from staging start to NV start is `0x16f000`, but it includes the l
 
 ## 3. RTOS, threads, memory pools, and IPC
 
-- **Kernel**: CMSIS-RTOS2 `RTX V5.5.1` (`osRtxConfig` at `0x2c25c158`), with 20 matching thread attribute records identified in flash. These are static `osThreadAttr_t`-style records, not a runtime census. The prior count of 103 timer definitions is not a count of active timers and was not independently revalidated here. Priority names below follow [Arm CMSIS-RTOS2](https://arm-software.github.io/CMSIS_5/RTOS2/html/cmsis__os2_8h.html):
-  - **Realtime (`48`)**: `BT_SYNC` (`0x0c0faf05`, `0x800` B stack), `audio_flinger` (`0x0c1a5ae5`, `0x2800` B).
-  - **High (`40`)**: `core_bridge_rx_thread` (`0x1200` B), `core_bridge_tx_thread` (`0xa00` B), `app_anc_assist` (`0x800` B), `app_thread` (`0xc00` B), `app_audio_thread` (`0xc00` B), `capsensor_thread` (`0x800` B), `tws_ctrl` (`0xfc0` B), `bes_bt_main` (`0x2200` B), `audio_flinger_cap` (`0x2800` B), `app_prompt_handler` (`0x600` B).
-  - **AboveNormal (`32`)**: `ai_thread` (`0x1000` B), `ai_voice` (`0x3800` B), `voice_share` (`0xc00` B), `ota_rx` (`0x1000` B).
-  - **Normal (`24`)**: `qc_thread` (`0xc00` B), `app_anc` (`0x800` B), `gfps_thread` (`0x1000` B), `communication_server` (`0xa00` B).
+- **Kernel**: CMSIS-RTOS2 `RTX V5.5.1`. The expanded [thread creation audit](rtos-threads.md) identifies 26 named static creation sites: 21 via the checked descriptor wrapper, 2 direct public API calls, 1 via a relocated SRAM veneer, and 2 internal kernel calls. The kernel configuration pointer resolves to `0x2c24ca14`; `0x2c25c158` is part of the initialized data, not `osRtxConfig`. Named creation sites are not a count of threads active at runtime.
 - **Memory pools (`0x2c0ff338..0x2c0ff594`)**: `syspool` total budget `0x3d100` (`250,112` B), `app_media_mempool` (`0x200f9290..0x200fe290`, `20,480` B), dynamic slices for `app_capture_audio_mempool`, `app_anc_assist_mempool`, `app_anc_test_mempool`, `app_ai_if_mempool`, plus the Elevoc CP heap (`0x2c03ccd4`).
 - **Inter-core IPC**:
   - **`MCU2CP`**: CMU mailbox IRQ registers `0x4000009c` (MCU `0x2c09504c`) and `0x40000098` (CP `0x2c035240`), driving `a2dp_cp` decoders and `elevoc_cp_accel`.
@@ -139,6 +135,8 @@ The distance from staging start to NV start is `0x16f000`, but it includes the l
 ---
 
 ## 4. Audio codecs and A2DP negotiation
+
+See the [CP audio dispatcher and frame queues](cp-audio.md) for codec initialization, indirect decode callbacks and internal buffer ownership.
 
 ### A2DP sink capability table (`0x2c221ebc..0x2c221edf`)
 
@@ -207,7 +205,7 @@ The flash capability descriptor carries lossless feature bits. The configuration
 - **Oplus/Realme AEQ**: `OPLUS_REALME_HD_V2.6.5` (`aeq_hd_init`, `0x2c093f40`), `OPLUS_REALME_HC_V2.6.5` (`aeq_hc_init`, `Hear_Comp_Level` in `[0, 9]`), and `OPLUS_REALME_AEQ_V2.2.12` (`aeq_ecd_init`, `0x2c094420`), built on `2024-11-25`.
 - **Spatial surround**: `stereo_surround_init` (`0x2c0df3c0`, `0x218` B state + delay buffers) provides fixed stereo surround; no head-tracking path was identified in this image. A physical component inventory would require board evidence.
 - **IIR EQ & DRC**: 7 `ELE_IIR_EQ_*` filter types (`PEAK`, `LOWSHELF`, `HIGHSHELF`, `BANDPASS`, `LOWPASS`, `HIGHPASS`, `NOTCH` at `0x2c21eb58..0x2c21eb70`), up to **40 bands** (`0x28` at `0x2c1a3884` in `audio_process_iir_eq_mix`), and DRC (`compress_thresh`, `expand_thresh` at `0x2c1055b0`).
-- **Prompts & tones**: TWS-synced prompts (`SYNC_MIX_PROMPT_REQ` `0x801d`) decode via SBC (`decode_sbc_frame`, `0x2c1aa722`), Opus (`opus_decoder_run_normal`), and tone/ringtone generators.
+- **Prompts & tones**: TWS-synced prompts include an SBC path with wrapper entry `0x0c1aa71c`; `0x0c1aa722` is an instruction inside it. The [embedded SBC resource pass](prompt-assets.md) verifies five frame runs and 24 individually bounded 16 kHz resources. Separate Opus and tone-generation code is present, but the SBC catalogue does not identify which events use those paths.
 
 ---
 
@@ -254,8 +252,8 @@ The state machine below is a static reconstruction, not an installation test or 
 
 - **Capacitive touch, slide, and wear (`CAPSENSOR`)**: `capsensor_thread` (`0x0c10b724`, stack `0x800` at `0x20102108`) drives BES's integrated 7-channel capacitive controller over ISPI (`0x0c10e470`, regs `0x02, 0x3c, 0x3e, 0x80, 0x84` + `0x06/0x67` trim; mask `0x7f`, baseline window `5.0f..8.0f` at `0x0c10f4e0`). Box/wear states (`0x1a2ca4..0x1a2d88`) track `IN_BOX_CLOSED`, `IN_BOX_OPEN`, `OUT_BOX`, and `OUT_BOX_WEARED`. No IR proximity driver is compiled (`IRDEBUG` returns `0`).
 - **Bone-conduction VPU (`VPU_TEST`)**: External I2C sensor on **I2C4 (`0x40062000`, `400 kHz`) at 7-bit address `0x18`** (`0x0c07f310..0x0c07f536`, regs `0x40, 0x41, 0x42, 0x45, 0x46`; self-test `0x42=0x9b, 0x40=0x27`, `50 ms`, reg `0x46` bit 4), paired with `16 kHz` audio capture stream 4 (`0x0c07c490`).
-- **PMU, NTC thermal, and battery**: `pmu_ntc_monitor_init` (`0x001d28`, `0x0c0a2584`) enables NTC bias (`0x3034 |= 0x10`) and GPADC (`0x3136..0x3145`). `ntc_temp_get` (`0x0c07dd0c`) uses a 91-entry `uint16_t` LUT (`0x2c1d8260`: `-20°C=0x061f` to `+70°C=0x00df`, `25°C=0x0352`). `APP_BATTERY` (`0x0c0fc524`) maps voltage to 10 steps `(mV - 3100) / 136` on a 10 s timer; `bt_temperature_comp_timer` (`0x0c0a6318`) trims RF registers.
-- **Case Hall / lid detection (`APP_BOX_DET`, `0x0c07f584`)**: Polls GPIO `0x51` (`150 ms` in-box / `600 ms` out-box debounce).
+- **PMU, NTC thermal, and battery**: The [peripheral pass](peripherals.md) follows the two sampling paths, the 91-point step conversion, separate class/history output, and a distinct out-of-table value of 255. The surrounding platform analysis identifies separate NTC bias/GPADC setup (`pmu_ntc_monitor_init`, including `0x0c0a2584`), battery level handling (`0x0c0fc524`) and RF temperature compensation (`0x0c0a6318`); the NTC conversion does not by itself establish the battery gauge or charging policy.
+- **Case input**: GPIO ID `0x51` is sampled after an interrupt. A fresh edge follows a 20-unit first delay and either 9 × 15 or 29 × 20 subsequent units, selected by the previous stable state, not the sampled level. The [peripheral pass](peripherals.md) traces the event queue, acceptance gate and IRQ rearm. The circuit's physical Hall/lid identity and measured timing were not verified.
 - **NV flash & buses**: `nv_record_extension_*` (`0x0c140df0`) manages dual `4 KB` sectors (`0x283e4000`/`0x283e5000`, `2,924`-byte CRC32-protected payload). ISPI (`0x40009000`) routes PMU/GPADC/RF/CAPSENSOR (`SPI_SLAVE` is compiled out). Active I2C buses out of `I2C0..5`: **I2C4** (`0x18`, VPU) and **I2C5** (`0x40063000`, `400 kHz`, addr `0x1a`, 16-bit BE codec/analog block `0x0c0a2800..0x0c0a368c`).
 
 ### Tonly factory ATS dispatch table (`0x2c21c698..0x2c21d258`)
