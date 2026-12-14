@@ -1,8 +1,16 @@
 # realme Buds Air 8 Pro firmware
 
+[English](#english) | [Русский](#русский)
+
+## English
+
 OTA image for firmware `1.1.0.90`, reported by the repository author as captured from Realme Link (`com.realme.link`) on Android during an update. The analysis below is specific to this image.
 
-For the full reverse-engineering breakdown (boot flow, memory map, dynamic overlays, RTOS/IPC, A2DP/LHDCv5 lossless code path, ANC/ENC DSP, BLE/GATT/OTA, hardware buses, and Tonly ATS commands), see [FIRMWARE_ANALYSIS.md](./FIRMWARE_ANALYSIS.md).
+## Documentation
+
+- [Firmware map](docs/firmware-map.md): every on-disk region, sensor load directory, and measured static-analysis coverage.
+- [Firmware analysis](docs/firmware-analysis.md): boot, RTOS, audio, Bluetooth and peripherals.
+- [Read-only map generator](analysis/map_firmware.py): reproduces the region inventory and optional Thumb census.
 
 ## File metadata
 
@@ -70,7 +78,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 | AAC-LC | `0x209ed8` | `80 01 8c 84 00 00` | `44.1 / 48 kHz`, mono/stereo, VBR, max `262144 bps` (~`262 kbps`) |
 | SBC | `0x209ebc` | `3f ff 02 27` | `44.1 / 48 kHz`, bitpool `2–39` (~`251 kbps` at 44.1 kHz or `273 kbps` at 48 kHz, with Joint Stereo, 16 blocks and 8 subbands) |
 
-- **LHDC 5.0:** The static capability descriptor sets lossless feature bits and the wrapper reads them, but the inspected inner decoder calls in overlay 8 pass zero to a mode argument that rejects nonzero values. A branch in the same decoder also rejects the tested channel-header flag. These are static findings about this binary, not a demonstration of bit-perfect playback or a universal bitrate ceiling. See [the decoder audit](FIRMWARE_ANALYSIS.md#lhdc-50-lossless-verification-in-ovl8-bes-lhdc-520-and-11090-limits).
+- **LHDC 5.0:** The static capability descriptor sets lossless feature bits and the wrapper reads them, but the inspected inner decoder calls in overlay 8 pass zero to a mode argument that rejects nonzero values. A branch in the same decoder also rejects the tested channel-header flag. These are static findings about this binary, not a demonstration of bit-perfect playback or a universal bitrate ceiling. See [the decoder audit](docs/firmware-analysis.md#lhdc-v5-lossless).
 - HFP / SCO calls: CVSD (8 kHz), mSBC (16 kHz), plus an LC3 SWB hook (`bt_callback_cfg_hfp_support_lc3_swb_en`). The LC3 SWB default flag is clear in this image. LE Audio streaming was not verified; BLE services alone do not establish it.
 - Voice assistant uplink: Opus encoder (`opus_encoder_run_no_head`) over BLE/SPP (`GSOUND`, `AMA`, `BIXBY`, `BAIDU`, `TENCENT`, `ALI`, `BES`).
 
@@ -87,3 +95,17 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - EQ and dynamics: multi-band parametric IIR EQ (`PEAK`, `LOWSHELF`, `HIGHSHELF`, `BANDPASS`, `LOWPASS`, `HIGHPASS`, `NOTCH`), DRC (`compress_thresh`, `expand_thresh`). The factory bass toggle names point to stubs; they do not prove a user-facing toggle path.
 - Sensors and controls: BES capacitive sensor (`CAPSENSOR`) for touch (`TOUCHSET`), volume slide (`GETSLIDE`), and in-ear wear detection (`WEAR_UP`/`WEAR_DOWN`); NTC thermal monitoring (`NTCTEMP`); case lid and voltage telemetry (`INBOXSTATE`, `OPENBOX`, `GETBOXLID`, `BOXVOL`).
 - Connectivity: BES IBRT TWS with role switching (`ROLESW`), dual-device multipoint (`bt_callback_is_support_multipoint_ibrt`), low-latency mode (`SET_LATENCYFACTOR`), and Google Fast Pair / finding-related code. The factory `FINDE` label is not evidence that the consumer finding feature is active.
+
+## Русский
+
+Образ штатного OTA-обновления **realme Buds Air 8 Pro 1.1.0.90**. По сведениям автора репозитория, пакет получен из приложения Realme Link на Android. Разбор относится к этому образу, а не ко всем версиям прошивки и ревизиям устройства.
+
+- [Карта образа](docs/firmware-map.ru.md): все области файла, таблица загрузки `sensor_hub`, охват анализа Thumb-кода.
+- [Разбор прошивки](docs/firmware-analysis.ru.md): загрузка, RTOS, аудиотракт, Bluetooth и периферия.
+- [Генератор карты](analysis/map_firmware.py) только читает распакованный файл. Проверка не требует наушников.
+
+OTA: **1 454 206 байт**, 19 потоков LZMA1. После распаковки: **2 377 308 байт**. Идентификатор изделия `0x066C12`, контрольная сумма контейнера `0x4E9CC64B`. [Хеши и проверенный пример распаковки](#file-metadata).
+
+В бинарнике подтверждаются цель сборки `best1502p`, RTX5, отдельная прошивка `sensor_hub` и пять непустых оверлеев, в том числе Elevoc и четыре варианта декодирования A2DP. В таблице A2DP есть SBC, AAC и два профиля LHDC. Флаги lossless в таблице не означают, что lossless работает: владелец сообщает, что на его экземпляре с этой прошивкой он не работает, а исследованный путь декодирования не подтверждает воспроизведение без потерь. [Что показывает код и чего он не доказывает](docs/firmware-analysis.ru.md#lhdc-v5-lossless).
+
+[К английской версии](#english)

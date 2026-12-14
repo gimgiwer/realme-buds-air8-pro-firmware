@@ -1,0 +1,77 @@
+# Firmware map: realme Buds Air 8 Pro 1.1.0.90
+
+English | [Русский](firmware-map.ru.md) · [Firmware analysis](firmware-analysis.md) · [README](../README.md)
+
+## Coverage and reproducibility
+
+This map covers every byte of the **2,377,308-byte unpacked OTA image**, including the embedded sensor firmware. That is complete *physical region coverage*, not an identification of every instruction or function. No flash readback, charging-case firmware, live execution, factory data, or separate bootloader image was used. The OTA begins with the application image at flash offset `0x18000`; the preceding flash sector range is outside this sample. File offsets below are offsets into `unpacked.bin`, not into the compressed OTA.
+
+Run the unpacker in [README](../README.md) first. Then run:
+
+```sh
+python3 analysis/map_firmware.py unpacked.bin
+python3 analysis/map_firmware.py unpacked.bin --thumb
+```
+
+The first command requires only Python 3.10+ and prints separately hashed, non-overlapping regions. The optional second command requires Capstone (results below were measured with 5.0.7). It walks direct Thumb branches and calls from typed roots, using different address views for the main MCU, sensor and each populated CP slot. It does not execute target code. It does not resolve indirect calls, jump tables, synthesized interrupt registrations, or the complete C++ object graph. Consequently, its counts are neither a full function count nor proof of runtime reachability; wrong roots and data decoded as Thumb can still cause false positives. Unknown bytes were not declared code.
+
+## Main image
+
+- **Reset and exception initialization.** The header gives a reset veneer at unpacked `0x10`; the literal at `0x54` is the odd Thumb pointer `0x0c018015`. The two stack literals are `0x2015c000` and `0x20159f00`. The routine at XIP `0x0c019d44` fills **110 vector entries**: the first 16 are read from `0x0c01a058`; indices 16–109 receive `0x0c019d39`. VTOR is then set to `0x200b0000`. These are initialization defaults, not a census of live handlers.
+- **CP reset and overlays.** The CP initialization code at `0x0c0b34f4` uses the same 16 + 94 pattern, with source `0x2c213f80`, default handler `0x0c0b33f1`, and destination `0x20010000`. Five overlay slots have payloads: **0** Elevoc, **1** SBC, **4** AAC, **6** LHDC/LLAC, **8** LHDC v5. Seven slots have four zero bytes in each of their text and data slots; slot 12 has null boundaries. The shared runtime windows cannot be treated as five concurrently mapped regions.
+- **Data and alignment.** The 12 bytes at `0x042174..0x042180` are zero alignment between the two overlay banks. The 25,540-byte initialized data image maps to `0x200c8180`. The larger zero-initialized RAM range is not stored as that many bytes in the file. Binwalk located CRC32, SHA-256 and AES table signatures in the main image; constants alone do not identify their consumers or prove that any payload is encrypted or authenticated.
+- **Subsystem boundary.** The main XIP window splits around an independently described sensor file. Thumb/IRQ code, codec control, runtime tables and data are mixed in the XIP ranges; neither of those ranges should be bulk labeled as instructions. See the [subsystem notes](firmware-analysis.md) for codec negotiation, ANC, microphones, Bluetooth and peripherals.
+
+## Sensor hub directory
+
+At unpacked `0x1c8e10` is a nested image of `0x33164` bytes. Its header values give a payload start at relative `0x90`, and the `.code_seg_ma` descriptor leads to a relative `0x48..0x90` directory. The loader's **12-byte stride** at `0x0c0b36ce` matches six little-endian triples **(destination, image-relative source, size)**. The triples are not sorted by storage address. Their payload intervals cover relative `0x90..0x33160` exactly, followed by four trailing bytes.
+
+| Entry | Relative source | Destination | Bytes | Direct evidence / interpretation |
+| --- | ---: | ---: | ---: | --- |
+| 0 | `0x000090` | `0x20340000` | 97,760 | Starts with `ldr r3, [pc, #0]; bx r3`; its literal `0x0054256d` leads to a Thumb entry writing MSP/MSPLIM. Instruction view begins at `0x00540000`. |
+| 1 | `0x017e70` | `0x20357de0` | 32 | Short initialized segment adjacent to entry 0 in RAM; role not assigned. |
+| 2 | `0x017e90` | `0x20300140` | 27,500 | Mixed strings/tables; includes the sensor's RTX banner. Remaining records not fully typed. |
+| 3 | `0x0330e8` | `0x20306cac` | 120 | Sensor build strings, separate from the main build metadata. This destination also appears in the nested header. |
+| 4 | `0x01e9fc` | `0x202c0000` | 76,640 | Starts with a Thumb prologue and includes DSP code; instruction view `0x004c0000` uses the same alias delta as entry 0. |
+| 5 | `0x03155c` | `0x202e0140` | 7,052 | Diagnostic strings and data. In particular `0x1fa6d0`, `0x1fa751` and `0x1fab8c` locate text labels, not callable FIR-LMS or howling detector entry points. |
+
+Other samples: `wind_identify` at unpacked `0x1f51e0` is also ASCII. The nearby `0x1f4774` bytes decode as Thumb instructions in entry 4, but the verified snippet begins inside a sequence, not at a proven function boundary. The sensor has a separate build timestamp and `RTX V5.5.1` string; these do not indicate that the same set of threads is instantiated on both cores.
+
+## Physical inventory
+
+All endpoints are half-open. The overlay text and data banks are summarized here; the generator prints each slot, including placeholders, separately.
+
+| Offset range | Bytes | Region |
+| --- | ---: | --- |
+| `0x000000..0x000010` | 16 | Main boot header |
+| `0x000010..0x0020b0` | 8,352 | Early XIP and exceptions |
+| `0x0020b0..0x00b5a8` | 38,136 | Main SRAM 1 |
+| `0x00b5a8..0x019b88` | 58,848 | Main SRAM 2 |
+| `0x019b88..0x01d0c8` | 13,632 | Main upper SRAM |
+| `0x01d0c8..0x01dc40` | 2,936 | CP resident |
+| `0x01dc40..0x01dca8` | 104 | CP initialized data |
+| `0x01dca8..0x042174` | 148,684 | CP overlay text bank |
+| `0x042174..0x042180` | 12 | Overlay alignment |
+| `0x042180..0x05bc6c` | 105,196 | CP overlay data bank |
+| `0x05bc6c..0x1c8e10` | 1,495,460 | Main XIP before sensor |
+| `0x1c8e10..0x1fbf74` | 209,252 | Embedded sensor image |
+| `0x1fbf74..0x23e104` | 270,736 | Main XIP after sensor |
+| `0x23e104..0x2444c8` | 25,540 | Main initialized data |
+| `0x2444c8..0x24465c` | 404 | Main build metadata and tail |
+
+## Thumb census
+
+Seeds include reset, visible exception pointers, previously checked audio/DSP and driver entry points, and sampled prologues in the overlays. Each overlay has its own view. CP-local references outside a selected overlay are not followed through the shared window; this is one reason the smaller overlay counts are limited.
+
+| Context | Roots | Roots + distinct direct call targets | Instructions visited | Distinct bytes visited |
+| --- | ---: | ---: | ---: | ---: |
+| Main MCU | 21 | 2031 | 125548 | 343722 |
+| Sensor hub | 3 | 156 | 6139 | 15342 |
+| CP base | 1 | 1 | 84 | 232 |
+| CP overlay 0 | 3 | 19 | 660 | 1766 |
+| CP overlay 1 | 2 | 2 | 26 | 64 |
+| CP overlay 4 | 2 | 5 | 52 | 126 |
+| CP overlay 6 | 1 | 18 | 9245 | 29876 |
+| CP overlay 8 | 5 | 75 | 11211 | 31976 |
+
+The biggest remaining gaps are indirect call and jump-table recovery, exact function boundaries inside the mixed main XIP regions, and the sensor's DSP call graph. Runtime feature claims such as LHDC lossless, LE Audio and active ANC behavior still need separate device evidence.

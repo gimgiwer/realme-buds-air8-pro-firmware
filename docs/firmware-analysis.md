@@ -1,5 +1,7 @@
 # realme Buds Air 8 Pro firmware analysis (`1.1.0.90`)
 
+English | [Русский](firmware-analysis.ru.md) · [Firmware map](firmware-map.md) · [README](../README.md)
+
 Technical breakdown of the stock OTA firmware (`realme Buds Air8 Pro&643&1.1.0.90.bin`) recovered from Realme Link (`com.realme.link`).
 
 - Target binary: `realme Buds Air8 Pro&643&1.1.0.90.bin` (`1,454,206` bytes compressed, `2,377,308` bytes unpacked)
@@ -71,10 +73,10 @@ The OTA file is unencrypted:
 - **BES boot struct (`0x00..0x10`, XIP `0x2c018000`)**: `magic=0xffffffff` in OTA (`0xbe57ec1c` in staged flash, `0xbe57341d` in active flash as seen in the image tail `0x244654`), `flags=0x00000500`, `build_info=0x2825c4c8`.
 - **Reset handler (`0x2c018010`)**:
   1. Branches to instruction-bus XIP (`0x0c018015`), configures early CMU/PMU (`0x2c01853c`: `[0x40000150]=0x3cff`), and sets `MSP=0x2015c000`, `MSPLIM=0x20159f00` (`8,448` B stack).
-  2. Copies 110 vectors to `0x200b0000` (`SCB->VTOR = 0x200b0000`), enables FPU (`CPACR |= 0xf00000`) and Usage/Bus/MemManage faults (`0x2c019eb0`).
+  2. Builds a 110-entry vector table at `0x200b0000` (copies the first 16 entries, fills the remaining 94 with a default handler, then sets `SCB->VTOR`), enables FPU (`CPACR |= 0xf00000`) and Usage/Bus/MemManage faults (`0x2c019eb0`).
   3. Initializes SRAM banks (`0x2c019e20`), relocates SRAM text/data and `.data` (`25,540` B), zeroes `.bss` (`514,768` B), runs C++ constructors (`0x0c1af21d`), and enters `main` (`0x2c094920`).
-- **Coprocessor (`CP`, `0x2c0b34f4`)**: sets `VTOR=0x20010000` (110 vectors), loads `2,936` B into RAMX `0x20000000..0x20000b78` (`0x00200000` I-bus alias), `.data` to `0x200101b8..0x20010220`, and clears `.bss` to `0x20010300`.
-- **Sensor hub (`sensor_hub_open`, `0x2c0b301c`)**: copies an embedded `209,252`-byte firmware (`0x2c1e0e10..0x2c213f74`) via a subimage loader with sensor address bounds `0x202c0000..0x2036fff0` (`0x00540000` / `0x20300000` execution/data space); the bounds are not the byte count of a single copy and writes the reset vector to `0x20387ff0`.
+- **Coprocessor (`CP`, `0x2c0b34f4`)**: builds a separate 110-entry vector table at `0x20010000` in the same 16 + 94 pattern and sets its VTOR, loads `2,936` B into RAMX `0x20000000..0x20000b78` (`0x00200000` I-bus alias), `.data` to `0x200101b8..0x20010220`, and clears `.bss` to `0x20010300`.
+- **Sensor hub (`sensor_hub_open`, `0x2c0b301c`)**: copies an embedded `209,252`-byte firmware (`0x2c1e0e10..0x2c213f74`) via a subimage loader with six explicit load records ([directory](firmware-map.md#sensor-hub-directory)) and sensor address bounds `0x202c0000..0x2036fff0` (`0x00540000` / `0x20300000` execution/data space); the bounds are not the byte count of a single copy and writes the reset vector to `0x20387ff0`.
 
 ### Unpacked image layout
 
@@ -158,7 +160,7 @@ The highlighted descriptors do not include LDAC or aptX, and a case-insensitive 
   - LHDC v3/v4 (`0x2c14c1a8`) parses 44.1/48/96 kHz, 16/24-bit, and maps `LLAC` / `LHDCv4` / `LHDCv3` (`ovl[6]`, `0x324c` B decoder state, `200 x 512` B frames).
   - LHDC 5.0 (`0x2c14c2a0`) parses `byte6 & 0x35` (`44.1/48/96/192` kHz via `tbb`), `byte7 & 7` (`16/24/32-bit`), and packs `byte9` (`0x80` `LLESS48K`, `0x40` `LL`, `0x20` `LLESS24BIT`, `0x10` `LLESS96K`, `0x01/0x02/0x04` `AR/JAS/META`) plus `byte10[7]` (`0x08` `LLESS_RAW`) into `[dev + 0x42]`.
 
-### LHDC 5.0 Lossless verification in `ovl[8]` (`BES-LHDC-5.2.0`) and `1.1.0.90` limits
+### LHDC v5 lossless
 
 The flash capability descriptor carries lossless feature bits. The configuration parser recognizes the vendor/codec IDs `0x053a/0x4c35`, masks the rate field with `0x35`, and recognizes a 32-bit selector as well as 16/24-bit. The static descriptor’s `0x06` does not set the 32-bit capability bit. Parser recognition does not establish end-to-end playback.
 
@@ -167,6 +169,8 @@ The flash capability descriptor carries lossless feature bits. The configuration
 **Buffer sizes.** The loop at `0x2000129a..0x200012ba` makes *two* allocations per iteration: data and a 20-byte record. It uses 120 records for the 192 kHz case and 200 otherwise. The default data allocation is 626 B; in the flagged branches it can be 876 B at 48 kHz/16-bit or 1,314 B at 48/96 kHz/24-bit. At 200 records, these imply 129,200, 179,200, or 266,800 B of requested allocations before allocator overhead. The largest exceeds the cited 250,112 B pool budget if charged to that pool. That is a static memory bound, not an independently observed AVDTP Start failure. Capacity divided by 5 ms is not a measurement of stream bitrate.
 
 **Transport.** The image contains `bf ee 4d fa db bd 7b 87` at unpacked `0x1c8b8c`. If interpreted as the basic LMP feature bitmap, the fourth byte `0xfa` sets bit 25 (2 Mb/s ACL EDR) and clears bit 26 (3 Mb/s ACL EDR). Four checked Thumb locations load 679; this establishes a static constant, not a universal MTU for every channel and mode. The numerically equal maximum 2-DH5 baseband payload and L2CAP receive MTU are different limits; L2CAP traffic can be fragmented at lower layers. In particular, 665 B of codec data assumes 14 B of media overhead and must be tied to a concrete packet layout. The full raw stereo PCM for 48 kHz/16-bit is 960 B per 5 ms, not 888 B; a compressed lossless frame's size depends on the encoder and signal. See the [Bluetooth LMP feature mapping](https://files.bluetooth.com/wp-content/uploads/dlm_uploads/2025/02/LMP.ICS.p39.pdf#page=19), [baseband packet table](https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-61/out/en/br-edr-controller/baseband-specification.html) and [L2CAP specification](https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core_v6.3/out/en/host/logical-link-control-and-adaptation-protocol-specification.html).
+
+**Device observation.** The owner reports that lossless does not work on their unit with `1.1.0.90`. Source device, settings and a trace were not supplied, so this is not a test matrix for all combinations.
 
 **What remains unverified.** Earlier notes reported live MTU 679, successful lossy playback around 1 Mb/s, failures of selected lossless vectors and bit-exact results against a reference decoder. No trace, input vectors, expected PCM or emulation harness were in the reviewed commit. Those observations should remain labeled as reported, not independently reproduced. A bit-exact comparison against another decoder, if reproduced, would not by itself establish equality with the source PCM. Confirm real use with normal playback traces that show the selected rate, bit depth, frame mode and payload sizes.
 
@@ -184,11 +188,11 @@ The flash capability descriptor carries lossless feature bits. The configuration
 
 - **14 internal ANC configurations (`APP_ANC_MODE_QTY = 14`, `0..13`; not necessarily 14 user-visible presets)**: Defined in `app_anc_coef_index_cfg` (`0x2c21dafc`, 28 bytes/entry mapping `FF`, `FB`, `TT`/Assist indices, and mode class `0..3`; bounds checks at `0x2c0f9988`/`0x2c0f99c8`). Mode `0` is ANC Off (six `0xff` index fields and a final class field of `0`), Mode `1` enables `FF=1, FB=1, TT=1` (`class=2`), and Modes `2..13` drive `FB=[2,3,4,5,0,6,7,8,1,7,8,12]` (`class∈{1,3}`).
 - **MCU `app_anc_assist` (`0x2c0f640c`)**: Runs at `16 kHz` (`120` samples / `7.5 ms`) or `32 kHz` (`240` samples / `7.5 ms`), dispatching a 32-bit module mask (`[0x200e7174]`).
-- **`sensor_hub` FIR-LMS engine (`0x00540000` / `0x20300000`)**: `anc_ff_fir_lms_create` (`0x1fa6d0`) accepts `16/32/48 kHz`, `fb_gain`, `mc_gain`, max `2` bands, and `6` coefficients/stage. `anc_ff_fir_lms_process` (`0x1fa751`) tracks `Pz`, `Sz`, `W`, estimates secondary path from playback (`get_sz_from_mc`), and reverts unstable filters (`backtracking_fir_coeff`). `tonly_anc_get_fir_lms_choose_mode` (`0x20302c90`) selects among 10 FSM states (`IDLE`, `SKIP`, `PNC`, `WAITING ANC ON`, `ANC`, `WAITING ADAPTIVE ANC ON`, `ADAPTIVE IIR`, `ADAPTIVE ANC`, `NORMAL ANC`, `WAITING ANC OFF`) and offloads via `fir_lms_cp_init` (`CMU 0x50000098/9c`).
+- **`sensor_hub` FIR-LMS engine (`0x00540000` / `0x20300000`)**: The `anc_ff_fir_lms_create` diagnostic is at unpacked offset `0x1fa6d0`; diagnostics mention `16/32/48 kHz`, `fb_gain`, `mc_gain`, max `2` bands, and `6` coefficients/stage. The `anc_ff_fir_lms_process` label at `0x1fa751` is also a string, not an entry point. Neighboring diagnostics refer to `Pz`, `Sz`, `W`, estimates secondary path from playback (`get_sz_from_mc`), and fallback for unstable filters (`backtracking_fir_coeff`). `tonly_anc_get_fir_lms_choose_mode` (`0x20302c90`) selects among 10 FSM states (`IDLE`, `SKIP`, `PNC`, `WAITING ANC ON`, `ANC`, `WAITING ADAPTIVE ANC ON`, `ADAPTIVE IIR`, `ADAPTIVE ANC`, `NORMAL ANC`, `WAITING ANC OFF`) and offloads via `fir_lms_cp_init` (`CMU 0x50000098/9c`).
 - **ANC assist routines (`0x2c0f7d38`, 16 kHz)**:
   - `noise_adapt_anc` (`0x2c0f7b4c`): triggers after `> 9` hits where `res[0x88] * 100.0f > 149`; `sensor_hub` classifies 9 `NOISE_STATUS_*` (`QUIET_EXTREMELY` through `PLANE_ANC`) and 4 `ENV_NOISE_STATUS_*` states.
-  - `wd` (wind, `0x2c0f7c28`): switches mode when `res[0xa4] == 1`; `sensor_hub` `wind_identify` (`0x1f4774`/`0x1f51e0`) evaluates `wind_energy1/2` across 8 `WIND_STATUS_*` levels.
-  - Howling (`sensor_hub`): `event_detection_process` (`0x1fab8c`, `kiss_fft` + `tone_detection_reset`) tracks `INVALID`, `NORMAL`, `HOWLING`, and `DUALPEAK`.
+  - `wd` (wind, `0x2c0f7c28`): switches mode when `res[0xa4] == 1`; `sensor_hub` `wind_identify` at unpacked `0x1f51e0` is a string; the neighboring diagnostics refer to `wind_energy1/2` and eight `WIND_STATUS_*` levels. `0x1f4774` is a Thumb code location in segment 4, not a confirmed function entry.
+  - Howling (`sensor_hub`): The `event_detection_process` string at unpacked `0x1fab8c` is near FFT and tone-detection diagnostics describing `INVALID`, `NORMAL`, `HOWLING`, and `DUALPEAK`.
   - Leakage / ear-tip fit: `fir_anc_open_leak` (`0x2c0f7af0`) drives `ff_energy / fb_energy` leakage check; `custom_leak_detect` (`0x2c0f7de0`) averages 10 bins over 25 frames (`abs(res[0xac]) * 100000.0f`) against threshold `39999` (`0x9c3f`).
   - `pnc_adapt_anc` (`0x2c0f7d84`) and `kws` (`0x2c0f7c94`) + `near speech detection` (`sensor_hub`).
 
