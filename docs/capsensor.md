@@ -49,7 +49,7 @@ The callback at `0x0c0fec98` returns before dispatch when either the [case state
 | 23 | `0x0c0fed4a` posts event 13 via `0x0c08103c`, then calls `0x0c081fe4(1)`. The event handler at `0x0c0810c8` accepts prior states 0, 2 or 6 at `0x200d2e8c`, writes 5 there and calls `0x0c077b00(4)`. |
 | 24 | `0x0c0fed3c` posts event 14 via `0x0c081158`, then calls `0x0c081fe4(0)`. The handler at `0x0c0808d8` accepts prior states 0 or 5, calls `0x0c080848`, writes 6 and calls `0x0c077b00(3)`. |
 
-The setter writes `0x200ce663`. The state-name table at `0x2c21f7d4` labels 4 as `OUT_BOX_WEARED` and 3 as `OUT_BOX`. This supports **23 = put on, 24 = take off**. Those are not the separate UI labels `WEAR_UP` and `WEAR_DOWN`, whose keys are 21 and 22 at `0x2c21f810` and `0x2c21f818`. Matching numeric IDs across these tables would mislabel gestures. The code does not establish a physical swipe direction or an action for each tap pattern.
+The setter writes `0x200ce663`. The state-name table at `0x2c21f7d4` labels 4 as `OUT_BOX_WEARED` and 3 as `OUT_BOX`. This supports **23 = put on, 24 = take off**. Those are not the separate UI labels `WEAR_UP` and `WEAR_DOWN`, whose keys are 21 and 22 at `0x2c21f810` and `0x2c21f818`. Matching numeric IDs across these tables would mislabel gestures. The [gesture settings audit](gesture-settings.md) follows gesture payloads 21 and 22 to the volume-up and volume-down branches, and traces the stock tap assignments separately. Physical swipe direction is not established by this code.
 
 ## What the factory label cannot prove
 

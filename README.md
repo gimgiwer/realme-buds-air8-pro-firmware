@@ -15,7 +15,8 @@ OTA image for firmware `1.1.0.90`, reported by the repository author as captured
 - [Sensor event and wind pipeline](docs/sensor-wind-event.md) and [peripheral state machines](docs/peripherals.md).
 - [Equalizer coefficient preparation](docs/eq-coefficients.md): parameter records, band bounds, and generated coefficient blocks.
 - [Adaptive FIR updates](docs/sensor-fir.md), [capacitive wear and gestures](docs/capsensor.md), and [key dispatch](docs/key-dispatch.md).
-
+- [Hearing and ear scan](docs/hearing-and-ear-scan.md), [multipoint audio focus](docs/multipoint.md), and [A2DP buffering](docs/a2dp-latency-factor.md).
+- [Gesture settings](docs/gesture-settings.md) and [audio gain and DRC](docs/audio-gain.md).
 - [Embedded prompt audio](docs/prompt-assets.md): SBC banks and the verified resource catalogue.
 - [Read-only map generator](analysis/map_firmware.py): reproduces the region inventory and optional Thumb census.
 
@@ -66,6 +67,22 @@ assert hashlib.sha256(unpacked).hexdigest() == (
 Path("unpacked.bin").write_bytes(unpacked)
 ```
 
+### Reproduce the static checks
+
+After unpacking, use Python 3 and Capstone 5 to run the checkers and regenerate the Thumb coverage census:
+
+```sh
+(
+    set -e
+    for check in analysis/verify_*.py; do
+        python3 "$check" unpacked.bin
+    done
+    python3 analysis/map_firmware.py unpacked.bin --thumb
+)
+```
+
+The checkers read the unpacked image and do not execute or flash firmware. The Thumb census only counts paths reachable from the script's selected seeds, not every recovered or executable instruction.
+
 ## Platform and build
 
 - Build target: Bestechnic `best1502p` (ARMv8-M Thumb code with `MSPLIM` and FPU setup, CP support, a separate `sensor_hub` image and a second DAC setup routine). The exact retail chip suffix is not established by the build tag.
@@ -98,10 +115,10 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 ## Sound, sensors, and connectivity
 
 - Spatial audio: stereo-surround code (`stereo_surround_init`). No head-tracking path was identified. The similarly named factory toggle handlers are stubs.
-- Personalized sound: Oplus/Realme AEQ modules — Hearing Detection (`OPLUS_REALME_HD_V2.6.5`), Hearing Compensation (`OPLUS_REALME_HC_V2.6.5`, levels `0-9`), and Ear Canal Detection (`OPLUS_REALME_AEQ_V2.2.12`), synced via `APP_IBRT_HEARID_EAR_SCAN_START`.
-- EQ and dynamics: multi-band parametric IIR EQ (`PEAK`, `LOWSHELF`, `HIGHSHELF`, `BANDPASS`, `LOWPASS`, `HIGHPASS`, `NOTCH`), DRC (`compress_thresh`, `expand_thresh`). The factory bass toggle names point to stubs; they do not prove a user-facing toggle path.
-- Sensors and controls: BES capacitive sensor (`CAPSENSOR`) for touch (`TOUCHSET`), volume slide (`GETSLIDE`), and in-ear wear detection (`WEAR_UP`/`WEAR_DOWN`); NTC thermal monitoring (`NTCTEMP`); case lid and voltage telemetry (`INBOXSTATE`, `OPENBOX`, `GETBOXLID`, `BOXVOL`).
-- Connectivity: BES IBRT TWS with role switching (`ROLESW`), dual-device multipoint (`bt_callback_is_support_multipoint_ibrt`), low-latency mode (`SET_LATENCYFACTOR`), and Google Fast Pair / finding-related code. The factory `FINDE` label is not evidence that the consumer finding feature is active.
+- Personalized sound: Oplus/Realme AEQ modules — Hearing Detection (`OPLUS_REALME_HD_V2.6.5`), Hearing Compensation (`OPLUS_REALME_HC_V2.6.5`), and Ear Canal Detection (`OPLUS_REALME_AEQ_V2.2.12`). The [signal-path audit](docs/hearing-and-ear-scan.md) separates the local tone test from the ear scan synchronized between buds.
+- EQ and dynamics: multi-band parametric IIR EQ (`PEAK`, `LOWSHELF`, `HIGHSHELF`, `BANDPASS`, `LOWPASS`, `HIGHPASS`, `NOTCH`). The [DRC implementation and its Elevoc preset](docs/audio-gain.md) do not prove that the music path always uses compression. The factory bass toggle names point to stubs; they do not prove a user-facing toggle path.
+- Sensors and controls: BES capacitive sensor (`CAPSENSOR`) for touch (`TOUCHSET`), [gesture settings and volume slide](docs/gesture-settings.md) (`GETSLIDE`), and [in-ear wear detection](docs/capsensor.md) (sensor codes 23/24); NTC thermal monitoring (`NTCTEMP`); and [case-related input](docs/peripherals.md) and voltage telemetry.
+- Connectivity: BES IBRT TWS with role switching (`ROLESW`), [dual-device multipoint](docs/multipoint.md) (`bt_callback_is_support_multipoint_ibrt`), [A2DP buffering and a post-chopping timer](docs/a2dp-latency-factor.md) (`SET_LATENCYFACTOR`; not proof of a functioning low-latency mode), and Google Fast Pair / finding-related code. The factory `FINDE` label is not evidence that the consumer finding feature is active.
 
 ## Русский
 
@@ -114,11 +131,12 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Детекторы событий и ветра](docs/sensor-wind-event.ru.md) и [состояния периферии](docs/peripherals.ru.md).
 - [Подготовка коэффициентов EQ](docs/eq-coefficients.ru.md): структура параметров, лимит полос и блоки коэффициентов.
 - [Адаптивные коэффициенты FIR](docs/sensor-fir.ru.md), [касания и посадка](docs/capsensor.ru.md), [маршрутизация кнопочных событий](docs/key-dispatch.ru.md).
-
+- [Слуховой тест и сканирование уха](docs/hearing-and-ear-scan.ru.md), [переключение источников multipoint](docs/multipoint.ru.md) и [буферизация A2DP](docs/a2dp-latency-factor.ru.md).
+- [Назначения жестов](docs/gesture-settings.ru.md), [громкость и DRC](docs/audio-gain.ru.md).
 - [Встроенные аудиоподсказки](docs/prompt-assets.ru.md): банки SBC и проверенный каталог ресурсов.
 - [Генератор карты](analysis/map_firmware.py) только читает распакованный файл. Проверка не требует наушников.
 
-OTA: **1 454 206 байт**, 19 потоков LZMA1. После распаковки: **2 377 308 байт**. Идентификатор изделия `0x066C12`, контрольная сумма контейнера `0x4E9CC64B`. [Хеши и проверенный пример распаковки](#file-metadata).
+OTA: **1 454 206 байт**, 19 потоков LZMA1. После распаковки: **2 377 308 байт**. Идентификатор изделия `0x066C12`, контрольная сумма контейнера `0x4E9CC64B`. [Хеши и пример распаковки](#file-metadata). [Статическая проверка](#reproduce-the-static-checks) читает файл и не запускает прошивку.
 
 В бинарнике подтверждаются цель сборки `best1502p`, RTX5, отдельная прошивка `sensor_hub` и пять непустых оверлеев, в том числе Elevoc и четыре варианта декодирования A2DP. В таблице A2DP есть SBC, AAC и два профиля LHDC. Флаги lossless в таблице не означают, что lossless работает: владелец сообщает, что на его экземпляре с этой прошивкой он не работает, а исследованный путь декодирования не подтверждает воспроизведение без потерь. [Что показывает код и чего он не доказывает](docs/firmware-analysis.ru.md#lhdc-v5-lossless).
 

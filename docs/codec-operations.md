@@ -32,7 +32,7 @@ Operation 4 copies a 16-bit field from the caller's `+4` to record `+0` and a 32
 - AAC: mask `0x01` checks the halfword at `+0`; `0x02` checks the word at `+4`. If no head remains, the pending frame at `[0x20100478]` can still match. See `0x00200fbc..0x00201028` in slot 4.
 - SBC and both LHDC slots: masks `0x01`, `0x04`, `0x08` check halfwords at `+0`, `+8`, `+10`. Operation 10 returns the word at `+4` too, but these comparison loops do not use it. See `0x00201000` (1), `0x00209156` (6), `0x0020106c` (8).
 
-Operations 8 and 9 use opposite shifts by 7 (SBC) or 10 (AAC). Slots 6 and 8 call `lhdcGetSampleSize` at `0x00209f20` and `lhdcv5_util_dec_get_sample_size` at `0x00206cc0`, respectively. Operation 9 checks alignment before removing entries. An aligned request larger than the queued sample count returns `-6`. These counts describe the staging list, not the audio already buffered in the CP or a measured playback delay.
+Operations 8 and 9 use opposite shifts by 7 (SBC) or 10 (AAC). Slots 6 and 8 call `lhdcGetSampleSize` at `0x00209f20` and `lhdcv5_util_dec_get_sample_size` at `0x00206cc0`, respectively. Operation 9 checks alignment before removing entries. An aligned request larger than the queued sample count returns `-6`. These counts describe the staging list, not the audio already buffered in the CP or a measured playback delay. The [latency-factor audit](a2dp-latency-factor.md) shows where the orchestrator compares this count against derived thresholds.
 
 ## Verification
 
