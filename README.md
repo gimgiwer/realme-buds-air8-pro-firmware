@@ -13,6 +13,9 @@ OTA image for firmware `1.1.0.90`, reported by the repository author as captured
 - [Sensor-hub DSP entry points](docs/sensor-dsp.md): recovered FIR-LMS, event and wind processing routines.
 - [CP audio dispatch](docs/cp-audio.md) and [RTOS thread creation](docs/rtos-threads.md).
 - [Sensor event and wind pipeline](docs/sensor-wind-event.md) and [peripheral state machines](docs/peripherals.md).
+- [Equalizer coefficient preparation](docs/eq-coefficients.md): parameter records, band bounds, and generated coefficient blocks.
+- [Adaptive FIR updates](docs/sensor-fir.md), [capacitive wear and gestures](docs/capsensor.md), and [key dispatch](docs/key-dispatch.md).
+
 - [Embedded prompt audio](docs/prompt-assets.md): SBC banks and the verified resource catalogue.
 - [Read-only map generator](analysis/map_firmware.py): reproduces the region inventory and optional Thumb census.
 
@@ -109,6 +112,9 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Функции DSP в sensor_hub](docs/sensor-dsp.ru.md): FIR-LMS, детекторы событий и ветра.
 - [Диспетчеризация аудио CP](docs/cp-audio.ru.md) и [создание потоков RTOS](docs/rtos-threads.ru.md).
 - [Детекторы событий и ветра](docs/sensor-wind-event.ru.md) и [состояния периферии](docs/peripherals.ru.md).
+- [Подготовка коэффициентов EQ](docs/eq-coefficients.ru.md): структура параметров, лимит полос и блоки коэффициентов.
+- [Адаптивные коэффициенты FIR](docs/sensor-fir.ru.md), [касания и посадка](docs/capsensor.ru.md), [маршрутизация кнопочных событий](docs/key-dispatch.ru.md).
+
 - [Встроенные аудиоподсказки](docs/prompt-assets.ru.md): банки SBC и проверенный каталог ресурсов.
 - [Генератор карты](analysis/map_firmware.py) только читает распакованный файл. Проверка не требует наушников.
 

@@ -64,3 +64,5 @@ python3 analysis/verify_cp_audio.py /path/to/unpacked.bin
 ```
 
 The [checker](../analysis/verify_cp_audio.py) pins the unpacked SHA-256, reads the overlay directory and record literals, verifies pointer bounds, registration bridges and selected queue call sites, and prints all 56 operation addresses. It checks static anchors, not every branch or live device behavior. The remaining operations are not assigned names from pointer order alone.
+
+The [codec operations follow-up](codec-operations.md) now assigns behavioral roles to all 14 slots, including the MCU list helpers, sample-count/discard roles and frame metadata. The roles are not original symbol names.

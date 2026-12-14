@@ -65,6 +65,8 @@ For example, the `ldr r0` at `0x0f38ee` uses literal `0x0f38fc` to obtain `0x2c2
 - **NOR flash.** A call from SRAM at instruction VA `0x002c1c90` goes to the short forwarding stub at `0x002c4810` (file `0x016298`). Its literal at `0x0162a4` is `0x0c1aee1d`, the same API with the Thumb bit set. The attributes are copied from file `0x018b08`.
 - **Kernel startup.** Both calls at `0x196de6` and `0x196dfc` go directly to the service at `0x0c1ae9f0`. The literal at `0x196e0c` selects the [RTX configuration](https://github.com/ARM-software/CMSIS_5/blob/5.6.0/CMSIS/RTOS2/RTX/Include/rtx_os.h#L424-L464) at VA `0x2c24ca14` (file `0x234a14`). It contains a tick frequency of 1,000 Hz at `+0x04`, default thread stack size `0x1000` at `+0x54`, and the idle/timer attribute pointers at `+0x58/+0x5c`. The timer path tests the queue capacity at `+0x64`: **16 messages**, not a count of software timers. The previously proposed `0x2c25c158` is part of the initialized data image; its word at `+8` points to the `RTX V5.5.1` string at `0x2c1c5514`.
 
+[Follow the application key event queue and callback table](key-dispatch.md).
+
 ## Reproduce
 
 ```sh

@@ -6,6 +6,8 @@ This pass examines audio processing in the `1.1.0.90` sensor image. â€œRuntimeâ€
 
 The [event and wind pipeline follow-up](sensor-wind-event.md) adds two more named entries and follows the resampler, packed spectrum and wind history in detail.
 
+The [adaptive FIR follow-up](sensor-fir.md) traces stage transitions and the guarded float-to-Q23 coefficient path.
+
 ## Evidence
 
 | Role supported by bytes | Entry | Unpacked file offset | Direct call site | Name cross-reference |

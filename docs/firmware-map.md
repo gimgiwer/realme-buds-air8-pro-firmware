@@ -13,7 +13,7 @@ python3 analysis/map_firmware.py unpacked.bin
 python3 analysis/map_firmware.py unpacked.bin --thumb
 ```
 
-The first command requires only Python 3.10+ and prints separately hashed, non-overlapping regions. The optional second command requires Capstone (results below were measured with 5.0.7). It walks direct Thumb branches and calls from typed roots, using different address views for the main MCU, sensor and each populated CP slot. It does not execute target code. It does not resolve indirect calls, untyped jump tables, synthesized interrupt registrations, or the complete C++ object graph. One independently bounded sensor wind state table is an explicit exception. Consequently, its counts are neither a full function count nor proof of runtime reachability; wrong roots and data decoded as Thumb can still cause false positives. Unknown bytes were not declared code.
+The first command requires only Python 3.10+ and prints separately hashed, non-overlapping regions. The optional second command requires Capstone (results below were measured with 5.0.7). It walks direct Thumb branches and calls from typed roots, using different address views for the main MCU, sensor and each populated CP slot. It does not execute target code. It does not resolve indirect calls, untyped jump tables, synthesized interrupt registrations, or the complete C++ object graph. Four independently bounded sensor wind and FIR stage tables are explicit exceptions. Consequently, its counts are neither a full function count nor proof of runtime reachability; wrong roots and data decoded as Thumb can still cause false positives. Unknown bytes were not declared code.
 
 Additional entry points: [RTOS thread creation](rtos-threads.md), [CP audio dispatch](cp-audio.md), [sensor event/wind](sensor-wind-event.md), and [peripheral state machines](peripherals.md).
 
@@ -67,8 +67,8 @@ Seeds include reset, visible exception pointers, previously checked audio/DSP an
 
 | Context | Roots | Roots + distinct direct call targets | Instructions visited | Distinct bytes visited |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 52 | 2609 | 150054 | 407476 |
-| Sensor hub | 13 | 344 | 36980 | 108888 |
+| Main MCU | 60 | 2612 | 150060 | 407490 |
+| Sensor hub | 22 | 359 | 37738 | 110952 |
 | CP base | 8 | 8 | 265 | 628 |
 | CP overlay 0 | 3 | 19 | 660 | 1766 |
 | CP overlay 1 | 15 | 35 | 1209 | 3094 |
@@ -78,12 +78,13 @@ Seeds include reset, visible exception pointers, previously checked audio/DSP an
 
 The biggest remaining gaps are indirect call and jump-table recovery, exact function boundaries inside the mixed main XIP regions, and the remainder of the sensor DSP call graph. The [DSP entry-point report](sensor-dsp.md) adds seven grounded entry points and one typed jump table. Runtime feature claims such as LHDC lossless, LE Audio and active ANC behavior still need separate device evidence.
 
+
 ## Analysis ledger
 
 | Workstream | Verified so far | Next evidence to recover |
 | --- | --- | --- |
 | OTA and load map | All physical byte ranges, chunk checks and sensor segment bounds | Cross-image reuse and overlays across releases, only if another image is available |
-| Main MCU | 52 | 2609 | 150054 | 407476 |
-| Sensor hub | 13 | 344 | 36980 | 108888 |
-| CP and codecs | Five slot layouts; dispatch and shared queues of the four audio decoders | CP entry/callback graph and actual partition of data versus code in remaining overlays |
-| Bluetooth, UI behavior and hardware | Static descriptors and selected control paths | Separate fixture/trace evidence for runtime behavior; no runtime claim from a string alone |
+| Main MCU | Boot, 26 named thread creation sites, [EQ](eq-coefficients.md) and [key event dispatch](key-dispatch.md) | Remaining callback tables, XIP boundaries and driver call graph |
+| Sensor hub | Load directory, DSP anchors, spectrum/wind analysis and [FIR coefficient path](sensor-fir.md) | DSP structures and indirect callback destinations |
+| CP and codecs | Five slot layouts; queues and [14 operation roles](codec-operations.md) of the four audio decoders | CP entry/callback graph and actual partition of data versus code in remaining overlays |
+| Bluetooth, UI behavior and hardware | Static descriptors, selected control paths and [capacitive wear/gesture branches](capsensor.md) | Separate fixture/trace evidence for runtime behavior; no runtime claim from a string alone |
