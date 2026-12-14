@@ -10,6 +10,7 @@ OTA image for firmware `1.1.0.90`, reported by the repository author as captured
 
 - [Firmware map](docs/firmware-map.md): every on-disk region, sensor load directory, and measured static-analysis coverage.
 - [Firmware analysis](docs/firmware-analysis.md): boot, RTOS, audio, Bluetooth and peripherals.
+- [Sensor-hub DSP entry points](docs/sensor-dsp.md): recovered FIR-LMS, event and wind processing routines.
 - [Read-only map generator](analysis/map_firmware.py): reproduces the region inventory and optional Thumb census.
 
 ## File metadata
@@ -102,6 +103,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 
 - [Карта образа](docs/firmware-map.ru.md): все области файла, таблица загрузки `sensor_hub`, охват анализа Thumb-кода.
 - [Разбор прошивки](docs/firmware-analysis.ru.md): загрузка, RTOS, аудиотракт, Bluetooth и периферия.
+- [Функции DSP в sensor_hub](docs/sensor-dsp.ru.md): FIR-LMS, детекторы событий и ветра.
 - [Генератор карты](analysis/map_firmware.py) только читает распакованный файл. Проверка не требует наушников.
 
 OTA: **1 454 206 байт**, 19 потоков LZMA1. После распаковки: **2 377 308 байт**. Идентификатор изделия `0x066C12`, контрольная сумма контейнера `0x4E9CC64B`. [Хеши и проверенный пример распаковки](#file-metadata).

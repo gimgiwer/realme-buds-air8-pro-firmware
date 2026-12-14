@@ -101,6 +101,13 @@ def flow(d, rows):
                         q.append((target,0))
                 q.append((nxt,n_it))
                 continue
+            # Manually bounded sensor wind state table: index = state - 1,
+            # BHI after CMP #6 sends all other values to the default block.
+            # Do not infer sizes of untyped tables or decode entries as instructions.
+            if name == "Sensor segment 4" and va == 0x4CD600 and m == "tbb":
+                table_pc = va+i.size
+                q.extend((table_pc+2*entry,0) for entry in d[p+i.size:p+i.size+7])
+                continue
             if m in ("cbz","cbnz") or i.group(CS_GRP_JUMP):
                 if m in ("cbz","cbnz") or m.startswith("b") and m not in ("bx","bxns","blxns"):
                     if i.operands and i.operands[-1].type == ARM_OP_IMM:
@@ -127,7 +134,8 @@ def flow(d, rows):
     main_roots.extend(x for x in unpack_from("<16I",d,vec) if x&1)
     contexts = [("Main MCU",main,main_roots),
                 ("Sensor hub",{"Sensor segment 0":0x00540000,"Sensor segment 4":0x004C0000},
-                 [0x00540000,0x0054256C,0x004C0000]),
+                 [0x00540000,0x0054256C,0x004C0000,0x004C2F80,0x004C4560,
+                  0x004C9838,0x004CCE98,0x004CCFE0,0x00549E84,0x0054A43C]),
                 ("CP base",{"CP resident":0x20000000},[0x20000000])]
     for i, roots in {0:[0x00205678,0x00207698],1:[0x20000B8A],4:[0x20000B88],6:[],
                      8:[0x20001130,0x200061A4,0x2000651C,0x20008F74]}.items():
