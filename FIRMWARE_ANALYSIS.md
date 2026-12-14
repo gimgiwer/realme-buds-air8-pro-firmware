@@ -3,9 +3,25 @@
 Technical breakdown of the stock OTA firmware (`realme Buds Air8 Pro&643&1.1.0.90.bin`) recovered from Realme Link (`com.realme.link`).
 
 - Target binary: `realme Buds Air8 Pro&643&1.1.0.90.bin` (`1,454,206` bytes compressed, `2,377,308` bytes unpacked)
-- SoC: Bestechnic `best1502p` (BES2700 series, dual Cortex-M33 MCU + CP + embedded `sensor_hub`)
+- **Build target**: Bestechnic `best1502p`; ARMv8-M Thumb code, CP support and an embedded sensor-hub image. Exact commercial silicon/package and core count are not established by the build tag alone.
 - Build tag: `SW_VER=1.1.0.90`, `KERNEL=RTX5` (`RTX V5.5.1`), `BUILD_DATE=Jul 28 2026 16:38:59`, `REV_INFO=5dd27352-dirty:best1502p`
-- Project / ODM: `Realme Bach`, built by Tonly
+- **Project and integration**: `Realme Bach` and Tonly module identifiers are present; the binary alone does not establish the ODM relationship.
+
+## Scope and reproducibility
+
+The static re-audit used repository commit [f3695db](https://github.com/gimgiwer/realme-buds-air8-pro-firmware/tree/f3695db3bf5879a893fbec7cdcf71ec06df19615). OTA SHA-256: `9baddb14dbb6ac945d0191bf41d907a1610528c2357f7919884ed68898a6b61f`. Unpacked SHA-256: `c6866ea8f2d15d074c7d2247ff288d3a7bd95232c5872a858a5e6a73ab055bcd`. All 19 chunk boundaries, sizes and output CRCs below were reproduced using Python's LZMA1 and CRC32 implementations. Selected routines were checked with Capstone 5.0.9 in ARM Thumb/M-class mode. Statements about live use or previous emulation are not results of that static re-audit.
+
+For this image, ordinary flash code/data VA = unpacked offset + `0x2c018000`; the corresponding XIP instruction alias is offset + `0x0c018000`. Relocated SRAM sections and CP overlays need their own load-to-run mappings. For example, overlay 8 text starts at unpacked `0x39888`, loads at flash VA `0x2c051888`, and is shown using the RAM data alias `0x20000b80` for disassembly below.
+
+Representative static checks beyond the container:
+
+| Evidence | Validation |
+| --- | --- |
+| Main boot literals at unpacked `0x54..0x60` | `0x0c018015` (Thumb reset target), `0x2015c000` (MSP), `0x20159f00` (MSPLIM); stack span 8,448 B. |
+| RTOS attributes | `BT_SYNC` at `0x2c21dd70`: stack `0x800`, priority 48; `audio_flinger` at `0x2c223a68`: stack `0x2800`, priority 48; `audio_flinger_cap` at `0x2c223a40`: same stack size, priority 40. |
+| Elevoc and codec overlay data | Unpacked `0x42194` contains the Elevoc model family; `0x4fad0` contains the full model build identifier. The BES LLAC and LHDC v5 library banners are at `0x59c74` and `0x5a9ac`, respectively. |
+| ANC code and coefficients | The FIR-LMS processing string and CP initialization string are both within the embedded sensor image. The main-image mode table contains 14 records of seven little-endian 32-bit fields; an accessor compares the index against 13 and uses a 28-byte stride. |
+| NTC calibration table | The 91 little-endian 16-bit values at unpacked `0x1c0260` are strictly decreasing; first, middle and last are `0x061f`, `0x0352`, and `0x00df`. Temperature labels are the mapping reconstructed below, not measured temperatures. |
 
 ## Contents
 
@@ -26,7 +42,7 @@ The OTA file is unencrypted:
 - `0x000000..0x000004`: `0xffffffff` header marker.
 - `0x000004..0x163050`: 19 concatenated `FORMAT_ALONE` LZMA1 chunks prefixed by a 4-byte big-endian compressed length (`props=0x5d`, `dict=0x4000000`, `uncomp_hdr=0xffffffffffffffff`). Chunks `0..17` unpack to `131,072` bytes each; chunk `18` unpacks to `18,012` bytes (`2,377,308` bytes total).
 - `0x163050..0x16307e`: 46-byte ASCII trailer `CRC32_OF_IMAGE=0x4E9CC64B\nPRODUCT_ID=0x066C12\n`.
-- Checksum formula: `zlib.crc32(ota[0x0:0x163061]) == 0x4E9CC64B` (IEEE-802.3 CRC32 over the compressed stream plus the 17-byte prefix `"CRC32_OF_IMAGE=0x"`). On-device verification (`0x2c0904ee` / `0x2c13b434`) calls `crc32_ieee` (`0x2c1a35f4`, table `0x2c223504`) against the staging region at `0x28275000`.
+- Checksum formula: `zlib.crc32(ota[0x0:0x163061]) == 0x4E9CC64B` (IEEE-802.3 CRC32 over the compressed stream plus the 17-byte prefix `"CRC32_OF_IMAGE=0x"`). CRC32 establishes file integrity, not provenance or cryptographic authorization. A reported on-device verification path (`0x2c0904ee` / `0x2c13b434`) calls `crc32_ieee` (`0x2c1a35f4`, table `0x2c223504`) against the staging region at `0x28275000`.
 
 <details>
 <summary>All 19 LZMA chunks (file offsets, sizes, and unpacked CRC32)</summary>
@@ -58,7 +74,7 @@ The OTA file is unencrypted:
   2. Copies 110 vectors to `0x200b0000` (`SCB->VTOR = 0x200b0000`), enables FPU (`CPACR |= 0xf00000`) and Usage/Bus/MemManage faults (`0x2c019eb0`).
   3. Initializes SRAM banks (`0x2c019e20`), relocates SRAM text/data and `.data` (`25,540` B), zeroes `.bss` (`514,768` B), runs C++ constructors (`0x0c1af21d`), and enters `main` (`0x2c094920`).
 - **Coprocessor (`CP`, `0x2c0b34f4`)**: sets `VTOR=0x20010000` (110 vectors), loads `2,936` B into RAMX `0x20000000..0x20000b78` (`0x00200000` I-bus alias), `.data` to `0x200101b8..0x20010220`, and clears `.bss` to `0x20010300`.
-- **Sensor hub (`sensor_hub_open`, `0x2c0b301c`)**: copies an embedded `209,252`-byte firmware (`0x2c1e0e10..0x2c213f74`) into `0x202c0000..0x2036fff0` (`0x00540000` / `0x20300000` execution/data space) and writes the reset vector to `0x20387ff0`.
+- **Sensor hub (`sensor_hub_open`, `0x2c0b301c`)**: copies an embedded `209,252`-byte firmware (`0x2c1e0e10..0x2c213f74`) via a subimage loader with sensor address bounds `0x202c0000..0x2036fff0` (`0x00540000` / `0x20300000` execution/data space); the bounds are not the byte count of a single copy and writes the reset vector to `0x20387ff0`.
 
 ### Unpacked image layout
 
@@ -75,21 +91,25 @@ The OTA file is unencrypted:
 | `0x23e104..0x2444c8` | `0x2c256104..0x2c25c4c8` | `0x200c8180..0x200ce544` | 25,540 | Main `.data` (`.bss` `0x200ce544..0x2014c014`, `514,768` B) |
 | `0x2444c8..0x24465c` | `0x2c25c4c8..0x2c25c65c` | Flash RO | 404 | Build ASCII metadata and BES tail (`0xbe57341d`) |
 
-### 4 MB flash partition map (`FLASH_BASE=0x2c000000`, `FLASH_NC_BASE=0x28000000`)
+The sensor image has its own `RTX V5.5.1` string at unpacked `0x1e6e44`, plus `CHIP_SUBSYS=sensor_hub` and a build stamp of July 28, 2026 16:36:59. The main-image stamp is 16:38:59. Both carry the same `5dd27352-dirty` revision prefix.
+
+### 4 MiB flash partition map (`FLASH_BASE=0x2c000000`, `FLASH_NC_BASE=0x28000000`)
 
 | Flash range | Size | Purpose |
 |---|---:|---|
 | `0x000000..0x018000` | 96 KB | Bootloader |
 | `0x018000..0x25c65c` | ~2.3 MiB | Bank A active firmware (`OTA_CODE_OFFSET=0x18000`) |
-| `0x275000..0x3d807e` | ~1.4 MiB | Compressed OTA staging buffer (`0x28275000`, `0x16f000` B slot before NV) |
+| `0x275000..0x3d807e` | ~1.4 MiB | Compressed OTA staging buffer (staging start `0x28275000`; end shown is this file’s end, not a partition limit) |
 | `0x3de000..0x3e0000` | 8 KB | Tonly dual 4 KB factory/charge limit sectors (`0x283de000`, `0x283df000`) |
 | `0x3e4000..0x3e6000` | 8 KB | `nv_record_extension` main and backup (`0x283e4000`, `0x283e5000`) |
 | `0x3e6000..0x3fe000` | 96 KB | Audio section (`AUD_SEC_SIZE=0x18000` at `0x283e6000`) |
 | `0x3ff000..0x400000` | 4 KB | Factory section (`FACT_SEC_SIZE=0x1000` at `0x283ff000`) |
 
+The distance from staging start to NV start is `0x16f000`, but it includes the listed Tonly sectors at `0x3de000..0x3e0000`. Do not describe that entire span as reserved for staging. The present sample ends `0x5f82` bytes before the first listed Tonly sector; the true staging size limit was not independently established.
+
 ### Dynamic CP overlays (`hal_overlay_load` at `0x2c098908`)
 
-`hal_overlay_load` copies `text` to `0x20000b80` (executed via RAMX `0x00200b80`, max `55,056` B) and `data` to `0x20010300` from tables at `0x2c1d9414..0x2c1d94dc`. Slots `2, 3, 5, 7, 9, 10, 11` are 4-byte placeholders; slot `12` is zeroed.
+`hal_overlay_load` copies `text` to `0x20000b80` (executed via RAMX `0x00200b80`, max `55,056` B) and `data` to `0x20010300` from four 13-entry little-endian pointer arrays starting at `0x2c1d9414` (208 B in total, exclusive end `0x2c1d94e4`). Slots `2, 3, 5, 7, 9, 10, 11` are 4-byte placeholders; slot `12` is zeroed.
 
 | ID | Text flash (size) | Data flash (size) | Module | Key identifiers |
 |---:|---|---|---|---|
@@ -103,11 +123,11 @@ The OTA file is unencrypted:
 
 ## 3. RTOS, threads, memory pools, and IPC
 
-- **Kernel**: CMSIS-RTOS2 `RTX V5.5.1` (`osRtxConfig` at `0x2c25c158`), running **20 threads** (`osThreadDef_t`) and **103 timers** (`osTimerDef_t`):
-  - **High (`48`)**: `BT_SYNC` (`0x0c0faf05`, `0x800` B stack), `audio_flinger` (`0x0c1a5ae5`, `0x2800` B).
-  - **Real-time (`40`)**: `core_bridge_rx_thread` (`0x1200` B), `core_bridge_tx_thread` (`0xa00` B), `app_anc_assist` (`0x800` B), `app_thread` (`0xc00` B), `app_audio_thread` (`0xc00` B), `capsensor_thread` (`0x800` B), `tws_ctrl` (`0xfc0` B), `bes_bt_main` (`0x2200` B), `audio_flinger_cap` (`0x2800` B), `app_prompt_handler` (`0x600` B).
-  - **Normal (`32`)**: `ai_thread` (`0x1000` B), `ai_voice` (`0x3800` B), `voice_share` (`0xc00` B), `ota_rx` (`0x1000` B).
-  - **BelowNormal (`24`)**: `qc_thread` (`0xc00` B), `app_anc` (`0x800` B), `gfps_thread` (`0x1000` B), `communication_server` (`0xa00` B).
+- **Kernel**: CMSIS-RTOS2 `RTX V5.5.1` (`osRtxConfig` at `0x2c25c158`), with 20 matching thread attribute records identified in flash. These are static `osThreadAttr_t`-style records, not a runtime census. The prior count of 103 timer definitions is not a count of active timers and was not independently revalidated here. Priority names below follow [Arm CMSIS-RTOS2](https://arm-software.github.io/CMSIS_5/RTOS2/html/cmsis__os2_8h.html):
+  - **Realtime (`48`)**: `BT_SYNC` (`0x0c0faf05`, `0x800` B stack), `audio_flinger` (`0x0c1a5ae5`, `0x2800` B).
+  - **High (`40`)**: `core_bridge_rx_thread` (`0x1200` B), `core_bridge_tx_thread` (`0xa00` B), `app_anc_assist` (`0x800` B), `app_thread` (`0xc00` B), `app_audio_thread` (`0xc00` B), `capsensor_thread` (`0x800` B), `tws_ctrl` (`0xfc0` B), `bes_bt_main` (`0x2200` B), `audio_flinger_cap` (`0x2800` B), `app_prompt_handler` (`0x600` B).
+  - **AboveNormal (`32`)**: `ai_thread` (`0x1000` B), `ai_voice` (`0x3800` B), `voice_share` (`0xc00` B), `ota_rx` (`0x1000` B).
+  - **Normal (`24`)**: `qc_thread` (`0xc00` B), `app_anc` (`0x800` B), `gfps_thread` (`0x1000` B), `communication_server` (`0xa00` B).
 - **Memory pools (`0x2c0ff338..0x2c0ff594`)**: `syspool` total budget `0x3d100` (`250,112` B), `app_media_mempool` (`0x200f9290..0x200fe290`, `20,480` B), dynamic slices for `app_capture_audio_mempool`, `app_anc_assist_mempool`, `app_anc_test_mempool`, `app_ai_if_mempool`, plus the Elevoc CP heap (`0x2c03ccd4`).
 - **Inter-core IPC**:
   - **`MCU2CP`**: CMU mailbox IRQ registers `0x4000009c` (MCU `0x2c09504c`) and `0x40000098` (CP `0x2c035240`), driving `a2dp_cp` decoders and `elevoc_cp_accel`.
@@ -122,12 +142,12 @@ The OTA file is unencrypted:
 
 | Codec | Flash VA (file offset) | SEP RAM | Role | Raw descriptor bytes | Limits and flags |
 |---|---|---|---|---|---|
-| SBC | `0x2c221ebc` (`0x209ebc`) | `0x2011e5b4` | `2` | `3f ff 02 27` | 16–48 kHz, all channel modes, 4–16 blocks, 4–8 subbands, bitpool 2–39 |
+| SBC | `0x2c221ebc` (`0x209ebc`) | `0x2011e5b4` | `2` | `3f ff 02 27` | 44.1/48 kHz, all channel modes, 4–16 blocks, 4–8 subbands, bitpool 2–39 |
 | LHDC 5.0 | `0x2c221ec0` (`0x209ec0`) | `0x2011e5c0` | `4` | `3a 05 00 00 35 4c 35 06 11 f7 80` | `0x053a/0x4c35`: 44.1/48/96/192 kHz (`0x35`), 16/24-bit (`0x06`), up to 1000 kbps (5 ms frames, `0x11`); `LLESS48K`, `LLESS96K`, `LLESS24BIT`, `LLESS_RAW`, `LL`, `META`, `JAS`, `AR` |
 | LHDC v3/v4 | `0x2c221ecc` (`0x209ecc`) | `0x2011e5cc` | `5` | `3a 05 00 00 33 4c 3d c1 a1` | `0x053a/0x4c33`: static 44.1/48/96 kHz (`0x3d`), 16/24-bit, up to 900 kbps, `LL`, `LLAC` |
 | AAC-LC | `0x2c221ed8` (`0x209ed8`) | `0x2011e5d8` | `3` | `80 01 8c 84 00 00` | MPEG-2 AAC-LC, 44.1/48 kHz, 1–2 ch, VBR, max `262144 bps` (~262 kbps) |
 
-No LDAC or aptX strings, SEPs, or decoders exist in the binary.
+The highlighted descriptors do not include LDAC or aptX, and a case-insensitive ASCII search found neither name. That is not an exhaustive proof of code absence. For SBC, `0x3f & 0xf0 = 0x30` selects 44.1/48 kHz only. The AAC bytes decode as MPEG-2 AAC-LC, 44.1/48 kHz, mono/stereo, VBR and 262,144 bps. See [BlueZ codec definitions](https://github.com/bluez/bluez/blob/master/profiles/audio/a2dp-codecs.h).
 
 ### Dynamic SEP masking and `SetConfiguration`
 
@@ -140,32 +160,20 @@ No LDAC or aptX strings, SEPs, or decoders exist in the binary.
 
 ### LHDC 5.0 Lossless verification in `ovl[8]` (`BES-LHDC-5.2.0`) and `1.1.0.90` limits
 
-`a2dp_audio_lhdcv5_init` (`0x20001130`) wires the decoder-side lossless path:
+The flash capability descriptor carries lossless feature bits. The configuration parser recognizes the vendor/codec IDs `0x053a/0x4c35`, masks the rate field with `0x35`, and recognizes a 32-bit selector as well as 16/24-bit. The static descriptor’s `0x06` does not set the 32-bit capability bit. Parser recognition does not establish end-to-end playback.
 
-1. Queries `a2dp_lhdc_get_ext_flags(0x80)` (`0x2c14c3ec` via veneer `0x20009410`) for `LLESS48K` and passes `is_lossless` directly to `lhdcv5_util_dec_get_mem_req` (`0x20001178`) and `lhdcv5_util_init_decoder` (`0x200011ac`), which sets lossless decoder mode (`[ctx+0x14]=2`, `[ctx+0x1c]=1` at `0x200063b6`).
-2. Allocates larger 5 ms packet buffers (`0x20001254..0x2000131c`; `120` frames at `192 kHz`, else `200`):
-   - Default / lossy: `626` bytes (`0x272`, ~`1001.6 kbps`).
-   - With `0x80` (`LLESS48K`) set: **`876` B** (`0x36c`, ~`1401.6 kbps`) at `48 kHz / 16-bit`, and **`1314` B** (`0x522`, ~`2102.4 kbps`) at `48 kHz / 24-bit` or `96 kHz / 24-bit`. Other rates keep `626` B.
-3. `lhdcv5_util_dec_process` (`0x2000651c`) validates Savitech MAC authorization (`LHDCAUTH`) and feature flags (`lhdc_flag(3/4)`, `ar`, `jas`, `meta`), zeroing PCM (`ch * 3840` B) on mismatch.
+**What the instructions show.** The wrapper at `0x20001130` checks the stored feature mask and forwards the result to the memory and initialization helpers. But at `0x200063b6` the branch for selector 3 writes `[ctx+0x1c]=0`, not 1; a separate branch at `0x200063ac` writes 1. Both write 2 at `+0x14`. Neither field assignment proves that a lossless decoder runs. The memory-sizing call at `0x20006f3a` and the initialization call at `0x20006416` pass zero in `r3` to the inner routines; those routines reject nonzero in that argument. The channel-header test leading to `0x20004b08` reaches a `-4` branch at `0x20005cec`. These findings support describing the inspected path as rejecting that lossless form. They do not prove the absence of all decoder variants in the image. Both examined length helpers extract bits `[9:0]` and also consult bits 14 and 15 for header handling; a blanket claim that they ignore `[14:12]`, or that every 96 kHz frame fails, is too strong.
 
-Three firmware constraints block lossless playback on `1.1.0.90` even though `LLESS*` bits appear in the SEP:
+**Buffer sizes.** The loop at `0x2000129a..0x200012ba` makes *two* allocations per iteration: data and a 20-byte record. It uses 120 records for the 192 kHz case and 200 otherwise. The default data allocation is 626 B; in the flagged branches it can be 876 B at 48 kHz/16-bit or 1,314 B at 48/96 kHz/24-bit. At 200 records, these imply 129,200, 179,200, or 266,800 B of requested allocations before allocator overhead. The largest exceeds the cited 250,112 B pool budget if charged to that pool. That is a static memory bound, not an independently observed AVDTP Start failure. Capacity divided by 5 ms is not a measurement of stream bitrate.
 
-- **Lossless decoder compiled out of `ovl[8]` (`BES-LHDC-5.2.0_231221_115112`)**: Unicorn Cortex-M33 emulation of `ovl[8]` (`0x20000b80..0x20009460`) shows the wrapper `a2dp_audio_lhdcv5_init` forwarding `is_lossless`, while `ovl[8]` ignores it and ships a lossy-only core:
-  - `lhdcv5_util_dec_get_mem_req` (`0x20006f2e`) and `lhdcv5_util_init_decoder` (`0x200061a4`) discard `is_lossless` and pass `0` to `0x20008c78`/`0x20008ce8` (which return `-1` if non-zero).
-  - The frame header parser (`0x20008f74` / `0x20008f9c`) reads only the 10-bit v1 length (`ubfx r2, r2, #0, #0xa`), ignoring v2 bits `[14:12]` (`96 kHz` frames return `-2`).
-  - `0x20004afc..0x20004b08` tests channel byte-0 bit-0 and jumps to error `-4 -> -1` whenever a lossless or `LLESS_RAW` flag bit is set (`lhdcv5_util_dec_process` returns `-3` with `"lhdcv5 decide error - (-1)"` and zeroed PCM on both Savitech ARM64 `lless_*` oracle vectors and custom encoders).
-  - No range-coder frequency tables (`[11,9,5,2,1]`, `[40,12,4,1]`) exist in `unpacked.bin`.
-  - Under valid `LHDCAUTH` (`0x2014bc68`/`0x2014bd6c`), lossy `1000 kbps` and hybrid-fallback lossy frames decode cleanly (`max_abs_err = 0` on 16-bit `48 kHz` sine/dc/silence).
-- **`EDR 3 Mbps` disabled and `L2CAP MTU: 679` cap**: Unpacked offset `0x1c8b8c` (`XIP 0x2c1e0b8c`) stores the static LMP feature mask `bf ee 4d fa db bd 7b 87` (`EDR 2 Mbps` enabled, `EDR 3 Mbps` bit `0x04 = 0`, disabling `3-DH1`/`3-DH3`/`3-DH5`). Across `0x5bc6c..0x1e0000`, `movw #0x2a7` (`679`) occurs four times (`0x2c15e60e`, `0x2c15ee5e`, `0x2c15f7c2`, `0x2c15fa7c`), while `895`, `1021` (`3-DH5`), and `1691` have zero `movw` matches. On live connections (`btmon`), the earbuds actively send `L2CAP Configure Request: MTU: 679` on both signaling and media channels; usable encoder payload stops at `665` B (`< 888` B needed for `48 kHz / 16-bit` raw or compressed lossless frames).
-- **`syspool` OOM on `24-bit` lossless**: `a2dp_audio_lhdcv5_init` (`0x20001130` -> `0x20006ed4` -> `0x200089c8` -> `a2dp_audio_heap_malloc` at `0x200c3dc8`) loops `200` (`0xc8`) times allocating `(pkt_size + 20)`-byte buffers from `syspool` (`0x3d100 = 250,112` B total budget):
-  - `48 kHz / 24-bit` (`0x522` = `1314` B): `200 x 1334 = 266,800` B > `250,112` B; hits `ASSERT` (`0x200b4a48`) and hangs `AVDTP Start`.
-  - `48 kHz / 16-bit` (`0x36c` = `876` B): `200 x 896 = 179,200` B fits in `syspool`; `SetConfiguration` (`10 04 11 c0 80`) accepts (`8.048` ms) and `AVDTP Start` succeeds, but `MTU: 679` keeps wire frames clamped to `len 640` (`626` B payload = `1000 kbps` lossy).
-  - Standard lossy (`0x272` = `626` B): `200 x 646 = 129,200` B runs at `24-bit / 48 kHz / 1000 kbps`.
+**Transport.** The image contains `bf ee 4d fa db bd 7b 87` at unpacked `0x1c8b8c`. If interpreted as the basic LMP feature bitmap, the fourth byte `0xfa` sets bit 25 (2 Mb/s ACL EDR) and clears bit 26 (3 Mb/s ACL EDR). Four checked Thumb locations load 679; this establishes a static constant, not a universal MTU for every channel and mode. The numerically equal maximum 2-DH5 baseband payload and L2CAP receive MTU are different limits; L2CAP traffic can be fragmented at lower layers. In particular, 665 B of codec data assumes 14 B of media overhead and must be tied to a concrete packet layout. The full raw stereo PCM for 48 kHz/16-bit is 960 B per 5 ms, not 888 B; a compressed lossless frame's size depends on the encoder and signal. See the [Bluetooth LMP feature mapping](https://files.bluetooth.com/wp-content/uploads/dlm_uploads/2025/02/LMP.ICS.p39.pdf#page=19), [baseband packet table](https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-61/out/en/br-edr-controller/baseband-specification.html) and [L2CAP specification](https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core_v6.3/out/en/host/logical-link-control-and-adaptation-protocol-specification.html).
+
+**What remains unverified.** Earlier notes reported live MTU 679, successful lossy playback around 1 Mb/s, failures of selected lossless vectors and bit-exact results against a reference decoder. No trace, input vectors, expected PCM or emulation harness were in the reviewed commit. Those observations should remain labeled as reported, not independently reproduced. A bit-exact comparison against another decoder, if reproduced, would not by itself establish equality with the source PCM. Confirm real use with normal playback traces that show the selected rate, bit depth, frame mode and payload sizes.
 
 ### HFP SCO, LE Audio, and Opus uplink
 
 - **HFP SCO**: `CVSD` (`8 kHz`, `0x2c100e54`) and `mSBC` (`16 kHz`, `0x2c1009e0`, `0x2c1a7ec4`). In `.data` LMA (`0x2c25be90` -> `0x200cdf0c`), `cfg_lhdc_v3` is enabled (`[+0xc]=0x66`, bit 5 = `1`), whereas `cfg_hfp_support_lc3_swb_en` is disabled (`[+0xd]=0x0d`, bit 7 = `0`).
-- **LE Audio**: `bt_callback_set_device_support_le_audio` (`0x2c157f2c`) reads an unpopulated slot `[0x2012c220 + 0x98]`; no GAF/BAP audio streams are active.
+- **LE Audio**: `bt_callback_set_device_support_le_audio` (`0x2c157f2c`) reads an unpopulated slot `[0x2012c220 + 0x98]`; no active GAF/BAP audio path was demonstrated. The slot alone does not establish that such code was excluded at build time.
 - **Opus voice uplink**: Opus `"1.0.0.6"` (`0x2c2161b0`, `opus_encoder_run_no_head` `0x2c0b3fb4`, `opus_encoder_run_with_head` `0x2c0b4014`, `opus_decoder_run_normal` `0x2c0b40d4`) supports `ai_voice` (`0x2c1382e8`) across `AI_GVA`, `AI_VOC`, `AI_AMA`, `AI_GMA`, and `AI_BIXBY`.
 
 ---
@@ -174,7 +182,7 @@ Three firmware constraints block lossless playback on `1.1.0.90` even though `LL
 
 ### Hybrid adaptive ANC and `sensor_hub` FIR-LMS
 
-- **14 ANC modes (`APP_ANC_MODE_QTY = 14`, `0..13`)**: Defined in `app_anc_coef_index_cfg` (`0x2c21dafc`, 28 bytes/entry mapping `FF`, `FB`, `TT`/Assist indices, and mode class `0..3`; bounds checks at `0x2c0f9988`/`0x2c0f99c8`). Mode `0` is ANC Off (`all 0xff`), Mode `1` enables `FF=1, FB=1, TT=1` (`class=2`), and Modes `2..13` drive `FB=[2,3,4,5,0,6,7,8,1,7,8,12]` (`class∈{1,3}`).
+- **14 internal ANC configurations (`APP_ANC_MODE_QTY = 14`, `0..13`; not necessarily 14 user-visible presets)**: Defined in `app_anc_coef_index_cfg` (`0x2c21dafc`, 28 bytes/entry mapping `FF`, `FB`, `TT`/Assist indices, and mode class `0..3`; bounds checks at `0x2c0f9988`/`0x2c0f99c8`). Mode `0` is ANC Off (six `0xff` index fields and a final class field of `0`), Mode `1` enables `FF=1, FB=1, TT=1` (`class=2`), and Modes `2..13` drive `FB=[2,3,4,5,0,6,7,8,1,7,8,12]` (`class∈{1,3}`).
 - **MCU `app_anc_assist` (`0x2c0f640c`)**: Runs at `16 kHz` (`120` samples / `7.5 ms`) or `32 kHz` (`240` samples / `7.5 ms`), dispatching a 32-bit module mask (`[0x200e7174]`).
 - **`sensor_hub` FIR-LMS engine (`0x00540000` / `0x20300000`)**: `anc_ff_fir_lms_create` (`0x1fa6d0`) accepts `16/32/48 kHz`, `fb_gain`, `mc_gain`, max `2` bands, and `6` coefficients/stage. `anc_ff_fir_lms_process` (`0x1fa751`) tracks `Pz`, `Sz`, `W`, estimates secondary path from playback (`get_sz_from_mc`), and reverts unstable filters (`backtracking_fir_coeff`). `tonly_anc_get_fir_lms_choose_mode` (`0x20302c90`) selects among 10 FSM states (`IDLE`, `SKIP`, `PNC`, `WAITING ANC ON`, `ANC`, `WAITING ADAPTIVE ANC ON`, `ADAPTIVE IIR`, `ADAPTIVE ANC`, `NORMAL ANC`, `WAITING ANC OFF`) and offloads via `fir_lms_cp_init` (`CMU 0x50000098/9c`).
 - **ANC assist routines (`0x2c0f7d38`, 16 kHz)**:
@@ -193,7 +201,7 @@ Three firmware constraints block lossless playback on `1.1.0.90` even though `LL
 
 - **Dual DAC**: `hal_codec_dac2_setup_stream` (`0x2c09ed54`) drives codec MMIO `0x40300000` (`+0x44`, `+0x80`) across an 18-rate PLL table (`0x2c1d96e0`, `7350..384000 Hz`). `codec_dac_dc_auto_load` (`0x2c0feb40`) checks 4 signed `int16_t` DC calibration offsets (`|val| <= 49`).
 - **Oplus/Realme AEQ**: `OPLUS_REALME_HD_V2.6.5` (`aeq_hd_init`, `0x2c093f40`), `OPLUS_REALME_HC_V2.6.5` (`aeq_hc_init`, `Hear_Comp_Level` in `[0, 9]`), and `OPLUS_REALME_AEQ_V2.2.12` (`aeq_ecd_init`, `0x2c094420`), built on `2024-11-25`.
-- **Spatial surround**: `stereo_surround_init` (`0x2c0df3c0`, `0x218` B state + delay buffers) provides fixed stereo surround; no IMU or gyroscope head-tracking driver is present.
+- **Spatial surround**: `stereo_surround_init` (`0x2c0df3c0`, `0x218` B state + delay buffers) provides fixed stereo surround; no head-tracking path was identified in this image. A physical component inventory would require board evidence.
 - **IIR EQ & DRC**: 7 `ELE_IIR_EQ_*` filter types (`PEAK`, `LOWSHELF`, `HIGHSHELF`, `BANDPASS`, `LOWPASS`, `HIGHPASS`, `NOTCH` at `0x2c21eb58..0x2c21eb70`), up to **40 bands** (`0x28` at `0x2c1a3884` in `audio_process_iir_eq_mix`), and DRC (`compress_thresh`, `expand_thresh` at `0x2c1055b0`).
 - **Prompts & tones**: TWS-synced prompts (`SYNC_MIX_PROMPT_REQ` `0x801d`) decode via SBC (`decode_sbc_frame`, `0x2c1aa722`), Opus (`opus_decoder_run_normal`), and tone/ringtone generators.
 
@@ -210,6 +218,8 @@ Three firmware constraints block lossless playback on `1.1.0.90` even though `LL
 
 ### BLE GATT services and companion protocol
 
+These are static service definitions/identifiers, not a live service-discovery capture. Availability can depend on configuration or state.
+
 | Service | Table VA | Primary UUID | Characteristics / role |
 |---|---|---|---|
 | GAP / GATT / BAS | `0x2c2216ec`, `0x2c22179c`, `0x2c221a40` | `0x1800`, `0x1801`, `0x180F` | Device name, appearance, service changed, battery level (`0x2A19`) |
@@ -224,6 +234,8 @@ Three firmware constraints block lossless playback on `1.1.0.90` even though `LL
 - **Oplus 21-byte BLE popup/status frame (`0x0c090f38`)**: Sent in BLE advertising (`0xFF`) and GATT Read on `00000002` (`0x0c091634`). Bytes: `[0]=0xff`, `[1..2]=0x08 0xa4`, `[3..9]=12 6c 06 3f 00 03 98` (includes `PRODUCT_ID` `0x066C12` LE), `[10]=fp_flag`, `[11..16]=BD_ADDR`, `[17]=7-bit state` (wear/peer/active/lid), `[18..20]={bat_L, bat_R, bat_case}`.
 
 ### OTA state machine
+
+The state machine below is a static reconstruction, not an installation test or a claim about the complete bootloader trust chain.
 
 1. **Battery gate (`0x0c08f4a0`)**: Requires both L and R earbuds `> 19%` (`> 0x13`).
 2. **Breakpoint sync (`0x810d` `IBRT_OTA_SYNC_BREAKPIONT`)**: Scans a 16×32-bit block bitmask at `0x200e05c0` (`32 KiB`/bit) and resumes at `0x200d5ccc`.
@@ -244,7 +256,7 @@ Three firmware constraints block lossless playback on `1.1.0.90` even though `LL
 
 ### Tonly factory ATS dispatch table (`0x2c21c698..0x2c21d258`)
 
-`189` entries × `16` bytes (`166` named commands + `23` binary-only opcodes `0x0030..0x00c4`, `0x080c`), gated by `0x0c0f1f8c` (`0x200e0498`, toggled by `ATS_IN`/`ATSOF`). Supports ASCII (`CMD[=ARG]`, `0x0c0f1750`) and binary frames (`tonly_module_ats_hex_parse` at `0x0c0f1950`: `[0]=0xbb/0xbc`, `[1]='C'/'S'`, `[2]=len`, `[3..4]=opcode`, payload, CRC-16/CCITT-FALSE `init=0xffff` poly `0x1021`).
+189 records of 16 bytes each (the address in the heading is the start of the final record) (`166` named commands + `23` binary-only opcodes `0x0030..0x00c4`, `0x080c`), gated by `0x0c0f1f8c` (`0x200e0498`, toggled by `ATS_IN`/`ATSOF`). Supports ASCII (`CMD[=ARG]`, `0x0c0f1750`) and binary frames (`tonly_module_ats_hex_parse` at `0x0c0f1950`: `[0]=0xbb/0xbc`, `[1]='C'/'S'`, `[2]=len`, `[3..4]=opcode`, payload, CRC-16/CCITT-FALSE `init=0xffff` poly `0x1021`).
 
 - In this release build, `FINDE`, `OTAST`, `UINFO`, `LOGOFF` (`0x0c0f16c0..0x0c0f1718`), `IRDEBUG`/`CHTOU`/`CHEBLE` (`0x0c0f1280`), and ATS `SPATIALON`/`SPATIALOFF`/`LOWEQON`/`LOWEQOFF` (`0x0c0edc98..0x0c0edca6`) are stubbed; `GETSLIDE` (`0x0f0d`, `0x0c0e6544`) and `DLALGOOFF` (`0x0f08`, `0x0c0edb8c`) are active handlers.
 
