@@ -10,6 +10,8 @@ See also: [Sensor DSP frames and results](sensor-frame-processing.md).
 
 See also: [Sensor echo cancellation](sensor-aec.md).
 
+See also: [Sensor results reaching the MCU](sensor-results.md).
+
 ## Capture dispatch
 
 At `0x00547d6e` the capture service calls `load_capture_algo_process` (`0x00549188`) and stores the result at capture-context offset `+0x13c`. Its five-entry branch table at `0x0054919c` selects `0x005491aa` for **user ID 2**. That branch returns `0x2030484c` (file `0x1e53ac`), a table of five odd Thumb pointers. The destination labels all begin with `algo_process_voice_assist_fir_lms_`.

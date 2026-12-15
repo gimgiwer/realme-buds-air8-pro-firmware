@@ -4,6 +4,8 @@
 
 The call path in **1.1.0.90** has two codec records: CVSD at 8 kHz and mSBC at 16 kHz. Both process **15 ms of mono PCM per nominal block**. The local capture stream runs at 32 kHz, and the local playback stream can also run at 32 kHz. Neither setting demonstrates a third Bluetooth codec. This is a static trace, not a recording or a latency measurement.
 
+See also: [Voice capture and encoding](voice-audio.md).
+
 ## Which routines actually encode and decode?
 
 At `0x0c1a93e2` the caller obtains the selector, stores it at `0x2013bef8` and substitutes 1 for zero (`0x0c1a9798`). In `voicebtpcm_pcm_audio_init` (`0x0c0ffe88`), the call at `0x0c0fffc2` reads it back via `0x0c1a9ac8`. The comparisons choose the following records. File offsets refer to the **unpacked** image. Function addresses are execution aliases with the Thumb bit cleared.

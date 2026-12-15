@@ -17,6 +17,8 @@ The first command requires only Python 3.10+ and prints separately hashed, non-o
 
 Additional entry points: [RTOS thread creation](rtos-threads.md), [CP audio dispatch](cp-audio.md), [sensor event/wind](sensor-wind-event.md), and [peripheral state machines](peripherals.md).
 
+For any individual file offset, use the [byte evidence index](byte-evidence.md). Unlike the region map, it distinguishes data annotations, candidate Thumb instructions and unclassified bytes.
+
 ## Main image
 
 - **Reset and exception initialization.** The header gives a reset veneer at unpacked `0x10`; the literal at `0x54` is the odd Thumb pointer `0x0c018015`. The two stack literals are `0x2015c000` and `0x20159f00`. The routine at XIP `0x0c019d44` fills **110 vector entries**: the first 16 are read from `0x0c01a058`; indices 16–109 receive `0x0c019d39`. VTOR is then set to `0x200b0000`. These are initialization defaults, not a census of live handlers.
@@ -67,7 +69,7 @@ Seeds include reset, visible exception pointers, previously checked audio/DSP an
 
 | Context | Roots | Roots + distinct direct call targets | Instructions visited | Distinct bytes visited |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 60 | 2615 | 150325 | 408236 |
+| Main MCU | 60 | 2614 | 150318 | 408220 |
 | Sensor hub | 29 | 420 | 43259 | 127798 |
 | CP base | 8 | 8 | 265 | 628 |
 | CP overlay 0 | 3 | 19 | 660 | 1766 |
@@ -84,7 +86,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 | Workstream | Verified so far | Next evidence to recover |
 | --- | --- | --- |
 | OTA and load map | All physical byte ranges, chunk checks and sensor segment bounds | Cross-image reuse and overlays across releases, only if another image is available |
-| Main MCU | Boot, 26 named thread creation sites, [EQ](eq-coefficients.md), [key events](key-dispatch.md) and [HD/HC/ECD](hearing-and-ear-scan.md); [Runtime event dispatch](runtime-dispatch.md) | Remaining callback tables, XIP boundaries and driver call graph |
-| Sensor hub | Load directory, DSP anchors, spectrum/wind analysis, [FIR coefficient path](sensor-fir.md) and [DSP callback graph](sensor-callbacks.md); [Sensor DSP frames and results](sensor-frame-processing.md); [Sensor echo cancellation](sensor-aec.md) | Remaining FIFO data structures and indirect targets |
-| CP and codecs | Five slot layouts, four decoder [queue and operation tables](codec-operations.md), [gain/DRC](audio-gain.md) and [A2DP buffering](a2dp-latency-factor.md); [Playback clock correction](playback-clock.md); [Spatial PCM processing](spatial-audio.md); [A2DP stream lifecycle](stream-lifecycle.md); [Decoder PCM handoff](codec-pcm.md) | CP callback graph and actual partition of data versus code in remaining overlays |
-| Bluetooth, UI behavior and hardware | [Multipoint audio focus](multipoint.md), [gesture settings](gesture-settings.md), [capacitive wear](capsensor.md), [battery](battery-reporting.md), [call audio](call-audio.md), and [call gestures](call-gestures.md); [Battery warning sounds](power-prompts.md); [Board power states](board-power.md); [Voice prompt queue](prompt-queue.md) | Live traces for which states and settings activate each branch; no runtime claim from a string alone |
+| Main MCU | Boot, 26 named thread creation sites, [EQ](eq-coefficients.md), [key events](key-dispatch.md) and [HD/HC/ECD](hearing-and-ear-scan.md); [Runtime event dispatch](runtime-dispatch.md); [EQ coefficient installation](eq-installation.md); [Voice capture and encoding](voice-audio.md) | Remaining callback tables, XIP boundaries and driver call graph |
+| Sensor hub | Load directory, DSP anchors, spectrum/wind analysis, [FIR coefficient path](sensor-fir.md) and [DSP callback graph](sensor-callbacks.md); [Sensor DSP frames and results](sensor-frame-processing.md); [Sensor echo cancellation](sensor-aec.md); [Sensor results reaching the MCU](sensor-results.md) | Remaining FIFO data structures and indirect targets |
+| CP and codecs | Five slot layouts, four decoder [queue and operation tables](codec-operations.md), [gain/DRC](audio-gain.md) and [A2DP buffering](a2dp-latency-factor.md); [Playback clock correction](playback-clock.md); [Spatial PCM processing](spatial-audio.md); [A2DP stream lifecycle](stream-lifecycle.md); [Decoder PCM handoff](codec-pcm.md); [Resident CP audio dispatch](cp-resident-audio.md); [Quiet PCM consumers](quiet-routing.md) | CP callback graph and actual partition of data versus code in remaining overlays |
+| Bluetooth, UI behavior and hardware | [Multipoint audio focus](multipoint.md), [gesture settings](gesture-settings.md), [capacitive wear](capsensor.md), [battery](battery-reporting.md), [call audio](call-audio.md), and [call gestures](call-gestures.md); [Battery warning sounds](power-prompts.md); [Board power states](board-power.md); [Voice prompt queue](prompt-queue.md); [Wear and media controls](wear-behavior.md) | Live traces for which states and settings activate each branch; no runtime claim from a string alone |

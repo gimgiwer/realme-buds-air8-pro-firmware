@@ -30,6 +30,13 @@ OTA image for firmware `1.1.0.90`, reported by the repository author as captured
 - [Runtime event dispatch](docs/runtime-dispatch.md).
 - [Voice prompt queue](docs/prompt-queue.md).
 - [Decoder PCM handoff](docs/codec-pcm.md).
+- [Byte evidence index](docs/byte-evidence.md): query any OTA or unpacked offset and see the evidence status.
+- [Resident CP audio dispatch](docs/cp-resident-audio.md).
+- [Wear and media controls](docs/wear-behavior.md).
+- [EQ coefficient installation](docs/eq-installation.md).
+- [Quiet PCM consumers](docs/quiet-routing.md).
+- [Voice capture and encoding](docs/voice-audio.md).
+- [Sensor results reaching the MCU](docs/sensor-results.md).
 
 ## File metadata
 
@@ -115,7 +122,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 
 - **LHDC 5.0:** The static capability descriptor sets lossless feature bits and the wrapper reads them, but the inspected inner decoder calls in overlay 8 pass zero to a mode argument that rejects nonzero values. A branch in the same decoder also rejects the tested channel-header flag. These are static findings about this binary, not a demonstration of bit-perfect playback or a universal bitrate ceiling. The owner also reports that lossless does not work on their unit with this firmware; no Bluetooth trace was supplied. See [the decoder audit](docs/firmware-analysis.md#lhdc-v5-lossless).
 - HFP / SCO calls: CVSD (8 kHz), mSBC (16 kHz), plus an LC3 SWB hook (`bt_callback_cfg_hfp_support_lc3_swb_en`). The LC3 SWB default flag is clear in this image. LE Audio streaming was not verified; BLE services alone do not establish it.
-- Voice assistant uplink: Opus encoder (`opus_encoder_run_no_head`) over BLE/SPP (`GSOUND`, `AMA`, `BIXBY`, `BAIDU`, `TENCENT`, `ALI`, `BES`).
+- [Voice recording](docs/voice-audio.md): a verified mono PCM path feeds an Opus encoder without a header and writes to an internal FIFO. This does not establish a transport or availability for every named assistant integration.
 
 ## ANC and call ENC
 
@@ -157,6 +164,13 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Диспетчеризация событий](docs/runtime-dispatch.ru.md).
 - [Очередь аудиоподсказок](docs/prompt-queue.ru.md).
 - [Передача PCM из декодера](docs/codec-pcm.ru.md).
+- [Указатель по байтам](docs/byte-evidence.ru.md): поиск по смещению и статус доказательности.
+- [Диспетчеризация аудио CP](docs/cp-resident-audio.ru.md).
+- [Посадка и управление воспроизведением](docs/wear-behavior.ru.md).
+- [Установка коэффициентов EQ](docs/eq-installation.ru.md).
+- [Обработка тихого сигнала](docs/quiet-routing.ru.md).
+- [Захват и кодирование речи](docs/voice-audio.ru.md).
+- [Передача результатов датчиков на MCU](docs/sensor-results.ru.md).
 
 OTA: **1 454 206 байт**, 19 потоков LZMA1. После распаковки: **2 377 308 байт**. Идентификатор изделия `0x066C12`, контрольная сумма контейнера `0x4E9CC64B`. [Хеши и пример распаковки](#file-metadata). [Статическая проверка](#reproduce-the-static-checks) читает файл и не запускает прошивку.
 

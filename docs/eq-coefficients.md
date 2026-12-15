@@ -4,6 +4,8 @@ English | [Русский](eq-coefficients.ru.md) · [Firmware analysis](firmwar
 
 The **1.1.0.90** image contains a hardware coefficient preparation path with evidence for up to 40 parameter records per configuration. It is not a statement that the consumer app exposes 40 bands. All code addresses below use the `0x0c…` Thumb execution view. File offsets refer to the unpacked image.
 
+See also: [EQ coefficient installation](eq-installation.md).
+
 ## How records get combined
 
 - At `0x0c1a39c0` a dispatch helper calls `0x0c1a38c0`, which copies **`0x28c` bytes** (652) from the supplied configuration. This is exactly `12 + 40 × 16`; the copy length does not imply all 40 positions are occupied. The first 12 bytes are two floats and a signed count, read at offsets 0, 4 and 8. The 16-byte entries begin at `+0x0c`.

@@ -10,6 +10,8 @@ See also: [Spatial PCM processing](spatial-audio.md).
 
 See also: [Decoder PCM handoff](codec-pcm.md).
 
+See also: [Resident CP audio dispatch](cp-resident-audio.md).
+
 ## Two different selectors
 
 The application requests an overlay through `app_overlay_select` at `0x0c1a362c`, which calls the loader at `0x0c098908` and stores the selected ID at `0x200ce10c` on success. A separate selector in `a2dp_audio_init` at `0x0c1027cc` tests its second argument (`r7 ← r1`, comparisons starting at `0x0c1029ae`). These codec values are **neither overlay IDs nor Bluetooth wire identifiers**.

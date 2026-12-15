@@ -6,6 +6,8 @@ The normal sensor thread splits **seven sample slots into three for gestures and
 
 Static analysis of the [unpacked image](firmware-analysis.md) only. Instruction addresses use the Thumb XIP alias (file offset + `0x0c018000`); data pointers use the flash alias (offset + `0x2c018000`) or RAM. Event numbers below are decimal unless prefixed with `0x`. Slot numbers are software indices, not a physical electrode diagram.
 
+See also: [Wear and media controls](wear-behavior.md).
+
 ## From register reads to seven records
 
 - The call at `0x0c0fd814` reaches `0x0c0feda0`, which registers callback `0x0c0fec99` through `0x0c10b8ac` in RAM at `0x20102100`. It then reaches `0x0c10b8e4`, which creates the thread only if the handle at `0x20102104` is null. The descriptor at `0x2c21f444` contains entry pointer `0x0c10b725`, name `capsensor_thread`, stack `0x20102108`, size `0x800`, priority 40.

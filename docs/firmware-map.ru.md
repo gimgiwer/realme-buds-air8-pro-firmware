@@ -17,6 +17,8 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 Дополнительные точки: [потоки RTOS](rtos-threads.ru.md), [диспетчер CP](cp-audio.ru.md), [детекторы событий и ветра](sensor-wind-event.ru.md) и [периферия](peripherals.ru.md).
 
+Чтобы проверить конкретное смещение, используйте [указатель по байтам](byte-evidence.ru.md). В нём отдельно показаны размеченные данные, кандидаты в Thumb-код и неизвестные байты.
+
 ## Основной образ
 
 - Начальный переход по смещению `0x10` использует указатель Thumb `0x0c018015`. Начало и нижняя граница стека: `0x2015c000` и `0x20159f00`.
@@ -67,7 +69,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 | Контекст | Начальные точки | Начальные точки и уникальные цели прямых вызовов | Инструкции | Уникальные байты |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 60 | 2615 | 150325 | 408236 |
+| Main MCU | 60 | 2614 | 150318 | 408220 |
 | Sensor hub | 29 | 420 | 43259 | 127798 |
 | CP base | 8 | 8 | 265 | 628 |
 | CP overlay 0 | 3 | 19 | 660 | 1766 |
@@ -84,7 +86,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 | Подсистема | Подтверждено | Следующий шаг |
 | --- | --- | --- |
 | OTA и загрузка | Границы всех физических областей и проверка блоков | Сравнить с другими версиями при наличии других образов |
-| Основное ядро | Загрузка, 26 мест создания потоков, [EQ](eq-coefficients.ru.md), [кнопочные события](key-dispatch.ru.md) и [HD/HC/ECD](hearing-and-ear-scan.ru.md); [Диспетчеризация событий](runtime-dispatch.ru.md) | Восстановить таблицы регистрации, оставшиеся границы XIP и вызовы драйверов |
-| Sensor hub | Таблица загрузки, входы DSP, ресэмплинг, спектр, история ветра и [граф вызовов DSP](sensor-callbacks.ru.md); [Кадры и результаты сенсорного DSP](sensor-frame-processing.ru.md); [Эхоподавление в sensor_hub](sensor-aec.ru.md) | Остальные структуры данных и неразрешённые косвенные вызовы |
-| CP и кодеки | Пять оверлеев, [очереди и операции](codec-operations.ru.md) четырёх декодеров, [усиление и DRC](audio-gain.ru.md), [буферизация A2DP](a2dp-latency-factor.ru.md); [Синхронизация воспроизведения](playback-clock.ru.md); [Пространственная обработка PCM](spatial-audio.ru.md); [Запуск и остановка A2DP](stream-lifecycle.ru.md); [Передача PCM из декодера](codec-pcm.ru.md) | Восстановить таблицы вызовов CP и границы кода в остальных оверлеях |
-| Bluetooth и периферия | [Переключение источников multipoint](multipoint.ru.md), [настройки жестов](gesture-settings.ru.md), [распознавание посадки](capsensor.ru.md), [заряд](battery-reporting.ru.md), [аудиотракт звонков](call-audio.ru.md) и [жесты звонков](call-gestures.ru.md); [Звуковые предупреждения о заряде](power-prompts.ru.md); [Состояния питания платы](board-power.ru.md); [Очередь аудиоподсказок](prompt-queue.ru.md) | Проверять реальное поведение отдельно по трассам или замерам |
+| Основное ядро | Загрузка, 26 мест создания потоков, [EQ](eq-coefficients.ru.md), [кнопочные события](key-dispatch.ru.md) и [HD/HC/ECD](hearing-and-ear-scan.ru.md); [Диспетчеризация событий](runtime-dispatch.ru.md); [Установка коэффициентов EQ](eq-installation.ru.md); [Захват и кодирование речи](voice-audio.ru.md) | Восстановить таблицы регистрации, оставшиеся границы XIP и вызовы драйверов |
+| Sensor hub | Таблица загрузки, входы DSP, ресэмплинг, спектр, история ветра и [граф вызовов DSP](sensor-callbacks.ru.md); [Кадры и результаты сенсорного DSP](sensor-frame-processing.ru.md); [Эхоподавление в sensor_hub](sensor-aec.ru.md); [Передача результатов датчиков на MCU](sensor-results.ru.md) | Остальные структуры данных и неразрешённые косвенные вызовы |
+| CP и кодеки | Пять оверлеев, [очереди и операции](codec-operations.ru.md) четырёх декодеров, [усиление и DRC](audio-gain.ru.md), [буферизация A2DP](a2dp-latency-factor.ru.md); [Синхронизация воспроизведения](playback-clock.ru.md); [Пространственная обработка PCM](spatial-audio.ru.md); [Запуск и остановка A2DP](stream-lifecycle.ru.md); [Передача PCM из декодера](codec-pcm.ru.md); [Диспетчеризация аудио CP](cp-resident-audio.ru.md); [Обработка тихого сигнала](quiet-routing.ru.md) | Восстановить таблицы вызовов CP и границы кода в остальных оверлеях |
+| Bluetooth и периферия | [Переключение источников multipoint](multipoint.ru.md), [настройки жестов](gesture-settings.ru.md), [распознавание посадки](capsensor.ru.md), [заряд](battery-reporting.ru.md), [аудиотракт звонков](call-audio.ru.md) и [жесты звонков](call-gestures.ru.md); [Звуковые предупреждения о заряде](power-prompts.ru.md); [Состояния питания платы](board-power.ru.md); [Очередь аудиоподсказок](prompt-queue.ru.md); [Посадка и управление воспроизведением](wear-behavior.ru.md) | Проверять реальное поведение отдельно по трассам или замерам |

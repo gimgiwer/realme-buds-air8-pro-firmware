@@ -4,6 +4,8 @@ English | [Русский](codec-pcm.ru.md) · [Codec operations](codec-operatio
 
 In **1.1.0.90** a 24-bit playback buffer can hold **widened 16-bit decoder output**. The MCU also has a pairwise channel selector separate from the codec callbacks. This is static evidence about intermediate PCM, not a measurement of DAC resolution, physical left/right routing or lossless playback.
 
+See also: [Quiet PCM consumers](quiet-routing.md).
+
 ## Which width reaches the buffer?
 
 - Setup stores callback pointer `0x0035f1c1` at `0x0c1a8920..0x0c1a8922`. Both buffer-size branches meet at `0x0c1a893c`, which selects 24. At `0x0c1a89c6..0x0c1a89d0` the local output descriptor gets two channels and this width. The call at `0x0c1a8a78` passes that descriptor to `a2dp_audio_init`.

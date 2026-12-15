@@ -10,6 +10,8 @@ from struct import unpack_from
 DIGEST = "c6866ea8f2d15d074c7d2247ff288d3a7bd95232c5872a858a5e6a73ab055bcd"
 FLASH = 0x2C018000
 SENS = 0x1C8E10
+# Three PC-relative LDR operands at 0x0c16b41c/1e/20 address this data.
+MAIN_LITERAL_POOL = (0x153428, 0x153434)
 
 def inventory(d):
     rows = []
@@ -53,7 +55,8 @@ def inventory(d):
         raise ValueError("Unmapped bytes at end of image")
     return rows
 
-def flow(d, rows):
+def walk_contexts(d, rows):
+    """Yield context name, census counts and visited byte sets by region."""
     from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB, CS_MODE_MCLASS
     from capstone import CS_GRP_JUMP, CS_GRP_RET, CS_GRP_INT
     from capstone.arm_const import ARM_OP_IMM, ARM_REG_PC
@@ -80,6 +83,8 @@ def flow(d, rows):
             visited.add((va,it))
             base,end,off,name = row
             p = off+va-base
+            if MAIN_LITERAL_POOL[0] <= p < MAIN_LITERAL_POOL[1]:
+                continue
             i = next(md.disasm(d[p:p+min(4,end-va)],va,count=1),None)
             if i is None:
                 continue
@@ -183,9 +188,13 @@ def flow(d, rows):
                 raise ValueError(f"Outside the loaded text for {name}")
             roots.extend((callback,*raw))
         contexts.append((f"CP overlay {i}",{name:0x20000B80},[cp_view(r) for r in roots]))
-    print("context\troots\troot_or_direct_call_targets\tinstructions\tdistinct_bytes")
     for label,layout,roots in contexts:
-        print(label,*walk(layout,roots)[:4],sep="\t")
+        yield label, walk(layout, roots)
+
+def flow(d, rows):
+    print("context\troots\troot_or_direct_call_targets\tinstructions\tdistinct_bytes")
+    for label, result in walk_contexts(d, rows):
+        print(label, *result[:4], sep="\t")
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

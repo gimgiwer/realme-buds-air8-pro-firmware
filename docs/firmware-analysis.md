@@ -176,7 +176,7 @@ The flash capability descriptor carries lossless feature bits. The configuration
 
 - **HFP SCO:** The [call audio path](call-audio.md) selects CVSD (8 kHz) or mSBC (16 kHz). The CVSD encoder starts at instruction address `0x0c100e54`; `0x0c1009e0` is inside the mSBC encoder and `0x2c1a7ec4` is a diagnostic-string pointer, not a function. In initialized data (`0x2c25be90` → `0x200cdf0c`), `cfg_lhdc_v3` is enabled (`+0xc`, bit 5), while `cfg_hfp_support_lc3_swb_en` is disabled (`+0xd`, bit 7). The local 32 kHz PCM path does not establish an LC3 call.
 - **LE Audio**: `bt_callback_set_device_support_le_audio` (`0x2c157f2c`) reads an unpopulated slot `[0x2012c220 + 0x98]`; no active GAF/BAP audio path was demonstrated. The slot alone does not establish that such code was excluded at build time.
-- **Opus voice uplink**: Opus `"1.0.0.6"` (`0x2c2161b0`, `opus_encoder_run_no_head` `0x2c0b3fb4`, `opus_encoder_run_with_head` `0x2c0b4014`, `opus_decoder_run_normal` `0x2c0b40d4`) supports `ai_voice` (`0x2c1382e8`) across `AI_GVA`, `AI_VOC`, `AI_AMA`, `AI_GMA`, and `AI_BIXBY`.
+- **Opus voice recording**: the version string `"1.0.0.6"` is at `0x2c216208`; the former address points before it. The [verified recording path](voice-audio.md) feeds 16 kHz mono samples to no-header Opus and appends the encoded output to an internal FIFO. The traced recording configuration uses 640 bytes of PCM per call (320 samples, nominally 20 ms). This does not establish a working transport for each named voice assistant.
 
 ---
 
