@@ -4,6 +4,8 @@ English | [Русский](xip-tables.ru.md) · [Byte evidence](byte-evidence.md
 
 The assigned gap `[0x19e64a,0x1ad7e0)` of the unpacked **1.1.0.90** image mixes short string groups with other data. This pass grounds **3,404 bytes** using actual reads: seven indexed label banks, two direct string lookup groups, and three shared fallback values. A diagnostic label is not a callback pointer, an advertised capability, or evidence that a feature ran.
 
+See also: [Main XIP dispatch evidence](xip-mixed.md).
+
 ## Indexed labels
 
 Ranges are half-open **unpacked file offsets**, including the last NUL and zero padding *between* strings, but excluding any trailing alignment. Every start came from a referenced pointer. The verifier checks each start, the final NUL, and that each next start aligns to four bytes after the preceding string.

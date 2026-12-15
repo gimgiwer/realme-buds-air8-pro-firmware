@@ -4,6 +4,8 @@ English | [Русский](voice-audio.ru.md) · [Call audio](call-audio.md) · 
 
 The MCU has a real **16 kHz mono PCM → Opus** path in its `ai_voice` and recording code. It is separate from the HFP mSBC/CVSD path. A named recording callback requests **640 PCM bytes** at a time; the generic implementation also has a 1,920-byte default. On the codec-2 branch these are one or three **20 ms** encoder calls, not distinct durations per Opus call. This is static firmware evidence, not proof that each assistant uses Opus, that a service is currently available, or that a phone received any audio.
 
+See also: [Opus tables after the sensor image](xip-post-sensor.md).
+
 ## Capture and the PCM ring
 
 All addresses are virtual except explicit unpacked file offsets. Thumb pointers include bit 0.

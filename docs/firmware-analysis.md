@@ -13,6 +13,8 @@ See also: [MCU initialized data](init-data-map.md).
 
 See also: [Main XIP data tables](xip-tables.md).
 
+See also: [Codec clock and gain tables](xip-layout.md).
+
 ## Scope and reproducibility
 
 The static re-audit used repository commit [f3695db](https://github.com/gimgiwer/realme-buds-air8-pro-firmware/tree/f3695db3bf5879a893fbec7cdcf71ec06df19615). OTA SHA-256: `9baddb14dbb6ac945d0191bf41d907a1610528c2357f7919884ed68898a6b61f`. Unpacked SHA-256: `c6866ea8f2d15d074c7d2247ff288d3a7bd95232c5872a858a5e6a73ab055bcd`. All 19 chunk boundaries, sizes and output CRCs below were reproduced using Python's LZMA1 and CRC32 implementations. Selected routines were checked with Capstone 5.0.9 in ARM Thumb/M-class mode. Statements about live use or previous emulation are not results of that static re-audit.

@@ -4,6 +4,8 @@
 
 In **1.1.0.90**, CP data slot 0 occupies **59,512 bytes**, from unpacked offsets `0x042180..0x0509f8`. The load directory maps this span to `0x20010300..0x2001eb78`. All ranges below include their start and exclude their end. This pass identifies **56,064 bounded opaque model bytes**, **3,156 documented data bytes**, and **292 unassigned bytes**. It does not interpret or export model tensors.
 
+See also: [CP slot 0 module code](cp0-code.md).
+
 ## What the provider returns
 
 The name compare at `0x002075cc` selects `mdl.elevoc.ns.xtm_vpu_4ch`. On a match, `0x002075fc..0x00207600` copies three words from file offset `0x04fd64` to the caller's result: `(0x200103b0, 0x0000db00, 0x2001deb0)`. The first is a data pointer, the second is a size, and the third is the pointer to the display label, also loaded for the model-list diagnostic at `0x002075e8`. The preceding word at `0x04fd60` points to the lookup name and is **not** included in the three-word copy.

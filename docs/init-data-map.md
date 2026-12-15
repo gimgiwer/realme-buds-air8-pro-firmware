@@ -4,6 +4,8 @@ English | [Русский](init-data-map.ru.md) · [Firmware map](firmware-map.m
 
 Within the previously unclassified `0x23e254..0x243a7c` interval, **25 non-overlapping annotations cover 2,185 of 22,568 bytes**. The remaining 20,383 bytes within this interval receive no new classification. These are stored initializer bytes, not a readback after boot. All endpoints are exclusive. Use `file = 0x23e104 + (RAM − 0x200c8180)` for the main initialized data only.
 
+See also: [ANC and audio startup data](init-peripherals.md).
+
 ## Hearing and ear-canal processing
 
 | File range | RAM start | Evidence |

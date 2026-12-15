@@ -12,6 +12,7 @@ from capstone.arm_const import ARM_REG_PC
 
 from byte_index import OTA_DIGEST, UNPACKED_CLASSES, index, index_ota
 from map_firmware import DIGEST, MAIN_LITERAL_POOL
+from coverage_report import render
 
 
 def check(ok, label):
@@ -79,6 +80,18 @@ def verify(d, ota):
             headings = re.findall(r"^#{1,6} (.+)$", content, re.MULTILINE)
             slugs = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings}
             check(anchor in slugs, f"annotation source anchor: {src}")
+    for lang, name in (("en", "coverage-report.md"), ("ru", "coverage-report.ru.md")):
+        check(render(unpacked, lang) == (docs / name).read_text(),
+              f"generated per-region coverage table ({lang})")
+    zero_slots = [r for r in unpacked if r[6].endswith("-zero-placeholder")]
+    check(len(zero_slots) == 14 and all(d[a:b] == b"\0"*4 for a,b,*_ in zero_slots),
+          "fourteen four-byte CP placeholder ranges")
+    a,b,*_ = at(0x2444C8)
+    build = d[a:b]
+    check((a,b)==(0x2444C8,0x244630) and build.endswith(b"\0") and
+          b"SW_VER=1.1.0.90" in build and b"KERNEL=RTX5" in build and
+          all(c in (9,10,13) or 32<=c<127 for c in build[:-1]),
+          "ASCII build record before unknown tail")
     for lang, label, separator in (("md", "Unpacked", ","), ("ru.md", "Распакованный", " ")):
         lines = (docs / f"byte-evidence.{lang}").read_text().splitlines()
         for kind in UNPACKED_CLASSES:

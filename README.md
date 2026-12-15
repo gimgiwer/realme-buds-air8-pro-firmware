@@ -30,7 +30,7 @@ OTA image for firmware `1.1.0.90`, reported by the repository author as captured
 - [Runtime event dispatch](docs/runtime-dispatch.md).
 - [Voice prompt queue](docs/prompt-queue.md).
 - [Decoder PCM handoff](docs/codec-pcm.md).
-- [Byte evidence index](docs/byte-evidence.md): query any OTA or unpacked offset and see the evidence status.
+- [Byte evidence index](docs/byte-evidence.md): query any OTA or unpacked offset and see the evidence status. [Per-region snapshot](docs/coverage-report.md) ranks the largest gaps.
 - [Resident CP audio dispatch](docs/cp-resident-audio.md).
 - [Wear and media controls](docs/wear-behavior.md).
 - [EQ coefficient installation](docs/eq-installation.md).
@@ -43,6 +43,12 @@ OTA image for firmware `1.1.0.90`, reported by the repository author as captured
 - [CP model data boundaries](docs/cp-model-map.md).
 - [Main RAM2 code and tables](docs/ram2-map.md).
 - [Main XIP data tables](docs/xip-tables.md).
+- [Codec clock and gain tables](docs/xip-layout.md).
+- [ANC and audio startup data](docs/init-peripherals.md).
+- [Main XIP dispatch evidence](docs/xip-mixed.md).
+- [CP slot 0 module code](docs/cp0-code.md).
+- [Sensor library dispatch](docs/sensor0-code.md).
+- [Opus tables after the sensor image](docs/xip-post-sensor.md).
 
 ## File metadata
 
@@ -170,7 +176,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Диспетчеризация событий](docs/runtime-dispatch.ru.md).
 - [Очередь аудиоподсказок](docs/prompt-queue.ru.md).
 - [Передача PCM из декодера](docs/codec-pcm.ru.md).
-- [Указатель по байтам](docs/byte-evidence.ru.md): поиск по смещению и статус доказательности.
+- [Указатель по байтам](docs/byte-evidence.ru.md): поиск по смещению и статус доказательности. [Снимок покрытия](docs/coverage-report.ru.md) показывает крупнейшие пробелы.
 - [Диспетчеризация аудио CP](docs/cp-resident-audio.ru.md).
 - [Посадка и управление воспроизведением](docs/wear-behavior.ru.md).
 - [Установка коэффициентов EQ](docs/eq-installation.ru.md).
@@ -183,6 +189,12 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Границы данных модели CP](docs/cp-model-map.ru.md).
 - [Код и таблицы Main RAM2](docs/ram2-map.ru.md).
 - [Таблицы данных основного XIP](docs/xip-tables.ru.md).
+- [Таблицы частоты и усиления кодека](docs/xip-layout.ru.md).
+- [Начальные данные ANC и аудиотракта](docs/init-peripherals.ru.md).
+- [Таблицы переходов основного XIP](docs/xip-mixed.ru.md).
+- [Код модулей слота CP 0](docs/cp0-code.ru.md).
+- [Диспетчеры библиотеки sensor_hub](docs/sensor0-code.ru.md).
+- [Таблицы Opus после образа sensor_hub](docs/xip-post-sensor.ru.md).
 
 OTA: **1 454 206 байт**, 19 потоков LZMA1. После распаковки: **2 377 308 байт**. Идентификатор изделия `0x066C12`, контрольная сумма контейнера `0x4E9CC64B`. [Хеши и пример распаковки](#file-metadata). [Статическая проверка](#reproduce-the-static-checks) читает файл и не запускает прошивку.
 

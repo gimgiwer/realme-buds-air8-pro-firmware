@@ -8,6 +8,8 @@ diagnostic data, not live audio settings or the execution frequency of a path.
 The range `[0x1e0ca0, 0x1e53ac)` is only partly classified here. The
 sensor segment 2 load base is `0x20300140` at file offset `0x1e0ca0`.
 
+See also: [Sensor library dispatch](sensor0-code.md).
+
 ## FFT descriptors, permutation, and coefficients
 
 The real-FFT initializer at `0x00541094` selects sizes 128, 256, and 512.

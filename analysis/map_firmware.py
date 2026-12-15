@@ -65,6 +65,21 @@ def walk_contexts(d, rows):
     md.detail = True
     by_name = {r[2]:r for r in rows}
     ram2_jump_tables = {0x200BD35C: (0xEDE8, 22), 0x200BFFC6: (0x11A54, 33)}
+    # Bounds are from the referenced reports/checkers, never guessed by a scan.
+    relative_tables = {
+        ("Sensor segment 4", 0x4C071C): (0x1E7F2C, 8, 1),
+        ("Sensor segment 4", 0x4C4744): (0x1EBF54, 8, 1),
+        ("Sensor segment 4", 0x4C904A): (0x1F085A, 7, 1),
+        ("Sensor segment 4", 0x4CD600): (0x1F4E10, 7, 1),
+        ("Sensor segment 0", 0x54919C): (0x1D2040, 5, 1),
+        ("Sensor segment 0", 0x54897E): (0x1D1822, 12, 1),
+        ("Sensor segment 0", 0x54A1E8): (0x1D308C, 9, 1),
+        ("Sensor segment 0", 0x54B3D2): (0x1D4276, 9, 2),
+        ("Main XIP before sensor", 0x0C196AA2): (0x17EAA6, 31, 2),
+        ("Main XIP before sensor", 0x0C199F5A): (0x181F5E, 81, 2),
+        ("Main XIP before sensor", 0x0C19B7C8): (0x1837CC, 7, 1),
+        ("CP text 0", 0x2000844E): (0x02557A, 4, 2),
+    }
 
     def walk(layout, roots):
         views = sorted((va, va+b-a, a, name) for name, va in layout.items()
@@ -122,17 +137,18 @@ def walk_contexts(d, rows):
                         q.append((target,0))
                 q.append((nxt,n_it))
                 continue
-            # Proven sensor TBB bounds from verify_sensor_* evidence. The
-            # entries are data; never infer a size for an untyped jump table.
-            if name in ("Sensor segment 0", "Sensor segment 4") and m == "tbb":
-                n = {
-                    0x4C071C: 8, 0x4C4744: 8, 0x4C904A: 7, 0x4CD600: 7,
-                    0x54919C: 5,  # Capture user ID, see verify_sensor_callbacks.py.
-                }.get(va)
-                if n is not None:
-                    table_pc = va+i.size
-                    q.extend((table_pc+2*entry,0) for entry in d[p+i.size:p+i.size+n])
-                    continue
+            if (spec := relative_tables.get((name, va))) is not None:
+                table_off, count, width = spec
+                if m != ("tbb" if width == 1 else "tbh") or p + i.size != table_off:
+                    raise ValueError(f"Unexpected relative table at {va:#x}")
+                entries = unpack_from(f"<{count}{'B' if width == 1 else 'H'}", d, table_off)
+                dests = [nxt+2*entry for entry in entries]
+                if not all(find(dst) for dst in dests):
+                    raise ValueError(f"Target outside context at {va:#x}")
+                q.extend((target, 0) for target in dests)
+                if it:
+                    q.append((nxt,n_it))
+                continue
             if m in ("cbz","cbnz") or i.group(CS_GRP_JUMP):
                 if m in ("cbz","cbnz") or m.startswith("b") and m not in ("bx","bxns","blxns"):
                     if i.operands and i.operands[-1].type == ARM_OP_IMM:
@@ -175,6 +191,8 @@ def walk_contexts(d, rows):
                    0x200C4044,0x200C40BC,0x0C078164,0x0C1AA71C,0x0C07DD0C,0x0C07F584,
                    0x0C1A38C0,0x0C0AD938,0x0C0AD830,0x0C105DD4,0x0C0FEC98,
                    0x0C10F450,0x0C10DCAC,0x0C10BEB4]
+    # Callback registrations and deferred work tied to Main XIP references.
+    main_roots += [0x0C19B788, 0x0C191940, 0x0C191970, 0x0C192274, 0x0C1929AC]
     # Formatter and arithmetic entries grounded by XIP veneers and
     # callback registrations, not a bulk sweep of the RAM2 payload.
     main_roots += [
@@ -196,13 +214,21 @@ def walk_contexts(d, rows):
                   0x004C9838,0x004CCE98,0x004CCFE0,0x00549E84,0x0054A43C,
                   0x004C87CC,0x004CCE4C,0x004C8CAC,0x004C07B8,0x004C06E8,
                   0x004C656C,0x004C600C,0x004C662C,0x004C05D8,0x004C0E78,
-                  0x004C0F84,0x004C0D7C,0x00549188,*sensor_capture,sensor_task8]),
+                  0x004C0F84,0x004C0D7C,0x00549188,*sensor_capture,sensor_task8,
+                  0x00548954,0x00556D50]),
                 ("CP base",{"CP resident":0x20000000},
                  [0x20000000,0x20000850,0x200008C0,0x20000900,0x20000958,
                   0x20000994,0x200009A0,0x200009FC])]
     tables = {1:(0x50C28,0x002011F8),4:(0x50ED8,0x00201284),
               6:(0x59C2C,0x00208C6C),8:(0x5A674,0x00200B88)}
-    for i,roots in {0:[0x00200B84,0x00205678,0x00207698],
+    cp0_roots = [
+        0x00200B84, 0x00205670, 0x00207698, 0x002056F0, 0x00205730,
+        0x002070C4, 0x002071C4, 0x0020722C, 0x002075B8, 0x00207638,
+        0x00207644, 0x0020771C, 0x00207668, 0x00207694, 0x00207690,
+        0x0020766C, 0x0020768C, 0x00207674, 0x00208B6C, 0x00208D1C,
+        0x0020912C, 0x00209138, 0x00209248, 0x002092C0, 0x00209684, 0x00209460,
+    ]
+    for i,roots in {0:cp0_roots,
                     1:[],4:[],6:[],8:[0x002061A4,0x0020651C,0x00208F74]}.items():
         name = f"CP text {i}"
         if i in tables:
