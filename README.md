@@ -126,7 +126,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 | AAC-LC | `0x209ed8` | `80 01 8c 84 00 00` | `44.1 / 48 kHz`, mono/stereo, VBR, max `262144 bps` (~`262 kbps`) |
 | SBC | `0x209ebc` | `3f ff 02 27` | `44.1 / 48 kHz`, bitpool `2–39` (~`251 kbps` at 44.1 kHz or `273 kbps` at 48 kHz, with Joint Stereo, 16 blocks and 8 subbands) |
 
-- **LHDC 5.0:** The static capability descriptor sets lossless feature bits and the wrapper reads them, but the inspected inner decoder calls in overlay 8 pass zero to a mode argument that rejects nonzero values. A branch in the same decoder also rejects the tested channel-header flag. These are static findings about this binary, not a demonstration of bit-perfect playback or a universal bitrate ceiling. The owner also reports that lossless does not work on their unit with this firmware; no Bluetooth trace was supplied. See [the decoder audit](docs/firmware-analysis.md#lhdc-v5-lossless).
+- **LHDC 5.0:** The owner reports testing lossless without success. The [stock decoder wiring](docs/lhdc-lossless.md) traces the advertised feature into buffer allocation, not selection of a separate decoder. No lossless decoder connection was found in the inspected path; that is not proof of global code absence.
 - HFP / SCO calls: CVSD (8 kHz), mSBC (16 kHz), plus an LC3 SWB hook (`bt_callback_cfg_hfp_support_lc3_swb_en`). The LC3 SWB default flag is clear in this image. LE Audio streaming was not verified; BLE services alone do not establish it.
 - [Voice recording](docs/voice-audio.md): a verified mono PCM path feeds an Opus encoder without a header and writes to an internal FIFO. This does not establish a transport or availability for every named assistant integration.
 
@@ -186,6 +186,6 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 
 OTA: **1 454 206 байт**, 19 потоков LZMA1. После распаковки: **2 377 308 байт**. Идентификатор изделия `0x066C12`, контрольная сумма контейнера `0x4E9CC64B`. [Хеши и пример распаковки](#file-metadata). [Статическая проверка](#reproduce-the-static-checks) читает файл и не запускает прошивку.
 
-В бинарнике подтверждаются цель сборки `best1502p`, RTX5, отдельная прошивка `sensor_hub` и пять непустых оверлеев, в том числе Elevoc и четыре варианта декодирования A2DP. В таблице A2DP есть SBC, AAC и два профиля LHDC. Флаги lossless в таблице не означают, что lossless работает: владелец сообщает, что на его экземпляре с этой прошивкой он не работает, а исследованный путь декодирования не подтверждает воспроизведение без потерь. [Что показывает код и чего он не доказывает](docs/firmware-analysis.ru.md#lhdc-v5-lossless).
+В бинарнике подтверждаются цель сборки `best1502p`, RTX5, отдельная прошивка `sensor_hub` и пять непустых оверлеев, в том числе Elevoc и четыре варианта декодирования A2DP. В таблице A2DP есть SBC, AAC и два профиля LHDC. Владелец сообщил, что LHDC lossless проверяли и он не заработал. [Проверка связности декодера](docs/lhdc-lossless.ru.md) показала, что флаг влияет на выделение буферов, но не выбирает отдельный декодер в проверенном тракте.
 
 [К английской версии](#english)
