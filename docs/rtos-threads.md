@@ -6,6 +6,8 @@ Firmware `1.1.0.90` contains **26 named thread-creation call sites** in the main
 
 The 26 stack ranges are 8-byte aligned, pairwise disjoint and total **112,320 bytes** (`0x1b6c0`). This sum describes configured ranges, not high-water marks or simultaneous use. A branch may never be taken, creation may fail, and indirect calls need not appear in this inventory.
 
+See also: [Main RAM2 code and tables](ram2-map.md).
+
 ## How to read the evidence
 
 All **file** columns and instruction offsets refer to the **unpacked** image. A virtual address (VA) instead refers to an address in the MCU's memory map. Thumb pointers retain bit 0; clear it before mapping to the first instruction. For XIP, subtract `0x0c018000` from the cleared pointer. For relocated code, use the relevant copy segment and its instruction alias, not the XIP formula.

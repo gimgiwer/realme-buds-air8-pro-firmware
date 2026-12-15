@@ -17,16 +17,19 @@ python3 -B analysis/byte_index.py unpacked.bin > byte-index.tsv
 
 The first query locates the OTA checksum line; the second locates the first of 101 battery-gauge threshold words. A point query also prints the raw byte at that offset. The unpacked export gives the physical region, the region's load/view address at the start of the row (when known), the evidence class and any documented annotation. Source paths in that export are relative to `docs/`. A load address or code alias alone does not establish a byte's role.
 
+Use `--by-region` to see which areas contain the most unclassified bytes. Use `--unclassified` to list only those ranges in the unpacked image. This filtered report deliberately has gaps.
+
 ## Counts, not estimates of functions finished
 
 | Input | Class | Bytes | Meaning |
 | --- | --- | ---: | --- |
 | OTA | `container-field` | 373 | Preamble, length words, LZMA headers and the two trailer lines. |
 | OTA | `compressed-stream` | 1,453,833 | Coded bodies of the 19 streams. Several compressed bits may influence multiple output bytes; there is no one-to-one byte mapping. |
-| Unpacked | `documented-data` | 254,412 | Data ranges linked to evidence, including SBC storage, directories, tables and alignment. Not all records in a documented span have consumer-facing meanings. |
-| Unpacked | `thumb-candidate` | 628,804 | Decoded by the conservative seeded Thumb walk; may contain false positives and does not establish runtime reachability. |
+| Unpacked | `documented-data` | 301,408 | Data ranges linked to evidence, including SBC storage, directories, tables and alignment. Not all records in a documented span have consumer-facing meanings. |
+| Unpacked | `bounded-opaque` | 56,064 | Exact stored interval with a proven consumer, but the interior is not interpreted. |
+| Unpacked | `thumb-candidate` | 637,764 | Decoded by the conservative seeded Thumb walk; may contain false positives and does not establish runtime reachability. |
 | Unpacked | `conflict` | 0 | Bytes with both a data annotation and a walk hit. A conflict is a review queue, not proof of code. |
-| Unpacked | `unclassified` | 1,494,092 | Physically mapped but outside this registry of documented data and the current walk. Includes missing indirect paths and as-yet-unindexed data. |
+| Unpacked | `unclassified` | 1,382,072 | Physically mapped but outside this registry of documented data and the current walk. Includes missing indirect paths and as-yet-unindexed data. |
 
 The unpacked classes are mutually exclusive. Notably, `documented-data` reflects registered spans, not all known data in the repository. The walk can miss code because it does not resolve all indirect calls or untyped tables; decoding data as plausible Thumb does not turn it into code. When adding an annotation, identify its precise endpoints, evidence source and limits. Keep broad region names separate from assigned per-byte roles.
 

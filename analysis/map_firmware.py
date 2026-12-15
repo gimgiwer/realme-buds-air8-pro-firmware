@@ -64,6 +64,7 @@ def walk_contexts(d, rows):
     md = Cs(CS_ARCH_ARM, CS_MODE_THUMB | CS_MODE_MCLASS)
     md.detail = True
     by_name = {r[2]:r for r in rows}
+    ram2_jump_tables = {0x200BD35C: (0xEDE8, 22), 0x200BFFC6: (0x11A54, 33)}
 
     def walk(layout, roots):
         views = sorted((va, va+b-a, a, name) for name, va in layout.items()
@@ -97,6 +98,21 @@ def walk_contexts(d, rows):
             n_it = max(0,it-1)
             if m in ("it","itt","ite","ittt","itte","itet","itee","itttt","ittte","ittet","ittee","itett","itete","iteet","iteee"):
                 q.append((nxt,len(m)-1))
+                continue
+            # Absolute Thumb destinations in two typed formatter tables.
+            # The stored 0x002b... pointers are instruction aliases of RAM2.
+            if name == "Main RAM2" and va in ram2_jump_tables:
+                table_off, count = ram2_jump_tables[va]
+                if m != "ldr" or not i.operands or i.operands[0].reg != ARM_REG_PC:
+                    raise ValueError(f"Unexpected RAM2 dispatch instruction at {va:#x}")
+                pointers = unpack_from(f"<{count}I", d, table_off)
+                dests = [(w & ~1) + 0x1FE00000 for w in pointers]
+                if not all(w & 1 and (target := find(dst)) and target[3] == name
+                           for w, dst in zip(pointers, dests)):
+                    raise ValueError(f"RAM2 dispatch target outside RAM2 at {va:#x}")
+                q.extend((target, 0) for target in dests)
+                if it:
+                    q.append((nxt,n_it))
                 continue
             if m in ("bl","blx"):
                 if m == "bl" and i.operands and i.operands[-1].type == ARM_OP_IMM:
@@ -159,6 +175,15 @@ def walk_contexts(d, rows):
                    0x200C4044,0x200C40BC,0x0C078164,0x0C1AA71C,0x0C07DD0C,0x0C07F584,
                    0x0C1A38C0,0x0C0AD938,0x0C0AD830,0x0C105DD4,0x0C0FEC98,
                    0x0C10F450,0x0C10DCAC,0x0C10BEB4]
+    # Formatter and arithmetic entries grounded by XIP veneers and
+    # callback registrations, not a bulk sweep of the RAM2 payload.
+    main_roots += [
+        0x200BD678, 0x200BD948, 0x200C056C, 0x200BD97C, 0x200BD808,
+        0x200BD8EA, 0x200BD934, 0x200BD9B6, 0x200BD91A, 0x200C0A88,
+        0x200C0574, 0x200BD9C6, 0x200BD56C, 0x200BD8FC, 0x200C0678,
+        0x200C08F8, 0x200BD958, 0x200BCFBA, 0x200BD882, 0x200BFDFE,
+        0x200BFE78,
+    ]
     # Indirect targets verified by verify_sensor_callbacks.py.
     sensor_capture = unpack_from("<5I", d, 0x1E53AC)
     sensor_task8 = unpack_from("<I", d, 0x1E6010)[0]

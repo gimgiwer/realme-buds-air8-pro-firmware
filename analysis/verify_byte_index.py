@@ -10,7 +10,7 @@ import re
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_MCLASS, CS_MODE_THUMB
 from capstone.arm_const import ARM_REG_PC
 
-from byte_index import OTA_DIGEST, index, index_ota
+from byte_index import OTA_DIGEST, UNPACKED_CLASSES, index, index_ota
 from map_firmware import DIGEST, MAIN_LITERAL_POOL
 
 
@@ -43,6 +43,13 @@ def verify(d, ota):
     check(sum(r[6] == "lzma-coded-body" for r in wrapped) == 19, "stream count")
     check(at(0x1ad7e0)[6] == "battery-gauge-thresholds", "typed data lookup")
     check(at(0x1d2040)[6] == "sensor-capture-id-tbb", "capture table lookup")
+    check(at(0x042230)[5:7] == ("bounded-opaque", "elevoc-model-payload") and
+          at(0x04FD2F)[5] == "bounded-opaque" and
+          at(0x04FD30)[6] == "elevoc-model-display-label", "opaque package / label boundary")
+    check(at(0x00EDE8)[5:7] == ("documented-data", "ram2-format-output-dispatch") and
+          at(0x011A54)[5:7] == ("documented-data", "ram2-format-input-dispatch"),
+          "typed Main RAM2 dispatch lookup")
+
     check(at(0x22c3b0)[5:7] == ("documented-data", "sbc-audio-16k-3"),
           "SBC bytes not visited as code")
     check(at(0)[5] == "unclassified" and at(len(d)-1)[5] == "unclassified",
@@ -74,7 +81,7 @@ def verify(d, ota):
             check(anchor in slugs, f"annotation source anchor: {src}")
     for lang, label, separator in (("md", "Unpacked", ","), ("ru.md", "Распакованный", " ")):
         lines = (docs / f"byte-evidence.{lang}").read_text().splitlines()
-        for kind in ("documented-data", "thumb-candidate", "conflict", "unclassified"):
+        for kind in UNPACKED_CLASSES:
             n = f"{totals[kind]:,}".replace(",", separator)
             check(any(line.startswith(f"| {label} | `{kind}` | {n} |") for line in lines),
                   f"{lang} index count for {kind}")

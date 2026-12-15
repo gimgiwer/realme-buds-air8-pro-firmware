@@ -4,6 +4,8 @@
 
 In **1.1.0.90**, encoded frames and decoded PCM use shared frame queues. A separate path sends a **one-byte work notification** to the coprocessor (CP). The notification contains neither encoded audio nor a PCM length. All code addresses below are execution aliases; file offsets refer to the **unpacked** image.
 
+See also: [CP model data boundaries](cp-model-map.md).
+
 ## How the host asks for work
 
 The four codec overlays call the same resident helpers. Addresses in this table are **slot-relative execution aliases**: select the slot first.

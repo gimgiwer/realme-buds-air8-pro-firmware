@@ -37,6 +37,12 @@ OTA image for firmware `1.1.0.90`, reported by the repository author as captured
 - [Quiet PCM consumers](docs/quiet-routing.md).
 - [Voice capture and encoding](docs/voice-audio.md).
 - [Sensor results reaching the MCU](docs/sensor-results.md).
+- [Codec data tables](docs/codec-data-map.md).
+- [Sensor transform tables](docs/sensor-tables.md).
+- [MCU initialized data](docs/init-data-map.md).
+- [CP model data boundaries](docs/cp-model-map.md).
+- [Main RAM2 code and tables](docs/ram2-map.md).
+- [Main XIP data tables](docs/xip-tables.md).
 
 ## File metadata
 
@@ -171,6 +177,12 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Обработка тихого сигнала](docs/quiet-routing.ru.md).
 - [Захват и кодирование речи](docs/voice-audio.ru.md).
 - [Передача результатов датчиков на MCU](docs/sensor-results.ru.md).
+- [Таблицы данных кодеков](docs/codec-data-map.ru.md).
+- [Таблицы преобразований sensor_hub](docs/sensor-tables.ru.md).
+- [Инициализируемые данные MCU](docs/init-data-map.ru.md).
+- [Границы данных модели CP](docs/cp-model-map.ru.md).
+- [Код и таблицы Main RAM2](docs/ram2-map.ru.md).
+- [Таблицы данных основного XIP](docs/xip-tables.ru.md).
 
 OTA: **1 454 206 байт**, 19 потоков LZMA1. После распаковки: **2 377 308 байт**. Идентификатор изделия `0x066C12`, контрольная сумма контейнера `0x4E9CC64B`. [Хеши и пример распаковки](#file-metadata). [Статическая проверка](#reproduce-the-static-checks) читает файл и не запускает прошивку.
 

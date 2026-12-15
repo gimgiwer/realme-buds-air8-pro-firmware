@@ -9,6 +9,10 @@ Technical breakdown of the stock OTA firmware (`realme Buds Air8 Pro&643&1.1.0.9
 - Build tag: `SW_VER=1.1.0.90`, `KERNEL=RTX5` (`RTX V5.5.1`), `BUILD_DATE=Jul 28 2026 16:38:59`, `REV_INFO=5dd27352-dirty:best1502p`
 - **Project and integration**: `Realme Bach` and Tonly module identifiers are present; the binary alone does not establish the ODM relationship.
 
+See also: [MCU initialized data](init-data-map.md).
+
+See also: [Main XIP data tables](xip-tables.md).
+
 ## Scope and reproducibility
 
 The static re-audit used repository commit [f3695db](https://github.com/gimgiwer/realme-buds-air8-pro-firmware/tree/f3695db3bf5879a893fbec7cdcf71ec06df19615). OTA SHA-256: `9baddb14dbb6ac945d0191bf41d907a1610528c2357f7919884ed68898a6b61f`. Unpacked SHA-256: `c6866ea8f2d15d074c7d2247ff288d3a7bd95232c5872a858a5e6a73ab055bcd`. All 19 chunk boundaries, sizes and output CRCs below were reproduced using Python's LZMA1 and CRC32 implementations. Selected routines were checked with Capstone 5.0.9 in ARM Thumb/M-class mode. Statements about live use or previous emulation are not results of that static re-audit.
@@ -21,7 +25,7 @@ Representative static checks beyond the container:
 | --- | --- |
 | Main boot literals at unpacked `0x54..0x60` | `0x0c018015` (Thumb reset target), `0x2015c000` (MSP), `0x20159f00` (MSPLIM); stack span 8,448 B. |
 | RTOS attributes | `BT_SYNC` at `0x2c21dd70`: stack `0x800`, priority 48; `audio_flinger` at `0x2c223a68`: stack `0x2800`, priority 48; `audio_flinger_cap` at `0x2c223a40`: same stack size, priority 40. |
-| Elevoc and codec overlay data | Unpacked `0x42194` contains the Elevoc model family; `0x4fad0` contains the full model build identifier. The BES LLAC and LHDC v5 library banners are at `0x59c74` and `0x5a9ac`, respectively. |
+| Elevoc and codec overlay data | Unpacked `0x42194` contains the Elevoc model family. The [provider record](cp-model-map.md) points to the full `ep199` display label at `0x4fd30`; `0x4fad0` holds a shorter label inside the bounded model package. The BES LLAC and LHDC v5 library banners are at `0x59c74` and `0x5a9ac`, respectively. |
 | ANC code and coefficients | The FIR-LMS processing string and CP initialization string are both within the embedded sensor image. The main-image mode table contains 14 records of seven little-endian 32-bit fields; an accessor compares the index against 13 and uses a 28-byte stride. |
 | NTC calibration table | The 91 little-endian 16-bit values at unpacked `0x1c0260` are strictly decreasing; first, middle and last are `0x061f`, `0x0352`, and `0x00df`. Temperature labels are the mapping reconstructed below, not measured temperatures. |
 
