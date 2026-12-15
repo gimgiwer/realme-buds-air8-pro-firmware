@@ -8,6 +8,8 @@ These are static observations from the unpacked image (SHA-256 `c6866ea8f2d15d07
 
 See also: [Board power states](board-power.md).
 
+See also: [Peripheral data in XIP](xip-peripheral-data.md).
+
 ## NTC: two paths to one converter
 
 The periodic path does more than look up an ADC reading:

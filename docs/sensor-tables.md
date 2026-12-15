@@ -10,6 +10,8 @@ sensor segment 2 load base is `0x20300140` at file offset `0x1e0ca0`.
 
 See also: [Sensor library dispatch](sensor0-code.md).
 
+See also: [Sensor segment 2 data](sensor2-data.md).
+
 ## FFT descriptors, permutation, and coefficients
 
 The real-FFT initializer at `0x00541094` selects sizes 128, 256, and 512.

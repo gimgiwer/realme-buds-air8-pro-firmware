@@ -4,6 +4,8 @@ English | [Русский](xip-mixed.ru.md) · [Firmware map](firmware-map.md) �
 
 This note covers verified islands in unpacked `0x17800c..0x183c7c` of firmware **1.1.0.90**. In this main-MCU XIP view, add `0x0c018000` to a physical file offset to obtain the executable-view address. File intervals are half-open. The note explains address references and internal dispatch, not which routes occurred on real earbuds. No target code was executed.
 
+See also: [Peripheral dispatch in XIP](xip-peripheral-dispatch.md).
+
 ## Registration and service callbacks
 
 The first word of the window, at file `0x17800c`, is an odd callback pointer `0x0c18c71d`, not Thumb instructions. The adjacent initializer at `0x0c18ffe0` loads it at `0x0c18ffe2` and `0x0c18fffc`, passing it to the same registration helper `0x0c158778`.

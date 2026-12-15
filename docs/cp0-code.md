@@ -4,6 +4,8 @@
 
 This pass on **1.1.0.90** starts from pointers written or consumed by the ordinary Elevoc path. It does not infer a function start at every plausible Thumb instruction. The slot-0 text interval is `0x01dca8..0x02b3b8` in the unpacked file. Execution aliases below start at `0x00200b80`; add `0x1fe00000` to use the walker's RAM view. The same execution address in another overlay can mean a different function.
 
+See also: [CP slot 0 library boundaries](cp0-tail.md).
+
 ## The call plugin's eight entries
 
 The resolver at `0x0c104fe8` loads the vtable at `0x200cce04`, calls its +0x14 entry, and returns descriptor `0x2c21e5d4` on a matching name. That descriptor points back to the same vtable. The main call path uses the returned descriptor, including the +0 initializer at `0x002b2d22..0x002b2d28`.

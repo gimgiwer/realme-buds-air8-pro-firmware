@@ -6,6 +6,8 @@ The assigned gap `[0x19e64a,0x1ad7e0)` of the unpacked **1.1.0.90** image mixes 
 
 See also: [Main XIP dispatch evidence](xip-mixed.md).
 
+See also: [Additional XIP audio records](xip-label-neighbors.md).
+
 ## Indexed labels
 
 Ranges are half-open **unpacked file offsets**, including the last NUL and zero padding *between* strings, but excluding any trailing alignment. Every start came from a referenced pointer. The verifier checks each start, the final NUL, and that each next start aligns to four bytes after the preceding string.

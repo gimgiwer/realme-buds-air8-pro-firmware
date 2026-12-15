@@ -27,6 +27,14 @@ Each branch passes a source record, destination `0x20100300` and length `0x70` t
 
 At `0x0c102a0a`, `ldr r3,[r4,#0x50]` reads `0x201002d8 + 0x50 = 0x20100328`, exactly the active record's first function pointer. The following `blx r3` calls it. The third pointer (`+0x30`) leads to the MCU-facing queue wrapper, directly or, for SBC, via `0x00200cbc`.
 
+The file-backed descriptors for SBC, AAC, LHDC and LHDC v5 start at
+`0x050c00`, `0x050eb0`, `0x059c04` and `0x05a64c`, respectively.
+The first six bytes initialize rate, channel count and sample width; they
+are not negotiated values. The last 16 bytes at `+0x60..+0x70` are zero.
+The [codec operations report](codec-operations.md) describes the 14
+function pointers between `+0x28` and `+0x60`. Other descriptor bytes
+are not assigned roles by this observation.
+
 ## From initialization to the decoder
 
 | Slot | Init | MCU wrapper | Registration BL → veneer | CP callback | Input / output prefix, bytes |

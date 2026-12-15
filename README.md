@@ -49,6 +49,12 @@ OTA image for firmware `1.1.0.90`, reported by the repository author as captured
 - [CP slot 0 module code](docs/cp0-code.md).
 - [Sensor library dispatch](docs/sensor0-code.md).
 - [Opus tables after the sensor image](docs/xip-post-sensor.md).
+- [Additional XIP audio records](docs/xip-label-neighbors.md).
+- [Sensor segment 2 data](docs/sensor2-data.md).
+- [Peripheral dispatch in XIP](docs/xip-peripheral-dispatch.md).
+- [Peripheral data in XIP](docs/xip-peripheral-data.md).
+- [Audio data near the end of XIP](docs/xip-audio-tail.md).
+- [CP slot 0 library boundaries](docs/cp0-tail.md).
 
 ## File metadata
 
@@ -195,6 +201,12 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Код модулей слота CP 0](docs/cp0-code.ru.md).
 - [Диспетчеры библиотеки sensor_hub](docs/sensor0-code.ru.md).
 - [Таблицы Opus после образа sensor_hub](docs/xip-post-sensor.ru.md).
+- [Дополнительные звуковые записи XIP](docs/xip-label-neighbors.ru.md).
+- [Данные сегмента 2 sensor_hub](docs/sensor2-data.ru.md).
+- [Обработчики периферии в XIP](docs/xip-peripheral-dispatch.ru.md).
+- [Данные периферии в XIP](docs/xip-peripheral-data.ru.md).
+- [Данные аудиотракта в конце XIP](docs/xip-audio-tail.ru.md).
+- [Библиотечные участки слота CP 0](docs/cp0-tail.ru.md).
 
 OTA: **1 454 206 байт**, 19 потоков LZMA1. После распаковки: **2 377 308 байт**. Идентификатор изделия `0x066C12`, контрольная сумма контейнера `0x4E9CC64B`. [Хеши и пример распаковки](#file-metadata). [Статическая проверка](#reproduce-the-static-checks) читает файл и не запускает прошивку.
 

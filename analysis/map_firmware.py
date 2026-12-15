@@ -65,6 +65,13 @@ def walk_contexts(d, rows):
     md.detail = True
     by_name = {r[2]:r for r in rows}
     ram2_jump_tables = {0x200BD35C: (0xEDE8, 22), 0x200BFFC6: (0x11A54, 33)}
+    # Proven unconditional CP0 calls to the external terminal path; the
+    # Slot-0 walker uses the RAM alias while the evidence uses exec addresses.
+    cp0_terminal_calls = {
+        0x002098D2, 0x002098DA, 0x0020994A, 0x00209A7C, 0x00209A82,
+        0x0020BC90, 0x0020BC98, 0x0020C74A, 0x0020C752, 0x0020C75A,
+        0x0020CC86, 0x0020CC8E, 0x0020CC96,
+    }
     # Bounds are from the referenced reports/checkers, never guessed by a scan.
     relative_tables = {
         ("Sensor segment 4", 0x4C071C): (0x1E7F2C, 8, 1),
@@ -75,6 +82,12 @@ def walk_contexts(d, rows):
         ("Sensor segment 0", 0x54897E): (0x1D1822, 12, 1),
         ("Sensor segment 0", 0x54A1E8): (0x1D308C, 9, 1),
         ("Sensor segment 0", 0x54B3D2): (0x1D4276, 9, 2),
+        ("Main XIP before sensor", 0x0C0E6D70): (0x0CED74, 3, 1),
+        ("Main XIP before sensor", 0x0C0E6D84): (0x0CED88, 4, 1),
+        ("Main XIP before sensor", 0x0C0E705A): (0x0CF05E, 8, 1),
+        ("Main XIP before sensor", 0x0C0E71DA): (0x0CF1DE, 4, 1),
+        ("Main XIP before sensor", 0x0C0EAC78): (0x0D2C7C, 3, 1),
+        ("Main XIP before sensor", 0x0C0EAC8C): (0x0D2C90, 4, 1),
         ("Main XIP before sensor", 0x0C196AA2): (0x17EAA6, 31, 2),
         ("Main XIP before sensor", 0x0C199F5A): (0x181F5E, 81, 2),
         ("Main XIP before sensor", 0x0C19B7C8): (0x1837CC, 7, 1),
@@ -128,6 +141,11 @@ def walk_contexts(d, rows):
                 q.extend((target, 0) for target in dests)
                 if it:
                     q.append((nxt,n_it))
+                continue
+            if name == "CP text 0" and va - 0x1FE00000 in cp0_terminal_calls:
+                if (m != "bl" or it or i.operands[0].type != ARM_OP_IMM
+                        or i.operands[0].imm != 0x200B4A48):
+                    raise ValueError(f"Unexpected terminal CP0 call at {va:#x}")
                 continue
             if m in ("bl","blx"):
                 if m == "bl" and i.operands and i.operands[-1].type == ARM_OP_IMM:
@@ -193,6 +211,11 @@ def walk_contexts(d, rows):
                    0x0C10F450,0x0C10DCAC,0x0C10BEB4]
     # Callback registrations and deferred work tied to Main XIP references.
     main_roots += [0x0C19B788, 0x0C191940, 0x0C191970, 0x0C192274, 0x0C1929AC]
+    # Nominal mic/case/key handlers with checked registration records.
+    main_roots += [
+        0x0C0E583C, 0x0C0E5990, 0x0C0E5A50, 0x0C0E5604, 0x0C0EAC14,
+        0x0C0E6D0C, 0x0C0E6544, 0x0C0E71BC, 0x0C0E703C, 0x0C0EAE30,
+    ]
     # Formatter and arithmetic entries grounded by XIP veneers and
     # callback registrations, not a bulk sweep of the RAM2 payload.
     main_roots += [
@@ -218,7 +241,10 @@ def walk_contexts(d, rows):
                   0x00548954,0x00556D50]),
                 ("CP base",{"CP resident":0x20000000},
                  [0x20000000,0x20000850,0x200008C0,0x20000900,0x20000958,
-                  0x20000994,0x200009A0,0x200009FC])]
+                  0x20000994,0x200009A0,0x200009FC,
+                  # Verified receive/completion/dispatch entries (exec alias 0x0020...).
+                  0x200005F0,0x20000630,0x20000754])]
+
     tables = {1:(0x50C28,0x002011F8),4:(0x50ED8,0x00201284),
               6:(0x59C2C,0x00208C6C),8:(0x5A674,0x00200B88)}
     cp0_roots = [
@@ -227,6 +253,9 @@ def walk_contexts(d, rows):
         0x00207644, 0x0020771C, 0x00207668, 0x00207694, 0x00207690,
         0x0020766C, 0x0020768C, 0x00207674, 0x00208B6C, 0x00208D1C,
         0x0020912C, 0x00209138, 0x00209248, 0x002092C0, 0x00209684, 0x00209460,
+        # Frame adapters and call-audio DSP linked through Main-XIP veneers.
+        0x002096E8, 0x002097E0, 0x00209838, 0x002098F0, 0x00209A90,
+        0x00209AAC, 0x00209AC8, 0x00209C40, 0x0020D49C, 0x0020DE44,
     ]
     for i,roots in {0:cp0_roots,
                     1:[],4:[],6:[],8:[0x002061A4,0x0020651C,0x00208F74]}.items():
