@@ -6,6 +6,8 @@ English | [Русский](battery-reporting.ru.md) · [Firmware analysis](firmw
 
 This is a static trace of the [unpacked earbud image](firmware-map.md), not a measurement of battery capacity. Code addresses use base `0x0c018000`, flash data `0x2c018000`. Voltage-like values are consistent with mV; the units and accuracy were not calibrated on hardware. Names for internal states are descriptive.
 
+See also: [Battery warning sounds](power-prompts.md).
+
 ## From a sample to a local estimate
 
 `0x0c0fc524` is the **sample request**, not the percentage converter. The `APP_BATTERY` timer descriptor at `0x2c21de78` points there with the Thumb bit set. It requests channel 6 via `0x0c099154` with mode −1 and callback `0x0c0fc295`.

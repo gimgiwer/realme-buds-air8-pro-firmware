@@ -103,8 +103,11 @@ def flow(d, rows):
                 continue
             # Proven sensor TBB bounds from verify_sensor_* evidence. The
             # entries are data; never infer a size for an untyped jump table.
-            if name == "Sensor segment 4" and m == "tbb":
-                n = {0x4C071C:8,0x4C4744:8,0x4C904A:7,0x4CD600:7}.get(va)
+            if name in ("Sensor segment 0", "Sensor segment 4") and m == "tbb":
+                n = {
+                    0x4C071C: 8, 0x4C4744: 8, 0x4C904A: 7, 0x4CD600: 7,
+                    0x54919C: 5,  # Capture user ID, see verify_sensor_callbacks.py.
+                }.get(va)
                 if n is not None:
                     table_pc = va+i.size
                     q.extend((table_pc+2*entry,0) for entry in d[p+i.size:p+i.size+n])
@@ -151,13 +154,19 @@ def flow(d, rows):
                    0x200C4044,0x200C40BC,0x0C078164,0x0C1AA71C,0x0C07DD0C,0x0C07F584,
                    0x0C1A38C0,0x0C0AD938,0x0C0AD830,0x0C105DD4,0x0C0FEC98,
                    0x0C10F450,0x0C10DCAC,0x0C10BEB4]
+    # Indirect targets verified by verify_sensor_callbacks.py.
+    sensor_capture = unpack_from("<5I", d, 0x1E53AC)
+    sensor_task8 = unpack_from("<I", d, 0x1E6010)[0]
+    if (sensor_capture != (0x548C55, 0x548C2D, 0x548D05, 0x548C01, 0x548B29)
+            or sensor_task8 != 0x4C09F5):
+        raise ValueError("Unexpected sensor callback pointers")
     contexts = [("Main MCU",main,main_roots),
                 ("Sensor hub",{"Sensor segment 0":0x00540000,"Sensor segment 4":0x004C0000},
                  [0x00540000,0x0054256C,0x004C0000,0x004C2F80,0x004C4560,
                   0x004C9838,0x004CCE98,0x004CCFE0,0x00549E84,0x0054A43C,
                   0x004C87CC,0x004CCE4C,0x004C8CAC,0x004C07B8,0x004C06E8,
                   0x004C656C,0x004C600C,0x004C662C,0x004C05D8,0x004C0E78,
-                  0x004C0F84,0x004C0D7C]),
+                  0x004C0F84,0x004C0D7C,0x00549188,*sensor_capture,sensor_task8]),
                 ("CP base",{"CP resident":0x20000000},
                  [0x20000000,0x20000850,0x200008C0,0x20000900,0x20000958,
                   0x20000994,0x200009A0,0x200009FC])]

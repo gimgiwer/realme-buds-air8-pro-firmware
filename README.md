@@ -20,6 +20,10 @@ OTA image for firmware `1.1.0.90`, reported by the repository author as captured
 - [Battery reporting](docs/battery-reporting.md), [call audio](docs/call-audio.md), [call gestures](docs/call-gestures.md) and [sensor DSP callbacks](docs/sensor-callbacks.md).
 - [Embedded prompt audio](docs/prompt-assets.md): SBC banks and the verified resource catalogue.
 - [Read-only map generator](analysis/map_firmware.py): reproduces the region inventory and optional Thumb census.
+- [Sensor DSP frames and results](docs/sensor-frame-processing.md).
+- [Battery warning sounds](docs/power-prompts.md).
+- [Playback clock correction](docs/playback-clock.md).
+- [Spatial PCM processing](docs/spatial-audio.md).
 
 ## File metadata
 
@@ -103,7 +107,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 | AAC-LC | `0x209ed8` | `80 01 8c 84 00 00` | `44.1 / 48 kHz`, mono/stereo, VBR, max `262144 bps` (~`262 kbps`) |
 | SBC | `0x209ebc` | `3f ff 02 27` | `44.1 / 48 kHz`, bitpool `2–39` (~`251 kbps` at 44.1 kHz or `273 kbps` at 48 kHz, with Joint Stereo, 16 blocks and 8 subbands) |
 
-- **LHDC 5.0:** The static capability descriptor sets lossless feature bits and the wrapper reads them, but the inspected inner decoder calls in overlay 8 pass zero to a mode argument that rejects nonzero values. A branch in the same decoder also rejects the tested channel-header flag. These are static findings about this binary, not a demonstration of bit-perfect playback or a universal bitrate ceiling. See [the decoder audit](docs/firmware-analysis.md#lhdc-v5-lossless).
+- **LHDC 5.0:** The static capability descriptor sets lossless feature bits and the wrapper reads them, but the inspected inner decoder calls in overlay 8 pass zero to a mode argument that rejects nonzero values. A branch in the same decoder also rejects the tested channel-header flag. These are static findings about this binary, not a demonstration of bit-perfect playback or a universal bitrate ceiling. The owner also reports that lossless does not work on their unit with this firmware; no Bluetooth trace was supplied. See [the decoder audit](docs/firmware-analysis.md#lhdc-v5-lossless).
 - HFP / SCO calls: CVSD (8 kHz), mSBC (16 kHz), plus an LC3 SWB hook (`bt_callback_cfg_hfp_support_lc3_swb_en`). The LC3 SWB default flag is clear in this image. LE Audio streaming was not verified; BLE services alone do not establish it.
 - Voice assistant uplink: Opus encoder (`opus_encoder_run_no_head`) over BLE/SPP (`GSOUND`, `AMA`, `BIXBY`, `BAIDU`, `TENCENT`, `ALI`, `BES`).
 
@@ -115,7 +119,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 
 ## Sound, sensors, and connectivity
 
-- Spatial audio: stereo-surround code (`stereo_surround_init`). No head-tracking path was identified. The similarly named factory toggle handlers are stubs.
+- [Spatial audio](docs/spatial-audio.md): the A2DP PCM path calls the surround stage, with a sample-rate gate and a delayed enable. This is separate from the stubbed factory toggles. No head-tracking path was identified.
 - Personalized sound: Oplus/Realme AEQ modules — Hearing Detection (`OPLUS_REALME_HD_V2.6.5`), Hearing Compensation (`OPLUS_REALME_HC_V2.6.5`), and Ear Canal Detection (`OPLUS_REALME_AEQ_V2.2.12`). The [signal-path audit](docs/hearing-and-ear-scan.md) separates the local tone test from the ear scan synchronized between buds.
 - EQ and dynamics: multi-band parametric IIR EQ (`PEAK`, `LOWSHELF`, `HIGHSHELF`, `BANDPASS`, `LOWPASS`, `HIGHPASS`, `NOTCH`). The [DRC implementation and its Elevoc preset](docs/audio-gain.md) do not prove that the music path always uses compression. The factory bass toggle names point to stubs; they do not prove a user-facing toggle path.
 - Sensors and controls: BES capacitive sensor (`CAPSENSOR`) for touch (`TOUCHSET`), [gesture settings and volume slide](docs/gesture-settings.md) (`GETSLIDE`), and [in-ear wear detection](docs/capsensor.md) (sensor codes 23/24); NTC thermal monitoring (`NTCTEMP`); and [case-related input](docs/peripherals.md) and voltage telemetry.
@@ -137,6 +141,10 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Передача заряда](docs/battery-reporting.ru.md), [аудиотракт звонков](docs/call-audio.ru.md), [жесты звонков](docs/call-gestures.ru.md) и [обработчики сенсорного DSP](docs/sensor-callbacks.ru.md).
 - [Встроенные аудиоподсказки](docs/prompt-assets.ru.md): банки SBC и проверенный каталог ресурсов.
 - [Генератор карты](analysis/map_firmware.py) только читает распакованный файл. Проверка не требует наушников.
+- [Кадры и результаты сенсорного DSP](docs/sensor-frame-processing.ru.md).
+- [Звуковые предупреждения о заряде](docs/power-prompts.ru.md).
+- [Синхронизация воспроизведения](docs/playback-clock.ru.md).
+- [Пространственная обработка PCM](docs/spatial-audio.ru.md).
 
 OTA: **1 454 206 байт**, 19 потоков LZMA1. После распаковки: **2 377 308 байт**. Идентификатор изделия `0x066C12`, контрольная сумма контейнера `0x4E9CC64B`. [Хеши и пример распаковки](#file-metadata). [Статическая проверка](#reproduce-the-static-checks) читает файл и не запускает прошивку.
 

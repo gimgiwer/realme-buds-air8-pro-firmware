@@ -13,7 +13,7 @@ python3 analysis/map_firmware.py unpacked.bin
 python3 analysis/map_firmware.py unpacked.bin --thumb
 ```
 
-The first command requires only Python 3.10+ and prints separately hashed, non-overlapping regions. The optional second command requires Capstone (results below were measured with 5.0.7). It walks direct Thumb branches and calls from typed roots, using different address views for the main MCU, sensor and each populated CP slot. It does not execute target code. It does not resolve indirect calls, untyped jump tables, synthesized interrupt registrations, or the complete C++ object graph. Four independently bounded sensor wind and FIR stage tables are explicit exceptions. Consequently, its counts are neither a full function count nor proof of runtime reachability; wrong roots and data decoded as Thumb can still cause false positives. Unknown bytes were not declared code.
+The first command requires only Python 3.10+ and prints separately hashed, non-overlapping regions. The optional second command requires Capstone (results below were measured with 5.0.7). It walks direct Thumb branches and calls from typed roots, using different address views for the main MCU, sensor and each populated CP slot. It does not execute target code. It does not resolve indirect calls, untyped jump tables, synthesized interrupt registrations, or the complete C++ object graph. Five independently bounded sensor wind, FIR stage and capture selection tables are explicit exceptions. Consequently, its counts are neither a full function count nor proof of runtime reachability; wrong roots and data decoded as Thumb can still cause false positives. Unknown bytes were not declared code.
 
 Additional entry points: [RTOS thread creation](rtos-threads.md), [CP audio dispatch](cp-audio.md), [sensor event/wind](sensor-wind-event.md), and [peripheral state machines](peripherals.md).
 
@@ -63,12 +63,12 @@ All endpoints are half-open. The overlay text and data banks are summarized here
 
 ## Thumb census
 
-Seeds include reset, visible exception pointers, previously checked audio/DSP and driver entry points, and 14 checked callback pointers in each of the four audio decoder overlays. Each overlay has its own view. CP-local references outside a selected overlay are not followed through the shared window; this is one reason the smaller overlay counts are limited.
+Seeds include reset, visible exception pointers, previously checked audio/DSP and driver entry points, and 14 checked callback pointers in each of the four audio decoder overlays. The sensor walk includes the [five capture callbacks, CP task 8 worker, and the typed capture-ID jump table](sensor-callbacks.md). These seeds and the table added 16,846 distinct visited bytes; visited does not mean manually analyzed. Each overlay has its own view. CP-local references outside a selected overlay are not followed through the shared window; this is one reason the smaller overlay counts are limited.
 
 | Context | Roots | Roots + distinct direct call targets | Instructions visited | Distinct bytes visited |
 | --- | ---: | ---: | ---: | ---: |
 | Main MCU | 60 | 2612 | 150060 | 407490 |
-| Sensor hub | 22 | 359 | 37738 | 110952 |
+| Sensor hub | 29 | 420 | 43259 | 127798 |
 | CP base | 8 | 8 | 265 | 628 |
 | CP overlay 0 | 3 | 19 | 660 | 1766 |
 | CP overlay 1 | 15 | 35 | 1209 | 3094 |
@@ -85,6 +85,6 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 | --- | --- | --- |
 | OTA and load map | All physical byte ranges, chunk checks and sensor segment bounds | Cross-image reuse and overlays across releases, only if another image is available |
 | Main MCU | Boot, 26 named thread creation sites, [EQ](eq-coefficients.md), [key events](key-dispatch.md) and [HD/HC/ECD](hearing-and-ear-scan.md) | Remaining callback tables, XIP boundaries and driver call graph |
-| Sensor hub | Load directory, DSP anchors, spectrum/wind analysis, [FIR coefficient path](sensor-fir.md) and [DSP callback graph](sensor-callbacks.md) | Remaining FIFO data structures and indirect targets |
-| CP and codecs | Five slot layouts, four decoder [queue and operation tables](codec-operations.md), [gain/DRC](audio-gain.md) and [A2DP buffering](a2dp-latency-factor.md) | CP callback graph and actual partition of data versus code in remaining overlays |
-| Bluetooth, UI behavior and hardware | [Multipoint audio focus](multipoint.md), [gesture settings](gesture-settings.md), [capacitive wear](capsensor.md), [battery](battery-reporting.md), [call audio](call-audio.md), and [call gestures](call-gestures.md) | Live traces for which states and settings activate each branch; no runtime claim from a string alone |
+| Sensor hub | Load directory, DSP anchors, spectrum/wind analysis, [FIR coefficient path](sensor-fir.md) and [DSP callback graph](sensor-callbacks.md); [Sensor DSP frames and results](sensor-frame-processing.md) | Remaining FIFO data structures and indirect targets |
+| CP and codecs | Five slot layouts, four decoder [queue and operation tables](codec-operations.md), [gain/DRC](audio-gain.md) and [A2DP buffering](a2dp-latency-factor.md); [Playback clock correction](playback-clock.md); [Spatial PCM processing](spatial-audio.md) | CP callback graph and actual partition of data versus code in remaining overlays |
+| Bluetooth, UI behavior and hardware | [Multipoint audio focus](multipoint.md), [gesture settings](gesture-settings.md), [capacitive wear](capsensor.md), [battery](battery-reporting.md), [call audio](call-audio.md), and [call gestures](call-gestures.md); [Battery warning sounds](power-prompts.md) | Live traces for which states and settings activate each branch; no runtime claim from a string alone |

@@ -4,6 +4,8 @@
 
 In **1.1.0.90**, `SET_LATENCYFACTOR` names a real float-setting callback, not a measured low-latency mode. One recovered path applies a temporary factor of approximately **1.6** and raises two staging thresholds. That path is consistent with buffering more data during recovery, not reducing end-to-end delay. It does not rule out a separate low-latency feature.
 
+See also: [Playback clock correction](playback-clock.md).
+
 ## Following the factor
 
 - The packed table row at file offset `0x207e88` pairs identifier `0x8009` and the string `SET_LATENCYFACTOR` with callbacks at `0x0c12586d` and `0x0c12587d`. The latter loads a binary32 value and branches to `0x0c103804`. That routine stores the value at `0x200cc398` and takes the extra timer path only when the float compares equal to the literal `0x3fcccccd` (about 1.6). It does not translate the number into a boolean.

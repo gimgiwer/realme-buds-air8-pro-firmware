@@ -6,6 +6,8 @@ In **1.1.0.90**, SBC, AAC and both LHDC overlays share a queue manager, but each
 
 All file offsets below refer to the **unpacked** image. Code addresses use the execution aliases. Clear the Thumb bit on stored function pointers before disassembly. For an overlay instruction at address `A`, use `text_file_start[slot] + A - 0x00200b80`; for an overlay data address `D`, use `data_file_start[slot] + D - 0x20010300`. Select the slot first: the same address can refer to unrelated functions.
 
+See also: [Spatial PCM processing](spatial-audio.md).
+
 ## Two different selectors
 
 The application requests an overlay through `app_overlay_select` at `0x0c1a362c`, which calls the loader at `0x0c098908` and stores the selected ID at `0x200ce10c` on success. A separate selector in `a2dp_audio_init` at `0x0c1027cc` tests its second argument (`r7 ← r1`, comparisons starting at `0x0c1029ae`). These codec values are **neither overlay IDs nor Bluetooth wire identifiers**.
