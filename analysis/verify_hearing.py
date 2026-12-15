@@ -187,6 +187,25 @@ def verify(data):
     check(ins(0x0C0F7E6C, "vmov").operands[1].fp == 0.5, "two-slot mean")
     check(ins(0x0C0F7EB8, "ite").op_str == "gt", "strict signed comparison")
     print("Leak: 25 eligible calls/sample, 10 samples/block, int(mean of slots 1 and 2) > 39999")
+    for addr, op, value in (
+        (0x0C07446C, "cmp", 1), (0x0C074470, "cbz", 0x0C074474),
+        (0x0C074474, "b", 0x0C08A0C8), (0x0C081792, "b", 0x0C08A074),
+        (0x0C08A080, "cmp", 7),
+        (0x0C08A088, "cmp", 7), (0x0C08A0D8, "cmp", 7),
+        (0x0C08A0E0, "cmp", 7), (0x0C08A14C, "movs", 7),
+        (0x0C08A09E, "bl", 0x0C08B770), (0x0C08A0FC, "b", 0x0C08B770),
+        (0x0C08A136, "b", 0x0C08B770), (0x0C08B7B0, "movs", 10),
+        (0x0C08B7C0, "bl", 0x0C08C880),
+    ):
+        ins(addr, op, value)
+    check(literal(0x0C08A076) == literal(0x0C08A0CA) == 0x200D39D0, "local result")
+    check(literal(0x0C08A078) == literal(0x0C08A0DC) == 0x200D39CC, "second result")
+    check(literal(0x0C07F78C) == 0x200D21D6, "GPIO side selector")
+    for addr, offset in ((0x0C08A084, 1), (0x0C08A0CE, 1), (0x0C08A16A, 1),
+                         (0x0C08A16C, 1), (0x0C08B78E, 13), (0x0C08B792, 11)):
+        check(ins(addr, "strb").operands[1].mem.disp == offset, "report byte offset")
+    print("Leak report: two slots with sentinel 7, GPIO-selected order, 10-byte result")
+
 
 
 if __name__ == "__main__":

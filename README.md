@@ -17,6 +17,7 @@ OTA image for firmware `1.1.0.90`, reported by the repository author as captured
 - [Adaptive FIR updates](docs/sensor-fir.md), [capacitive wear and gestures](docs/capsensor.md), and [key dispatch](docs/key-dispatch.md).
 - [Hearing and ear scan](docs/hearing-and-ear-scan.md), [multipoint audio focus](docs/multipoint.md), and [A2DP buffering](docs/a2dp-latency-factor.md).
 - [Gesture settings](docs/gesture-settings.md) and [audio gain and DRC](docs/audio-gain.md).
+- [Battery reporting](docs/battery-reporting.md), [call audio](docs/call-audio.md), [call gestures](docs/call-gestures.md) and [sensor DSP callbacks](docs/sensor-callbacks.md).
 - [Embedded prompt audio](docs/prompt-assets.md): SBC banks and the verified resource catalogue.
 - [Read-only map generator](analysis/map_firmware.py): reproduces the region inventory and optional Thumb census.
 
@@ -133,6 +134,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Адаптивные коэффициенты FIR](docs/sensor-fir.ru.md), [касания и посадка](docs/capsensor.ru.md), [маршрутизация кнопочных событий](docs/key-dispatch.ru.md).
 - [Слуховой тест и сканирование уха](docs/hearing-and-ear-scan.ru.md), [переключение источников multipoint](docs/multipoint.ru.md) и [буферизация A2DP](docs/a2dp-latency-factor.ru.md).
 - [Назначения жестов](docs/gesture-settings.ru.md), [громкость и DRC](docs/audio-gain.ru.md).
+- [Передача заряда](docs/battery-reporting.ru.md), [аудиотракт звонков](docs/call-audio.ru.md), [жесты звонков](docs/call-gestures.ru.md) и [обработчики сенсорного DSP](docs/sensor-callbacks.ru.md).
 - [Встроенные аудиоподсказки](docs/prompt-assets.ru.md): банки SBC и проверенный каталог ресурсов.
 - [Генератор карты](analysis/map_firmware.py) только читает распакованный файл. Проверка не требует наушников.
 

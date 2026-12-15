@@ -2,6 +2,8 @@
 
 English | [Русский](gesture-settings.ru.md) · [Capacitive sensing](capsensor.md) · [Key dispatch](key-dispatch.md) · [Firmware analysis](firmware-analysis.md)
 
+The [call-gesture follow-up](call-gestures.md) traces the call-context paths separately from the media defaults.
+
 A double tap can select **play/pause or a different handler**. The settings record, the sensor event and the action are three separate numbers. In the default profile, gesture **2** maps to sensor event **9** and action **1**. The profile updates context 0. Context 2 still has its own entry for event 9.
 
 This is the capacitive path, not a reconstruction from the generic key timer. All addresses below are virtual unless marked as unpacked file offsets. Callback pointers include the Thumb bit. The image shows defaults, not the current preferences of a paired device.

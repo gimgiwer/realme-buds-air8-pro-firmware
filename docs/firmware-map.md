@@ -85,6 +85,6 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 | --- | --- | --- |
 | OTA and load map | All physical byte ranges, chunk checks and sensor segment bounds | Cross-image reuse and overlays across releases, only if another image is available |
 | Main MCU | Boot, 26 named thread creation sites, [EQ](eq-coefficients.md), [key events](key-dispatch.md) and [HD/HC/ECD](hearing-and-ear-scan.md) | Remaining callback tables, XIP boundaries and driver call graph |
-| Sensor hub | Load directory, DSP anchors, spectrum/wind analysis and [FIR coefficient path](sensor-fir.md) | DSP structures and indirect callback destinations |
+| Sensor hub | Load directory, DSP anchors, spectrum/wind analysis, [FIR coefficient path](sensor-fir.md) and [DSP callback graph](sensor-callbacks.md) | Remaining FIFO data structures and indirect targets |
 | CP and codecs | Five slot layouts, four decoder [queue and operation tables](codec-operations.md), [gain/DRC](audio-gain.md) and [A2DP buffering](a2dp-latency-factor.md) | CP callback graph and actual partition of data versus code in remaining overlays |
-| Bluetooth, UI behavior and hardware | [Multipoint audio focus](multipoint.md), [gesture settings](gesture-settings.md), and [capacitive wear](capsensor.md) | Live traces for which states and settings activate each branch; no runtime claim from a string alone |
+| Bluetooth, UI behavior and hardware | [Multipoint audio focus](multipoint.md), [gesture settings](gesture-settings.md), [capacitive wear](capsensor.md), [battery](battery-reporting.md), [call audio](call-audio.md), and [call gestures](call-gestures.md) | Live traces for which states and settings activate each branch; no runtime claim from a string alone |

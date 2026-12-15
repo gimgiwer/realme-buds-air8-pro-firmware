@@ -2,6 +2,8 @@
 
 English | [Русский](sensor-fir.ru.md) · [DSP entry points](sensor-dsp.md)
 
+[Follow the capture and CP callback graph](sensor-callbacks.md) for lane selection and the split between producer-side and CP event processing.
+
 In **1.1.0.90** the FIR-LMS routine processes **240-sample input frames** but prepares **160 signed filter coefficients** per update. It can replace an older set, roll back to one, or send zeros. Reaching the conversion loop does not guarantee a hardware update: there are separate controller, counter, channel and initialization checks.
 
 ## Call graph anchors

@@ -71,6 +71,8 @@ The callback named `voice_assist_custom_leak_detect_peocess` at `0x0c0f7de0` pro
 2. The loop at `0x0c0f7e1e..0x0c0f7e28` sums ten stored floats and divides the sum by ten just after the loop. A full block takes 250 eligible calls starting with both counters at zero. Block means go into slots 0, 1 and 2 at `0x200f6d00`; the write index saturates at 2.
 3. Status 2 takes the mean of **slots 1 and 2 only**, then resets the slot index. This branch does not check for three complete blocks. The first such report after the report counter is cleared converts that mean to a signed integer by truncation. At `0x0c0f7eaa..0x0c0f7ebe` a strict comparison passes 1 to `0x0c07446c` if the integer exceeds **39,999**, otherwise 0. The comparison uses the mean, not the separate quotient computed at `0x0c0f7e80`. This does not establish which value the app displays as a good fit.
 
+The threshold result is one input to a separate reporting path. The filter at `0x0c07446c` accepts only 0 or 1 and forwards it to `0x0c08a0c8`, which stores the byte at `0x200d39d1`. A second handler at `0x0c08a074`, reached from `0x0c081792`, writes its value to `0x200d39cd`. Initialization sets both to sentinel **7**. The merge paths test the sentinel in both slots and use `0x0c07f78c` to decide argument order. If its result stays stable across the two reads, 0 passes the local value first; a nonzero result passes it second. This getter reads the saved GPIO-side selector; it does not identify a physical left or right earbud. At `0x0c08b770` the pair occupies zero-based positions 7 and 9 of a **10-byte** result buffer sent to the reporting helper. This traces the result as far as the firmware report, not the app’s good/poor labels.
+
 ## Reproduce
 
 ```sh
