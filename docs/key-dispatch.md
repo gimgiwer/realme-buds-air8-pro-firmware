@@ -6,6 +6,8 @@ In `1.1.0.90`, the same key mask and event number can select **different callbac
 
 All offsets are in the unpacked file unless marked as virtual addresses (VA) or Thumb pointers. Clear bit 0 of a Thumb pointer and subtract `0x0c018000` to locate these XIP callbacks.
 
+See also: [Runtime event dispatch](runtime-dispatch.md).
+
 ## From a timer to an application callback
 
 1. **Register the receiver.** The helper at `0x0e72cc` accepts indices 0 through 20 and stores a function pointer at VA `0x200f8634 + 4 × index`. Direct callers set slot 0 to `0x0c0fcbd1` at `0x0e4c84`, slot 2 to `0x0c0fc841` at `0x0e4a5a`, and slot 14 to `0x0c0fb401` at `0x0e36a8` and `0x0e387c`. **Slot 0** handles key events. These module indices are separate from key event numbers.

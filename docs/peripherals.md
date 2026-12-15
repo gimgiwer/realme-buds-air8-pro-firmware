@@ -6,6 +6,8 @@ Two corrections matter when interpreting logs. The NTC routine can return **255*
 
 These are static observations from the unpacked image (SHA-256 `c6866ea8f2d15d074c7d2247ff288d3a7bd95232c5872a858a5e6a73ab055bcd`). For the Thumb routines below, subtract `0x0c018000` from the even instruction address to get the file offset. Odd callback pointers include the Thumb bit. Function names and flag letters are descriptive.
 
+See also: [Board power states](board-power.md).
+
 ## NTC: two paths to one converter
 
 The periodic path does more than look up an ADC reading:

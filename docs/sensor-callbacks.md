@@ -8,6 +8,8 @@ All instruction addresses are in the sensor Thumb view with bit 0 cleared. File 
 
 See also: [Sensor DSP frames and results](sensor-frame-processing.md).
 
+See also: [Sensor echo cancellation](sensor-aec.md).
+
 ## Capture dispatch
 
 At `0x00547d6e` the capture service calls `load_capture_algo_process` (`0x00549188`) and stores the result at capture-context offset `+0x13c`. Its five-entry branch table at `0x0054919c` selects `0x005491aa` for **user ID 2**. That branch returns `0x2030484c` (file `0x1e53ac`), a table of five odd Thumb pointers. The destination labels all begin with `algo_process_voice_assist_fir_lms_`.
@@ -82,7 +84,7 @@ class   0  2  1  1  1  1  1  1  3  3  1  3  3  1
 
 The FIR constructor stores a pointer at `F+0x18c` after calling `anc_optimal_tf_create` (`0x004c1618`) at `0x004c3c2c`. At the observed 32,000/240 configuration it sets a length of **512** and **257** bins. Conditional calls at `0x004c47aa/0x004c4802` take stages 2 and 4 into `anc_optimal_tf_process` (`0x004c188c`) with internal selectors 1 and 3 respectively. They use distinct processor objects at offsets `+0x2c/+0x30` in the transfer-function context.
 
-The getter at `0x004c6624` branches to `0x004c1aa0`. For paired complex values from those two objects the arithmetic at `0x004c1af8..0x004c1b52` computes the magnitude of the first divided by the second, for nonzero denominators. The constructor at `0x004c1730..0x004c174e` computes integer limits `floor(200 × 512 / 32000) = 3` and `floor(400 × 512 / 32000) = 6`. The upper limit is **exclusive**. Thus the average at `0x004c1d96..0x004c1dda` uses indices **3, 4, 5**, corresponding to 187.5, 250 and 312.5 Hz. It averages **20 × log-like function of each magnitude**, not the logarithm of their mean.
+The getter at `0x004c6624` branches to `0x004c1aa0`. The two complex spectra are learned model weights, not FFTs of the raw input lanes. For paired values from those spectra the arithmetic at `0x004c1af8..0x004c1b52` computes the magnitude of the first divided by the second, for nonzero denominators. The constructor at `0x004c1730..0x004c174e` computes integer limits `floor(200 × 512 / 32000) = 3` and `floor(400 × 512 / 32000) = 6`. The upper limit is **exclusive**. Thus the average at `0x004c1d96..0x004c1dda` uses indices **3, 4, 5**, corresponding to 187.5, 250 and 312.5 Hz. It averages **20 × log-like function of each magnitude**, not the logarithm of their mean.
 
 The constants and bit operations in `0x0054f12c` fit a fast log₁₀ approximation. A double-precision algebraic model built from its six constants differs from log₁₀ by less than 0.00003 on seven positive examples. This is a spot check, not an error bound for the firmware.
 

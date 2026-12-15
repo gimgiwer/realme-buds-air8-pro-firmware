@@ -24,6 +24,12 @@ OTA image for firmware `1.1.0.90`, reported by the repository author as captured
 - [Battery warning sounds](docs/power-prompts.md).
 - [Playback clock correction](docs/playback-clock.md).
 - [Spatial PCM processing](docs/spatial-audio.md).
+- [A2DP stream lifecycle](docs/stream-lifecycle.md).
+- [Board power states](docs/board-power.md).
+- [Sensor echo cancellation](docs/sensor-aec.md).
+- [Runtime event dispatch](docs/runtime-dispatch.md).
+- [Voice prompt queue](docs/prompt-queue.md).
+- [Decoder PCM handoff](docs/codec-pcm.md).
 
 ## File metadata
 
@@ -145,6 +151,12 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Звуковые предупреждения о заряде](docs/power-prompts.ru.md).
 - [Синхронизация воспроизведения](docs/playback-clock.ru.md).
 - [Пространственная обработка PCM](docs/spatial-audio.ru.md).
+- [Запуск и остановка A2DP](docs/stream-lifecycle.ru.md).
+- [Состояния питания платы](docs/board-power.ru.md).
+- [Эхоподавление в sensor_hub](docs/sensor-aec.ru.md).
+- [Диспетчеризация событий](docs/runtime-dispatch.ru.md).
+- [Очередь аудиоподсказок](docs/prompt-queue.ru.md).
+- [Передача PCM из декодера](docs/codec-pcm.ru.md).
 
 OTA: **1 454 206 байт**, 19 потоков LZMA1. После распаковки: **2 377 308 байт**. Идентификатор изделия `0x066C12`, контрольная сумма контейнера `0x4E9CC64B`. [Хеши и пример распаковки](#file-metadata). [Статическая проверка](#reproduce-the-static-checks) читает файл и не запускает прошивку.
 

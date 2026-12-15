@@ -131,7 +131,7 @@ def flow(d, rows):
     main = {name:by_name[name][3] for name in main_names}
     main_roots = [0x0C018010,0x0C018014,0x0C094920,0x0C098908,0x0C0B301C,
                   0x0C0B34F4,0x0C0F640C,0x0C14C2A0,0x0C09ED54,
-                  0x0C0DF3C0,0x0C0B3FB4,0x0C10B724,0x0C07DD0C,0x0C07F584,
+                  0x0C0DF258,0x0C0B3FB4,0x0C10B724,0x0C07DD0C,0x0C07F584,
                   0x0C1382E8,0x0C1A5AE5,0x200B2E60]
     # The source of the first 16 vector words is a boot literal.
     vec = (unpack_from("<I",d,0x1D84)[0]&~1)-0x0C018000
