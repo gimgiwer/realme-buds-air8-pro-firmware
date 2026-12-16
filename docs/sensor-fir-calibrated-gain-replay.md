@@ -4,6 +4,8 @@ English | [Русский](sensor-fir-calibrated-gain-replay.ru.md) · [FIR cont
 
 Stock **1.1.0.90** has two local amplitude-to-gain calls that compose its approximate logarithm and exponent, and a different helper that applies a **change in target** instead. The direct amplitude calculation is close to dividing by 512, but not identical. A synthetic input of 512 makes this visible: the gain is slightly above 1, whereas repeating the same target in the delta helper gives exactly 1. This is coefficient arithmetic, not measured output gain.
 
+See also: [Sensor FIR: 320 reversed taps and quantization](sensor-fir-generated-bank-q15.md).
+
 ## Initialization and later calibration write
 
 The source of the initialization triplet is copied to `0x2031a378` through the load and copy at `0x00549fc8..0x00549fde`. The start path passes that pointer on the stack at `0x0054a076`, and the FIR constructor reloads it at `0x004c302e`. At `0x004c3152..0x004c3182`, it reads words +4 and +8 as floats. The first of those two goes to the filter pointed to by `F+0x7c`; the other goes to the filter pointed to by `F+0x78`.

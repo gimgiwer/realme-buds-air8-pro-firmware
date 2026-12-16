@@ -69,7 +69,7 @@ Seeds include reset, visible exception pointers, previously checked audio/DSP an
 
 | Context | Roots | Roots + distinct direct call targets | Instructions visited | Distinct bytes visited |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 330 | 3690 | 210445 | 574454 |
+| Main MCU | 332 | 3692 | 210480 | 574550 |
 | Sensor hub | 55 | 520 | 51135 | 150626 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
@@ -98,6 +98,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 
 **Playback, A2DP and codec overlays**
 
+- [A2DP: two 10-second timers with different roles](xip-a2dp-two-timer-state.md)
 - [PCM: nominal half-buffer period and counter comparison](xip-stream-half-buffer-timing.md)
 - [Playback synchronization guards and PID arithmetic](xip-playback-sync-records.md)
 - [Playback synchronization: history and PID inputs](xip-playback-difference-history.md)
@@ -132,6 +133,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Dynamic EQ blend and release](ram2-playback-dynamic-eq-blend.md)
 - [Dynamic EQ lane selection and duplication](ram2-playback-eq-lane-adapter.md)
 - [Spatial PCM: delay lines and feedback](xip-spatial-delay-rings.md)
+- [Spatial PCM: filtering before the delay lines](xip-spatial-delay-prefilter.md)
 - [Stereo mixing and lane scales](xip-spatial-lane-transition.md)
 - [Stereo fade and high-rate sample expansion](xip-spatial-transition-control.md)
 - [PCM gain curves and timing](xip-pcm-gain-curves.md)
@@ -157,6 +159,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Local XIP audio arithmetic](xip-local-audio-math.md)
 - [Upper RAM audio helpers](upper-ram-audio.md)
 - [Spatial FIR: reversed taps and history across blocks](upper-ram-spatial-fir-block.md)
+- [Spatial PCM: high-rate filtering and decimation](xip-spatial-high-rate-decimation.md)
 - [RAM1 voice and timing routines](ram1-audio.md)
 - [Initialized audio registry data](init-audio-state.md)
 - [RAM2 terminal audio structures](ram2-final-audio.md)
@@ -389,6 +392,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Sensor complex FFT: complete transform checks](sensor-complex-fft-composition.md)
 - [FIR stage counters and coefficient updates](sensor-fir-stage-config.md)
 - [Sensor FIR: calibration gain and repeated target updates](sensor-fir-calibrated-gain-replay.md)
+- [Sensor FIR: 320 reversed taps and quantization](sensor-fir-generated-bank-q15.md)
 - [FIR controller snapshots and diagnostic cadence](sensor-fir-controller-snapshot.md)
 - [Sensor event and echo filter workspaces](sensor-event-aec-workspaces.md)
 - [Sensor echo cancellation: input scales and output rounding](sensor-aec-capture-numeric-contract.md)
@@ -433,6 +437,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [LLAC synthesis state and scalars](cp6-synthesis-state.md)
 - [LLAC post-transform arithmetic](cp6-post-transform-math.md)
 - [LLAC: spectral neighborhoods and delayed writes](cp6-spectral-neighborhood-fill.md)
+- [LLAC: spectral fill and subsequent gain](cp6-spectral-fill-gain-join.md)
 - [LLAC spectral scaling routines](cp6-spectral-scale-reconstruction.md)
 - [LLAC local sample staging](cp6-local-sample-staging.md)
 - [CP6 envelope exponent interpolation](cp6-envelope-exponent-interpolation.md)
@@ -494,6 +499,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [CP0 FFT: reordering complex pairs](cp0-fft-pair-permutation.md)
 - [CP0 FFT: first complex radix-4 stage](cp0-fft-first-radix4-stage.md)
 - [CP0 FFT: strided stages and fused rotations](cp0-fft-strided-radix4-stage.md)
+- [CP0 FFT: complete forward and inverse host replay](cp0-real-fft-forward-inverse.md)
 - [CP0 voice DSP math](cp0-voice-nominal-math.md)
 - [CP0 four-band RMS and held ratios](cp0-ratio-smoothing.md)
 - [CP0 voice setup: conversion of gain and power factors](cp0-voice-setup-scalar-maps.md)

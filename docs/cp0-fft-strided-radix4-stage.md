@@ -4,6 +4,8 @@ English | [Русский](cp0-fft-strided-radix4-stage.ru.md) · [First adjacen
 
 Stock **1.1.0.90**. After the first adjacent complex stage, both CP0 real FFT directions call the same strided complex leaf `0x002036b0` with **l=8 then l=32** for effective N=256 and N=512. Unlike the preceding adjacent stage, each butterfly combines pairs from four separated parts of a group. This covers the ordinary positive-stride leaf, not the final radix-2/radix-4 tail.
 
+See also: [CP0 FFT: complete forward and inverse host replay](cp0-real-fft-forward-inverse.md).
+
 ## Arguments and complete scratch traversal
 
 The forward call is at `0x00203f00`, the inverse at `0x002040d0`. In each call r0=N (a count of 32-bit words), r1=l (word stride), r2=scratch, and r3=w, the first generated weight row. The next l comes from the initialized value 32; a separate progression variable is multiplied by four. The comparisons at `0x00203f0a..0x00203f0e` and `0x002040d8..0x002040dc` take the next pass at N=256/512 but do not call this leaf with l=128 for either admitted size.

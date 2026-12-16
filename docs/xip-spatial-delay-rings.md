@@ -4,6 +4,8 @@ English | [Русский](xip-spatial-delay-rings.ru.md) · [Spatial preset and
 
 In stock **1.1.0.90**, the [96-byte spatial preset](spatial-audio.md#preset-coefficients-and-delay-state) supplies six stored lengths. The checked A2DP setup builds one group of six float rings; a separate constructor mode can allocate two groups. This report follows the first ring's ordinary feedback and traversal, not the whole spatial response.
 
+See also: [Spatial PCM: filtering before the delay lines](xip-spatial-delay-prefilter.md).
+
 ## From the preset to each ring
 
 At `0x0c1a8986` the local caller sets its third argument to 1. Its call at `0x0c1a899a` reaches the setup wrapper, which saves that argument at `0x0c1a3a38` and passes stacked words **(0, 1, preset pointer)** at `0x0c1a3ab8..0x0c1a3ad2`. The two first words are distinct inputs. The constructor reads them at `0x0c0df25c`: the first zero chooses `0x0c0df3d2`, and the second word 1 leads to storing mode 0 at `0x0c0df280..0x0c0df282`. On that constructor branch a second word 2 would instead store mode 1 at `0x0c0df3e2..0x0c0df3ea`.

@@ -8,6 +8,8 @@ See also: [Playback clock correction](playback-clock.md).
 
 See also: [A2DP stream lifecycle](stream-lifecycle.md).
 
+See also: [A2DP: two 10-second timers with different roles](xip-a2dp-two-timer-state.md).
+
 ## Following the factor
 
 - The packed table row at file offset `0x207e88` pairs identifier `0x8009` and the string `SET_LATENCYFACTOR` with callbacks at `0x0c12586d` and `0x0c12587d`. The latter loads a binary32 value and branches to `0x0c103804`. That routine stores the value at `0x200cc398` and takes the extra timer path only when the float compares equal to the literal `0x3fcccccd` (about 1.6). It does not translate the number into a boolean.

@@ -674,6 +674,11 @@ def walk_contexts(d, rows):
     if ring_targets != [0x0C1A0DD5] * 3:
         raise ValueError("Unexpected local ring timer targets")
     main_roots += [ring_targets[0], 0x0C1A0E68]
+    # The A2DP holdoff and counter timers have different local callbacks.
+    audio_timers = [unpack_from("<I", d, off)[0] for off in (0x206598, 0x2065AC)]
+    if audio_timers != [0x0C10276D, 0x0C1010B1]:
+        raise ValueError("Unexpected local A2DP timer callbacks")
+    main_roots += audio_timers
     # Indirect targets verified by verify_sensor_callbacks.py.
     sensor_capture = unpack_from("<5I", d, 0x1E53AC)
     sensor_task8 = unpack_from("<I", d, 0x1E6010)[0]

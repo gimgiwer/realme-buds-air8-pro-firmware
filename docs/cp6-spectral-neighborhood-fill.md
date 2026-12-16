@@ -4,6 +4,8 @@ English | [Русский](cp6-spectral-neighborhood-fill.ru.md) · [Earlier spe
 
 In stock firmware **1.1.0.90**, the CP6 call at `0x00200f42` reaches `0x00206b0c`. With finite spectral words already supplied, it collects every eligible zero neighborhood before writing anything back to that spectrum. This is a local spectral operation, not output PCM dithering. The source of the input words, selector and initial state is outside scope.
 
+See also: [LLAC: spectral fill and subsequent gain](cp6-spectral-fill-gain-join.md).
+
 ## Scan every center, including the last bin
 
 The helper clears a separate **960-byte** index area at `0x00206b24..0x00206b2c`. For the checked lengths N=220 and 240, the selector test at `0x00206b30` determines the first center and radius:

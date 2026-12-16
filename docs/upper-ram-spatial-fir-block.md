@@ -4,6 +4,8 @@ English | [Русский](upper-ram-spatial-fir-block.ru.md) · [Spatial PCM ch
 
 The local spatial FIR in stock **1.1.0.90** reverses each supplied 64-word coefficient slice when installing it. A full 128-sample block then filters with groups of eight taps and keeps the last 63 **unfiltered input** words for the next block. This analysis covers the ordinary numerical branch, not the later delay/mix worker, a spatial mode selection on a device, or its measured effect.
 
+See also: [Spatial PCM: high-rate filtering and decimation](xip-spatial-high-rate-decimation.md).
+
 ## Bank selection and exact direction of installation
 
 At `0x0c0df194` and `0x0c0df196` the selector reads the bases of bank B and bank A respectively. It shifts the effective index by 10 and adds the resulting byte offset to each base before the copy at `0x0c0df1a6`. The [existing preset trace](spatial-audio.md) proves index 1 with the initial extra index zero. Under the one-lane branch, local selector +`0x74` chooses bank A when zero and bank B otherwise. The host fixture below conditions on the former and uses only the already verified 256-byte stock slice at `0x23f2f0`.
