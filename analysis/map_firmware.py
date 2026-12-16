@@ -75,6 +75,12 @@ def walk_contexts(d, rows):
     # Specific terminal paths reached through independently checked veneers.
     # Do not assume that arbitrary assertion-looking calls fail to return.
     in_context_terminal_calls = {
+        ("Main XIP before sensor", 0x0C1B467E): 0x0C1B60C0,
+        # Specific diagnostic exits from the bud event helpers only.
+        ("Main XIP before sensor", 0x0C1435EE): 0x0C1B60C0,
+        **{("Main XIP before sensor", va): 0x0C1435C4 for va in (
+            0x0C1109A6, 0x0C1109D2, 0x0C110B70, 0x0C110B7A,
+            0x0C110BFC, 0x0C110C14)},
         ("Main XIP before sensor", 0x0C1B4806): 0x0C1B60C0,
         # Exact terminal calls reached after resolving app_anc's TBB.
         # Literal pools must not be reached by linear fall-through.
@@ -640,6 +646,12 @@ def walk_contexts(d, rows):
                        (0x0020714C, 0x002BC41C)):
         require_bl(site, dest, 0x039888 + site - 0x00200B80)
         main_roots.append(cp_view(dest))
+    # The local constructor is a direct BL target. Only its timer record
+    # supplies the callback; the following data is not a vector table.
+    bud_callback = unpack_from("<I", d, 0x207594)[0]
+    if bud_callback != 0x0C110961:
+        raise ValueError("Unexpected local case and wear timer callback")
+    main_roots += [0x0C110BD8, bud_callback]
     # Indirect targets verified by verify_sensor_callbacks.py.
     sensor_capture = unpack_from("<5I", d, 0x1E53AC)
     sensor_task8 = unpack_from("<I", d, 0x1E6010)[0]

@@ -69,7 +69,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 | Контекст | Начальные точки | Начальные точки и уникальные цели прямых вызовов | Инструкции | Уникальные байты |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 324 | 3652 | 209271 | 571542 |
+| Main MCU | 326 | 3654 | 209300 | 571622 |
 | Sensor hub | 55 | 520 | 51135 | 150626 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
@@ -117,6 +117,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Вычисление синуса и косинуса для эквалайзера](xip-f32-eq-trig-kernels.ru.md)
 - [Приведение аргумента в ветви эквалайзера с binary32](xip-f32-medium-angle-reduction.ru.md)
 - [Динамический эквалайзер типа 8: все пять коэффициентов](xip-type8-eq-coefficients.ru.md)
+- [Типы эквалайзера 9 и 10: округление коэффициентов](xip-type9-type10-eq-coefficients.ru.md)
 - [Порядок вычисления отсчётов и состояние динамического эквалайзера](upper-ram-deq-output-biquad.ru.md)
 - [Уровни и состояние отдельных полос динамического эквалайзера](upper-ram-deq-band-analysis.ru.md)
 - [Начальные усиления и коэффициенты огибающей динамического эквалайзера](xip-deq-setup-envelope-coefficients.ru.md)
@@ -142,6 +143,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Маски входов и порядок каналов захвата](xip-input-path-config.ru.md)
 - [Обратные вызовы тайминга воспроизведения](xip-playback-clock-logic.ru.md)
 - [Локальный ресемплинг в RAM2](ram2-resample-recurrence.ru.md)
+- [RAM2: прореживание четырёх каналов и порядок округления](ram2-four-lane-decimator-replay.ru.md)
 - [Чтение локального кольца PCM](xip-local-pcm-worker.ru.md)
 - [Захват голоса: допуск блока и позиции в кольце PCM](xip-voice-pcm-capture-admission.ru.md)
 - [Локальный буфер PCM: запись, переход через конец и сброс](upper-ram-voice-pcm-ring-append.ru.md)
@@ -235,6 +237,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 **Касания, посадка, заряд и кейс**
 
+- [Кейс, установка в гнездо и ношение: фильтрация событий](xip-bud-debounce-timer.ru.md)
 - [Временные условия ёмкостных жестов и выбор кандидата](capsensor-gesture-timing.ru.md)
 - [Определение посадки: обновление опорных значений и скользящие средние](capsensor-wear-working-differences.ru.md)
 - [Определение посадки: медианы короткой и длинной истории](capsensor-wear-median-stability.ru.md)
@@ -295,6 +298,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Литералы периферии в XIP](xip-peripheral-literals.ru.md)
 - [Вспомогательные функции в конце RAM2](ram2-tail.ru.md)
 - [RAM2 и датчик: семь совпадающих половинных окон](ram2-mirrored-half-window-bank.ru.md)
+- [Основной процессор и датчик: четыре совпадающих набора БИХ](ram2-mirrored-iir-resampler-presets.ru.md)
 
 **Диагностические строки и ссылки из кода**
 
@@ -352,6 +356,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Границы параметров фильтров sensor_hub](sensor-filter-parameter-bounds.ru.md)
 - [Квантование и состояние FIR в sensor_hub](sensor-fir-quantization.ru.md)
 - [Подготовка сигнала FIR в sensor_hub](sensor-fir-signal-path.ru.md)
+- [КИХ датчика: накопление при обучении и история отсчётов](sensor-training-fir-accumulation.ru.md)
 - [Обновление спектрального состояния sensor_hub](sensor-spectral-state-update.ru.md)
 - [Спектральная метрика сходимости sensor_hub](sensor-spectral-metric-readout.ru.md)
 - [Время обработки и счётчики отчёта сенсорного DSP](sensor-dsp-reporting.ru.md)
@@ -407,6 +412,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [110-точечное преобразование LLAC и порядок выходов](cp6-r110-joined-transform.ru.md)
 - [Повороты LLAC и ортонормированное косинусное преобразование IV типа](cp6-generated-rotation-replay.ru.md)
 - [Порядок перекрытия LLAC с синтетическими весами](cp6-window-history-composition.ru.md)
+- [LLAC: две плоскости выхода и итоговая упаковка отсчётов](cp6-llac-pcm-output-replay.ru.md)
 - [Потребители числовых таблиц LLAC](cp6-numeric-tables.ru.md)
 - [Состояние и коэффициенты синтеза LLAC](cp6-synthesis-state.ru.md)
 - [Арифметика LLAC после преобразования](cp6-post-transform-math.ru.md)

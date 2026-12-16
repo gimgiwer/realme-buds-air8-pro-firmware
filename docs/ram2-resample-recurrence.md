@@ -8,6 +8,8 @@ See also: [Main voice PCM adapter](main-voice-pcm-adapter.md).
 
 See also: [RAM2 sample repetition before filtering](ram2-rate-expansion.md).
 
+See also: [RAM2: four-lane decimation and rounding order](ram2-four-lane-decimator-replay.md).
+
 ## From the factory to one section
 
 The voice setup at `0x0c1a95e0..0x0c1a95f0` supplies 32 kHz, 16 kHz and four lanes. Its constructor call at `0x0c10005c` passes width 16; the rate selector and factory send mode 4 to `0x0c1b4616`. That branch installs factor 2 and RAM2 callback `0x002c2e48`, using the four-section table at file `0x016cbc`. The ordinary capture call at `0x0c0ffca0` passes the same buffer as input and output.

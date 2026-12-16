@@ -59,6 +59,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [LLAC 110-point transform and output order](docs/cp6-r110-joined-transform.md).
 - [LLAC rotations and orthonormal type-IV cosine transform](docs/cp6-generated-rotation-replay.md).
 - [LLAC overlap order with synthetic weights](docs/cp6-window-history-composition.md).
+- [LLAC: two output planes and final sample packing](docs/cp6-llac-pcm-output-replay.md).
 - [LLAC numeric table consumers](docs/cp6-numeric-tables.md).
 - [LLAC synthesis state and scalars](docs/cp6-synthesis-state.md).
 - [LLAC post-transform arithmetic](docs/cp6-post-transform-math.md).
@@ -122,6 +123,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [Equalizer sine and cosine kernels](docs/xip-f32-eq-trig-kernels.md).
 - [Angle reduction in the binary32 EQ path](docs/xip-f32-medium-angle-reduction.md).
 - [Dynamic EQ type 8: all five coefficients](docs/xip-type8-eq-coefficients.md).
+- [EQ types 9 and 10: coefficient rounding](docs/xip-type9-type10-eq-coefficients.md).
 - [Dynamic EQ sample order and filter state](docs/upper-ram-deq-output-biquad.md).
 - [Dynamic EQ per-band levels and state](docs/upper-ram-deq-band-analysis.md).
 - [Dynamic EQ initial gains and envelope coefficients](docs/xip-deq-setup-envelope-coefficients.md).
@@ -156,6 +158,7 @@ The map covers every byte by address. It does not mean every function has been d
 
 - [Local playback timing callbacks](docs/xip-playback-clock-logic.md).
 - [RAM2 local resampling arithmetic](docs/ram2-resample-recurrence.md).
+- [RAM2: four-lane decimation and rounding order](docs/ram2-four-lane-decimator-replay.md).
 - [Local PCM ring reader](docs/xip-local-pcm-worker.md).
 - [Local voice capture: admission and PCM cursor handling](docs/xip-voice-pcm-capture-admission.md).
 - [Local PCM ring: write, wrap and reset](docs/upper-ram-voice-pcm-ring-append.md).
@@ -395,6 +398,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 
 - [Sensor FIR quantization and state](docs/sensor-fir-quantization.md).
 - [Sensor FIR signal staging](docs/sensor-fir-signal-path.md).
+- [Sensor FIR: training accumulators and sample history](docs/sensor-training-fir-accumulation.md).
 - [Sensor spectral state update](docs/sensor-spectral-state-update.md).
 - [Sensor spectral convergence metric](docs/sensor-spectral-metric-readout.md).
 - [Sensor DSP timing and report counters](docs/sensor-dsp-reporting.md).
@@ -432,6 +436,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Gesture settings](docs/gesture-settings.md).
 - [Peripheral state machines](docs/peripherals.md).
 - [Capacitive wear and gestures](docs/capsensor.md).
+- [Case, dock and wear: local event debounce](docs/xip-bud-debounce-timer.md).
 - [Capacitive gesture timing and candidate selection](docs/capsensor-gesture-timing.md).
 - [Wear detection: reference updates and moving averages](docs/capsensor-wear-working-differences.md).
 - [Wear detection: short and long medians](docs/capsensor-wear-median-stability.md).
@@ -514,6 +519,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [XIP peripheral literals](docs/xip-peripheral-literals.md).
 - [RAM2 tail utility routines](docs/ram2-tail.md).
 - [RAM2 and sensor: seven matching half-windows](docs/ram2-mirrored-half-window-bank.md).
+- [Main and sensor: four matching IIR presets](docs/ram2-mirrored-iir-resampler-presets.md).
 
 </details>
 
@@ -690,6 +696,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [110-точечное преобразование LLAC и порядок выходов](docs/cp6-r110-joined-transform.ru.md).
 - [Повороты LLAC и ортонормированное косинусное преобразование IV типа](docs/cp6-generated-rotation-replay.ru.md).
 - [Порядок перекрытия LLAC с синтетическими весами](docs/cp6-window-history-composition.ru.md).
+- [LLAC: две плоскости выхода и итоговая упаковка отсчётов](docs/cp6-llac-pcm-output-replay.ru.md).
 - [Потребители числовых таблиц LLAC](docs/cp6-numeric-tables.ru.md).
 - [Состояние и коэффициенты синтеза LLAC](docs/cp6-synthesis-state.ru.md).
 - [Арифметика LLAC после преобразования](docs/cp6-post-transform-math.ru.md).
@@ -753,6 +760,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Вычисление синуса и косинуса для эквалайзера](docs/xip-f32-eq-trig-kernels.ru.md).
 - [Приведение аргумента в ветви эквалайзера с binary32](docs/xip-f32-medium-angle-reduction.ru.md).
 - [Динамический эквалайзер типа 8: все пять коэффициентов](docs/xip-type8-eq-coefficients.ru.md).
+- [Типы эквалайзера 9 и 10: округление коэффициентов](docs/xip-type9-type10-eq-coefficients.ru.md).
 - [Порядок вычисления отсчётов и состояние динамического эквалайзера](docs/upper-ram-deq-output-biquad.ru.md).
 - [Уровни и состояние отдельных полос динамического эквалайзера](docs/upper-ram-deq-band-analysis.ru.md).
 - [Начальные усиления и коэффициенты огибающей динамического эквалайзера](docs/xip-deq-setup-envelope-coefficients.ru.md).
@@ -787,6 +795,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 
 - [Обратные вызовы тайминга воспроизведения](docs/xip-playback-clock-logic.ru.md).
 - [Локальный ресемплинг в RAM2](docs/ram2-resample-recurrence.ru.md).
+- [RAM2: прореживание четырёх каналов и порядок округления](docs/ram2-four-lane-decimator-replay.ru.md).
 - [Чтение локального кольца PCM](docs/xip-local-pcm-worker.ru.md).
 - [Захват голоса: допуск блока и позиции в кольце PCM](docs/xip-voice-pcm-capture-admission.ru.md).
 - [Локальный буфер PCM: запись, переход через конец и сброс](docs/upper-ram-voice-pcm-ring-append.ru.md).
@@ -1026,6 +1035,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 
 - [Квантование и состояние FIR в sensor_hub](docs/sensor-fir-quantization.ru.md).
 - [Подготовка сигнала FIR в sensor_hub](docs/sensor-fir-signal-path.ru.md).
+- [КИХ датчика: накопление при обучении и история отсчётов](docs/sensor-training-fir-accumulation.ru.md).
 - [Обновление спектрального состояния sensor_hub](docs/sensor-spectral-state-update.ru.md).
 - [Спектральная метрика сходимости sensor_hub](docs/sensor-spectral-metric-readout.ru.md).
 - [Время обработки и счётчики отчёта сенсорного DSP](docs/sensor-dsp-reporting.ru.md).
@@ -1063,6 +1073,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Назначения жестов](docs/gesture-settings.ru.md).
 - [Состояния периферии](docs/peripherals.ru.md).
 - [Касания и посадка](docs/capsensor.ru.md).
+- [Кейс, установка в гнездо и ношение: фильтрация событий](docs/xip-bud-debounce-timer.ru.md).
 - [Временные условия ёмкостных жестов и выбор кандидата](docs/capsensor-gesture-timing.ru.md).
 - [Определение посадки: обновление опорных значений и скользящие средние](docs/capsensor-wear-working-differences.ru.md).
 - [Определение посадки: медианы короткой и длинной истории](docs/capsensor-wear-median-stability.ru.md).
@@ -1145,6 +1156,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Литералы периферии в XIP](docs/xip-peripheral-literals.ru.md).
 - [Вспомогательные функции в конце RAM2](docs/ram2-tail.ru.md).
 - [RAM2 и датчик: семь совпадающих половинных окон](docs/ram2-mirrored-half-window-bank.ru.md).
+- [Основной процессор и датчик: четыре совпадающих набора БИХ](docs/ram2-mirrored-iir-resampler-presets.ru.md).
 
 </details>
 

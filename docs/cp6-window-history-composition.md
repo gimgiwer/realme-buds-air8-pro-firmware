@@ -4,6 +4,8 @@ English | [Русский](cp6-window-history-composition.ru.md) · [Real transf
 
 Stock **1.1.0.90** CP6 uses the same five index walks after its two real transform sizes. For N=220 and N=240, these walks combine old history with the first 3N/4 output positions, write the final N/4 positions without history, and then replace 3N/4 history words. The two-block check below supplies **synthetic effective window weights**. It does not interpret the stored window words or establish native operating values.
 
+See also: [LLAC: two output planes and final sample packing](cp6-llac-pcm-output-replay.md).
+
 ## Five exact walks
 
 Let q=N/4, X be the N-word real transform result, Y the current output workspace, H the incoming 3q-word history and Hnext its replacement. W denotes **effective binary32 operands at the arithmetic stage**, in order of their corresponding word positions. Following the source and destination pointers from `0x002064d0` gives this shared geometry. For each row, j starts at zero and stops strictly before its row length.

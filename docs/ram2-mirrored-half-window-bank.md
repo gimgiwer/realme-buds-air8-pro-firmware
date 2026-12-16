@@ -4,6 +4,8 @@ English | [Русский](ram2-mirrored-half-window-bank.ru.md) · [Main select
 
 Stock **1.1.0.90** contains byte-identical copies of seven signed 16-bit half-window arrays in Main RAM2 and Sensor data. The matching extents total **2,062 bytes on each side**. This identifies the previously untyped Main 256/160 array, **258 bytes**, without establishing a Main runtime read of that row.
 
+See also: [Main and sensor: four matching IIR presets](ram2-mirrored-iir-resampler-presets.md).
+
 ## Independent selector and storage evidence
 
 For transform size 256, the Main selector `0x002c2d50` takes the frame-size-160 branch at `0x002c2d86..0x002c2d90`, writes a zero flag and reads the pointer from file `0x0148a8`. The value `0x200c4b2c` maps to file `0x0165b4`, the start of the row shown below. The Sensor selector `0x004d1d2c` separately compares frame 160 at `0x004d1d92`; its return block `0x004d1d98..0x004d1da4` builds `0x202e1146` and also writes flag zero. That address maps to file `0x1fb372`. The Sensor table has an independently bounded 129-word extent. Every corresponding Main halfword matches it, including both endpoints. The adjacent zero halfwords are outside the new annotation.

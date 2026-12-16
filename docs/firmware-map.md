@@ -69,7 +69,7 @@ Seeds include reset, visible exception pointers, previously checked audio/DSP an
 
 | Context | Roots | Roots + distinct direct call targets | Instructions visited | Distinct bytes visited |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 324 | 3652 | 209271 | 571542 |
+| Main MCU | 326 | 3654 | 209300 | 571622 |
 | Sensor hub | 55 | 520 | 51135 | 150626 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
@@ -117,6 +117,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Equalizer sine and cosine kernels](xip-f32-eq-trig-kernels.md)
 - [Angle reduction in the binary32 EQ path](xip-f32-medium-angle-reduction.md)
 - [Dynamic EQ type 8: all five coefficients](xip-type8-eq-coefficients.md)
+- [EQ types 9 and 10: coefficient rounding](xip-type9-type10-eq-coefficients.md)
 - [Dynamic EQ sample order and filter state](upper-ram-deq-output-biquad.md)
 - [Dynamic EQ per-band levels and state](upper-ram-deq-band-analysis.md)
 - [Dynamic EQ initial gains and envelope coefficients](xip-deq-setup-envelope-coefficients.md)
@@ -142,6 +143,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Capture path masks and channel order](xip-input-path-config.md)
 - [Local playback timing callbacks](xip-playback-clock-logic.md)
 - [RAM2 local resampling arithmetic](ram2-resample-recurrence.md)
+- [RAM2: four-lane decimation and rounding order](ram2-four-lane-decimator-replay.md)
 - [Local PCM ring reader](xip-local-pcm-worker.md)
 - [Local voice capture: admission and PCM cursor handling](xip-voice-pcm-capture-admission.md)
 - [Local PCM ring: write, wrap and reset](upper-ram-voice-pcm-ring-append.md)
@@ -235,6 +237,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 
 **Touch, wear, battery and case**
 
+- [Case, dock and wear: local event debounce](xip-bud-debounce-timer.md)
 - [Capacitive gesture timing and candidate selection](capsensor-gesture-timing.md)
 - [Wear detection: reference updates and moving averages](capsensor-wear-working-differences.md)
 - [Wear detection: short and long medians](capsensor-wear-median-stability.md)
@@ -295,6 +298,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [XIP peripheral literals](xip-peripheral-literals.md)
 - [RAM2 tail utility routines](ram2-tail.md)
 - [RAM2 and sensor: seven matching half-windows](ram2-mirrored-half-window-bank.md)
+- [Main and sensor: four matching IIR presets](ram2-mirrored-iir-resampler-presets.md)
 
 **Diagnostic strings and cross-references**
 
@@ -352,6 +356,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Sensor filter parameter bounds](sensor-filter-parameter-bounds.md)
 - [Sensor FIR quantization and state](sensor-fir-quantization.md)
 - [Sensor FIR signal staging](sensor-fir-signal-path.md)
+- [Sensor FIR: training accumulators and sample history](sensor-training-fir-accumulation.md)
 - [Sensor spectral state update](sensor-spectral-state-update.md)
 - [Sensor spectral convergence metric](sensor-spectral-metric-readout.md)
 - [Sensor DSP timing and report counters](sensor-dsp-reporting.md)
@@ -407,6 +412,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [LLAC 110-point transform and output order](cp6-r110-joined-transform.md)
 - [LLAC rotations and orthonormal type-IV cosine transform](cp6-generated-rotation-replay.md)
 - [LLAC overlap order with synthetic weights](cp6-window-history-composition.md)
+- [LLAC: two output planes and final sample packing](cp6-llac-pcm-output-replay.md)
 - [LLAC numeric table consumers](cp6-numeric-tables.md)
 - [LLAC synthesis state and scalars](cp6-synthesis-state.md)
 - [LLAC post-transform arithmetic](cp6-post-transform-math.md)
