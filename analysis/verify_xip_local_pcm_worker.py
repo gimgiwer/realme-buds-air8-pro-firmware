@@ -9,7 +9,7 @@ from capstone import CS_ARCH_ARM, CS_MODE_MCLASS, CS_MODE_THUMB, Cs
 from capstone.arm_const import ARM_OP_MEM, ARM_REG_PC
 
 DIGEST = "c6866ea8f2d15d074c7d2247ff288d3a7bd95232c5872a858a5e6a73ab055bcd"
-XIP, RAM2_BIAS = 0x0C018000, 0x0035E39C-0x01BF24
+XIP, UPPER_RAM_BIAS = 0x0C018000, 0x0035E39C-0x01BF24
 
 
 def verify(d):
@@ -22,7 +22,7 @@ def verify(d):
     md.detail = True
 
     def off(addr):
-        return addr-(XIP if addr >= XIP else RAM2_BIAS)
+        return addr-(XIP if addr >= XIP else UPPER_RAM_BIAS)
 
     def inst(addr, mnemonic, operands):
         p = off(addr)
@@ -102,7 +102,7 @@ e448 cbz r0, #0x35e44e
 e44a ldr r0, [r0, #4]
 e44c bx lr
 """)
-    # Capture producer passes the same descriptor to the RAM2 append worker.
+    # Capture producer passes the same descriptor to the upper-RAM append worker.
     lit(0x0C1379E6, "r0, [pc, #0xf4]", 0x11FADC, 0x2010F170)
     inst(0x0C1379E8, "bl", "#0xc1b5d60")
     veneer(0x0C1B5D60, 0x19DD6C, 0x0035E4D5)
@@ -216,7 +216,7 @@ e3aa strd r4, r4, [r3]
 8df8 lsl r8, r2, #1
 8e06 str r8, [r3]
 """)
-    print("Local PCM getter, RAM2 split-copy, task cursor update, and 28 data bytes verified")
+    print("Local PCM getter, upper-RAM split-copy, task cursor update, and 28 data bytes verified")
 
 
 if __name__ == "__main__":

@@ -6,6 +6,8 @@ The 1.1.0.90 Sensor Hub can turn the learned packed spectral weights of the firs
 
 See also: [Sensor real FFT input and output layouts](sensor-real-fft-forward-layout.md).
 
+See also: [Echo cancellation: weights for filter partitions](sensor-aec-partition-weights.md).
+
 ## Partition geometry and the observed call
 
 The FIR stage-3 path checks that the saved stage at `0x004c47b4..0x004c47ba` is 2 and that the local byte at `FIR+0x1c2` is zero. It passes the transfer-function object and the destination from `FIR+0x184` at `0x004c47c2..0x004c47ca`. The bridge `0x004c1a98` selects only the first model pointer at object `+0x2c` and tail-branches to `0x0054e9e4`.

@@ -69,7 +69,7 @@ Seeds include reset, visible exception pointers, previously checked audio/DSP an
 
 | Context | Roots | Roots + distinct direct call targets | Instructions visited | Distinct bytes visited |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 308 | 3556 | 204876 | 559276 |
+| Main MCU | 316 | 3572 | 205532 | 560884 |
 | Sensor hub | 55 | 520 | 51142 | 150640 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
@@ -139,6 +139,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Local playback timing callbacks](xip-playback-clock-logic.md)
 - [RAM2 local resampling arithmetic](ram2-resample-recurrence.md)
 - [Local PCM ring reader](xip-local-pcm-worker.md)
+- [Local voice capture: admission and PCM cursor handling](xip-voice-pcm-capture-admission.md)
 - [Local PCM ring: write, wrap and reset](upper-ram-voice-pcm-ring-append.md)
 - [RAM2 sample repetition before filtering](ram2-rate-expansion.md)
 - [Audio ring position from a RAM2 snapshot](ram2-audio-ring-position.md)
@@ -152,6 +153,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 
 **Call audio, voice processing and CP0**
 
+- [mSBC and CVSD workspaces: setup and cleanup](xip-call-codec-workspaces.md)
 - [Voice module lists and preset order](voice-module-registry.md)
 - [Main voice PCM adapter](main-voice-pcm-adapter.md)
 - [Call PCM channel order at the RAM1 handoff](ram1-voice-pcm-handoff.md)
@@ -229,6 +231,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Wear thresholds, retry and callback delivery](capsensor-wear-threshold-handoff.md)
 - [Capacitive snapshot: sorted fields and readiness](capsensor-sample-snapshot.md)
 - [Wear detection: two history stability tests](capsensor-wear-history-stability.md)
+- [Key debounce: stable states and resets](xip-key-debounce-state.md)
 - [ANC and audio startup data](init-peripherals.md)
 - [Peripheral initializer records](init-peripheral-tail.md)
 - [Audio and peripheral initialization records](init-audio-peripheral-state.md)
@@ -330,6 +333,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Sensor biquad type selection and gain](sensor-biquad-design.md)
 - [Optional gain in the sensor echo canceller](sensor-aec-optional-gain.md)
 - [Recovering filter taps from the sensor echo canceller](sensor-aec-tap-extraction.md)
+- [Echo cancellation: weights for filter partitions](sensor-aec-partition-weights.md)
 - [Sensor real FFT input and output layouts](sensor-real-fft-forward-layout.md)
 - [Sensor real FFT: paired interior bins](sensor-real-fft-interior-pairs.md)
 - [Sensor FFT ordered swaps and digit reversal](sensor-fft-permutation.md)
@@ -371,6 +375,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [LLAC eleven-pair arithmetic and accumulation order](cp6-radix11-butterfly.md)
 - [LLAC 110-point transform and output order](cp6-r110-joined-transform.md)
 - [LLAC rotations and orthonormal type-IV cosine transform](cp6-generated-rotation-replay.md)
+- [LLAC overlap order with synthetic weights](cp6-window-history-composition.md)
 - [LLAC numeric table consumers](cp6-numeric-tables.md)
 - [LLAC synthesis state and scalars](cp6-synthesis-state.md)
 - [LLAC post-transform arithmetic](cp6-post-transform-math.md)
@@ -428,6 +433,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [CP0 voice filter literals](cp0-voice-filter-literals.md)
 - [CP0 voice spectral kernels](cp0-voice-bin-kernels.md)
 - [CP0 voice fusion: two history ratios and one phase control](cp0-voice-fusion-history-control.md)
+- [CP0 postfilter: smoothing 40 spectral groups](cp0-postfilter-run-smoothing.md)
 - [CP0 complex audio post-filter](cp0-complex-audio-gain.md)
 - [CP0 scalar output and optional complex phase](cp0-complex-phase-restoration.md)
 - [CP0 logarithmic magnitudes and source order](cp0-voice-log-magnitude.md)

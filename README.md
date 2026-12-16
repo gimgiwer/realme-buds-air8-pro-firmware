@@ -55,6 +55,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [LLAC eleven-pair arithmetic and accumulation order](docs/cp6-radix11-butterfly.md).
 - [LLAC 110-point transform and output order](docs/cp6-r110-joined-transform.md).
 - [LLAC rotations and orthonormal type-IV cosine transform](docs/cp6-generated-rotation-replay.md).
+- [LLAC overlap order with synthetic weights](docs/cp6-window-history-composition.md).
 - [LLAC numeric table consumers](docs/cp6-numeric-tables.md).
 - [LLAC synthesis state and scalars](docs/cp6-synthesis-state.md).
 - [LLAC post-transform arithmetic](docs/cp6-post-transform-math.md).
@@ -145,6 +146,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [Local playback timing callbacks](docs/xip-playback-clock-logic.md).
 - [RAM2 local resampling arithmetic](docs/ram2-resample-recurrence.md).
 - [Local PCM ring reader](docs/xip-local-pcm-worker.md).
+- [Local voice capture: admission and PCM cursor handling](docs/xip-voice-pcm-capture-admission.md).
 - [Local PCM ring: write, wrap and reset](docs/upper-ram-voice-pcm-ring-append.md).
 - [RAM2 sample repetition before filtering](docs/ram2-rate-expansion.md).
 - [Audio ring position from a RAM2 snapshot](docs/ram2-audio-ring-position.md).
@@ -167,6 +169,7 @@ The map covers every byte by address. It does not mean every function has been d
 **Call path and PCM handoff**
 
 - [Call audio](docs/call-audio.md).
+- [mSBC and CVSD workspaces: setup and cleanup](docs/xip-call-codec-workspaces.md).
 - [Voice module lists and preset order](docs/voice-module-registry.md).
 - [Main voice PCM adapter](docs/main-voice-pcm-adapter.md).
 - [Call PCM channel order at the RAM1 handoff](docs/ram1-voice-pcm-handoff.md).
@@ -222,6 +225,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [CP0 voice filter literals](docs/cp0-voice-filter-literals.md).
 - [CP0 voice spectral kernels](docs/cp0-voice-bin-kernels.md).
 - [CP0 voice fusion: two history ratios and one phase control](docs/cp0-voice-fusion-history-control.md).
+- [CP0 postfilter: smoothing 40 spectral groups](docs/cp0-postfilter-run-smoothing.md).
 - [CP0 complex audio post-filter](docs/cp0-complex-audio-gain.md).
 - [CP0 scalar output and optional complex phase](docs/cp0-complex-phase-restoration.md).
 - [CP0 logarithmic magnitudes and source order](docs/cp0-voice-log-magnitude.md).
@@ -370,6 +374,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Sensor biquad type selection and gain](docs/sensor-biquad-design.md).
 - [Optional gain in the sensor echo canceller](docs/sensor-aec-optional-gain.md).
 - [Recovering filter taps from the sensor echo canceller](docs/sensor-aec-tap-extraction.md).
+- [Echo cancellation: weights for filter partitions](docs/sensor-aec-partition-weights.md).
 - [Sensor real FFT input and output layouts](docs/sensor-real-fft-forward-layout.md).
 - [Sensor real FFT: paired interior bins](docs/sensor-real-fft-interior-pairs.md).
 - [Sensor FFT ordered swaps and digit reversal](docs/sensor-fft-permutation.md).
@@ -404,6 +409,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Capacitive snapshot: sorted fields and readiness](docs/capsensor-sample-snapshot.md).
 - [Wear detection: two history stability tests](docs/capsensor-wear-history-stability.md).
 - [Key dispatch](docs/key-dispatch.md).
+- [Key debounce: stable states and resets](docs/xip-key-debounce-state.md).
 - [Battery reporting](docs/battery-reporting.md).
 - [Call gestures](docs/call-gestures.md).
 - [Battery warning sounds](docs/power-prompts.md).
@@ -638,6 +644,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Суммирование одиннадцати пар в ветви LLAC](docs/cp6-radix11-butterfly.ru.md).
 - [110-точечное преобразование LLAC и порядок выходов](docs/cp6-r110-joined-transform.ru.md).
 - [Повороты LLAC и ортонормированное косинусное преобразование IV типа](docs/cp6-generated-rotation-replay.ru.md).
+- [Порядок перекрытия LLAC с синтетическими весами](docs/cp6-window-history-composition.ru.md).
 - [Потребители числовых таблиц LLAC](docs/cp6-numeric-tables.ru.md).
 - [Состояние и коэффициенты синтеза LLAC](docs/cp6-synthesis-state.ru.md).
 - [Арифметика LLAC после преобразования](docs/cp6-post-transform-math.ru.md).
@@ -728,6 +735,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Обратные вызовы тайминга воспроизведения](docs/xip-playback-clock-logic.ru.md).
 - [Локальный ресемплинг в RAM2](docs/ram2-resample-recurrence.ru.md).
 - [Чтение локального кольца PCM](docs/xip-local-pcm-worker.ru.md).
+- [Захват голоса: допуск блока и позиции в кольце PCM](docs/xip-voice-pcm-capture-admission.ru.md).
 - [Локальный буфер PCM: запись, переход через конец и сброс](docs/upper-ram-voice-pcm-ring-append.ru.md).
 - [RAM2: повторение отсчётов перед фильтрацией](docs/ram2-rate-expansion.ru.md).
 - [Позиция в кольцевом аудиобуфере по снимку RAM2](docs/ram2-audio-ring-position.ru.md).
@@ -750,6 +758,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 **Тракт звонка и передача PCM**
 
 - [Аудиотракт звонков](docs/call-audio.ru.md).
+- [Рабочая память mSBC и CVSD: выделение и освобождение](docs/xip-call-codec-workspaces.ru.md).
 - [Списки голосовых модулей и порядок настроек](docs/voice-module-registry.ru.md).
 - [Преобразование голосового PCM на MCU](docs/main-voice-pcm-adapter.ru.md).
 - [Порядок каналов PCM звонка при передаче в RAM1](docs/ram1-voice-pcm-handoff.ru.md).
@@ -805,6 +814,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Литералы голосовых фильтров CP0](docs/cp0-voice-filter-literals.ru.md).
 - [Спектральные операции голосового CP0](docs/cp0-voice-bin-kernels.ru.md).
 - [Объединение голоса на CP0: два отношения и управление фазой](docs/cp0-voice-fusion-history-control.ru.md).
+- [Постфильтр CP0: сглаживание 40 спектральных групп](docs/cp0-postfilter-run-smoothing.ru.md).
 - [Комплексная постфильтрация на CP0](docs/cp0-complex-audio-gain.ru.md).
 - [Скалярный выход и необязательное восстановление фазы на CP0](docs/cp0-complex-phase-restoration.ru.md).
 - [Логарифмы модулей и порядок источников CP0](docs/cp0-voice-log-magnitude.ru.md).
@@ -953,6 +963,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Выбор типа и усиление биквадратного фильтра датчика](docs/sensor-biquad-design.ru.md).
 - [Дополнительное усиление в эхокомпенсаторе сенсорного ядра](docs/sensor-aec-optional-gain.ru.md).
 - [Получение коэффициентов фильтра из эхокомпенсатора датчика](docs/sensor-aec-tap-extraction.ru.md).
+- [Эхокомпенсация: веса секций фильтра](docs/sensor-aec-partition-weights.ru.md).
 - [Расположение входов и выходов вещественного БПФ датчика](docs/sensor-real-fft-forward-layout.ru.md).
 - [Вещественное БПФ датчика: пары внутренних отсчётов спектра](docs/sensor-real-fft-interior-pairs.ru.md).
 - [Упорядоченные обмены и перестановка разрядов БПФ датчика](docs/sensor-fft-permutation.ru.md).
@@ -987,6 +998,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Ёмкостный датчик: сортировка полей и готовность данных](docs/capsensor-sample-snapshot.ru.md).
 - [Определение посадки: две проверки стабильности истории](docs/capsensor-wear-history-stability.ru.md).
 - [Маршрутизация кнопочных событий](docs/key-dispatch.ru.md).
+- [Подавление дребезга: устойчивые состояния и сбросы](docs/xip-key-debounce-state.ru.md).
 - [Передача заряда](docs/battery-reporting.ru.md).
 - [Жесты звонков](docs/call-gestures.ru.md).
 - [Звуковые предупреждения о заряде](docs/power-prompts.ru.md).

@@ -78,6 +78,7 @@ def walk_contexts(d, rows):
         **{("Main XIP before sensor", va): 0x0C1B60C0 for va in (
             0x0C09EF9C, 0x0C09EFA4, 0x0C09EFAC, 0x0C09EFBA,
             0x0C09EFC4, 0x0C09EFCE, 0x0C09EFD6, 0x0C09EFDE)},
+        ("Main XIP before sensor", 0x0C0968D6): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0A50EE): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0ADC3A): 0x0C1B60C0,
         **{("Main XIP before sensor", va): 0x0C1B60C0 for va in (
@@ -214,7 +215,8 @@ def walk_contexts(d, rows):
                     or (name == "Main RAM2" and va in (
                         0x200C2D68, 0x200C2DFC, 0x200C2E06, 0x200C2E10, 0x200C36D2, 0x200C36DC,
                         0x200C3D5A, 0x200C3DA0, 0x200C3DB2, 0x200C3DF8, 0x200C4526, 0x200C452E))
-                    or (name == "Main upper RAM" and va == 0x2015C0D8)):
+                    or (name == "Main upper RAM" and va in (
+                        0x2015C0D8, 0x2015E452, 0x2015E654, 0x2015E65C, 0x2015E666))):
                 if (m != "bl" or it or i.operands[0].type != ARM_OP_IMM
                         or i.operands[0].imm != 0x200B4A48):
                     raise ValueError(f"Unexpected terminal call at {va:#x}")
@@ -549,15 +551,31 @@ def walk_contexts(d, rows):
                        (0x0C1263FE, 0x0C125F20)):
         require_bl(site, dest, site - 0x0C018000)
         main_roots.append(dest)
-    # Three upper-RAM implementations behind the local PCM ring veneers.
-    # Their instruction sequences are checked in verify_upper_ram_voice_pcm_ring_append.
+    # Five upper-RAM implementations behind the local PCM ring veneers.
+    # See verify_upper_ram_voice_pcm_ring_append and verify_xip_voice_pcm_capture_admission.
     for site, veneer, dest in ((0x0C1381BC, 0x0C1B6320, 0x0035E39D),
                                (0x0C1379E8, 0x0C1B5D60, 0x0035E4D5),
-                               (0x0C137FFA, 0x0C1B5950, 0x0035E67D)):
+                               (0x0C137FFA, 0x0C1B5950, 0x0035E67D),
+                               (0x0C137944, 0x0C1B5900, 0x0035E449),
+                               (0x0C137B16, 0x0C1B59A0, 0x0035E5DD)):
         require_bl(site, veneer, site - 0x0C018000)
         if unpack_from("<I", d, veneer - 0x0C018000 + 12)[0] != dest:
             raise ValueError(f"Unexpected voice ring veneer at {veneer:#x}")
         main_roots.append(cp_view(dest))
+    # Only the two setup and two close callbacks verified by
+    # verify_xip_call_codec_workspaces. Each row has two other methods.
+    for ref, row, expected in ((0x0E80F8, 0x2060B0, (0x0C100871, 0x0C100951)),
+                               (0x0E8100, 0x2060C4, (0x0C100E01, 0x0C100E35))):
+        pair = unpack_from("<2I", d, row)
+        if unpack_from("<I", d, ref)[0] != FLASH + row or pair != expected:
+            raise ValueError(f"Unexpected call codec setup and close row at {row:#x}")
+        main_roots.extend(pair)
+    # Generic key timer callbacks, not capacitive gesture names.
+    # Their assignment sites are checked by verify_xip_key_debounce_state.
+    key_timers = [unpack_from("<I", d, off)[0] for off in (0x07E8EC, 0x07E8F4)]
+    if key_timers != [0x0C09667D, 0x0C096329]:
+        raise ValueError("Unexpected key timer callbacks")
+    main_roots.extend(key_timers)
     # The voice capture callback directly calls this lane projection
     # wrapper at 0x0C1A796A, as checked by verify_xip_input_path_config.
     main_roots.append(0x0C0F627C)

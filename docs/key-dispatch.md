@@ -8,6 +8,8 @@ All offsets are in the unpacked file unless marked as virtual addresses (VA) or 
 
 See also: [Runtime event dispatch](runtime-dispatch.md).
 
+See also: [Key debounce: stable states and resets](xip-key-debounce-state.md).
+
 ## From a timer to an application callback
 
 1. **Register the receiver.** The helper at `0x0e72cc` accepts indices 0 through 20 and stores a function pointer at VA `0x200f8634 + 4 × index`. Direct callers set slot 0 to `0x0c0fcbd1` at `0x0e4c84`, slot 2 to `0x0c0fc841` at `0x0e4a5a`, and slot 14 to `0x0c0fb401` at `0x0e36a8` and `0x0e387c`. **Slot 0** handles key events. These module indices are separate from key event numbers.

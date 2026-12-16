@@ -4,6 +4,8 @@ English | [Русский](cp6-generated-rotation-replay.ru.md) · [Rotation set
 
 Stock **1.1.0.90** CP6 uses the same binary32 wrapper around its 110- and 120-complex-pair transforms. The pre/post tables are generated, not read from the stored synthesis windows. Ignoring finite-precision rounding, the wrapper and each forward core implement an **orthonormal DCT-IV** on 220 or 240 real words before the separate overlap stage. This is a static reconstruction with synthetic host checks, not a decoded stream or a device measurement.
 
+See also: [LLAC overlap order with synthetic weights](cp6-window-history-composition.md).
+
 ## Exact generation order and branch selection
 
 Let N be the setup length, R=N/2, and K the binary32 word **`0xc0490fdb`** at `[0x0348ec,0x0348f0)`. Setup at `0x00208294..0x002082bc` converts i and N, then computes each of the R pairs in each array with these separate binary32 operations. Here `RN32` rounds to binary32; neither dividing K first nor replacing K with mathematical −π reproduces those operations.

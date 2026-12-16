@@ -4,6 +4,8 @@ English | [Русский](cp0-voice-fusion-history-control.ru.md) · [History u
 
 The enabled local fusion worker in stock **1.1.0.90** derives four scalar observations from two input spectra, optionally updates four histories, then derives a phase-control scalar from just the first ratio. This is finite local arithmetic, not a physical level, acoustic response or claim about an active setting.
 
+See also: [CP0 postfilter: smoothing 40 spectral groups](cp0-postfilter-run-smoothing.md).
+
 ## Two windows, one divisor
 
 The call `0x0020738c` enters `0x00206278`; let **X** be its first spectrum in r1 and **Y** its alternate spectrum in r2. The worker loads the common unsigned count **N** from C+`0x00` and converts it to binary32 (`0x002062a2..0x002062aa`). It reads three bound words from C+`0x0c`, C+`0x10`, C+`0x14` in the same two-pass loop. In the first pass the inclusive interval is `[L,M]`, in the second `[M+1,H]`; the second does not repeat bin M.

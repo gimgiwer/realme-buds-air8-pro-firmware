@@ -69,7 +69,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 | Контекст | Начальные точки | Начальные точки и уникальные цели прямых вызовов | Инструкции | Уникальные байты |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 308 | 3556 | 204876 | 559276 |
+| Main MCU | 316 | 3572 | 205532 | 560884 |
 | Sensor hub | 55 | 520 | 51142 | 150640 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
@@ -139,6 +139,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Обратные вызовы тайминга воспроизведения](xip-playback-clock-logic.ru.md)
 - [Локальный ресемплинг в RAM2](ram2-resample-recurrence.ru.md)
 - [Чтение локального кольца PCM](xip-local-pcm-worker.ru.md)
+- [Захват голоса: допуск блока и позиции в кольце PCM](xip-voice-pcm-capture-admission.ru.md)
 - [Локальный буфер PCM: запись, переход через конец и сброс](upper-ram-voice-pcm-ring-append.ru.md)
 - [RAM2: повторение отсчётов перед фильтрацией](ram2-rate-expansion.ru.md)
 - [Позиция в кольцевом аудиобуфере по снимку RAM2](ram2-audio-ring-position.ru.md)
@@ -152,6 +153,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 **Звонки, обработка речи и CP0**
 
+- [Рабочая память mSBC и CVSD: выделение и освобождение](xip-call-codec-workspaces.ru.md)
 - [Списки голосовых модулей и порядок настроек](voice-module-registry.ru.md)
 - [Преобразование голосового PCM на MCU](main-voice-pcm-adapter.ru.md)
 - [Порядок каналов PCM звонка при передаче в RAM1](ram1-voice-pcm-handoff.ru.md)
@@ -229,6 +231,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Пороги посадки, повторный опрос и вызов обработчика](capsensor-wear-threshold-handoff.ru.md)
 - [Ёмкостный датчик: сортировка полей и готовность данных](capsensor-sample-snapshot.ru.md)
 - [Определение посадки: две проверки стабильности истории](capsensor-wear-history-stability.ru.md)
+- [Подавление дребезга: устойчивые состояния и сбросы](xip-key-debounce-state.ru.md)
 - [Начальные данные ANC и аудиотракта](init-peripherals.ru.md)
 - [Начальные записи периферии](init-peripheral-tail.ru.md)
 - [Начальные записи аудио и периферии](init-audio-peripheral-state.ru.md)
@@ -330,6 +333,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Выбор типа и усиление биквадратного фильтра датчика](sensor-biquad-design.ru.md)
 - [Дополнительное усиление в эхокомпенсаторе сенсорного ядра](sensor-aec-optional-gain.ru.md)
 - [Получение коэффициентов фильтра из эхокомпенсатора датчика](sensor-aec-tap-extraction.ru.md)
+- [Эхокомпенсация: веса секций фильтра](sensor-aec-partition-weights.ru.md)
 - [Расположение входов и выходов вещественного БПФ датчика](sensor-real-fft-forward-layout.ru.md)
 - [Вещественное БПФ датчика: пары внутренних отсчётов спектра](sensor-real-fft-interior-pairs.ru.md)
 - [Упорядоченные обмены и перестановка разрядов БПФ датчика](sensor-fft-permutation.ru.md)
@@ -371,6 +375,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Суммирование одиннадцати пар в ветви LLAC](cp6-radix11-butterfly.ru.md)
 - [110-точечное преобразование LLAC и порядок выходов](cp6-r110-joined-transform.ru.md)
 - [Повороты LLAC и ортонормированное косинусное преобразование IV типа](cp6-generated-rotation-replay.ru.md)
+- [Порядок перекрытия LLAC с синтетическими весами](cp6-window-history-composition.ru.md)
 - [Потребители числовых таблиц LLAC](cp6-numeric-tables.ru.md)
 - [Состояние и коэффициенты синтеза LLAC](cp6-synthesis-state.ru.md)
 - [Арифметика LLAC после преобразования](cp6-post-transform-math.ru.md)
@@ -428,6 +433,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Литералы голосовых фильтров CP0](cp0-voice-filter-literals.ru.md)
 - [Спектральные операции голосового CP0](cp0-voice-bin-kernels.ru.md)
 - [Объединение голоса на CP0: два отношения и управление фазой](cp0-voice-fusion-history-control.ru.md)
+- [Постфильтр CP0: сглаживание 40 спектральных групп](cp0-postfilter-run-smoothing.ru.md)
 - [Комплексная постфильтрация на CP0](cp0-complex-audio-gain.ru.md)
 - [Скалярный выход и необязательное восстановление фазы на CP0](cp0-complex-phase-restoration.ru.md)
 - [Логарифмы модулей и порядок источников CP0](cp0-voice-log-magnitude.ru.md)
