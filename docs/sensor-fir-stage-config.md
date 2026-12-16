@@ -4,6 +4,8 @@
 
 In stock 1.1.0.90, sensor segment 2 stores a FIR control record and a table of ten diagnostic names. The image's initial bytes, the limits installed by the constructor and the result of a frame visit are different things. All observations are static. Stage numbers, input mode classes and low-byte DSP results are separate values; none is a consumer mode list or a measured time.
 
+See also: [FIR controller snapshots and diagnostic cadence](sensor-fir-controller-snapshot.md).
+
 ## Stored record and setup
 
 Let B be `0x20306a18` (file `0x1e7578`). The table below lists exact, directly used fields; all their bytes are **zero in the image**. The initialization block at `0x0054a098..0x0054a0c6` writes working values before frame processing. In particular it clears the two stage bytes together, clears the visit counter and the mask, and installs **133, 80, 133, 6, 1** in the five consecutive limit words starting at B+0x0c.

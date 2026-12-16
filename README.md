@@ -62,8 +62,10 @@ The map covers every byte by address. It does not mean every function has been d
 - [LHDC v5 overlap reconstruction](docs/cp8-overlap-reconstruction.md).
 - [LHDC v5 alternate local overlap path](docs/cp8-synthesis-overlap-alternative.md).
 - [LHDC v5 five-way input scaling and rounding](docs/cp8-radix5-input-normalization.md).
+- [LHDC v5 symmetric radix-5 outputs](docs/cp8-radix5-symmetric-outputs.md).
 - [LHDC v5 three-way combination and signed shifts](docs/cp8-radix3-combination.md).
 - [LHDC v5 final radix-4 stages](docs/cp8-radix4-final-combination.md).
+- [LHDC v5 comparison with a direct 240-point transform](docs/cp8-r240-numeric-check.md).
 
 </details>
 
@@ -81,10 +83,12 @@ The map covers every byte by address. It does not mean every function has been d
 **Equalization and spatial audio**
 
 - [EQ coefficient installation](docs/eq-installation.md).
+- [Six-band EQ overlay and gain caps](docs/xip-playback-six-band-overlay.md).
 - [Equalizer coefficient preparation](docs/eq-coefficients.md): parameter records, band bounds, and generated coefficient blocks.
 - [Audio data near the end of XIP](docs/xip-audio-tail.md).
 - [Dynamic EQ level and gain smoothing](docs/xip-dynamic-eq-gain-update.md).
 - [Dynamic EQ blend and release](docs/ram2-playback-dynamic-eq-blend.md).
+- [Dynamic EQ lane selection and duplication](docs/ram2-playback-eq-lane-adapter.md).
 - [Spatial PCM processing](docs/spatial-audio.md).
 - [Stereo mixing and lane scales](docs/xip-spatial-lane-transition.md).
 - [Stereo fade and high-rate sample expansion](docs/xip-spatial-transition-control.md).
@@ -179,6 +183,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [CP0 voice filter literals](docs/cp0-voice-filter-literals.md).
 - [CP0 voice spectral kernels](docs/cp0-voice-bin-kernels.md).
 - [CP0 complex audio post-filter](docs/cp0-complex-audio-gain.md).
+- [CP0 scalar output and optional complex phase](docs/cp0-complex-phase-restoration.md).
 - [CP0 local voice statistics](docs/cp0-voice-statistic-update.md).
 - [CP0 local voice analysis arithmetic](docs/cp0-voice-analysis-arithmetic.md).
 - [CP0 spectral means and residual restore](docs/cp0-local-spectral-reduction.md).
@@ -303,6 +308,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Sensor biquad type selection and gain](docs/sensor-biquad-design.md).
 - [Optional gain in the sensor echo canceller](docs/sensor-aec-optional-gain.md).
 - [FIR stage counters and coefficient updates](docs/sensor-fir-stage-config.md).
+- [FIR controller snapshots and diagnostic cadence](docs/sensor-fir-controller-snapshot.md).
 - [Sensor event and echo filter workspaces](docs/sensor-event-aec-workspaces.md).
 - [Sensor event FFT plan and generated twiddles](docs/sensor-event-fft-plan.md).
 - [Sensor window power and reference level](docs/sensor-event-window-power.md).
@@ -546,8 +552,10 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Перекрытие блоков в LHDC v5](docs/cp8-overlap-reconstruction.ru.md).
 - [Вторая локальная ветка перекрытия LHDC v5](docs/cp8-synthesis-overlap-alternative.ru.md).
 - [Масштабирование пяти входов и округление в LHDC v5](docs/cp8-radix5-input-normalization.ru.md).
+- [Симметричные выходы этапа по основанию 5 в LHDC v5](docs/cp8-radix5-symmetric-outputs.ru.md).
 - [Объединение трёх групп и знаковые сдвиги в LHDC v5](docs/cp8-radix3-combination.ru.md).
 - [Последние этапы БПФ по основанию 4 в LHDC v5](docs/cp8-radix4-final-combination.ru.md).
+- [Сверка LHDC v5 с прямым 240-точечным преобразованием](docs/cp8-r240-numeric-check.ru.md).
 
 </details>
 
@@ -565,10 +573,12 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 **Эквалайзер и пространственный звук**
 
 - [Установка коэффициентов EQ](docs/eq-installation.ru.md).
+- [Добавление шести полос эквалайзера и пределы усиления](docs/xip-playback-six-band-overlay.ru.md).
 - [Подготовка коэффициентов EQ](docs/eq-coefficients.ru.md): структура параметров, лимит полос и блоки коэффициентов.
 - [Данные аудиотракта в конце XIP](docs/xip-audio-tail.ru.md).
 - [Уровень и сглаживание усиления динамического эквалайзера](docs/xip-dynamic-eq-gain-update.ru.md).
 - [Смешивание и отключение динамического эквалайзера](docs/ram2-playback-dynamic-eq-blend.ru.md).
+- [Выбор и дублирование каналов динамического эквалайзера](docs/ram2-playback-eq-lane-adapter.ru.md).
 - [Пространственная обработка PCM](docs/spatial-audio.ru.md).
 - [Смешивание и масштабирование стереоканалов](docs/xip-spatial-lane-transition.ru.md).
 - [Плавное смешивание стереосигнала и расширение при высокой частоте](docs/xip-spatial-transition-control.ru.md).
@@ -663,6 +673,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Литералы голосовых фильтров CP0](docs/cp0-voice-filter-literals.ru.md).
 - [Спектральные операции голосового CP0](docs/cp0-voice-bin-kernels.ru.md).
 - [Комплексная постфильтрация на CP0](docs/cp0-complex-audio-gain.ru.md).
+- [Скалярный выход и необязательное восстановление фазы на CP0](docs/cp0-complex-phase-restoration.ru.md).
 - [Обновление голосовых статистик CP0](docs/cp0-voice-statistic-update.ru.md).
 - [Локальная арифметика анализа голоса на CP0](docs/cp0-voice-analysis-arithmetic.ru.md).
 - [Спектральные средние и восстановление сигнала на CP0](docs/cp0-local-spectral-reduction.ru.md).
@@ -787,6 +798,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Выбор типа и усиление биквадратного фильтра датчика](docs/sensor-biquad-design.ru.md).
 - [Дополнительное усиление в эхокомпенсаторе сенсорного ядра](docs/sensor-aec-optional-gain.ru.md).
 - [Счётчики этапов FIR и обновление коэффициентов](docs/sensor-fir-stage-config.ru.md).
+- [Состояние контроллера КИХ и периодичность диагностики](docs/sensor-fir-controller-snapshot.ru.md).
 - [Рабочая память обработки событий и эхокомпенсации](docs/sensor-event-aec-workspaces.ru.md).
 - [План БПФ для событий и расчёт поворотных множителей](docs/sensor-event-fft-plan.ru.md).
 - [Мощность оконного сигнала и опорный уровень](docs/sensor-event-window-power.ru.md).

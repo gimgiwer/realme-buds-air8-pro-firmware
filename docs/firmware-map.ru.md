@@ -108,9 +108,11 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Коррекция слухового профиля в эквалайзере воспроизведения](hearing-compensation-playback-eq.ru.md)
 - [Коэффициенты полочных фильтров коррекции слуха](hearing-compensation-shelf-coefficients.ru.md)
 - [Установка коэффициентов EQ](eq-installation.ru.md)
+- [Добавление шести полос эквалайзера и пределы усиления](xip-playback-six-band-overlay.ru.md)
 - [Данные аудиотракта в конце XIP](xip-audio-tail.ru.md)
 - [Уровень и сглаживание усиления динамического эквалайзера](xip-dynamic-eq-gain-update.ru.md)
 - [Смешивание и отключение динамического эквалайзера](ram2-playback-dynamic-eq-blend.ru.md)
+- [Выбор и дублирование каналов динамического эквалайзера](ram2-playback-eq-lane-adapter.ru.md)
 - [Смешивание и масштабирование стереоканалов](xip-spatial-lane-transition.ru.md)
 - [Плавное смешивание стереосигнала и расширение при высокой частоте](xip-spatial-transition-control.ru.md)
 - [Кривые усиления PCM и счётчик шагов](xip-pcm-gain-curves.ru.md)
@@ -300,6 +302,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Выбор типа и усиление биквадратного фильтра датчика](sensor-biquad-design.ru.md)
 - [Дополнительное усиление в эхокомпенсаторе сенсорного ядра](sensor-aec-optional-gain.ru.md)
 - [Счётчики этапов FIR и обновление коэффициентов](sensor-fir-stage-config.ru.md)
+- [Состояние контроллера КИХ и периодичность диагностики](sensor-fir-controller-snapshot.ru.md)
 - [Рабочая память обработки событий и эхокомпенсации](sensor-event-aec-workspaces.ru.md)
 - [План БПФ для событий и расчёт поворотных множителей](sensor-event-fft-plan.ru.md)
 - [Мощность оконного сигнала и опорный уровень](sensor-event-window-power.ru.md)
@@ -338,8 +341,10 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Перекрытие блоков в LHDC v5](cp8-overlap-reconstruction.ru.md)
 - [Вторая локальная ветка перекрытия LHDC v5](cp8-synthesis-overlap-alternative.ru.md)
 - [Масштабирование пяти входов и округление в LHDC v5](cp8-radix5-input-normalization.ru.md)
+- [Симметричные выходы этапа по основанию 5 в LHDC v5](cp8-radix5-symmetric-outputs.ru.md)
 - [Объединение трёх групп и знаковые сдвиги в LHDC v5](cp8-radix3-combination.ru.md)
 - [Последние этапы БПФ по основанию 4 в LHDC v5](cp8-radix4-final-combination.ru.md)
+- [Сверка LHDC v5 с прямым 240-точечным преобразованием](cp8-r240-numeric-check.ru.md)
 
 **Эквалайзер, усиление и пространственный звук**
 
@@ -364,6 +369,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Литералы голосовых фильтров CP0](cp0-voice-filter-literals.ru.md)
 - [Спектральные операции голосового CP0](cp0-voice-bin-kernels.ru.md)
 - [Комплексная постфильтрация на CP0](cp0-complex-audio-gain.ru.md)
+- [Скалярный выход и необязательное восстановление фазы на CP0](cp0-complex-phase-restoration.ru.md)
 - [Обновление голосовых статистик CP0](cp0-voice-statistic-update.ru.md)
 - [Локальная арифметика анализа голоса на CP0](cp0-voice-analysis-arithmetic.ru.md)
 - [Спектральные средние и восстановление сигнала на CP0](cp0-local-spectral-reduction.ru.md)

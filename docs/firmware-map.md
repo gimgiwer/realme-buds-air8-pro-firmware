@@ -108,9 +108,11 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Hearing compensation in playback EQ](hearing-compensation-playback-eq.md)
 - [Hearing compensation shelf coefficients](hearing-compensation-shelf-coefficients.md)
 - [EQ coefficient installation](eq-installation.md)
+- [Six-band EQ overlay and gain caps](xip-playback-six-band-overlay.md)
 - [Audio data near the end of XIP](xip-audio-tail.md)
 - [Dynamic EQ level and gain smoothing](xip-dynamic-eq-gain-update.md)
 - [Dynamic EQ blend and release](ram2-playback-dynamic-eq-blend.md)
+- [Dynamic EQ lane selection and duplication](ram2-playback-eq-lane-adapter.md)
 - [Stereo mixing and lane scales](xip-spatial-lane-transition.md)
 - [Stereo fade and high-rate sample expansion](xip-spatial-transition-control.md)
 - [PCM gain curves and timing](xip-pcm-gain-curves.md)
@@ -300,6 +302,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Sensor biquad type selection and gain](sensor-biquad-design.md)
 - [Optional gain in the sensor echo canceller](sensor-aec-optional-gain.md)
 - [FIR stage counters and coefficient updates](sensor-fir-stage-config.md)
+- [FIR controller snapshots and diagnostic cadence](sensor-fir-controller-snapshot.md)
 - [Sensor event and echo filter workspaces](sensor-event-aec-workspaces.md)
 - [Sensor event FFT plan and generated twiddles](sensor-event-fft-plan.md)
 - [Sensor window power and reference level](sensor-event-window-power.md)
@@ -338,8 +341,10 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [LHDC v5 overlap reconstruction](cp8-overlap-reconstruction.md)
 - [LHDC v5 alternate local overlap path](cp8-synthesis-overlap-alternative.md)
 - [LHDC v5 five-way input scaling and rounding](cp8-radix5-input-normalization.md)
+- [LHDC v5 symmetric radix-5 outputs](cp8-radix5-symmetric-outputs.md)
 - [LHDC v5 three-way combination and signed shifts](cp8-radix3-combination.md)
 - [LHDC v5 final radix-4 stages](cp8-radix4-final-combination.md)
+- [LHDC v5 comparison with a direct 240-point transform](cp8-r240-numeric-check.md)
 
 **EQ, gain and spatial audio**
 
@@ -364,6 +369,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [CP0 voice filter literals](cp0-voice-filter-literals.md)
 - [CP0 voice spectral kernels](cp0-voice-bin-kernels.md)
 - [CP0 complex audio post-filter](cp0-complex-audio-gain.md)
+- [CP0 scalar output and optional complex phase](cp0-complex-phase-restoration.md)
 - [CP0 local voice statistics](cp0-voice-statistic-update.md)
 - [CP0 local voice analysis arithmetic](cp0-voice-analysis-arithmetic.md)
 - [CP0 spectral means and residual restore](cp0-local-spectral-reduction.md)

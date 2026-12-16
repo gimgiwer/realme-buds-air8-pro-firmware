@@ -4,6 +4,8 @@ English | [Русский](ram2-playback-dynamic-eq-blend.ru.md) · [Gain and le
 
 In stock **1.1.0.90**, the Main RAM2 playback wrapper passes a changed request to a local XIP setter. The setter treats the requested blend and the active flag as separate state. The signed-16 and 24-bit-in-word output paths then implement the same dry/wet blend and a separate release test. Here **dry** means the original sample at the local output stage, and **wet** means the corresponding filtered scratch word. Neither term identifies a physical output or proves that this processing ran on the earbuds.
 
+See also: [Dynamic EQ lane selection and duplication](ram2-playback-eq-lane-adapter.md).
+
 ## From RAM2 request to the local blend target
 
 At `0x002c4430..0x002c444e`, the RAM2 wrapper compares the request word at `0x200ce13c` with its remembered value at `0x200ce134`. When the two differ and the EQ object is present, `0x002c4444` calls through veneer `0x002c4650`, then stores the current request in the remembered word. The veneer reads the Thumb address `0x0c0def05` from file `0x0160e4`. The adjacent processing call at `0x002c4454` is separate from applying the request.

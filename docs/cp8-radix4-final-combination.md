@@ -4,6 +4,8 @@ English | [Русский](cp8-radix4-final-combination.ru.md) · [Radix-5 entry
 
 In **1.1.0.90**, the checked **240-complex-pair** CP8 transform uses two distinct final radix-4 merges. Both scale each input before multiplying three of the four lanes by twiddles. The transform-state flag changes the cross-term signs and swaps Y1 and Y3, leaving the layout, scales and the other outputs unchanged. This is the local transform stage, not PCM output or proof of an active codec configuration.
 
+See also: [LHDC v5 comparison with a direct 240-point transform](cp8-r240-numeric-check.md).
+
 ## Where the two merges occur
 
 The ordinary synthesis call reaches the 240 case through `0x00207610 → 0x00203d50 → 0x00201940`. The [radix-5 gather](cp8-radix5-input-normalization.md) and [radix-3 stage](cp8-radix3-combination.md) produce a working group of **15 pairs**. After four such groups, the counter at `0x002021dc..0x002021ea` enters the first radix-4 merge. The tail at `0x002025a8..0x002025b2` increments a second counter and resets the first; once four of the resulting **60-pair** groups are complete, `0x00201984..0x00201988` enters the second merge. This follows the actual sequence 5 × 3 × 4 × 4, not merely the fact that their product is 240.

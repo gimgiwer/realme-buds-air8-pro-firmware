@@ -21,7 +21,7 @@ status = method(L)
 
 The [overlap-safe move](ram1-voice-work-and-overlap-copy.md#why-the-history-shift-is-overlap-safe) goes through `0x002b3018`. For example, N = 8, H = 5 and W = 2 copy ten bytes from B+6 to B; these ranges overlap. The method is called at `0x002088d6` after that move. Both sites pass L as the only explicitly prepared argument and use the same +`0x44` slot.
 
-If a method returns nonzero, the local branch at `0x002088dc` stores that value at G+4 and returns without incrementing G+8. After normal traversal, including an empty layer list, the worker stores and returns **1** and increments **G+8** at `0x0020876a`. That counter is not the wrapper counter. Neither one is a count of individual callback calls.
+If a method returns nonzero, the local branch at `0x002088dc` stores that value at G+4 and returns without incrementing G+8. After normal traversal, including an empty layer list, the worker stores and returns **1** and increments **G+8** at `0x0020876a`. That counter is not the wrapper counter. Neither one is a count of individual callback calls. The earlier branch for a previous G+4 above 1 also increments G+8: after a diagnostic it reloads the previous state at `0x00208768` and joins the same counter update without traversing layers. G+8 is therefore not a count of successful traversals.
 
 ## Checked file spans
 

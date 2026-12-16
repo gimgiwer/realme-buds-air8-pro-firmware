@@ -84,6 +84,7 @@ def verify(d):
                   "b.w #0x208754")
     run(0x208754, "ldr r2, [r0, #4]; cmp r2, #1; push.w {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}; "
                   "mov r4, r0; bls #0x208774")
+    run(0x208764, "bl #0x2b2a70; ldr r0, [r4, #4]")
     run(0x20876A, "ldr r3, [r4, #8]; adds r3, #1; str r3, [r4, #8]; "
                   "pop.w {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}; "
                   "ldr r3, [r0, #0x30]; movs r2, #2; str r2, [r0, #4]; cmp r3, #0; beq #0x208870")
