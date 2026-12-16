@@ -4,6 +4,8 @@ English | [Русский](xip-spatial-delay-prefilter.ru.md) · [Delay rings](x
 
 At the beginning of the local spatial delay stage in **1.1.0.90**, three scratch buffers take new samples after retained prefixes. The third receives a separate stateful prefilter. Its result modifies the working output before the delay-ring steps documented separately. This is the ordinary finite stage, not the preceding FIR or the high-rate decimator.
 
+See also: [Spatial PCM: mixing paired delay lines](xip-spatial-delay-pair-mix.md).
+
 ## Three scratch prefixes
 
 At `0x0c0e040c..0x0c0e0442`, the worker reads three prefix lengths K from C+4, C+8, C+0xc. For the existing spatial preset at `0x23dc30`, those words are **115, 215, 215**. It appends N working input words to each scratch buffer at its own index K. The **first two** get the same first input, the third gets the second input; there is no averaging at this copy. The descriptor lengths for the six rings, starting at preset +0x10, are separate.

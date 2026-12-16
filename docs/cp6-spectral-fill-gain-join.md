@@ -4,6 +4,8 @@ English | [Русский](cp6-spectral-fill-gain-join.ru.md) · [Neighborhood f
 
 The CP6 neighborhood fill and the following spectral gain in stock **1.1.0.90** operate on the **same buffer**. The first can replace selected bins; the second multiplies the resulting words over an independently counted prefix. This is a local handoff under the checked ordinary branch, not the reconstruction of an entire decoded block.
 
+See also: [LLAC: the RAM2 power wrapper](ram2-cp6-power-wrapper.md).
+
 ## One pointer, separate counts
 
 At `0x00200f40..0x00200f42` the caller passes r8 in r1 to `0x00206b0c`. The fill worker saves r8 at `0x00206b0e`, keeps the spectrum from r1 in r5, stores through that pointer at `0x00206bdc`, then restores the caller's r8 at `0x00206be6`. The next call at `0x00200f4c..0x00200f4e` passes the same r8 in r0 to `0x00206c04`. There is no intervening copy. The separate branch at `0x00200f1e` can skip the fill and go directly to the gain setup at `0x00200f46`; this does not change the order when both calls run.

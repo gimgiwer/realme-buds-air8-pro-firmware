@@ -10,6 +10,8 @@ See also: [Five input planes and two high-pass sections](xip-fir-assist-front-en
 
 See also: [FIR stage counters and coefficient updates](sensor-fir-stage-config.md).
 
+See also: [Sensor FIR: which taps the quantizer reads](sensor-fir-tap-layout-and-raw-quantization.md).
+
 ## Call graph anchors
 
 The table gives one direct `BL` and one reference to a diagnostic name for each entry. Code addresses use the sensor Thumb view. The file column is the entry's offset in the unpacked image. No device code was run.
@@ -50,7 +52,7 @@ Let `F` denote the context returned by `anc_ff_fir_lms_create`. The constructor 
 
 **Permission and cadence.** On the unlatched path, a nonzero controller byte at `F+0x1ab` increments `F+0x1c8`. Bit 0 at `F+0x1ac` must be set to continue past `0x004c492a`. After the convergence check, `0x004c58c2..0x004c58c8` tests the low two bits of `F+0x3c`. Only zero reaches coefficient extraction at `0x004c5908`. This is a modulo-four condition, not proof of one update every four input frames.
 
-**Range and history.** The first extracted float at `*(F+0x5c)` is compared with ±0.9. Outside that interval, the branch at `0x004c5a98` restores 160 words in reverse order from the buffer pointed to by `F+0x128`, calls `0x004c840c` and logs the bound violation. For accepted finite data, the loop starting at `0x004c5976` clamps each tap to [−1, 1]. It writes three layouts: contiguous at `0x20322108`, reversed through `F+0x128`, and spaced 12 words apart at `0x20320308`. The latter two serve different layouts; the Q23 conversion below reads the original contiguous input, not the clamped history.
+**Range and history.** Only the first extracted float at `*(F+0x5c)` is compared with ±0.9. Both binary32 endpoints pass. Outside that interval, the branch at `0x004c5a98` restores 160 words in reverse order from the buffer pointed to by `F+0x128`, calls `0x004c840c` and logs the bound violation. For accepted finite data, the loop starting at `0x004c5976` clamps each tap to [−1, 1]. It writes three layouts: contiguous at `0x20322108`, reversed through `F+0x128`, and spaced 12 words apart at `0x20320308`. The latter two serve different layouts; the Q23 conversion below reads the original contiguous input, not the clamped history.
 
 At `0x004c5baa` helper `0x004c65ec` shifts three 160-float history blocks. The copy helper at `0x005410c4` reads `r0` and writes `r1`, in that order:
 

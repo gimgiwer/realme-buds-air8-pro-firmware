@@ -67,6 +67,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [LLAC post-transform arithmetic](docs/cp6-post-transform-math.md).
 - [LLAC: spectral neighborhoods and delayed writes](docs/cp6-spectral-neighborhood-fill.md).
 - [LLAC: spectral fill and subsequent gain](docs/cp6-spectral-fill-gain-join.md).
+- [LLAC: the RAM2 power wrapper](docs/ram2-cp6-power-wrapper.md).
 - [LLAC spectral scaling routines](docs/cp6-spectral-scale-reconstruction.md).
 - [RAM2: base-ten power arithmetic in CP6 and CP0](docs/ram2-base10-power-core.md).
 - [LLAC local sample staging](docs/cp6-local-sample-staging.md).
@@ -116,6 +117,7 @@ The map covers every byte by address. It does not mean every function has been d
 **Hearing tests and compensation**
 
 - [Hearing and ear scan](docs/hearing-and-ear-scan.md).
+- [Hearing compensation: gain limits and class selection](docs/xip-hearing-compensation-gain-policy.md).
 - [Hearing test tone synthesis and fades](docs/xip-hearing-tone-renderer.md).
 - [Ear scan spectrum and averaging](docs/xip-ear-scan-spectrum.md).
 - [Upper RAM: real FFT and mirror arithmetic](docs/upper-ram-real-fft-forward-fold.md).
@@ -146,6 +148,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [Spatial PCM processing](docs/spatial-audio.md).
 - [Spatial PCM: delay lines and feedback](docs/xip-spatial-delay-rings.md).
 - [Spatial PCM: filtering before the delay lines](docs/xip-spatial-delay-prefilter.md).
+- [Spatial PCM: mixing paired delay lines](docs/xip-spatial-delay-pair-mix.md).
 - [Stereo mixing and lane scales](docs/xip-spatial-lane-transition.md).
 - [Stereo fade and high-rate sample expansion](docs/xip-spatial-transition-control.md).
 - [Quiet PCM consumers](docs/quiet-routing.md).
@@ -184,6 +187,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [Spatial FIR: reversed taps and history across blocks](docs/upper-ram-spatial-fir-block.md).
 - [Spatial PCM: high-rate filtering and decimation](docs/xip-spatial-high-rate-decimation.md).
 - [RAM1 voice and timing routines](docs/ram1-audio.md).
+- [Boot clock request: voting and expiry](docs/xip-boot-clock-request.md).
 - [Initialized audio registry data](docs/init-audio-state.md).
 - [RAM2 terminal audio structures](docs/ram2-final-audio.md).
 - [Local XIP audio state and callbacks](docs/xip-audio-state-islands.md).
@@ -258,6 +262,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [CP0 FFT: first complex radix-4 stage](docs/cp0-fft-first-radix4-stage.md).
 - [CP0 FFT: strided stages and fused rotations](docs/cp0-fft-strided-radix4-stage.md).
 - [CP0 FFT: complete forward and inverse host replay](docs/cp0-real-fft-forward-inverse.md).
+- [CP0 FFT: coefficients from the firmware arithmetic](docs/cp0-fft-stock-coefficient-generation.md).
 - [CP0 voice DSP math](docs/cp0-voice-nominal-math.md).
 - [CP0 four-band RMS and held ratios](docs/cp0-ratio-smoothing.md).
 - [CP0 voice setup: conversion of gain and power factors](docs/cp0-voice-setup-scalar-maps.md).
@@ -397,6 +402,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 **Callbacks and data layout**
 
 - [Adaptive FIR updates](docs/sensor-fir.md).
+- [Sensor FIR: which taps the quantizer reads](docs/sensor-fir-tap-layout-and-raw-quantization.md).
 - [Sensor DSP callbacks](docs/sensor-callbacks.md).
 - [Tonly score: exact boundaries between four references](docs/sensor-tonly-nearest-reference.md).
 - [Tonly score: complex division and logarithmic averaging](docs/sensor-tonly-ratio-aggregation.md).
@@ -734,6 +740,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Арифметика LLAC после преобразования](docs/cp6-post-transform-math.ru.md).
 - [LLAC: проверка соседних отсчётов спектра и отложенная запись](docs/cp6-spectral-neighborhood-fill.ru.md).
 - [LLAC: заполнение спектра и последующее усиление](docs/cp6-spectral-fill-gain-join.ru.md).
+- [LLAC: обёртка возведения в степень в RAM2](docs/ram2-cp6-power-wrapper.ru.md).
 - [Спектральное масштабирование LLAC](docs/cp6-spectral-scale-reconstruction.ru.md).
 - [RAM2: расчёт степени десяти в CP6 и CP0](docs/ram2-base10-power-core.ru.md).
 - [Локальная подготовка отсчётов LLAC](docs/cp6-local-sample-staging.ru.md).
@@ -783,6 +790,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 **Проверка и коррекция слуха**
 
 - [Слуховой тест и сканирование уха](docs/hearing-and-ear-scan.ru.md).
+- [Компенсация слуха: пределы усиления и выбор класса](docs/xip-hearing-compensation-gain-policy.ru.md).
 - [Синтез и изменение громкости тестового тона](docs/xip-hearing-tone-renderer.ru.md).
 - [Спектр и усреднение при сканировании уха](docs/xip-ear-scan-spectrum.ru.md).
 - [Верхняя область ОЗУ: вещественное БПФ и зеркальные пары](docs/upper-ram-real-fft-forward-fold.ru.md).
@@ -813,6 +821,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Пространственная обработка PCM](docs/spatial-audio.ru.md).
 - [Пространственный звук: линии задержки и обратная связь](docs/xip-spatial-delay-rings.ru.md).
 - [Пространственный звук: фильтр перед линиями задержки](docs/xip-spatial-delay-prefilter.ru.md).
+- [Пространственный звук: смешивание пар линий задержки](docs/xip-spatial-delay-pair-mix.ru.md).
 - [Смешивание и масштабирование стереоканалов](docs/xip-spatial-lane-transition.ru.md).
 - [Плавное смешивание стереосигнала и расширение при высокой частоте](docs/xip-spatial-transition-control.ru.md).
 - [Обработка тихого сигнала](docs/quiet-routing.ru.md).
@@ -851,6 +860,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Пространственный КИХ: обратный порядок коэффициентов и история блоков](docs/upper-ram-spatial-fir-block.ru.md).
 - [Пространственный звук: фильтрация и прореживание при высокой частоте](docs/xip-spatial-high-rate-decimation.ru.md).
 - [Речевые и тактовые функции RAM1](docs/ram1-audio.ru.md).
+- [Частота при запуске: запросы и таймер](docs/xip-boot-clock-request.ru.md).
 - [Данные реестров аудиомодулей](docs/init-audio-state.ru.md).
 - [Аудиоструктуры конечного участка RAM2](docs/ram2-final-audio.ru.md).
 - [Локальные состояния и функции аудио в XIP](docs/xip-audio-state-islands.ru.md).
@@ -925,6 +935,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [БПФ на CP0: первый комплексный этап по основанию 4](docs/cp0-fft-first-radix4-stage.ru.md).
 - [БПФ на CP0: этапы с разным шагом и слитные операции поворота](docs/cp0-fft-strided-radix4-stage.ru.md).
 - [БПФ на CP0: проверка прямого и обратного преобразований](docs/cp0-real-fft-forward-inverse.ru.md).
+- [БПФ на CP0: вычисление коэффициентов по алгоритму прошивки](docs/cp0-fft-stock-coefficient-generation.ru.md).
 - [Вычисления голосового DSP на CP0](docs/cp0-voice-nominal-math.ru.md).
 - [Среднеквадратичные значения и отношения в четырёх полосах CP0](docs/cp0-ratio-smoothing.ru.md).
 - [Настройка речи на CP0: пересчёт коэффициентов усиления и мощности](docs/cp0-voice-setup-scalar-maps.ru.md).
@@ -1064,6 +1075,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 **Обработчики и расположение данных**
 
 - [Адаптивные коэффициенты FIR](docs/sensor-fir.ru.md).
+- [КИХ датчика: какие коэффициенты читает квантователь](docs/sensor-fir-tap-layout-and-raw-quantization.ru.md).
 - [Обработчики сенсорного DSP](docs/sensor-callbacks.ru.md).
 - [Оценка Tonly: точные границы между четырьмя эталонами](docs/sensor-tonly-nearest-reference.ru.md).
 - [Оценка Tonly: комплексное деление и усреднение логарифмов](docs/sensor-tonly-ratio-aggregation.ru.md).

@@ -69,7 +69,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 | Контекст | Начальные точки | Начальные точки и уникальные цели прямых вызовов | Инструкции | Уникальные байты |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 332 | 3692 | 210480 | 574550 |
+| Main MCU | 334 | 3696 | 210593 | 574896 |
 | Sensor hub | 55 | 520 | 51135 | 150626 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
@@ -105,10 +105,12 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Музыка и звонки: локальные счётчики интервалов](xip-local-audio-interval-counters.ru.md)
 - [Две разности отсчётов при синхронизации воспроизведения](xip-playback-clock-differences.ru.md)
 - [Дробный шаг частоты для воспроизведения и записи](xip-codec-fractional-step.ru.md)
+- [LLAC: обёртка возведения в степень в RAM2](ram2-cp6-power-wrapper.ru.md)
 - [RAM2: расчёт степени десяти в CP6 и CP0](ram2-base10-power-core.ru.md)
 
 **Эквалайзер, усиление и пространственный звук**
 
+- [Компенсация слуха: пределы усиления и выбор класса](xip-hearing-compensation-gain-policy.ru.md)
 - [Синтез и изменение громкости тестового тона](xip-hearing-tone-renderer.ru.md)
 - [Спектр и усреднение при сканировании уха](xip-ear-scan-spectrum.ru.md)
 - [Верхняя область ОЗУ: вещественное БПФ и зеркальные пары](upper-ram-real-fft-forward-fold.ru.md)
@@ -134,6 +136,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Выбор и дублирование каналов динамического эквалайзера](ram2-playback-eq-lane-adapter.ru.md)
 - [Пространственный звук: линии задержки и обратная связь](xip-spatial-delay-rings.ru.md)
 - [Пространственный звук: фильтр перед линиями задержки](xip-spatial-delay-prefilter.ru.md)
+- [Пространственный звук: смешивание пар линий задержки](xip-spatial-delay-pair-mix.ru.md)
 - [Смешивание и масштабирование стереоканалов](xip-spatial-lane-transition.ru.md)
 - [Плавное смешивание стереосигнала и расширение при высокой частоте](xip-spatial-transition-control.ru.md)
 - [Кривые усиления PCM и счётчик шагов](xip-pcm-gain-curves.ru.md)
@@ -161,6 +164,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Пространственный КИХ: обратный порядок коэффициентов и история блоков](upper-ram-spatial-fir-block.ru.md)
 - [Пространственный звук: фильтрация и прореживание при высокой частоте](xip-spatial-high-rate-decimation.ru.md)
 - [Речевые и тактовые функции RAM1](ram1-audio.ru.md)
+- [Частота при запуске: запросы и таймер](xip-boot-clock-request.ru.md)
 - [Данные реестров аудиомодулей](init-audio-state.ru.md)
 - [Аудиоструктуры конечного участка RAM2](ram2-final-audio.ru.md)
 - [Локальные состояния и функции аудио в XIP](xip-audio-state-islands.ru.md)
@@ -353,6 +357,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 **Сигнальный процессор датчиков, КИХ и анализ спектра**
 
+- [КИХ датчика: какие коэффициенты читает квантователь](sensor-fir-tap-layout-and-raw-quantization.ru.md)
 - [Оценка Tonly: точные границы между четырьмя эталонами](sensor-tonly-nearest-reference.ru.md)
 - [Оценка Tonly: комплексное деление и усреднение логарифмов](sensor-tonly-ratio-aggregation.ru.md)
 - [Таблицы преобразований sensor_hub](sensor-tables.ru.md)
@@ -500,6 +505,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [БПФ на CP0: первый комплексный этап по основанию 4](cp0-fft-first-radix4-stage.ru.md)
 - [БПФ на CP0: этапы с разным шагом и слитные операции поворота](cp0-fft-strided-radix4-stage.ru.md)
 - [БПФ на CP0: проверка прямого и обратного преобразований](cp0-real-fft-forward-inverse.ru.md)
+- [БПФ на CP0: вычисление коэффициентов по алгоритму прошивки](cp0-fft-stock-coefficient-generation.ru.md)
 - [Вычисления голосового DSP на CP0](cp0-voice-nominal-math.ru.md)
 - [Среднеквадратичные значения и отношения в четырёх полосах CP0](cp0-ratio-smoothing.ru.md)
 - [Настройка речи на CP0: пересчёт коэффициентов усиления и мощности](cp0-voice-setup-scalar-maps.ru.md)

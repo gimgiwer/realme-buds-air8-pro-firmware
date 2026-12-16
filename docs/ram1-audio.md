@@ -6,6 +6,8 @@ Verified data and entry points within unpacked file range `0x0048b8..0x00b5a8` o
 
 See also: [RAM1 voice DSP helpers](ram1-voice-dsp.md).
 
+See also: [Boot clock request: voting and expiry](xip-boot-clock-request.md).
+
 ## Elevoc voice lifecycle
 
 | Ordinary XIP call → veneer → RAM1 instruction-side entry | Observed behavior |

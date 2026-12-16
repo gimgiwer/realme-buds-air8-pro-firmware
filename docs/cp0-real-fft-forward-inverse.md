@@ -4,6 +4,8 @@ English | [Русский](cp0-real-fft-forward-inverse.ru.md) · [Constructor a
 
 Stock **1.1.0.90**. In the linked real FFT, effective **N=256** ends its complex work with a radix-2 butterfly and **N=512** ends with a radix-4 butterfly. This identifies the last distinct arithmetic stage for both forward and inverse transforms and joins it with the previously traced stages. The finite end-to-end check uses **host-rounded ideal trigonometry** to build the coefficient rows. It is not a bit-exact replay of the firmware's trig helpers or a device measurement.
 
+See also: [CP0 FFT: coefficients from the firmware arithmetic](cp0-fft-stock-coefficient-generation.md).
+
 ## The last width is 128 words, in both cases
 
 The two intermediate positive-stride calls use l=8 then l=32. Their progression next yields stage width **128 words**. The forward comparisons at `0x00203f0a..0x00203f12` choose the radix-4 path at `0x00203fe8` when N=512 and otherwise the radix-2 path at `0x00203c6a` for N=256. The inverse comparisons at `0x002040d8..0x002040e0` select `0x00203f20` and `0x00203e82`, respectively.

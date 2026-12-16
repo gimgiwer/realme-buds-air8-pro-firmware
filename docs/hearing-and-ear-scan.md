@@ -8,6 +8,8 @@ See also: [Hearing test tone synthesis and fades](xip-hearing-tone-renderer.md).
 
 See also: [Ear scan spectrum and averaging](xip-ear-scan-spectrum.md).
 
+See also: [Hearing compensation: gain limits and class selection](xip-hearing-compensation-gain-policy.md).
+
 ## Corrected entry points
 
 All addresses below use the main MCU Thumb view for code and the data view for constants. File offsets refer to the unpacked image. Each routine has a direct caller and loads both a version string and a log format naming the algorithm. These labels support the association, not a reconstruction of the original function signatures.
@@ -40,6 +42,8 @@ table index:    0   1   2   3   4   5   6   7   8   9  10  11
 An unrecognized input logs a diagnostic and maps to 0. Although a log string says `[0,9]`, the lookup comparisons at `0x0c0938ca/0x0c09391e/0x0c09396a/0x0c093994` use **11** as the inclusive upper bound. These indices are distinct from the **0, 1 or 2** stored as `Hear_Comp_Level` at `0x200d6c70` and read by `0x0c0937e4`.
 
 For mapped inputs `x0..x5`, the five indices are `x0, x1, x2, floor((x3+x4)/2), x5`. If the largest of the three middle indices exceeds 5, the two outside indices are halved with integer truncation. Four 12-float tables start at `0x200c8cdc/0x200c8d0c/0x200c8d3c/0x200c8d6c`; outputs 1 and 2 share the second table (zero-based). The checker prints all four.
+
+Before choosing the class, `0x0c0939bc..0x0c093a42` subtracts 2 from all five gains if their mean is greater than 6 or their maximum is at least 9. It then caps each gain at 12 without applying a lower bound. Neither correction changes the result for valid indices into the four unmodified tables: all 48 entries lie between 0.5 and 3. Equality for the override below refers to the six original signed words, not their replacement indices.
 
 For unequal inputs the final class follows the largest of the first output, mean of the three middle outputs, and last output, in that order. Ties favor the earlier group. The equal-input branch at `0x0c093ac8` instead writes **[1.5, 0, 0, 0, 2]** and class 2. That class is a shared halfword, not a pair of separately retained results.
 

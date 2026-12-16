@@ -648,6 +648,8 @@ def walk_contexts(d, rows):
     main_roots.append(0x0C0F627C)
     # CP0 and CP6 use a shared RAM2 numeric wrapper. Follow its checked
     # call into the power core, not arbitrary adjacent helper addresses.
+    require_bl(0x00206C20, 0x002BA0EC, 0x0331DC)
+    main_roots.append(cp_view(0x002BA0EC))
     require_bl(0x002BA0FA, 0x002BA22C, 0x00BB82)
     main_roots.append(cp_view(0x002BA22C))
     # CP8 pre-rotation: widen, narrow, then convert the scaled coefficient.
@@ -679,6 +681,11 @@ def walk_contexts(d, rows):
     if audio_timers != [0x0C10276D, 0x0C1010B1]:
         raise ValueError("Unexpected local A2DP timer callbacks")
     main_roots += audio_timers
+    # Boot-clock timer: use the callback in its own 20-byte record.
+    boot_clock = unpack_from("<I", d, 0x205F24)[0]
+    if boot_clock != 0x0C0FD041:
+        raise ValueError("Unexpected boot clock timer callback")
+    main_roots.append(boot_clock)
     # Indirect targets verified by verify_sensor_callbacks.py.
     sensor_capture = unpack_from("<5I", d, 0x1E53AC)
     sensor_task8 = unpack_from("<I", d, 0x1E6010)[0]
