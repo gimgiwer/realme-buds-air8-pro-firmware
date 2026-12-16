@@ -109,6 +109,12 @@ OTA image for firmware `1.1.0.90`, reported by the repository author as captured
 - [LLAC post-transform arithmetic](docs/cp6-post-transform-math.md).
 - [Voice prompt source records](docs/xip-prompt-source-records.md).
 - [Local audio control initializers](docs/init-local-audio-controls.md).
+- [CP0 voice spectral kernels](docs/cp0-voice-bin-kernels.md).
+- [LLAC spectral scaling routines](docs/cp6-spectral-scale-reconstruction.md).
+- [Local playback timing callbacks](docs/xip-playback-clock-logic.md).
+- [Sensor FIR quantization and state](docs/sensor-fir-quantization.md).
+- [RAM2 local resampling arithmetic](docs/ram2-resample-recurrence.md).
+- [Capsensor baseline and state tracking](docs/capsensor-baseline-math.md).
 
 ## File metadata
 
@@ -315,6 +321,12 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Арифметика LLAC после преобразования](docs/cp6-post-transform-math.ru.md).
 - [Записи источников голосовых подсказок](docs/xip-prompt-source-records.ru.md).
 - [Начальные значения аудиорегуляторов](docs/init-local-audio-controls.ru.md).
+- [Спектральные операции голосового CP0](docs/cp0-voice-bin-kernels.ru.md).
+- [Спектральное масштабирование LLAC](docs/cp6-spectral-scale-reconstruction.ru.md).
+- [Обратные вызовы тайминга воспроизведения](docs/xip-playback-clock-logic.ru.md).
+- [Квантование и состояние FIR в sensor_hub](docs/sensor-fir-quantization.ru.md).
+- [Локальный ресемплинг в RAM2](docs/ram2-resample-recurrence.ru.md).
+- [Базовый уровень и состояние ёмкостного датчика](docs/capsensor-baseline-math.ru.md).
 
 OTA: **1 454 206 байт**, 19 потоков LZMA1. После распаковки: **2 377 308 байт**. Идентификатор изделия `0x066C12`, контрольная сумма контейнера `0x4E9CC64B`. [Хеши и пример распаковки](#file-metadata). [Статическая проверка](#reproduce-the-static-checks) читает файл и не запускает прошивку.
 

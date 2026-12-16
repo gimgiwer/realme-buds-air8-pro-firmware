@@ -18,3 +18,4 @@ The records at `0x209ba8..0x209c20` each contain an odd Thumb callback, a name p
 The [RTX configuration](rtos-threads.md) uses a 1 kHz tick, so these two checked arguments correspond to nominal intervals of 8 and 10 seconds. Neither is a measured delay, a rule for every stream, or proof that an audio handover took place.
 
 Run `python3 -B analysis/verify_xip_media_init_labels.py unpacked.bin` with Capstone 5. The [checker](../analysis/verify_xip_media_init_labels.py) validates the digest, text and descriptor boundaries, constructor calls, timer arguments and the selected local expiry branches. No firmware or device is run.
+See also: [Local playback timing callbacks](xip-playback-clock-logic.md).

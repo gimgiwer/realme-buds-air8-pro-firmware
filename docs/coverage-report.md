@@ -10,8 +10,8 @@ The last main region starts with the NUL-terminated ASCII build record at `0x244
 
 | Physical region | File range | Documented data | Bounded opaque | Thumb candidate | Conflict | Unclassified | Total |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Main XIP before sensor | `0x05bc6c..0x1c8e10` | 88316 | 0 | 467478 | 0 | 939666 | 1495460 |
-| Main RAM2 | `0x00b5a8..0x019b88` | 4732 | 0 | 14932 | 0 | 39184 | 58848 |
+| Main XIP before sensor | `0x05bc6c..0x1c8e10` | 88328 | 0 | 467478 | 0 | 939654 | 1495460 |
+| Main RAM2 | `0x00b5a8..0x019b88` | 4736 | 0 | 14932 | 0 | 39180 | 58848 |
 | Main XIP after sensor | `0x1fbf74..0x23e104` | 223895 | 11088 | 0 | 0 | 35753 | 270736 |
 | Main RAM1 | `0x0020b0..0x00b5a8` | 1431 | 308 | 11606 | 0 | 24791 | 38136 |
 | Sensor segment 0 | `0x1c8ea0..0x1e0c80` | 889 | 0 | 77568 | 0 | 19303 | 97760 |
@@ -19,7 +19,7 @@ The last main region starts with the NUL-terminated ASCII build record at `0x244
 | CP text 0 | `0x01dca8..0x02b3b8` | 398 | 0 | 42142 | 0 | 12516 | 55056 |
 | Main initialized data | `0x23e104..0x2444c8` | 8336 | 6592 | 0 | 0 | 10612 | 25540 |
 | CP data 6 | `0x050f24..0x05a4c8` | 29693 | 0 | 0 | 0 | 8615 | 38308 |
-| Sensor segment 4 | `0x1e780c..0x1fa36c` | 392 | 0 | 73156 | 0 | 3092 | 76640 |
+| Sensor segment 4 | `0x1e780c..0x1fa36c` | 412 | 0 | 73156 | 0 | 3072 | 76640 |
 | Main upper RAM | `0x019b88..0x01d0c8` | 180 | 0 | 10522 | 0 | 2930 | 13632 |
 | CP data 8 | `0x05a4cc..0x05bc60` | 3924 | 0 | 0 | 0 | 2112 | 6036 |
 | Sensor segment 5 | `0x1fa36c..0x1fbef8` | 5015 | 0 | 0 | 0 | 2037 | 7052 |
@@ -54,7 +54,7 @@ The last main region starts with the NUL-terminated ASCII build record at `0x244
 | CP data 9 | `0x05bc60..0x05bc64` | 4 | 0 | 0 | 0 | 0 | 4 |
 | CP data 10 | `0x05bc64..0x05bc68` | 4 | 0 | 0 | 0 | 0 | 4 |
 | CP data 11 | `0x05bc68..0x05bc6c` | 4 | 0 | 0 | 0 | 0 | 4 |
-| Total |  | 386846 | 74052 | 796154 | 0 | 1120256 | 2377308 |
+| Total |  | 386882 | 74052 | 796154 | 0 | 1120220 | 2377308 |
 
 ## Largest individual unclassified ranges
 

@@ -6,6 +6,8 @@ Verified islands within unpacked file range `0x015790..0x019b88` of firmware **1
 
 See also: [RAM2 terminal audio structures](ram2-final-audio.md).
 
+See also: [RAM2 local resampling arithmetic](ram2-resample-recurrence.md).
+
 ## Six consumed half-window arrays
 
 The selector described in [RAM2 utilities](ram2-utilities.md) returns seven possible table pointers. The checked transform initializer at `0x0c0e4480` actually uses six frame/transform pairs, calls the selector through `0x0c0e45da`, and converts the signed halfwords to float. At `0x0c0e45fe..0x0c0e463a` its loop starts at table index 0 and includes index **N/2** for transform size **N**. The next zero halfword in the file is outside the consumed array and is not included in the annotations.

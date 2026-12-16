@@ -24,3 +24,4 @@ The low-sum branch uses a **strictly below** comparison with 5,500, increments t
 The original RAM initializer gap `0x24396f..0x2439d0` remains unchanged. The verified lane arrays use seven elements, not the neighboring eighth byte. The new ranges are the flash sources reached by the same nominal worker, not a reconstruction of other bytes in that RAM gap.
 
 Reproduce with `python3 -B analysis/verify_capsensor_state_init.py unpacked.bin` (Capstone 5). The [checker](../analysis/verify_capsensor_state_init.py) verifies the sample digest, spans, field widths and instruction anchors without executing firmware.
+See also: [Capsensor baseline and state tracking](capsensor-baseline-math.md).

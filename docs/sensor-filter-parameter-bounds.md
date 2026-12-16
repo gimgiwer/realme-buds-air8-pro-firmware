@@ -4,6 +4,8 @@
 
 Static evidence from unpacked **1.1.0.90**. Sensor segment 2 maps file offset `0x1e0ca0` to `0x20300140`. This pass types one half-open four-byte span, **`[0x1e75d4, 0x1e75d8)`**, with two confirmed readers. No device or firmware was executed.
 
+See also: [Sensor FIR quantization and state](sensor-fir-quantization.md).
+
 ## Which FIR descriptor is selected
 
 The word at `0x20306a74` is initialized to **1** in this image. The FIR-LMS routine constructs that address at `0x004c4ebe/0x004c4ec2` and `0x004c4ff0/0x004c4ff4`, reads a full word at `0x004c4ec6` and `0x004c4ff8`, and compares with zero. Nonzero runs the filter at context offset `F+0xec` (`0x004c5034/0x004c503e`); zero uses `F+0xb0` (`0x004c565a/0x004c5664`). Both call the same signed-halfword filter wrapper `0x004c12a8`. The stored value does not identify a user-facing ANC mode or prove the word cannot change at runtime.

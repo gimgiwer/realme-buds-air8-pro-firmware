@@ -4,6 +4,8 @@ English | [Русский](cp6-post-transform-math.ru.md) · [Stored synthesis w
 
 In firmware **1.1.0.90**, the length-220 and length-240 LLAC synthesis paths use the same proportional overlap layout. Before synthesis, the worker can fill quiet spectral neighborhoods and builds its envelope by interpolation and endpoint extrapolation. This pass proves sample and state footprints, not the contents of the stored windows or acoustic behavior.
 
+See also: [LLAC spectral scaling routines](cp6-spectral-scale-reconstruction.md).
+
 ## Which samples use history?
 
 The synthesis call at `0x00200c00` uses the working output at channel `+0x7f0` and the retained overlap buffer H at channel `+0xbb0`. The branch at `0x002064ea..0x002064f2` chooses the kernel by transform length N. All intervals below are half-open in float sample positions. The products use the selected window coefficients and transform scratch; this pass does not reconstruct the coefficients.

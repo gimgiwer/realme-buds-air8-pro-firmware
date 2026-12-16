@@ -4,6 +4,8 @@ English | [Русский](cp0-voice-filter-literals.ru.md) · [Slot-0 entry poi
 
 Static trace for firmware **1.1.0.90**. The ordinary `bf_3mic_vpu` processing callback at `0x00205730` calls two different local workers at `0x0020578e` and `0x002057c8`. The two workers update different per-bin state and have different denominator guards. Nothing below identifies a physical microphone or a measured acoustic response.
 
+See also: [CP0 voice spectral kernels](cp0-voice-bin-kernels.md).
+
 ## Control score and directional hold
 
 The worker at `0x002044f8` recomputes its score on the branch where its selector argument is zero. Across an inclusive configured interval, the loop at `0x0020459a..0x00204646` exponentially smooths both input powers and their complex cross-product. For each bin it forms `|C|² / (P₁P₂ + 1e-30f)` from the updated values, multiplies by a stored bin weight, and accumulates the score. It also sums the two sets of updated powers separately. Parameter setup at `0x00204482..0x0020449a` multiplies the separate power threshold by **65,536** before storing it; this does not establish a physical level unit.
