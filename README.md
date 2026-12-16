@@ -64,6 +64,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [LLAC numeric table consumers](docs/cp6-numeric-tables.md).
 - [LLAC synthesis state and scalars](docs/cp6-synthesis-state.md).
 - [LLAC post-transform arithmetic](docs/cp6-post-transform-math.md).
+- [LLAC: spectral neighborhoods and delayed writes](docs/cp6-spectral-neighborhood-fill.md).
 - [LLAC spectral scaling routines](docs/cp6-spectral-scale-reconstruction.md).
 - [RAM2: base-ten power arithmetic in CP6 and CP0](docs/ram2-base10-power-core.md).
 - [LLAC local sample staging](docs/cp6-local-sample-staging.md).
@@ -141,6 +142,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [Dynamic EQ blend and release](docs/ram2-playback-dynamic-eq-blend.md).
 - [Dynamic EQ lane selection and duplication](docs/ram2-playback-eq-lane-adapter.md).
 - [Spatial PCM processing](docs/spatial-audio.md).
+- [Spatial PCM: delay lines and feedback](docs/xip-spatial-delay-rings.md).
 - [Stereo mixing and lane scales](docs/xip-spatial-lane-transition.md).
 - [Stereo fade and high-rate sample expansion](docs/xip-spatial-transition-control.md).
 - [Quiet PCM consumers](docs/quiet-routing.md).
@@ -176,6 +178,7 @@ The map covers every byte by address. It does not mean every function has been d
 **Audio state and RAM helpers**
 
 - [Upper RAM audio helpers](docs/upper-ram-audio.md).
+- [Spatial FIR: reversed taps and history across blocks](docs/upper-ram-spatial-fir-block.md).
 - [RAM1 voice and timing routines](docs/ram1-audio.md).
 - [Initialized audio registry data](docs/init-audio-state.md).
 - [RAM2 terminal audio structures](docs/ram2-final-audio.md).
@@ -191,6 +194,7 @@ The map covers every byte by address. It does not mean every function has been d
 **Call path and PCM handoff**
 
 - [Call audio](docs/call-audio.md).
+- [Local ring-tone timers and cancellation](docs/xip-local-ringtone-timers.md).
 - [mSBC and CVSD workspaces: setup and cleanup](docs/xip-call-codec-workspaces.md).
 - [Call PCM: paired 8 kHz sample-rate converters](docs/xip-call-plc-resampler-pair.md).
 - [Voice module lists and preset order](docs/voice-module-registry.md).
@@ -248,6 +252,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [CP0 real FFT: mirrored bins and endpoints](docs/cp0-real-fft-mirror-fold.md).
 - [CP0 FFT: reordering complex pairs](docs/cp0-fft-pair-permutation.md).
 - [CP0 FFT: first complex radix-4 stage](docs/cp0-fft-first-radix4-stage.md).
+- [CP0 FFT: strided stages and fused rotations](docs/cp0-fft-strided-radix4-stage.md).
 - [CP0 voice DSP math](docs/cp0-voice-nominal-math.md).
 - [CP0 four-band RMS and held ratios](docs/cp0-ratio-smoothing.md).
 - [CP0 voice setup: conversion of gain and power factors](docs/cp0-voice-setup-scalar-maps.md).
@@ -432,6 +437,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Sensor radix-8 arithmetic and fused products](docs/sensor-complex-fft-radix8-butterfly.md).
 - [Sensor complex FFT: complete transform checks](docs/sensor-complex-fft-composition.md).
 - [FIR stage counters and coefficient updates](docs/sensor-fir-stage-config.md).
+- [Sensor FIR: calibration gain and repeated target updates](docs/sensor-fir-calibrated-gain-replay.md).
 - [FIR controller snapshots and diagnostic cadence](docs/sensor-fir-controller-snapshot.md).
 
 **Workspaces, transforms and windows**
@@ -719,6 +725,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Потребители числовых таблиц LLAC](docs/cp6-numeric-tables.ru.md).
 - [Состояние и коэффициенты синтеза LLAC](docs/cp6-synthesis-state.ru.md).
 - [Арифметика LLAC после преобразования](docs/cp6-post-transform-math.ru.md).
+- [LLAC: проверка соседних отсчётов спектра и отложенная запись](docs/cp6-spectral-neighborhood-fill.ru.md).
 - [Спектральное масштабирование LLAC](docs/cp6-spectral-scale-reconstruction.ru.md).
 - [RAM2: расчёт степени десяти в CP6 и CP0](docs/ram2-base10-power-core.ru.md).
 - [Локальная подготовка отсчётов LLAC](docs/cp6-local-sample-staging.ru.md).
@@ -796,6 +803,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Смешивание и отключение динамического эквалайзера](docs/ram2-playback-dynamic-eq-blend.ru.md).
 - [Выбор и дублирование каналов динамического эквалайзера](docs/ram2-playback-eq-lane-adapter.ru.md).
 - [Пространственная обработка PCM](docs/spatial-audio.ru.md).
+- [Пространственный звук: линии задержки и обратная связь](docs/xip-spatial-delay-rings.ru.md).
 - [Смешивание и масштабирование стереоканалов](docs/xip-spatial-lane-transition.ru.md).
 - [Плавное смешивание стереосигнала и расширение при высокой частоте](docs/xip-spatial-transition-control.ru.md).
 - [Обработка тихого сигнала](docs/quiet-routing.ru.md).
@@ -831,6 +839,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 **Состояние звукового тракта и функции в ОЗУ**
 
 - [Аудиофункции верхней RAM](docs/upper-ram-audio.ru.md).
+- [Пространственный КИХ: обратный порядок коэффициентов и история блоков](docs/upper-ram-spatial-fir-block.ru.md).
 - [Речевые и тактовые функции RAM1](docs/ram1-audio.ru.md).
 - [Данные реестров аудиомодулей](docs/init-audio-state.ru.md).
 - [Аудиоструктуры конечного участка RAM2](docs/ram2-final-audio.ru.md).
@@ -846,6 +855,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 **Тракт звонка и передача PCM**
 
 - [Аудиотракт звонков](docs/call-audio.ru.md).
+- [Таймеры местного сигнала вызова и их отмена](docs/xip-local-ringtone-timers.ru.md).
 - [Рабочая память mSBC и CVSD: выделение и освобождение](docs/xip-call-codec-workspaces.ru.md).
 - [PCM звонков: два преобразователя частоты для 8 кГц](docs/xip-call-plc-resampler-pair.ru.md).
 - [Списки голосовых модулей и порядок настроек](docs/voice-module-registry.ru.md).
@@ -903,6 +913,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Вещественное БПФ на CP0: зеркальные пары и крайние частоты](docs/cp0-real-fft-mirror-fold.ru.md).
 - [БПФ на CP0: перестановка комплексных пар](docs/cp0-fft-pair-permutation.ru.md).
 - [БПФ на CP0: первый комплексный этап по основанию 4](docs/cp0-fft-first-radix4-stage.ru.md).
+- [БПФ на CP0: этапы с разным шагом и слитные операции поворота](docs/cp0-fft-strided-radix4-stage.ru.md).
 - [Вычисления голосового DSP на CP0](docs/cp0-voice-nominal-math.ru.md).
 - [Среднеквадратичные значения и отношения в четырёх полосах CP0](docs/cp0-ratio-smoothing.ru.md).
 - [Настройка речи на CP0: пересчёт коэффициентов усиления и мощности](docs/cp0-voice-setup-scalar-maps.ru.md).
@@ -1087,6 +1098,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [БПФ датчика: ядро по основанию 8 и операции с одним округлением](docs/sensor-complex-fft-radix8-butterfly.ru.md).
 - [Комплексное БПФ датчика: проверка преобразования целиком](docs/sensor-complex-fft-composition.ru.md).
 - [Счётчики этапов FIR и обновление коэффициентов](docs/sensor-fir-stage-config.ru.md).
+- [КИХ датчика: усиление при калибровке и повторная установка цели](docs/sensor-fir-calibrated-gain-replay.ru.md).
 - [Состояние контроллера КИХ и периодичность диагностики](docs/sensor-fir-controller-snapshot.ru.md).
 
 **Рабочие буферы, преобразования и окна**

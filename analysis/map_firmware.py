@@ -75,6 +75,9 @@ def walk_contexts(d, rows):
     # Specific terminal paths reached through independently checked veneers.
     # Do not assume that arbitrary assertion-looking calls fail to return.
     in_context_terminal_calls = {
+        # Individually checked diagnostic stops on the local ring-tone walk.
+        **{("Main XIP before sensor", va): 0x0C1B60C0 for va in (
+            0x0C0B3C3E, 0x0C0B3E96, 0x0C19F1B6, 0x0C19F1BC)},
         # Exact terminal calls in the dynamic EQ buffer helpers.
         ("Main XIP before sensor", 0x0C0DDF4A): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0DDF76): 0x0C1B60C0,
@@ -665,6 +668,12 @@ def walk_contexts(d, rows):
     if plug_callbacks != [0x0C0FC389, 0x0C0FC4F9]:
         raise ValueError("Unexpected battery plug callback pair")
     main_roots += plug_callbacks
+    # All three local ring timers name the same callback. The other
+    # entry is reached by a direct call at 0x0C1A2386.
+    ring_targets = [unpack_from("<I", d, off)[0] for off in (0x209C5C, 0x209C70, 0x209C84)]
+    if ring_targets != [0x0C1A0DD5] * 3:
+        raise ValueError("Unexpected local ring timer targets")
+    main_roots += [ring_targets[0], 0x0C1A0E68]
     # Indirect targets verified by verify_sensor_callbacks.py.
     sensor_capture = unpack_from("<5I", d, 0x1E53AC)
     sensor_task8 = unpack_from("<I", d, 0x1E6010)[0]

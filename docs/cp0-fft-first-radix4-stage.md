@@ -4,6 +4,8 @@ English | [Русский](cp0-fft-first-radix4-stage.ru.md) · [Pair permutatio
 
 Stock **1.1.0.90**. Both real FFT directions call the same first complex stage at `0x002033bc`, via `0x00203eea` or `0x002040be`. The stage overwrites adjacent blocks of eight complex pairs; its first block has a special arithmetic schedule. This reconstructs the complete ordinary first stage, not the later complex stages or a measured FFT result.
 
+See also: [CP0 FFT: strided stages and fused rotations](cp0-fft-strided-radix4-stage.md).
+
 ## Block geometry and common butterfly
 
 The arguments are N in raw 32-bit words, the scratch pointer, and the base of the **first** generated coefficient row, which has already undergone [whole-pair bit reversal](cp0-fft-pair-permutation.md). The second row is used in the separate real-bin fold, not here. Each 16-word block contains two adjacent four-pair butterflies. In the first block, both are spelled out at `0x002033bc..0x002034e2`. For later blocks, the loop at `0x002034f8..0x002036a4` advances the scratch pointer by 64 bytes. There are exactly **16** such blocks for N=256 and **32** for N=512, including the first one.

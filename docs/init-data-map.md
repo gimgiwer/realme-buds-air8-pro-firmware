@@ -25,7 +25,7 @@ See also: [Local UI and audio initializers](init-ui-audio-defaults.md).
 
 ## Spatial data and small state fields
 
-The two spatial FIR bank bases come from `0x0c0df194..0x0c0df196`. The selector advances by **1,024**, but the copy loops at `0x0c0e0878`, `0x0c0e0896` and `0x0c0e08b4` consume only **256 bytes per selected bank**. These six ranges cover the three indices shown in the [spatial audio trace](spatial-audio.md) when the extra index is zero. They do not label the remaining 768 bytes in each stride, and the linked preset selects index 1, not all six slices simultaneously.
+The two spatial FIR bank bases come from `0x0c0df194..0x0c0df196`. The selector advances by **1,024**, but the copy loops at `0x0c0e0878`, `0x0c0e0896` and `0x0c0e08b4` consume only **256 bytes per selected bank**. The [64 words in each selected slice](upper-ram-spatial-fir-block.md) are reversed in the working array. These six ranges cover the three indices shown in the [spatial audio trace](spatial-audio.md) when the extra index is zero. They do not label the remaining 768 bytes in each stride, and the linked preset selects index 1, not all six slices simultaneously.
 
 | Bank and index | File range | RAM start |
 | --- | --- | --- |

@@ -6,6 +6,8 @@ Firmware **1.1.0.90** runs a set of float audio kernels from upper SRAM. The cod
 
 See also: [Upper-RAM voice processing helpers](upper-ram-voice-init.md).
 
+See also: [Spatial FIR: reversed taps and history across blocks](upper-ram-spatial-fir-block.md).
+
 ## Real FFT entry points and output layout
 
 | Role | Upper-SRAM entry | XIP veneer | Example caller |
@@ -34,7 +36,7 @@ The forward path at `0x0035d09e..0x0035d0d8` reads two offsets per swap. Each of
 
 ## Filters and per-band processing
 
-- **Float FIR.** The spatial path's initializer (`0x0c0e0734` → `0x0035df14`) takes a tap count, coefficient pointer, state and block size; it clears `(taps + block − 1) × 4` bytes of state. The adjacent direct FIR worker at `0x0035db04` is reached from spatial processing at `0x0c0e082c`. Its scalar remainder sums coefficient/input products at `0x0035de42..0x0035de56`, separate from the bulk loop, and the tail at `0x0035de64` onward retains `taps−1` state values. The linked spatial settings still supply 64 taps and 128 samples per full block; the kernels are not hardwired to those values.
+- **Float FIR.** The spatial path's initializer (`0x0c0e0734` → `0x0035df14`) takes a tap count, coefficient pointer, state and block size; it clears `(taps + block − 1) × 4` bytes of state. The adjacent direct FIR worker at `0x0035db04` is reached from spatial processing at `0x0c0e082c`. Its scalar remainder sums coefficient/input products at `0x0035de42..0x0035de56`, separate from the bulk loop. Only the scalar tail passes through `0x0035de64`. A full 128-sample block enters the [history update](upper-ram-spatial-fir-block.md) at `0x0035de66` and retains `taps−1` state values. The linked spatial settings still supply 64 taps and 128 samples per full block; the kernels are not hardwired to those values.
 - **Integer-factor resampling.** The named `integer_resampling_process_f32` chooses the downsampling worker `0x0035d7a0` or the interpolation worker `0x0035df38` at `0x0c0de1fa..0x0c0de248`. The initializer at `0x0035dad0` checks block length divisibility by the factor; counterpart `0x0035e360` checks coefficient count divisibility. The interpolation worker uses factor-spaced coefficient access, then writes multiple output phases; the direct FIR and the interpolation routine are not the same call. None of these kernels establishes an external codec or hardware sample rate.
 - **Dynamic EQ.** The playback worker calls `0x0035ed84` from `0x0c0de8c6` to analyze per-band signal. Each 32-byte section has five coefficient words, two recurrence states and a last-output word. The loop (`0x0035ed9c..0x0035edea`) evaluates `y = b0 × x + d1`, then replaces `d1` with `b1 × x − a1 × y + d2` and `d2` with `b2 × x − a2 × y`. This is a transposed direct-form-II biquad; the coefficient order in this section is `a1,a2,b0,b1,b2`. The helper `0x0035ed68` clears the three final words of each section, not the coefficients. Separate in-place output filtering calls `0x0035d2e0` at `0x0c0dea1c` and `0x0c0ded56`; it steps 20 bytes per coefficient record. The fast exponent helper `0x0035edf8`, called twice by playback DEQ setup, is a separate arithmetic routine with eight local constants, not another section table. The existence of these routines does not establish that playback dynamic EQ is enabled in a particular session.
 

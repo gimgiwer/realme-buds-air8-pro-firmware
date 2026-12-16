@@ -69,7 +69,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 | Контекст | Начальные точки | Начальные точки и уникальные цели прямых вызовов | Инструкции | Уникальные байты |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 328 | 3672 | 209884 | 573102 |
+| Main MCU | 330 | 3690 | 210445 | 574454 |
 | Sensor hub | 55 | 520 | 51135 | 150626 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
@@ -131,6 +131,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Уровень и сглаживание усиления динамического эквалайзера](xip-dynamic-eq-gain-update.ru.md)
 - [Смешивание и отключение динамического эквалайзера](ram2-playback-dynamic-eq-blend.ru.md)
 - [Выбор и дублирование каналов динамического эквалайзера](ram2-playback-eq-lane-adapter.ru.md)
+- [Пространственный звук: линии задержки и обратная связь](xip-spatial-delay-rings.ru.md)
 - [Смешивание и масштабирование стереоканалов](xip-spatial-lane-transition.ru.md)
 - [Плавное смешивание стереосигнала и расширение при высокой частоте](xip-spatial-transition-control.ru.md)
 - [Кривые усиления PCM и счётчик шагов](xip-pcm-gain-curves.ru.md)
@@ -155,6 +156,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Позиция в кольцевом аудиобуфере по снимку RAM2](ram2-audio-ring-position.ru.md)
 - [Локальная аудиообработка в XIP](xip-local-audio-math.ru.md)
 - [Аудиофункции верхней RAM](upper-ram-audio.ru.md)
+- [Пространственный КИХ: обратный порядок коэффициентов и история блоков](upper-ram-spatial-fir-block.ru.md)
 - [Речевые и тактовые функции RAM1](ram1-audio.ru.md)
 - [Данные реестров аудиомодулей](init-audio-state.ru.md)
 - [Аудиоструктуры конечного участка RAM2](ram2-final-audio.ru.md)
@@ -164,6 +166,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 **Звонки, обработка речи и CP0**
 
+- [Таймеры местного сигнала вызова и их отмена](xip-local-ringtone-timers.ru.md)
 - [Рабочая память mSBC и CVSD: выделение и освобождение](xip-call-codec-workspaces.ru.md)
 - [PCM звонков: два преобразователя частоты для 8 кГц](xip-call-plc-resampler-pair.ru.md)
 - [Списки голосовых модулей и порядок настроек](voice-module-registry.ru.md)
@@ -385,6 +388,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [БПФ датчика: ядро по основанию 8 и операции с одним округлением](sensor-complex-fft-radix8-butterfly.ru.md)
 - [Комплексное БПФ датчика: проверка преобразования целиком](sensor-complex-fft-composition.ru.md)
 - [Счётчики этапов FIR и обновление коэффициентов](sensor-fir-stage-config.ru.md)
+- [КИХ датчика: усиление при калибровке и повторная установка цели](sensor-fir-calibrated-gain-replay.ru.md)
 - [Состояние контроллера КИХ и периодичность диагностики](sensor-fir-controller-snapshot.ru.md)
 - [Рабочая память обработки событий и эхокомпенсации](sensor-event-aec-workspaces.ru.md)
 - [Эхоподавление датчика: масштабы входа и округление выхода](sensor-aec-capture-numeric-contract.ru.md)
@@ -428,6 +432,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Потребители числовых таблиц LLAC](cp6-numeric-tables.ru.md)
 - [Состояние и коэффициенты синтеза LLAC](cp6-synthesis-state.ru.md)
 - [Арифметика LLAC после преобразования](cp6-post-transform-math.ru.md)
+- [LLAC: проверка соседних отсчётов спектра и отложенная запись](cp6-spectral-neighborhood-fill.ru.md)
 - [Спектральное масштабирование LLAC](cp6-spectral-scale-reconstruction.ru.md)
 - [Локальная подготовка отсчётов LLAC](cp6-local-sample-staging.ru.md)
 - [Интерполяция показательной функции огибающей на CP6](cp6-envelope-exponent-interpolation.ru.md)
@@ -488,6 +493,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Вещественное БПФ на CP0: зеркальные пары и крайние частоты](cp0-real-fft-mirror-fold.ru.md)
 - [БПФ на CP0: перестановка комплексных пар](cp0-fft-pair-permutation.ru.md)
 - [БПФ на CP0: первый комплексный этап по основанию 4](cp0-fft-first-radix4-stage.ru.md)
+- [БПФ на CP0: этапы с разным шагом и слитные операции поворота](cp0-fft-strided-radix4-stage.ru.md)
 - [Вычисления голосового DSP на CP0](cp0-voice-nominal-math.ru.md)
 - [Среднеквадратичные значения и отношения в четырёх полосах CP0](cp0-ratio-smoothing.ru.md)
 - [Настройка речи на CP0: пересчёт коэффициентов усиления и мощности](cp0-voice-setup-scalar-maps.ru.md)
