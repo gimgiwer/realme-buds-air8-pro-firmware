@@ -4,6 +4,8 @@ English | [Русский](cp0-prelu-quantization.ru.md) · [Activation selector
 
 In **1.1.0.90**, selector **7** in CP slot 0 returns a PReLU routine that applies per-position slopes on nonpositive binary32 values and writes signed 16-bit results. The group structure and output scaling are explicit in the compiled code. The compiled selector does not establish an active preset, and no model contents or device output are used here.
 
+See also: [CP0 QCVT scaling and conversion](cp0-qcvt-conversion.md).
+
 ## The selected method passes a compact numerical interface
 
 The existing selector table is read by `TBB` at `0x002090ce` with base `0x002090d2`. For selector 7, its byte `0x14` leads to `0x002090fa`, which loads Thumb pointer `0x00208fdd` from unpacked file offset `0x026248`. The PReLU entry `0x00208fdc` checks source tag `0x0403` and destination tag `0x0200` before the numerical call at `0x00209006` → `0x00202738`. These local tags are not Bluetooth formats.

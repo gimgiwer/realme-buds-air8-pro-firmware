@@ -16,6 +16,8 @@ This pass types **841 bytes and 24 strings** in the unpacked **1.1.0.90** image.
 
 See also: [XIP codec worker labels](xip-codec-worker-labels.md).
 
+See also: [ANC gain table and local lookup](xip-anc-local-gain-lookup.md).
+
 ## Registry names are not dispatch keys
 
 The stock CP initialization entry at `0x00207638` supplies **four** record pointers, in the order CONV1, RESHAPE, GRU, VMUL. The MCU registry copies 12-byte records at `0x0c108c16..0x0c108c20`. Its capacity of 32 records is a separate bound, not a count of the operators registered by this call.

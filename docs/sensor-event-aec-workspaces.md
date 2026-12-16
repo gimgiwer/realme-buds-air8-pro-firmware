@@ -4,6 +4,8 @@
 
 The event detector and acoustic echo cancellation (AEC) setup in stock 1.1.0.90 pass separate three-method tables. This note verifies the exact table bytes, buffer sizing and initial values along their nominal local paths. Numbers are **requested bytes**, not measured allocations, heap usage or evidence that these paths ran on a device.
 
+See also: [Sensor event FFT plan and generated twiddles](sensor-event-fft-plan.md).
+
 ## Separate method tables and ordinary call use
 
 At `0x0054a058`, the event setup loads table address `0x203069e8` and passes it to `0x004c87cc` in r3. At `0x00549a50`, the AEC getter returns table address `0x20306a00`; the caller passes it in r2 to `0x0054a8c0` at `0x0054a03a`. In each case the constructor retains that table at object +0.

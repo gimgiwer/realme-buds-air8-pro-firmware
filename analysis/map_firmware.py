@@ -564,8 +564,12 @@ def walk_contexts(d, rows):
     activation = [unpack_from("<I", d, off)[0] for off in (0x02623C, 0x026240, 0x026248)]
     if activation != [0x00209079, 0x00209029, 0x00208FDD]:
         raise ValueError("Unexpected CP0 activation selector")
+    # Selector 1 is the QCVT conversion leaf (verify_cp0_qcvt_conversion).
+    qcvt = unpack_from("<I", d, 0x026250)[0]
+    if qcvt != 0x00208F0D:
+        raise ValueError("Unexpected CP0 QCVT selector")
     cp0_roots = [
-        *activation,
+        qcvt, *activation,
         # Signed-16 sigmoid and tanh table wrappers; their shared arithmetic
         # helper is reached by direct branches (verify_cp0_quantized_activation).
         0x00202A7C, 0x00202ACC,

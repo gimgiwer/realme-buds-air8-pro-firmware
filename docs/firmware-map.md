@@ -72,7 +72,7 @@ Seeds include reset, visible exception pointers, previously checked audio/DSP an
 | Main MCU | 288 | 3493 | 202081 | 551368 |
 | Sensor hub | 52 | 517 | 51191 | 150724 |
 | CP base | 12 | 13 | 489 | 1204 |
-| CP overlay 0 | 55 | 158 | 17120 | 52272 |
+| CP overlay 0 | 56 | 159 | 17172 | 52420 |
 | CP overlay 1 | 15 | 35 | 1186 | 3048 |
 | CP overlay 4 | 17 | 53 | 1521 | 3912 |
 | CP overlay 6 | 15 | 100 | 16305 | 49374 |
@@ -198,6 +198,8 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [ANC-assist FIR banks and rate selectors](xip-dsp-coefficient-banks.md)
 - [ANC-assist FIR processing and history](xip-assist-fir-processing.md)
 - [FIR interpolation phases and history](xip-assist-fir-interpolation.md)
+- [ANC gain table and local lookup](xip-anc-local-gain-lookup.md)
+- [ANC biquad banks and identity sections](xip-anc-iir-bank-preparation.md)
 
 **Touch, wear, battery and case**
 
@@ -294,6 +296,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Optional gain in the sensor echo canceller](sensor-aec-optional-gain.md)
 - [FIR stage counters and coefficient updates](sensor-fir-stage-config.md)
 - [Sensor event and echo filter workspaces](sensor-event-aec-workspaces.md)
+- [Sensor event FFT plan and generated twiddles](sensor-event-fft-plan.md)
 
 </details>
 
@@ -328,6 +331,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [LHDC v5 synthesis rotations and scratch reuse](cp8-synthesis-rotations.md)
 - [LHDC v5 overlap reconstruction](cp8-overlap-reconstruction.md)
 - [LHDC v5 alternate local overlap path](cp8-synthesis-overlap-alternative.md)
+- [LHDC v5 five-way input scaling and rounding](cp8-radix5-input-normalization.md)
 
 **EQ, gain and spatial audio**
 
@@ -355,6 +359,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [CP0 spectral statistics and reset gate](cp0-spectral-normalization.md)
 - [CP0 signed-16 sigmoid and tanh arithmetic](cp0-quantized-activation.md)
 - [CP0 PReLU groups and signed quantization](cp0-prelu-quantization.md)
+- [CP0 QCVT scaling and conversion](cp0-qcvt-conversion.md)
 
 **Voice DSP: 18 compiled operators**
 

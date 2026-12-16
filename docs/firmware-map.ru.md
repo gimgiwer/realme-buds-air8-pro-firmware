@@ -72,7 +72,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 | Main MCU | 288 | 3493 | 202081 | 551368 |
 | Sensor hub | 52 | 517 | 51191 | 150724 |
 | CP base | 12 | 13 | 489 | 1204 |
-| CP overlay 0 | 55 | 158 | 17120 | 52272 |
+| CP overlay 0 | 56 | 159 | 17172 | 52420 |
 | CP overlay 1 | 15 | 35 | 1186 | 3048 |
 | CP overlay 4 | 17 | 53 | 1521 | 3912 |
 | CP overlay 6 | 15 | 100 | 16305 | 49374 |
@@ -198,6 +198,8 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Банки FIR и выбор частоты для ANC assist](xip-dsp-coefficient-banks.ru.md)
 - [Обработка КИХ и история ANC assist](xip-assist-fir-processing.ru.md)
 - [Фазы интерполяции КИХ и история отсчётов](xip-assist-fir-interpolation.ru.md)
+- [Таблица усиления ANC и выбор пары значений](xip-anc-local-gain-lookup.ru.md)
+- [Банки БИХ-фильтров ANC и единичные секции](xip-anc-iir-bank-preparation.ru.md)
 
 **Касания, посадка, заряд и кейс**
 
@@ -294,6 +296,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Дополнительное усиление в эхокомпенсаторе сенсорного ядра](sensor-aec-optional-gain.ru.md)
 - [Счётчики этапов FIR и обновление коэффициентов](sensor-fir-stage-config.ru.md)
 - [Рабочая память обработки событий и эхокомпенсации](sensor-event-aec-workspaces.ru.md)
+- [План БПФ для событий и расчёт поворотных множителей](sensor-event-fft-plan.ru.md)
 
 </details>
 
@@ -328,6 +331,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Вращения и повторное использование буферов синтеза LHDC v5](cp8-synthesis-rotations.ru.md)
 - [Перекрытие блоков в LHDC v5](cp8-overlap-reconstruction.ru.md)
 - [Вторая локальная ветка перекрытия LHDC v5](cp8-synthesis-overlap-alternative.ru.md)
+- [Масштабирование пяти входов и округление в LHDC v5](cp8-radix5-input-normalization.ru.md)
 
 **Эквалайзер, усиление и пространственный звук**
 
@@ -355,6 +359,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Спектральная статистика CP0 и условие сброса](cp0-spectral-normalization.ru.md)
 - [Арифметика сигмоиды и tanh с выходом int16 на CP0](cp0-quantized-activation.ru.md)
 - [Группы PReLU и знаковое квантование на CP0](cp0-prelu-quantization.ru.md)
+- [Масштабирование и преобразование QCVT на CP0](cp0-qcvt-conversion.ru.md)
 
 **Голосовой DSP: 18 операторов в прошивке**
 

@@ -61,6 +61,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [LHDC v5 synthesis rotations and scratch reuse](docs/cp8-synthesis-rotations.md).
 - [LHDC v5 overlap reconstruction](docs/cp8-overlap-reconstruction.md).
 - [LHDC v5 alternate local overlap path](docs/cp8-synthesis-overlap-alternative.md).
+- [LHDC v5 five-way input scaling and rounding](docs/cp8-radix5-input-normalization.md).
 
 </details>
 
@@ -177,6 +178,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [CP0 signed-16 sigmoid and tanh arithmetic](docs/cp0-quantized-activation.md).
 - [Voice workspace and overlapping STFT copies](docs/ram1-voice-work-and-overlap-copy.md).
 - [CP0 PReLU groups and signed quantization](docs/cp0-prelu-quantization.md).
+- [CP0 QCVT scaling and conversion](docs/cp0-qcvt-conversion.md).
 
 </details>
 
@@ -242,6 +244,11 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [ANC-assist FIR processing and history](docs/xip-assist-fir-processing.md).
 - [FIR interpolation phases and history](docs/xip-assist-fir-interpolation.md).
 
+**Local gain and filter coefficients**
+
+- [ANC gain table and local lookup](docs/xip-anc-local-gain-lookup.md).
+- [ANC biquad banks and identity sections](docs/xip-anc-iir-bank-preparation.md).
+
 **Sensor data flow and modes**
 
 - [Sensor-hub DSP entry points](docs/sensor-dsp.md): recovered FIR-LMS, event and wind processing routines.
@@ -286,6 +293,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Optional gain in the sensor echo canceller](docs/sensor-aec-optional-gain.md).
 - [FIR stage counters and coefficient updates](docs/sensor-fir-stage-config.md).
 - [Sensor event and echo filter workspaces](docs/sensor-event-aec-workspaces.md).
+- [Sensor event FFT plan and generated twiddles](docs/sensor-event-fft-plan.md).
 
 </details>
 
@@ -525,6 +533,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Вращения и повторное использование буферов синтеза LHDC v5](docs/cp8-synthesis-rotations.ru.md).
 - [Перекрытие блоков в LHDC v5](docs/cp8-overlap-reconstruction.ru.md).
 - [Вторая локальная ветка перекрытия LHDC v5](docs/cp8-synthesis-overlap-alternative.ru.md).
+- [Масштабирование пяти входов и округление в LHDC v5](docs/cp8-radix5-input-normalization.ru.md).
 
 </details>
 
@@ -641,6 +650,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Арифметика сигмоиды и tanh с выходом int16 на CP0](docs/cp0-quantized-activation.ru.md).
 - [Рабочая память обработки речи и копирование с перекрытием в STFT](docs/ram1-voice-work-and-overlap-copy.ru.md).
 - [Группы PReLU и знаковое квантование на CP0](docs/cp0-prelu-quantization.ru.md).
+- [Масштабирование и преобразование QCVT на CP0](docs/cp0-qcvt-conversion.ru.md).
 
 </details>
 
@@ -706,6 +716,11 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Обработка КИХ и история ANC assist](docs/xip-assist-fir-processing.ru.md).
 - [Фазы интерполяции КИХ и история отсчётов](docs/xip-assist-fir-interpolation.ru.md).
 
+**Усиление и коэффициенты фильтров**
+
+- [Таблица усиления ANC и выбор пары значений](docs/xip-anc-local-gain-lookup.ru.md).
+- [Банки БИХ-фильтров ANC и единичные секции](docs/xip-anc-iir-bank-preparation.ru.md).
+
 **Поток данных и режимы сенсорного ядра**
 
 - [Функции DSP в sensor_hub](docs/sensor-dsp.ru.md): FIR-LMS, детекторы событий и ветра.
@@ -750,6 +765,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Дополнительное усиление в эхокомпенсаторе сенсорного ядра](docs/sensor-aec-optional-gain.ru.md).
 - [Счётчики этапов FIR и обновление коэффициентов](docs/sensor-fir-stage-config.ru.md).
 - [Рабочая память обработки событий и эхокомпенсации](docs/sensor-event-aec-workspaces.ru.md).
+- [План БПФ для событий и расчёт поворотных множителей](docs/sensor-event-fft-plan.ru.md).
 
 </details>
 

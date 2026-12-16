@@ -6,6 +6,8 @@ In **1.1.0.90** the CP8 synthesis worker first rotates two interleaved views of 
 
 See also: [LHDC v5 spectral gap filling](cp8-spectral-zero-run-fill.md).
 
+See also: [LHDC v5 five-way input scaling and rounding](cp8-radix5-input-normalization.md).
+
 ## Buffers and admitted sizes
 
 The ordinary call at `0x002058d6` enters `0x002073a0`. Use the positive checked transform lengths **R=120, 240 or 480** (dispatch at `0x00201944..0x0020195a`), with `P=2R` and `N=4R` from state +8 and +0x0c (`0x002070ac..0x002070c0`). All three R are multiples of four, so the corresponding four-at-a-time loops do not need a remainder. The reconstruction below traces the working buffers along this route, including one intentional reuse of storage.
