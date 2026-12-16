@@ -18,6 +18,21 @@ Matching the **(stream, domain)** keys recovers dependencies that the preset ord
 
 The [graph checker](../analysis/verify_voice_route_graph.py) joins the stored rows directly. Run `python3 -B analysis/verify_voice_route_graph.py unpacked.bin --edges` for a tab-separated list. It counts a dependency for each matching input; the two views have separate boundaries. Neither the rows nor their display order prove a runtime schedule.
 
+## Channel order at each callback
+
+The [RAM1 handoff](ram1-voice-pcm-handoff.md) calls the four packed capture positions A, B, C and D. E is the separate pair source. These are local labels for logical planes. Delays, filtering and transforms can change the samples on each plane.
+
+| Input to | Plane order | Why |
+| --- | --- | --- |
+| [Graph boundary](xip-voice-graph-interface.md) | A B C E D | The four near pointers precede the far pointer. The boundary keys are 1, 2, 0, 257 and 512. |
+| Scene | C | Stream 0 in domain 0 is the third boundary entry. |
+| Converter and analysis STFT | C A B E D | The converter requests keys 0, 1, 2, 257 and 512. Both modules pair port i with output K+i. |
+| LEC | B C E A D | The spectral ports use indices 2, 0, 3, 1 and 4 from the analysis output. |
+
+Use `python3 -B analysis/verify_voice_route_graph.py unpacked.bin --lanes` to reproduce this join. Beyond LEC, port order is not a one-to-one assignment of input sources to outputs.
+
+The [XIP dispatch](xip-voice-process-order.md) and [CP0 dispatch](cp0-voice-frame-dispatch.md) are separate. On the checked handoff path the caller copies the available CP output **before** staging the next inputs. This explains why joining the keys alone cannot tell which frame supplied the returned result. The [workspace records](voice-workspace-sizing.md) describe requested sizes, not measured memory use.
+
 ## Two directories, not a processing chain
 
 The plugin descriptor at file `0x2065d4` points to the initialized interface at `0x200cce04`. Its words **+0x24** and **+0x20** point to `0x2c21ee1c` and `0x2c21ee24`, respectively. Each target is a **(u32 count, pointer to u32 IDs)** pair. The first pair points to `0x2c21ee2c`, the second to `0x2c21ee44`. These pointers establish the directories' attachment to the plugin, not execution in directory order.

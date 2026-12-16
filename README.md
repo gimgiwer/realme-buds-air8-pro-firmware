@@ -82,41 +82,60 @@ The map covers every byte by address. It does not mean every function has been d
 <details>
 <summary>Call audio, voice processing and CP0</summary>
 
+**Call path and PCM handoff**
+
 - [Call audio](docs/call-audio.md).
+- [Voice module lists and preset order](docs/voice-module-registry.md).
+- [Main voice PCM adapter](docs/main-voice-pcm-adapter.md).
+- [Call PCM channel order at the RAM1 handoff](docs/ram1-voice-pcm-handoff.md).
+- [Voice graph boundary keys](docs/xip-voice-graph-interface.md).
+- [Main MCU call PCM output](docs/main-call-pcm-output.md).
+- [Local call PCM gain processing](docs/main-call-gain-processing.md).
+- [Call playback readiness and PCM staging](docs/main-call-playback-readiness.md).
+
+**Routing and callback order**
+
+- [Call DSP buffers and connections](docs/xip-voice-route-buffers.md).
+- [CP0 beamformer and noise-suppression routes](docs/cp0-voice-route-rows.md).
+- [Voice callback order and final PCM conversion](docs/xip-voice-process-order.md).
+- [CP0 voice frame handoff and worker order](docs/cp0-voice-frame-dispatch.md).
+- [Voice workspace requests and layout](docs/voice-workspace-sizing.md).
+- [RAM1 voice DSP helpers](docs/ram1-voice-dsp.md).
+
+**Voice signal processing**
+
+- [Voice input gain and high-pass processing](docs/xip-input-plugin-process.md).
+- [Voice scene history and decisions](docs/xip-voice-scene-analysis.md).
+- [Voice sample format conversion](docs/xip-voice-format-conversion.md).
+- [Voice STFT input lanes](docs/xip-voice-stft-analysis-module.md).
+- [CP0 reference spectra and residual selection](docs/cp0-cross-spectrum-cancellation.md).
+- [Voice inverse transform and overlap](docs/xip-stft-synthesis-lanes.md).
+- [Crossfades between voice EQ profiles](docs/xip-multi-eq-transitions.md).
+- [Call compressor gain and smoothing](docs/xip-call-drc-gain.md).
 - [Sensor echo cancellation](docs/sensor-aec.md).
 - [Voice capture and encoding](docs/voice-audio.md).
-- [CP model data boundaries](docs/cp-model-map.md).
+
+**CP0 code and data**
+
 - [CP slot 0 module code](docs/cp0-code.md).
+- [CP model data boundaries](docs/cp-model-map.md).
 - [CP slot 0 library boundaries](docs/cp0-tail.md).
 - [Resident codec-overlay audio utilities](docs/cp0-audio-utilities.md).
-- [RAM1 voice DSP helpers](docs/ram1-voice-dsp.md).
-- [CP0 voice DSP math](docs/cp0-voice-nominal-math.md).
 - [Upper-RAM voice processing helpers](docs/upper-ram-voice-init.md).
+- [Voice DSP buffer reset](docs/xip-voice-buffer-reset.md).
+
+**Local DSP arithmetic**
+
+- [CP0 FFT construction, packing and scaling](docs/cp0-audio-transform.md).
+- [CP0 voice DSP math](docs/cp0-voice-nominal-math.md).
 - [CP0 local PCM reconstruction](docs/cp0-local-audio-math.md).
 - [CP0 voice filter literals](docs/cp0-voice-filter-literals.md).
 - [CP0 voice spectral kernels](docs/cp0-voice-bin-kernels.md).
 - [CP0 complex audio post-filter](docs/cp0-complex-audio-gain.md).
-- [Main voice PCM adapter](docs/main-voice-pcm-adapter.md).
 - [CP0 local voice statistics](docs/cp0-voice-statistic-update.md).
-- [Main MCU call PCM output](docs/main-call-pcm-output.md).
 - [CP0 local voice analysis arithmetic](docs/cp0-voice-analysis-arithmetic.md).
-- [Local call PCM gain processing](docs/main-call-gain-processing.md).
 - [CP0 spectral means and residual restore](docs/cp0-local-spectral-reduction.md).
-- [Call playback readiness and PCM staging](docs/main-call-playback-readiness.md).
-- [Voice DSP buffer reset](docs/xip-voice-buffer-reset.md).
 - [CP0 spectral statistics and reset gate](docs/cp0-spectral-normalization.md).
-- [CP0 FFT construction, packing and scaling](docs/cp0-audio-transform.md).
-- [CP0 reference spectra and residual selection](docs/cp0-cross-spectrum-cancellation.md).
-- [Voice module lists and preset order](docs/voice-module-registry.md).
-- [Voice input gain and high-pass processing](docs/xip-input-plugin-process.md).
-- [Voice scene history and decisions](docs/xip-voice-scene-analysis.md).
-- [Crossfades between voice EQ profiles](docs/xip-multi-eq-transitions.md).
-- [Call compressor gain and smoothing](docs/xip-call-drc-gain.md).
-- [Call DSP buffers and connections](docs/xip-voice-route-buffers.md).
-- [CP0 beamformer and noise-suppression routes](docs/cp0-voice-route-rows.md).
-- [Voice sample format conversion](docs/xip-voice-format-conversion.md).
-- [Voice STFT input lanes](docs/xip-voice-stft-analysis-module.md).
-- [Voice inverse transform and overlap](docs/xip-stft-synthesis-lanes.md).
 
 </details>
 
@@ -447,41 +466,60 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 <details>
 <summary>Звонки, обработка речи и CP0</summary>
 
+**Тракт звонка и передача PCM**
+
 - [Аудиотракт звонков](docs/call-audio.ru.md).
+- [Списки голосовых модулей и порядок настроек](docs/voice-module-registry.ru.md).
+- [Преобразование голосового PCM на MCU](docs/main-voice-pcm-adapter.ru.md).
+- [Порядок каналов PCM звонка при передаче в RAM1](docs/ram1-voice-pcm-handoff.ru.md).
+- [Ключи входов и выхода голосового тракта](docs/xip-voice-graph-interface.ru.md).
+- [Вывод PCM для звонков на MCU](docs/main-call-pcm-output.ru.md).
+- [Локальное усиление PCM для звонков](docs/main-call-gain-processing.ru.md).
+- [Готовность звонкового тракта и подготовка PCM](docs/main-call-playback-readiness.ru.md).
+
+**Маршрутизация и порядок вызовов**
+
+- [Буферы и связи между модулями обработки звонков](docs/xip-voice-route-buffers.ru.md).
+- [Связи формирования луча и шумоподавления на CP0](docs/cp0-voice-route-rows.ru.md).
+- [Порядок вызовов в голосовом тракте и преобразование в PCM](docs/xip-voice-process-order.ru.md).
+- [Передача речевого блока и порядок обработки на CP0](docs/cp0-voice-frame-dispatch.ru.md).
+- [Размеры рабочих областей голосового тракта](docs/voice-workspace-sizing.ru.md).
+- [Функции голосового DSP в RAM1](docs/ram1-voice-dsp.ru.md).
+
+**Обработка речевого сигнала**
+
+- [Усиление и фильтр высоких частот на голосовом входе](docs/xip-input-plugin-process.ru.md).
+- [История и определение звуковой обстановки](docs/xip-voice-scene-analysis.ru.md).
+- [Преобразование форматов речевых отсчётов](docs/xip-voice-format-conversion.ru.md).
+- [Входные каналы оконного преобразования Фурье](docs/xip-voice-stft-analysis-module.ru.md).
+- [Опорный спектр и выбор остатка на CP0](docs/cp0-cross-spectrum-cancellation.ru.md).
+- [Обратное преобразование и перекрытие речевых блоков](docs/xip-stft-synthesis-lanes.ru.md).
+- [Плавная смена профилей голосового эквалайзера](docs/xip-multi-eq-transitions.ru.md).
+- [Усиление и сглаживание в компрессоре для звонков](docs/xip-call-drc-gain.ru.md).
 - [Эхоподавление в sensor_hub](docs/sensor-aec.ru.md).
 - [Захват и кодирование речи](docs/voice-audio.ru.md).
-- [Границы данных модели CP](docs/cp-model-map.ru.md).
+
+**Код и данные CP0**
+
 - [Код модулей слота CP 0](docs/cp0-code.ru.md).
+- [Границы данных модели CP](docs/cp-model-map.ru.md).
 - [Библиотечные участки слота CP 0](docs/cp0-tail.ru.md).
 - [Аудиофункции базового оверлея CP](docs/cp0-audio-utilities.ru.md).
-- [Функции голосового DSP в RAM1](docs/ram1-voice-dsp.ru.md).
-- [Вычисления голосового DSP на CP0](docs/cp0-voice-nominal-math.ru.md).
 - [Функции голосовой обработки в верхней RAM](docs/upper-ram-voice-init.ru.md).
+- [Сброс буферов голосового DSP](docs/xip-voice-buffer-reset.ru.md).
+
+**Арифметика DSP**
+
+- [БПФ на CP0: настройка, упаковка и масштабирование](docs/cp0-audio-transform.ru.md).
+- [Вычисления голосового DSP на CP0](docs/cp0-voice-nominal-math.ru.md).
 - [Локальное восстановление PCM на CP0](docs/cp0-local-audio-math.ru.md).
 - [Литералы голосовых фильтров CP0](docs/cp0-voice-filter-literals.ru.md).
 - [Спектральные операции голосового CP0](docs/cp0-voice-bin-kernels.ru.md).
 - [Комплексная постфильтрация на CP0](docs/cp0-complex-audio-gain.ru.md).
-- [Преобразование голосового PCM на MCU](docs/main-voice-pcm-adapter.ru.md).
 - [Обновление голосовых статистик CP0](docs/cp0-voice-statistic-update.ru.md).
-- [Вывод PCM для звонков на MCU](docs/main-call-pcm-output.ru.md).
 - [Локальная арифметика анализа голоса на CP0](docs/cp0-voice-analysis-arithmetic.ru.md).
-- [Локальное усиление PCM для звонков](docs/main-call-gain-processing.ru.md).
 - [Спектральные средние и восстановление сигнала на CP0](docs/cp0-local-spectral-reduction.ru.md).
-- [Готовность звонкового тракта и подготовка PCM](docs/main-call-playback-readiness.ru.md).
-- [Сброс буферов голосового DSP](docs/xip-voice-buffer-reset.ru.md).
 - [Спектральная статистика CP0 и условие сброса](docs/cp0-spectral-normalization.ru.md).
-- [БПФ на CP0: настройка, упаковка и масштабирование](docs/cp0-audio-transform.ru.md).
-- [Опорный спектр и выбор остатка на CP0](docs/cp0-cross-spectrum-cancellation.ru.md).
-- [Списки голосовых модулей и порядок настроек](docs/voice-module-registry.ru.md).
-- [Усиление и фильтр высоких частот на голосовом входе](docs/xip-input-plugin-process.ru.md).
-- [История и определение звуковой обстановки](docs/xip-voice-scene-analysis.ru.md).
-- [Плавная смена профилей голосового эквалайзера](docs/xip-multi-eq-transitions.ru.md).
-- [Усиление и сглаживание в компрессоре для звонков](docs/xip-call-drc-gain.ru.md).
-- [Буферы и связи между модулями обработки звонков](docs/xip-voice-route-buffers.ru.md).
-- [Связи формирования луча и шумоподавления на CP0](docs/cp0-voice-route-rows.ru.md).
-- [Преобразование форматов речевых отсчётов](docs/xip-voice-format-conversion.ru.md).
-- [Входные каналы оконного преобразования Фурье](docs/xip-voice-stft-analysis-module.ru.md).
-- [Обратное преобразование и перекрытие речевых блоков](docs/xip-stft-synthesis-lanes.ru.md).
 
 </details>
 

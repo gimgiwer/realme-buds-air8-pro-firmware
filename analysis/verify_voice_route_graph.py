@@ -60,6 +60,37 @@ def join(mods, expected, boundary, label):
     return edges
 
 
+def lane_order(data, xip):
+    # A..E are local symbols from verify_ram1_voice_pcm_handoff, not microphone IDs.
+    names = {0x200FE904: "A", 0x200FE704: "B", 0x200FEF04: "C",
+             0x200FED04: "D", 0x200FF104: "E"}
+    near = unpack_from("<4I", data, 0x2060A0)
+    far = unpack_from("<I", data, 0x0E8280)
+    caller = "".join(names[p] for p in near + far)
+    header = unpack_from("<I", data, 0x024A44)[0] - FLASH
+    addr, _, ni, no = unpack_from("<I3H", data, header)
+    need((ni, no) == (5, 1), "voice boundary dimensions")
+    boundary = ports(data, addr, ni + no)
+    need([row[0] for row in boundary] == [0] * ni + [1], "voice boundary directions")
+    need(boundary[-1][1:4] == (0x1400, 0, 0x403), "voice boundary result")
+    by_key = {row[1:3]: symbol for row, symbol in zip(boundary[:ni], caller, strict=True)}
+    need(len(by_key) == ni, "duplicate ingress key")
+    result = {"caller": caller}
+    for module, name in [(0x10C00, "scene"), (0x300, "conversion"), (0x10000, "STFT"), (0x20000, "LEC")]:
+        rows = xip[module]
+        inputs = [r[1:3] for r in rows if r[0] == 0]
+        order = "".join(by_key[key] for key in inputs)
+        result[name] = order
+        # Both modules explicitly pair input i with output K+i; no such
+        # inference about one-to-one pairing is made past the LEC inputs.
+        if module in (0x300, 0x10000):
+            outputs = [r[1:3] for r in rows if r[0] == 1]
+            by_key = dict(zip(outputs, order, strict=True))
+    need(tuple(result.values()) == ("ABCED", "C", "CABED", "CABED", "BCEAD"),
+         "logical plane ordering across the voice graph")
+    return result
+
+
 def verify(data):
     need(sha256(data).hexdigest() == DIGEST, "wrong unpacked SHA-256")
     xip = modules(data, 0x206E48, 8)
@@ -83,18 +114,25 @@ def verify(data):
     analysis = [r[1:3] for r in xip[0x10000] if r[0] == 1]
     lec = [r[1:3] for r in xip[0x20000] if r[0] == 0]
     need([analysis.index(k) for k in lec] == [2, 0, 3, 1, 4], "LEC port order")
-    return {"XIP": xip_edges, "CP0": cp_edges}
+    return {"XIP": xip_edges, "CP0": cp_edges}, lane_order(data, xip)
 
 
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("unpacked", type=Path)
-    parser.add_argument("--edges", action="store_true", help="print static port counts as TSV")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--lanes", action="store_true", help="list logical input-plane positions")
+    mode.add_argument("--edges", action="store_true", help="print static port counts as TSV")
     args = parser.parse_args()
     try:
-        results = verify(args.unpacked.read_bytes())
+        results, lanes = verify(args.unpacked.read_bytes())
     except (OSError, ValueError, KeyError) as error:
         parser.exit(1, f"{error}\n")
+    if args.lanes:
+        print("stage\tlogical_planes")
+        for stage, order in lanes.items():
+            print(stage, " ".join(order), sep="\t")
+        return
     if not args.edges:
         print("Verified XIP/CP0 voice dependencies, boundaries and LEC input permutation.")
         return

@@ -4,6 +4,8 @@ English | [Русский](xip-voice-route-buffers.ru.md) · [Module registry](v
 
 Firmware **1.1.0.90** stores **43 ten-byte rows** under eight XIP voice module records: **24 inputs and 19 outputs**. These rows mention **24 distinct (stream, domain) keys**. They are port descriptors, not 43 allocated buffers or evidence of 43 sequential processing steps.
 
+See also: [Voice graph boundary keys](xip-voice-graph-interface.md).
+
 ## Stored rows in order
 
 Each row has five little-endian halfwords `(tag, stream, domain, format, group)` at offsets `+0`, `+2`, `+4`, `+6`, `+8`. The direction counter at `0x0c10771e..0x0c10773c` reads only the low byte of `tag`; the whole stored halfword is 0 for input or 1 for output in these rows. Within each record, input rows precede output rows. In the table, every input has group 0; an ordered group list on the right pairs one-to-one with the listed outputs. The notation `domain / format` applies to every stream in the corresponding list.

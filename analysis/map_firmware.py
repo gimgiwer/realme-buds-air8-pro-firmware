@@ -416,6 +416,12 @@ def walk_contexts(d, rows):
     if format_callbacks != (0x0C105A61, 0x0C105B05, 0x0C105A6D, 0x0C105B45, 0x0C105BA9, 0x0C105BFD):
         raise ValueError("Unexpected voice format conversion callback")
     main_roots += format_methods + format_callbacks
+    # The direct PCM adapter is called at 0x0C1004EC. Two distinct
+    # CP0 veneers enter the XIP input and output frame adapters.
+    frame_adapters = [unpack_from("<I", d, off)[0] for off in (0x02B344, 0x02B364)]
+    if frame_adapters != [0x0C1079ED, 0x0C107EFD]:
+        raise ValueError("Unexpected voice frame adapter")
+    main_roots += [0x0C1001A0, *frame_adapters]
     # Indirect targets verified by verify_sensor_callbacks.py.
     sensor_capture = unpack_from("<5I", d, 0x1E53AC)
     sensor_task8 = unpack_from("<I", d, 0x1E6010)[0]
