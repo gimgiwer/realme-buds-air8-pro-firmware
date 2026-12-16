@@ -26,7 +26,7 @@ This is **call playback PCM**, not the call-uplink Elevoc preset or the A2DP har
 | 16 kHz, nominal non-8-kHz branch | `0x2060f8` | 0 | −21 dB | 9 |
 | 8 kHz | `0x2062e4` | 0 | −13 dB | 5 |
 
-The 12-byte header is **(bypass word, gain binary32, count)**. For the stored types in these presets, each 24-byte slot has a low-byte type at +0, frequency in Hz at +4, gain in dB at +8, and Q at +12. The last two float words in each slot are excluded from the annotations because the checked paths do not consume them. The type word has three zero upper bytes. The table at `0x0c0e13e4` is bounded by the type-minus-two check: it has nine 16-bit destinations. Selectors 2 and 3 build low-pass and high-pass forms, respectively, and 8 builds the peaking form. Gain values stored on low-pass or high-pass rows are not used in those filter formulas.
+The 12-byte header is **(bypass word, gain binary32, count)**. For the stored types in these presets, each 24-byte slot has a low-byte type at +0, frequency in Hz at +4, gain in dB at +8, and Q at +12. The last two binary32 words in each active slot are zero in these presets and are not read for the stored types (2, 3 and 8). The separate type-1 branch reads these offsets as the supplied b1 and b2 fields. See [the copied template layout](xip-call-playback-eq-template.md) for these words and the inactive slots. The type word has three zero upper bytes. The table at `0x0c0e13e4` is bounded by the type-minus-two check: it has nine 16-bit destinations. Selectors 2 and 3 build low-pass and high-pass forms, respectively, and 8 builds the peaking form. Gain values stored on low-pass or high-pass rows are not used in those filter formulas.
 
 | Nominal rate | Stored sections, in order (type, Hz, dB, Q) |
 |---|---|

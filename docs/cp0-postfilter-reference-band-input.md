@@ -4,6 +4,8 @@ English | [Русский](cp0-postfilter-reference-band-input.ru.md) · [Band s
 
 Stock **1.1.0.90**. On the enabled local post-filter path, the input to the band RMS calculations is **not** the raw fused spectrum. The worker first computes a scaled magnitude from each pair of the separate reference spectrum. “Reference” identifies this operand; the code here does not identify a microphone or assign physical units.
 
+See also: [CP0 postfilter: reusing the reference buffer for power](cp0-postfilter-fused-power-workspace.md).
+
 ## From complex pairs to the local bin vector
 
 The call at `0x002073ac` passes the reference in r1, the fused spectrum in r2, and the mask in r3. At `0x00206942` the worker saves r1 at stack +`0x14`; the mask is saved separately at +`0x0c`. When the first word of the parameter record pointed to by C+`0x64` is nonzero, the worker takes the enabled path. Here C is the post-filter context and N is its first word.

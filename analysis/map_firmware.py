@@ -604,6 +604,12 @@ def walk_contexts(d, rows):
         require_bl(site, 0x0C0F99C8, site - 0x0C018000)
         require_bl(site + 4, 0x0C0F9810, site + 4 - 0x0C018000)
     main_roots.append(0x0C0F9810)
+    # ANC waits use this thread-delay service through the SVC wrapper.
+    # The checked service entry is not a request for measured audio latency.
+    delay_entry = unpack_from("<I", d, 0x195024)[0]
+    if delay_entry != 0x0C1ACFF1:
+        raise ValueError("Unexpected RTX delay service")
+    main_roots.append(delay_entry)
     # RTX thread startup, deferred timer expiry and queue construction.
     # See verify_rtx_timer_callback_queue for the three exact references.
     require_bl(0x0C1ADC7A, 0x0C1AEDDC, 0x195C7A)

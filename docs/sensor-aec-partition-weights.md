@@ -4,6 +4,8 @@ English | [Русский](sensor-aec-partition-weights.ru.md) · [AEC workspace
 
 The local echo-cancellation constructor in stock **1.1.0.90** builds a decreasing sequence of initial partition factors, then normalizes it to approximately 0.8 in total. The traced capture wrapper passes **one partition**, so its stored factor is just binary32 0.8. The multi-partition examples below describe the compiled loop and synthetic arithmetic, not additional stock callers or measured cancellation.
 
+See also: [Sensor echo cancellation: updating partition weights](sensor-aec-adaptive-partition-scales.md).
+
 ## Decay word, not a division result
 
 At `0x0054a902..0x0054a906` the capture wrapper passes 1 in the third argument. The core at `0x0054ba68` keeps that argument as `P` and stores it in `A+0x14`. For an ordinary positive `P`, the code at `0x0054bb9e..0x0054bc4e` builds a decay approximating `exp(-2.4/P)`. More precisely, it divides the stored negative exponent constant by `P` as binary32, clamps the lower bound to −126, and adds 1 to the negative fractional part computed with truncation toward zero. It does not evaluate a library exponential.

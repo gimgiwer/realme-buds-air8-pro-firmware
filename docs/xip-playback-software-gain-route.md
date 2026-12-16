@@ -6,6 +6,8 @@ In **1.1.0.90** the main codec volume wrapper can send a linear gain to a softwa
 
 See also: [PCM gain across separate sample lanes](xip-pointer-array-pcm-gain.md).
 
+See also: [Playback: primary and auxiliary gain slots](xip-playback-gain-handle-lifecycle.md).
+
 ## From codec volume to a stream target
 
 The normal audio initialization at `0x0c1a499e..0x0c1a49a0` loads Thumb pointer `0x0c1a4731` and calls `0x0c09ddc0`. That short setter stores the pointer in `0x200d8d2c`. The main codec volume wrapper at `0x0c09c728` reads this same pointer slot. It can pass zero directly for the explicit mute state, or pass its converted base gain after the two extra factors and tail-call the pointer at `0x0c09c77c`. The nominal dB arithmetic and its mute sentinel are separate from this callback and are covered in the linked dB audit.

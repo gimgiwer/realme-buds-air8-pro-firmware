@@ -4,6 +4,8 @@ English | [Русский](cp8-spectral-zero-run-fill.ru.md) · [Gain tables](cp
 
 In **1.1.0.90** one ordinary CP8 spectral path can fill alternating positions of an internal run of zero words before the synthesis call. A retained 16-bit generator supplies the sign, not the magnitude. This documents local arithmetic on prepared working values. It does not interpret frame fields, prove that all decode calls take this branch, or measure audible output.
 
+See also: [LHDC v5: Q20 spectral products and remaining samples](cp8-spectral-q20-products.md).
+
 ## Gain and scratch immediately before the fill
 
 The scaling call at `0x00205858 → 0x00204628` passes the group-state block at decoder context `D+0x4c`, prepared table `D+0x9cc`, group selectors and the spectral word array. The scaling worker converts the selected table word to binary32, multiplies by `2^-20` or `2^-30` according to the selector's sign, and converts the result to a signed integer with 20 fractional bits (`0x00204672..0x00204692/0x0020477e..0x0020478a`). For a valid nominal group, it limits the interval to the provided positive end bound, then stores bits 20–51 of each signed 64-bit coefficient product in place (`0x00204688..0x002046a8/0x002046c4..0x00204704`). The one-to-three-word tail uses the same extraction. The pass that prepared the lookup table is [already described](cp8-data-map.md#decoder-workspace-initialization-and-scaling).

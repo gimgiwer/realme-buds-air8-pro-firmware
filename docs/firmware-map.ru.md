@@ -69,7 +69,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 | Контекст | Начальные точки | Начальные точки и уникальные цели прямых вызовов | Инструкции | Уникальные байты |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 322 | 3646 | 208651 | 569572 |
+| Main MCU | 323 | 3649 | 208747 | 569788 |
 | Sensor hub | 55 | 520 | 51142 | 150640 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
@@ -133,6 +133,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Уровень воспроизведения и коэффициенты огибающей](xip-playback-level-envelope.ru.md)
 - [Программное усиление от обработчика до отсчётов PCM](xip-playback-software-gain-route.ru.md)
 - [Усиление PCM в раздельных каналах данных](xip-pointer-array-pcm-gain.ru.md)
+- [Воспроизведение: основной и дополнительный слоты усиления](xip-playback-gain-handle-lifecycle.ru.md)
 - [Логарифм и экспонента в регулировке усиления PCM](ram2-pcm-log-exp.ru.md)
 - [Выбор ЦАП и частоты воспроизведения](xip-playback-dac-rate-paths.ru.md)
 - [Проверка смещения ЦАП и усиление при воспроизведении](xip-playback-dc-compensation.ru.md)
@@ -151,6 +152,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Данные реестров аудиомодулей](init-audio-state.ru.md)
 - [Аудиоструктуры конечного участка RAM2](ram2-final-audio.ru.md)
 - [Локальные состояния и функции аудио в XIP](xip-audio-state-islands.ru.md)
+- [Эквалайзер звонков: 14 активных и 26 свободных позиций](xip-call-playback-eq-template.ru.md)
 - [Начальное состояние аудио и интерфейса](init-sound-state.ru.md)
 
 **Звонки, обработка речи и CP0**
@@ -226,6 +228,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Банки усиления ANC и нарастание за 512 шагов](xip-anc-gain-banks.ru.md)
 - [Затухание ANC и сброс позиции во всех банках](xip-anc-fade-and-slot-reset.ru.md)
 - [Очередь ANC: пять внутренних ветвей обработки](xip-anc-mailbox-dispatch.ru.md)
+- [ANC: когда выполняются обе плавные фазы?](xip-anc-mode-transition-matrix.ru.md)
 
 **Касания, посадка, заряд и кейс**
 
@@ -354,6 +357,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Дополнительное усиление в эхокомпенсаторе сенсорного ядра](sensor-aec-optional-gain.ru.md)
 - [Получение коэффициентов фильтра из эхокомпенсатора датчика](sensor-aec-tap-extraction.ru.md)
 - [Эхокомпенсация: веса секций фильтра](sensor-aec-partition-weights.ru.md)
+- [Эхоподавление датчика: обновление весов секций](sensor-aec-adaptive-partition-scales.ru.md)
 - [Расположение входов и выходов вещественного БПФ датчика](sensor-real-fft-forward-layout.ru.md)
 - [Вещественное БПФ датчика: пары внутренних отсчётов спектра](sensor-real-fft-interior-pairs.ru.md)
 - [Упорядоченные обмены и перестановка разрядов БПФ датчика](sensor-fft-permutation.ru.md)
@@ -412,6 +416,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [LHDC v5: адаптивный шаг группы до сглаживания](cp8-group-step-recurrence.ru.md)
 - [Преобразование выходных данных LHDC v5](cp8-local-audio-math.ru.md)
 - [Заполнение пропусков в спектре LHDC v5](cp8-spectral-zero-run-fill.ru.md)
+- [LHDC v5: спектральное умножение Q20 и остаток блока](cp8-spectral-q20-products.ru.md)
 - [Коэффициенты окна синтеза на CP8](cp8-window-coefficient-quantization.ru.md)
 - [Вращения и повторное использование буферов синтеза LHDC v5](cp8-synthesis-rotations.ru.md)
 - [Перекрытие блоков в LHDC v5](cp8-overlap-reconstruction.ru.md)
@@ -457,6 +462,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Среднеквадратичные значения и отношения в четырёх полосах CP0](cp0-ratio-smoothing.ru.md)
 - [Настройка речи на CP0: пересчёт коэффициентов усиления и мощности](cp0-voice-setup-scalar-maps.ru.md)
 - [Постфильтр CP0: модули опорного спектра и входы полос](cp0-postfilter-reference-band-input.ru.md)
+- [Постфильтр CP0: повторное использование буфера для расчёта мощности](cp0-postfilter-fused-power-workspace.ru.md)
 - [Интерполяция усиления по частотным отсчётам CP0](cp0-band-gain-interpolation.ru.md)
 - [Локальное восстановление PCM на CP0](cp0-local-audio-math.ru.md)
 - [Литералы голосовых фильтров CP0](cp0-voice-filter-literals.ru.md)

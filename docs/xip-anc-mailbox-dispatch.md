@@ -4,6 +4,8 @@ English | [Русский](xip-anc-mailbox-dispatch.ru.md) · [Thread setup](rtx
 
 Stock 1.1.0.90 gives the `app_anc` thread its own mailbox. A pool supplies **20 blocks of 16 bytes**. The queue holds **four-byte references**, not copies of those blocks. The five local cases below are internal work categories. They are not five ANC modes.
 
+See also: [ANC: which row changes use both ramps?](xip-anc-mode-transition-matrix.md).
+
 ## From setup to the worker
 
 The constructor at `0x0c0f8c1e` selects the thread record with entry `0x0c0f8739` (Thumb). The subsequent call at `0x0c0f8c2c` passes descriptor `0x2c21da14` to `0x0c1acddc`. Its first three words are 20, 16 and the handle-pair address `0x200f6d48`. Two 24-byte attribute records follow. The pool attributes are zero; the queue attributes start with a pointer to `anc_mailbox`. On ordinary success the returned handle-pair pointer is stored at `0x200f6d14`. The two objects have separate storage and bookkeeping. The 320 bytes of nominal block contents alone are not the total footprint.

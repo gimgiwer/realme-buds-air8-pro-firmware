@@ -69,7 +69,7 @@ Seeds include reset, visible exception pointers, previously checked audio/DSP an
 
 | Context | Roots | Roots + distinct direct call targets | Instructions visited | Distinct bytes visited |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 322 | 3646 | 208651 | 569572 |
+| Main MCU | 323 | 3649 | 208747 | 569788 |
 | Sensor hub | 55 | 520 | 51142 | 150640 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
@@ -133,6 +133,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Playback level and envelope coefficients](xip-playback-level-envelope.md)
 - [Software gain from the callback to PCM](xip-playback-software-gain-route.md)
 - [PCM gain across separate sample lanes](xip-pointer-array-pcm-gain.md)
+- [Playback: primary and auxiliary gain slots](xip-playback-gain-handle-lifecycle.md)
 - [Logarithm and exponential in PCM gain](ram2-pcm-log-exp.md)
 - [DAC routing and playback rate keys](xip-playback-dac-rate-paths.md)
 - [DAC offset checks and playback gain](xip-playback-dc-compensation.md)
@@ -151,6 +152,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Initialized audio registry data](init-audio-state.md)
 - [RAM2 terminal audio structures](ram2-final-audio.md)
 - [Local XIP audio state and callbacks](xip-audio-state-islands.md)
+- [Call playback EQ: 14 active and 26 unused slots](xip-call-playback-eq-template.md)
 - [Initial sound and UI state](init-sound-state.md)
 
 **Call audio, voice processing and CP0**
@@ -226,6 +228,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [ANC gain banks and a 512-step ramp](xip-anc-gain-banks.md)
 - [ANC fade-out and whole-slot changes](xip-anc-fade-and-slot-reset.md)
 - [ANC mailbox: five internal dispatch cases](xip-anc-mailbox-dispatch.md)
+- [ANC: which row changes use both ramps?](xip-anc-mode-transition-matrix.md)
 
 **Touch, wear, battery and case**
 
@@ -354,6 +357,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Optional gain in the sensor echo canceller](sensor-aec-optional-gain.md)
 - [Recovering filter taps from the sensor echo canceller](sensor-aec-tap-extraction.md)
 - [Echo cancellation: weights for filter partitions](sensor-aec-partition-weights.md)
+- [Sensor echo cancellation: updating partition weights](sensor-aec-adaptive-partition-scales.md)
 - [Sensor real FFT input and output layouts](sensor-real-fft-forward-layout.md)
 - [Sensor real FFT: paired interior bins](sensor-real-fft-interior-pairs.md)
 - [Sensor FFT ordered swaps and digit reversal](sensor-fft-permutation.md)
@@ -412,6 +416,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [LHDC v5: adaptive group steps before smoothing](cp8-group-step-recurrence.md)
 - [LHDC v5 local output conversion](cp8-local-audio-math.md)
 - [LHDC v5 spectral gap filling](cp8-spectral-zero-run-fill.md)
+- [LHDC v5: Q20 spectral products and remaining samples](cp8-spectral-q20-products.md)
 - [CP8 synthesis window coefficients](cp8-window-coefficient-quantization.md)
 - [LHDC v5 synthesis rotations and scratch reuse](cp8-synthesis-rotations.md)
 - [LHDC v5 overlap reconstruction](cp8-overlap-reconstruction.md)
@@ -457,6 +462,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [CP0 four-band RMS and held ratios](cp0-ratio-smoothing.md)
 - [CP0 voice setup: conversion of gain and power factors](cp0-voice-setup-scalar-maps.md)
 - [CP0 postfilter: reference magnitudes and band inputs](cp0-postfilter-reference-band-input.md)
+- [CP0 postfilter: reusing the reference buffer for power](cp0-postfilter-fused-power-workspace.md)
 - [CP0 gain interpolation across bins](cp0-band-gain-interpolation.md)
 - [CP0 local PCM reconstruction](cp0-local-audio-math.md)
 - [CP0 voice filter literals](cp0-voice-filter-literals.md)
