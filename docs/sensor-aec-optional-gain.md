@@ -4,6 +4,8 @@ English | [Русский](sensor-aec-optional-gain.ru.md) · [Shared AEC core](
 
 Static analysis of **1.1.0.90**. The optional update calculates internal gains for spectral adaptation. It does not scale the returned PCM, and it is **off in the three inspected constructor calls**. The calculations below describe compiled code, not an observed acoustic response.
 
+See also: [Recovering filter taps from the sensor echo canceller](sensor-aec-tap-extraction.md).
+
 ## Where the optional path sits
 
 The captures and two transfer-function trainers analyzed in the [core report](sensor-aec.md#callers-and-state-allocation) pass a zero option record: `0x0054a8f2..0x0054a906` for capture; `0x004c1688/0x004c16f6..0x004c1720` for the two trainers. The constructor copies option byte 1 to `A+5` at `0x0054ba86/0x0054ba88`. Zero skips the optional buffer constructor at `0x0054bb2a` and the optional post-update block at `0x0054e01e → 0x0054e5b8`. This is independent of option byte `A+4`.

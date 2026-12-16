@@ -4,6 +4,8 @@ English | [Русский](cp6-radix15-fifth-harmonics.ru.md) · [Outputs 0, 5 a
 
 In stock **1.1.0.90** CP6, four more local outputs of the in-place 15-pair butterfly use two shared center calculations and two complex cross terms. These are outputs **3, 6, 9 and 12**, not final synthesis samples. With the [previously traced outputs](cp6-radix15-third-harmonics.md), seven of the fifteen local pairs now have exact operation formulas. This pass does not infer the eight remaining pairs from DFT identities.
 
+See also: [LLAC 15-pair stage: last eight outputs and full check](cp6-radix15-mixed-outputs.md).
+
 ## Shared inputs and separate center operations
 
 The second-stage kernel at `0x00203458` is the [same caller-established butterfly](cp6-radix15-third-harmonics.md#groups-and-the-exact-sum-order). Use the same A0, A1, B0 and B1 pair sums and the same DC pair from its outputs 0, 5 and 10. For these four additional pairs, the order in the center adjustment differs from the −1.5 path: the coefficient is **−1.25**, and the input T omits both x[0] and x[5]+x[10]. The other contribution multiplies a separately grouped difference by literal `0x3f0f1bbd` (about 0.559017). The kernel then uses one positive and one negated addend in the two fused operations at `0x002036f6/0x002036fe` for real and `0x00203726/0x0020373e` for imaginary.

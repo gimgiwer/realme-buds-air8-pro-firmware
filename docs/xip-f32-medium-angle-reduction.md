@@ -4,6 +4,8 @@
 
 The stock 1.1.0.90 [binary32 sine and cosine wrappers](xip-f32-eq-trig-kernels.md) call the same XIP reducer at `0x0c1b303c`. It returns a signed quadrant `n` and two binary32 words `y0,y1` approximating the remainder after subtracting `n·π/2`. This page describes the normal finite direct, near and medium paths, not the separate large-argument work or the [binary64 reducer](ram2-f64-medium-angle-reduction.md). The host examples are calculations from static instructions, not observed EQ operation.
 
+See also: [Dynamic EQ type 8: all five coefficients](xip-type8-eq-coefficients.md).
+
 ## Direct and near paths
 
 The wrappers call the reducer at `0x0c1b2f48` and `0x0c1b2fd0`. Inside it, let `I` be the binary32 bit word of the angle `x` with the sign bit cleared. At `I <= 0x3f490fd8` the reducer returns `n=0`, copies `x` and writes positive zero to the second word (`0x0c1b3122..0x0c1b312a`). This is the reducer's own direct branch; the ordinary sine and cosine wrappers take their own direct branch for the same cutoff instead of calling it.

@@ -4,6 +4,8 @@ English | [Русский](cp0-anf-level-comparison.ru.md) · [Upstream level an
 
 Stock **1.1.0.90** slot 0 computes two RMS values and two arithmetic means after updating the local level factors and companion trackers. A crossover on the **mean of the level factors** selects the comparison; neither RMS value is used to choose the branch. This is checked finite local DSP arithmetic, with no assigned physical units, runtime mode or parameter default.
 
+See also: [CP0 consecutive decisions and level resets](cp0-anf-decision-streaks.md).
+
 ## Selection and state write
 
 In the reached ANF worker, `0x00204e9e` reads factor **F** from the parameter base at +`0x1c`. At `0x00204fce`, let **Z0/Z1** be the two current companion observations in s11/s7 and **T0/T1** their latest tracker values in s10/s12 (context +`0x28`/+`0x2c`). The separate observations **X0/X1** are in s15/s6; the latest level factors **G0/G1** are in s14/s9 (context +`0x48`/+`0x4c`). “Latest” means updated when the preceding branch updates the state, otherwise retained.

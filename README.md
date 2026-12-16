@@ -46,6 +46,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [LLAC eight-pair transform and rounding](docs/cp6-radix8-butterfly.md).
 - [LLAC 15-pair stage: outputs 0, 5 and 10](docs/cp6-radix15-third-harmonics.md).
 - [LLAC 15-pair stage: outputs 3, 6, 9 and 12](docs/cp6-radix15-fifth-harmonics.md).
+- [LLAC 15-pair stage: last eight outputs and full check](docs/cp6-radix15-mixed-outputs.md).
 - [LLAC numeric table consumers](docs/cp6-numeric-tables.md).
 - [LLAC synthesis state and scalars](docs/cp6-synthesis-state.md).
 - [LLAC post-transform arithmetic](docs/cp6-post-transform-math.md).
@@ -75,6 +76,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [LHDC v5 comparison with a direct 240-point transform](docs/cp8-r240-numeric-check.md).
 - [LHDC v5 transform with reconstructed coefficients](docs/cp8-r240-twiddle-replay.md).
 - [LHDC v5 two-way merge at lengths 120 and 480](docs/cp8-radix2-combination.md).
+- [LHDC v5 four-way merges at lengths 120 and 480](docs/cp8-outer-radix4-merges.md).
 
 </details>
 
@@ -97,6 +99,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [Equalizer coefficient preparation](docs/eq-coefficients.md): parameter records, band bounds, and generated coefficient blocks.
 - [Equalizer sine and cosine kernels](docs/xip-f32-eq-trig-kernels.md).
 - [Angle reduction in the binary32 EQ path](docs/xip-f32-medium-angle-reduction.md).
+- [Dynamic EQ type 8: all five coefficients](docs/xip-type8-eq-coefficients.md).
 - [Audio data near the end of XIP](docs/xip-audio-tail.md).
 - [Dynamic EQ level and gain smoothing](docs/xip-dynamic-eq-gain-update.md).
 - [Dynamic EQ blend and release](docs/ram2-playback-dynamic-eq-blend.md).
@@ -205,6 +208,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [CP0 local voice statistics](docs/cp0-voice-statistic-update.md).
 - [CP0 adaptation of two level estimates](docs/cp0-anf-dual-level-adaptation.md).
 - [CP0 threshold between two level comparisons](docs/cp0-anf-level-comparison.md).
+- [CP0 consecutive decisions and level resets](docs/cp0-anf-decision-streaks.md).
 - [CP0 local voice analysis arithmetic](docs/cp0-voice-analysis-arithmetic.md).
 - [CP0 spectral means and residual restore](docs/cp0-local-spectral-reduction.md).
 - [CP0 spectral statistics and reset gate](docs/cp0-spectral-normalization.md).
@@ -341,6 +345,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Sensor DSP timing and report counters](docs/sensor-dsp-reporting.md).
 - [Sensor biquad type selection and gain](docs/sensor-biquad-design.md).
 - [Optional gain in the sensor echo canceller](docs/sensor-aec-optional-gain.md).
+- [Recovering filter taps from the sensor echo canceller](docs/sensor-aec-tap-extraction.md).
 - [FIR stage counters and coefficient updates](docs/sensor-fir-stage-config.md).
 - [FIR controller snapshots and diagnostic cadence](docs/sensor-fir-controller-snapshot.md).
 
@@ -361,6 +366,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Gesture settings](docs/gesture-settings.md).
 - [Peripheral state machines](docs/peripherals.md).
 - [Capacitive wear and gestures](docs/capsensor.md).
+- [Capacitive gesture timing and candidate selection](docs/capsensor-gesture-timing.md).
 - [Key dispatch](docs/key-dispatch.md).
 - [Battery reporting](docs/battery-reporting.md).
 - [Call gestures](docs/call-gestures.md).
@@ -587,6 +593,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Преобразование восьми пар и округление в LLAC](docs/cp6-radix8-butterfly.ru.md).
 - [Этап LLAC из 15 пар: выходы 0, 5 и 10](docs/cp6-radix15-third-harmonics.ru.md).
 - [Этап LLAC из 15 пар: выходы 3, 6, 9 и 12](docs/cp6-radix15-fifth-harmonics.ru.md).
+- [Этап LLAC из 15 пар: остальные восемь выходов и полная сверка](docs/cp6-radix15-mixed-outputs.ru.md).
 - [Потребители числовых таблиц LLAC](docs/cp6-numeric-tables.ru.md).
 - [Состояние и коэффициенты синтеза LLAC](docs/cp6-synthesis-state.ru.md).
 - [Арифметика LLAC после преобразования](docs/cp6-post-transform-math.ru.md).
@@ -616,6 +623,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Сверка LHDC v5 с прямым 240-точечным преобразованием](docs/cp8-r240-numeric-check.ru.md).
 - [Преобразование LHDC v5 с восстановленными коэффициентами](docs/cp8-r240-twiddle-replay.ru.md).
 - [Попарное объединение в LHDC v5 при длине 120 и 480](docs/cp8-radix2-combination.ru.md).
+- [Объединения по четыре в LHDC v5 при длине 120 и 480](docs/cp8-outer-radix4-merges.ru.md).
 
 </details>
 
@@ -638,6 +646,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Подготовка коэффициентов EQ](docs/eq-coefficients.ru.md): структура параметров, лимит полос и блоки коэффициентов.
 - [Вычисление синуса и косинуса для эквалайзера](docs/xip-f32-eq-trig-kernels.ru.md).
 - [Приведение аргумента в ветви эквалайзера с binary32](docs/xip-f32-medium-angle-reduction.ru.md).
+- [Динамический эквалайзер типа 8: все пять коэффициентов](docs/xip-type8-eq-coefficients.ru.md).
 - [Данные аудиотракта в конце XIP](docs/xip-audio-tail.ru.md).
 - [Уровень и сглаживание усиления динамического эквалайзера](docs/xip-dynamic-eq-gain-update.ru.md).
 - [Смешивание и отключение динамического эквалайзера](docs/ram2-playback-dynamic-eq-blend.ru.md).
@@ -746,6 +755,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Обновление голосовых статистик CP0](docs/cp0-voice-statistic-update.ru.md).
 - [Адаптация двух оценок уровня на CP0](docs/cp0-anf-dual-level-adaptation.ru.md).
 - [Порог выбора между двумя сравнениями уровней на CP0](docs/cp0-anf-level-comparison.ru.md).
+- [Последовательные решения и сброс уровней на CP0](docs/cp0-anf-decision-streaks.ru.md).
 - [Локальная арифметика анализа голоса на CP0](docs/cp0-voice-analysis-arithmetic.ru.md).
 - [Спектральные средние и восстановление сигнала на CP0](docs/cp0-local-spectral-reduction.ru.md).
 - [Спектральная статистика CP0 и условие сброса](docs/cp0-spectral-normalization.ru.md).
@@ -882,6 +892,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Время обработки и счётчики отчёта сенсорного DSP](docs/sensor-dsp-reporting.ru.md).
 - [Выбор типа и усиление биквадратного фильтра датчика](docs/sensor-biquad-design.ru.md).
 - [Дополнительное усиление в эхокомпенсаторе сенсорного ядра](docs/sensor-aec-optional-gain.ru.md).
+- [Получение коэффициентов фильтра из эхокомпенсатора датчика](docs/sensor-aec-tap-extraction.ru.md).
 - [Счётчики этапов FIR и обновление коэффициентов](docs/sensor-fir-stage-config.ru.md).
 - [Состояние контроллера КИХ и периодичность диагностики](docs/sensor-fir-controller-snapshot.ru.md).
 
@@ -902,6 +913,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Назначения жестов](docs/gesture-settings.ru.md).
 - [Состояния периферии](docs/peripherals.ru.md).
 - [Касания и посадка](docs/capsensor.ru.md).
+- [Временные условия ёмкостных жестов и выбор кандидата](docs/capsensor-gesture-timing.ru.md).
 - [Маршрутизация кнопочных событий](docs/key-dispatch.ru.md).
 - [Передача заряда](docs/battery-reporting.ru.md).
 - [Жесты звонков](docs/call-gestures.ru.md).

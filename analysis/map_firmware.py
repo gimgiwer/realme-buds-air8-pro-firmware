@@ -121,6 +121,8 @@ def walk_contexts(d, rows):
     }
     # Bounds are from the referenced reports/checkers, never guessed by a scan.
     relative_tables = {
+        # Gesture state: unsigned index at most 42, then 43 halfword displacements.
+        ("Main XIP before sensor", 0x0C10D3BE): (0x0F53C2, 43, 2),
         ("Main XIP before sensor", 0x0C0E09BA): (0x0C89BE, 5, 1),
         ("Main XIP before sensor", 0x0C0E13E4): (0x0C93E8, 9, 2),
         ("Sensor segment 4", 0x4C071C): (0x1E7F2C, 8, 1),
@@ -567,6 +569,10 @@ def walk_contexts(d, rows):
         if d[p:p+4] != bytes.fromhex("41f6ad62") or d[p+6:p+10] != bytes.fromhex("c0f24d02"):
             raise ValueError("Unexpected sensor expansion callback")
     sensor_expand = 0x004D1EAD
+    # N=512 inverse initializer selected by the sensor echo-filter setup.
+    sensor_inverse = unpack_from("<I", d, 0x1C9F58)[0]
+    if sensor_inverse != 0x005400FD:
+        raise ValueError("Unexpected sensor inverse initializer")
     contexts = [("Main MCU",main,main_roots),
                 ("Sensor hub",{"Sensor segment 0":0x00540000,"Sensor segment 4":0x004C0000},
                  [0x00540000,0x0054256C,0x004C0000,0x004C2F80,0x004C4560,
@@ -575,7 +581,8 @@ def walk_contexts(d, rows):
                   0x004C656C,0x004C600C,0x004C662C,0x004C05D8,0x004C0E78,
                   0x004C0F84,0x004C0D7C,0x00549188,*sensor_capture,sensor_task8,
                   0x00548954,0x00556D50,*sensor_call_tx,*sensor_call_rx,*sensor_audio_rx,
-                  sensor_rx_thread,sensor_tx_thread,0x0054F9DC,0x0054F5BC,0x00546E10,sensor_expand,0x004D27F8]),
+                  sensor_rx_thread,sensor_tx_thread,0x0054F9DC,0x0054F5BC,0x00546E10,sensor_expand,
+                  0x004D27F8,sensor_inverse]),
                 ("CP base",{"CP resident":0x20000000},
                  [0x20000000,0x20000850,0x200008C0,0x20000900,0x20000958,
                   0x20000994,0x200009A0,0x200009FC,

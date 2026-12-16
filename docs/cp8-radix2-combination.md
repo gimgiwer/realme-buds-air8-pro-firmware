@@ -4,6 +4,8 @@ English | [Русский](cp8-radix2-combination.ru.md) · [Layout by size](cp8
 
 The 120- and 480-pair branches in stock 1.1.0.90 each have a merge that the [240-pair schedule](cp8-radix4-final-combination.md) skips. Each takes **two groups of 15 complex pairs** and replaces them with their scaled sum and difference after rotating the second group. Despite the different table sizes and strides, these two branches use the same 15 rotation pairs in the checked zero-flag calculation.
 
+See also: [LHDC v5 four-way merges at lengths 120 and 480](cp8-outer-radix4-merges.md).
+
 ## Which pairs meet
 
 The branch at `0x00201940` saves the state pointer and selects a working length. Write B for the incoming work pointer in r2. Both branches save a cursor that begins at B−72 bytes. It advances by 40 bytes between five-pair gathers. A counter advances on each gather, resets after three and increments a second counter. When the second counter reaches two, the merge consumes 30 pairs and clears that counter. This gives **four** merges for 120 pairs and **sixteen** for 480.

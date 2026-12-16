@@ -69,8 +69,8 @@ Seeds include reset, visible exception pointers, previously checked audio/DSP an
 
 | Context | Roots | Roots + distinct direct call targets | Instructions visited | Distinct bytes visited |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 297 | 3508 | 202945 | 554012 |
-| Sensor hub | 53 | 518 | 51104 | 150550 |
+| Main MCU | 297 | 3508 | 203247 | 554792 |
+| Sensor hub | 54 | 519 | 51123 | 150596 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
 | CP overlay 1 | 15 | 35 | 1186 | 3048 |
@@ -112,6 +112,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Playback EQ reference and header offset](xip-playback-eq-reference-preset.md)
 - [Equalizer sine and cosine kernels](xip-f32-eq-trig-kernels.md)
 - [Angle reduction in the binary32 EQ path](xip-f32-medium-angle-reduction.md)
+- [Dynamic EQ type 8: all five coefficients](xip-type8-eq-coefficients.md)
 - [Audio data near the end of XIP](xip-audio-tail.md)
 - [Dynamic EQ level and gain smoothing](xip-dynamic-eq-gain-update.md)
 - [Dynamic EQ blend and release](ram2-playback-dynamic-eq-blend.md)
@@ -213,6 +214,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 
 **Touch, wear, battery and case**
 
+- [Capacitive gesture timing and candidate selection](capsensor-gesture-timing.md)
 - [ANC and audio startup data](init-peripherals.md)
 - [Peripheral initializer records](init-peripheral-tail.md)
 - [Audio and peripheral initialization records](init-audio-peripheral-state.md)
@@ -313,6 +315,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Sensor DSP timing and report counters](sensor-dsp-reporting.md)
 - [Sensor biquad type selection and gain](sensor-biquad-design.md)
 - [Optional gain in the sensor echo canceller](sensor-aec-optional-gain.md)
+- [Recovering filter taps from the sensor echo canceller](sensor-aec-tap-extraction.md)
 - [FIR stage counters and coefficient updates](sensor-fir-stage-config.md)
 - [FIR controller snapshots and diagnostic cadence](sensor-fir-controller-snapshot.md)
 - [Sensor event and echo filter workspaces](sensor-event-aec-workspaces.md)
@@ -341,6 +344,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [LLAC eight-pair transform and rounding](cp6-radix8-butterfly.md)
 - [LLAC 15-pair stage: outputs 0, 5 and 10](cp6-radix15-third-harmonics.md)
 - [LLAC 15-pair stage: outputs 3, 6, 9 and 12](cp6-radix15-fifth-harmonics.md)
+- [LLAC 15-pair stage: last eight outputs and full check](cp6-radix15-mixed-outputs.md)
 - [LLAC numeric table consumers](cp6-numeric-tables.md)
 - [LLAC synthesis state and scalars](cp6-synthesis-state.md)
 - [LLAC post-transform arithmetic](cp6-post-transform-math.md)
@@ -364,6 +368,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [LHDC v5 comparison with a direct 240-point transform](cp8-r240-numeric-check.md)
 - [LHDC v5 transform with reconstructed coefficients](cp8-r240-twiddle-replay.md)
 - [LHDC v5 two-way merge at lengths 120 and 480](cp8-radix2-combination.md)
+- [LHDC v5 four-way merges at lengths 120 and 480](cp8-outer-radix4-merges.md)
 
 **EQ, gain and spatial audio**
 
@@ -394,6 +399,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [CP0 local voice statistics](cp0-voice-statistic-update.md)
 - [CP0 adaptation of two level estimates](cp0-anf-dual-level-adaptation.md)
 - [CP0 threshold between two level comparisons](cp0-anf-level-comparison.md)
+- [CP0 consecutive decisions and level resets](cp0-anf-decision-streaks.md)
 - [CP0 local voice analysis arithmetic](cp0-voice-analysis-arithmetic.md)
 - [CP0 spectral means and residual restore](cp0-local-spectral-reduction.md)
 - [CP0 spectral statistics and reset gate](cp0-spectral-normalization.md)
