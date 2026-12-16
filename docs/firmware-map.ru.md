@@ -69,8 +69,8 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 | Контекст | Начальные точки | Начальные точки и уникальные цели прямых вызовов | Инструкции | Уникальные байты |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 289 | 3497 | 202695 | 553308 |
-| Sensor hub | 52 | 517 | 51146 | 150634 |
+| Main MCU | 290 | 3498 | 202707 | 553342 |
+| Sensor hub | 52 | 517 | 51115 | 150572 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
 | CP overlay 1 | 15 | 35 | 1186 | 3048 |
@@ -110,10 +110,12 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Установка коэффициентов EQ](eq-installation.ru.md)
 - [Данные аудиотракта в конце XIP](xip-audio-tail.ru.md)
 - [Уровень и сглаживание усиления динамического эквалайзера](xip-dynamic-eq-gain-update.ru.md)
+- [Смешивание и отключение динамического эквалайзера](ram2-playback-dynamic-eq-blend.ru.md)
 - [Смешивание и масштабирование стереоканалов](xip-spatial-lane-transition.ru.md)
 - [Плавное смешивание стереосигнала и расширение при высокой частоте](xip-spatial-transition-control.ru.md)
 - [Кривые усиления PCM и счётчик шагов](xip-pcm-gain-curves.ru.md)
 - [Децибелы, линейное усиление и отключение звука](xip-playback-db-linear-gain.ru.md)
+- [Уровень воспроизведения и коэффициенты огибающей](xip-playback-level-envelope.ru.md)
 - [Программное усиление от обработчика до отсчётов PCM](xip-playback-software-gain-route.ru.md)
 - [Логарифм и экспонента в регулировке усиления PCM](ram2-pcm-log-exp.ru.md)
 - [Выбор ЦАП и частоты воспроизведения](xip-playback-dac-rate-paths.ru.md)
@@ -288,6 +290,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Таблицы DSP и их потребители в sensor_hub](sensor2-dsp-tables.ru.md)
 - [Вычислительные функции sensor_hub](sensor0-numeric-math.ru.md)
 - [Арифметика дециматора PCM в sensor_hub](sensor-decimator-math.ru.md)
+- [Замена секции БИХ на половине частоты дискретизации](sensor-biquad-nyquist-fallback.ru.md)
 - [Границы параметров фильтров sensor_hub](sensor-filter-parameter-bounds.ru.md)
 - [Квантование и состояние FIR в sensor_hub](sensor-fir-quantization.ru.md)
 - [Подготовка сигнала FIR в sensor_hub](sensor-fir-signal-path.ru.md)
@@ -336,6 +339,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Вторая локальная ветка перекрытия LHDC v5](cp8-synthesis-overlap-alternative.ru.md)
 - [Масштабирование пяти входов и округление в LHDC v5](cp8-radix5-input-normalization.ru.md)
 - [Объединение трёх групп и знаковые сдвиги в LHDC v5](cp8-radix3-combination.ru.md)
+- [Последние этапы БПФ по основанию 4 в LHDC v5](cp8-radix4-final-combination.ru.md)
 
 **Эквалайзер, усиление и пространственный звук**
 
@@ -348,12 +352,14 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Передача речевого блока и порядок обработки на CP0](cp0-voice-frame-dispatch.ru.md)
 - [Опорный спектр и выбор остатка на CP0](cp0-cross-spectrum-cancellation.ru.md)
 - [Код модулей слота CP 0](cp0-code.ru.md)
+- [Порядок запуска слоёв CP0 и перенос истории](cp0-layer-run-state.ru.md)
 - [Границы данных модели CP](cp-model-map.ru.md)
 - [Библиотечные участки слота CP 0](cp0-tail.ru.md)
 - [Аудиофункции базового оверлея CP](cp0-audio-utilities.ru.md)
 - [БПФ на CP0: настройка, упаковка и масштабирование](cp0-audio-transform.ru.md)
 - [Вычисления голосового DSP на CP0](cp0-voice-nominal-math.ru.md)
 - [Среднеквадратичные значения и отношения в четырёх полосах CP0](cp0-ratio-smoothing.ru.md)
+- [Интерполяция усиления по частотным отсчётам CP0](cp0-band-gain-interpolation.ru.md)
 - [Локальное восстановление PCM на CP0](cp0-local-audio-math.ru.md)
 - [Литералы голосовых фильтров CP0](cp0-voice-filter-literals.ru.md)
 - [Спектральные операции голосового CP0](cp0-voice-bin-kernels.ru.md)

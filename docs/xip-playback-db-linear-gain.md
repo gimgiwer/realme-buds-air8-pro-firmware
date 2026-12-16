@@ -4,6 +4,8 @@ English | [Русский](xip-playback-db-linear-gain.ru.md) · [Volume curves]
 
 Firmware **1.1.0.90** converts ordinary signed playback volume steps with a small factor table and repeated binary32 operations. It does not call a general power function on this path. The examples below are **base linear gains before the two further factors**, not applied output levels.
 
+See also: [Playback level and envelope coefficients](xip-playback-level-envelope.md).
+
 ## Mute state, mute step and unity are different paths
 
 The wrapper at `0x0c09c728` reads its local mute byte and stores the low byte of the requested step even if muted (`0x0c09c72c..0x0c09c730`). If the mute byte is nonzero, the wrapper presents **+0.0** directly to the volume callback when installed and bypasses both later factors. That is a software mute route, not proof of an analog amplifier state.

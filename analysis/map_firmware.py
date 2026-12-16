@@ -102,6 +102,7 @@ def walk_contexts(d, rows):
         ("Main XIP before sensor", 0x0C0F7B92): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0F7C50): 0x0C1B60C0,
         ("Sensor segment 4", 0x004C8B64): 0x0054280C,
+        ("Sensor segment 0", 0x0054ACF2): 0x0054280C,
         **{("Sensor segment 0", va): 0x00543298 for va in (
             0x00542812, 0x005491B2, 0x005491BA, 0x005493F6, 0x00549638, 0x00549640,
             0x00557730, 0x005577CC, 0x0054AEEE, 0x0054B0E8, 0x0054B1FC)},
@@ -360,7 +361,11 @@ def walk_contexts(d, rows):
     dynamic_eq = unpack_from("<I", d, 0x0162E4)[0]
     if dynamic_eq != 0x0C0DE815:
         raise ValueError("Unexpected dynamic EQ worker")
-    main_roots += [dynamic_eq]
+    # The neighboring veneer at 0x002c4650 points to the blend target setter.
+    dynamic_eq_target = unpack_from("<I", d, 0x0160E4)[0]
+    if dynamic_eq_target != 0x0C0DEF05:
+        raise ValueError("Unexpected dynamic EQ target setter")
+    main_roots += [dynamic_eq, dynamic_eq_target]
     main_roots += [0x0C0FF8FC]
     # Call-audio plugin callbacks and timing helpers reached via XIP veneers.
     main_roots += [

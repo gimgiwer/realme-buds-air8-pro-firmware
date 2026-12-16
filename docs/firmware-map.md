@@ -69,8 +69,8 @@ Seeds include reset, visible exception pointers, previously checked audio/DSP an
 
 | Context | Roots | Roots + distinct direct call targets | Instructions visited | Distinct bytes visited |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 289 | 3497 | 202695 | 553308 |
-| Sensor hub | 52 | 517 | 51146 | 150634 |
+| Main MCU | 290 | 3498 | 202707 | 553342 |
+| Sensor hub | 52 | 517 | 51115 | 150572 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
 | CP overlay 1 | 15 | 35 | 1186 | 3048 |
@@ -110,10 +110,12 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [EQ coefficient installation](eq-installation.md)
 - [Audio data near the end of XIP](xip-audio-tail.md)
 - [Dynamic EQ level and gain smoothing](xip-dynamic-eq-gain-update.md)
+- [Dynamic EQ blend and release](ram2-playback-dynamic-eq-blend.md)
 - [Stereo mixing and lane scales](xip-spatial-lane-transition.md)
 - [Stereo fade and high-rate sample expansion](xip-spatial-transition-control.md)
 - [PCM gain curves and timing](xip-pcm-gain-curves.md)
 - [Decibels, linear gain and mute](xip-playback-db-linear-gain.md)
+- [Playback level and envelope coefficients](xip-playback-level-envelope.md)
 - [Software gain from the callback to PCM](xip-playback-software-gain-route.md)
 - [Logarithm and exponential in PCM gain](ram2-pcm-log-exp.md)
 - [DAC routing and playback rate keys](xip-playback-dac-rate-paths.md)
@@ -288,6 +290,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Sensor hub DSP tables and consumers](sensor2-dsp-tables.md)
 - [Sensor hub numeric helpers](sensor0-numeric-math.md)
 - [Sensor PCM decimator arithmetic](sensor-decimator-math.md)
+- [Sensor biquad fallback at half the sample rate](sensor-biquad-nyquist-fallback.md)
 - [Sensor filter parameter bounds](sensor-filter-parameter-bounds.md)
 - [Sensor FIR quantization and state](sensor-fir-quantization.md)
 - [Sensor FIR signal staging](sensor-fir-signal-path.md)
@@ -336,6 +339,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [LHDC v5 alternate local overlap path](cp8-synthesis-overlap-alternative.md)
 - [LHDC v5 five-way input scaling and rounding](cp8-radix5-input-normalization.md)
 - [LHDC v5 three-way combination and signed shifts](cp8-radix3-combination.md)
+- [LHDC v5 final radix-4 stages](cp8-radix4-final-combination.md)
 
 **EQ, gain and spatial audio**
 
@@ -348,12 +352,14 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [CP0 voice frame handoff and worker order](cp0-voice-frame-dispatch.md)
 - [CP0 reference spectra and residual selection](cp0-cross-spectrum-cancellation.md)
 - [CP slot 0 module code](cp0-code.md)
+- [CP0 layer scheduling and history moves](cp0-layer-run-state.md)
 - [CP model data boundaries](cp-model-map.md)
 - [CP slot 0 library boundaries](cp0-tail.md)
 - [Resident codec-overlay audio utilities](cp0-audio-utilities.md)
 - [CP0 FFT construction, packing and scaling](cp0-audio-transform.md)
 - [CP0 voice DSP math](cp0-voice-nominal-math.md)
 - [CP0 four-band RMS and held ratios](cp0-ratio-smoothing.md)
+- [CP0 gain interpolation across bins](cp0-band-gain-interpolation.md)
 - [CP0 local PCM reconstruction](cp0-local-audio-math.md)
 - [CP0 voice filter literals](cp0-voice-filter-literals.md)
 - [CP0 voice spectral kernels](cp0-voice-bin-kernels.md)

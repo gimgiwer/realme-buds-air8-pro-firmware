@@ -4,6 +4,8 @@ English | [Русский](xip-dynamic-eq-gain-update.ru.md) · [Three-band pres
 
 This is the software dynamic EQ in stock **1.1.0.90**, not the call EQ, ANC coefficient installer or hardware playback EQ. The ordinary active 24-bit path has separate histories for average amplitude, smoothed gain, and the gain value supplied to the coefficient builder. The static calculations do not establish that the effect was enabled in a particular playback session.
 
+See also: [Dynamic EQ blend and release](ram2-playback-dynamic-eq-blend.md).
+
 ## Measuring a block
 
 The worker at `0x0c0de814` is reached from the RAM2 call `0x002c4454` through veneer `0x002c4850`; file `0x0162e4` holds its odd Thumb pointer `0x0c0de815`. This branch requires the frame-dimension check, width field **24**, and nonzero enable at state +`0x2a0` (`0x0c0de81c..0x0c0de844`). It converts each signed PCM word to binary32 and scales by **2⁻²³** before the filter (`0x0c0de89a..0x0c0de8c6`). The mean uses a precomputed reciprocal of the per-channel count and a fused multiply-add of each filtered word's absolute value (`0x0c0de8d2..0x0c0de8f8`).

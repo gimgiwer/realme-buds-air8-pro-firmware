@@ -63,6 +63,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [LHDC v5 alternate local overlap path](docs/cp8-synthesis-overlap-alternative.md).
 - [LHDC v5 five-way input scaling and rounding](docs/cp8-radix5-input-normalization.md).
 - [LHDC v5 three-way combination and signed shifts](docs/cp8-radix3-combination.md).
+- [LHDC v5 final radix-4 stages](docs/cp8-radix4-final-combination.md).
 
 </details>
 
@@ -83,6 +84,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [Equalizer coefficient preparation](docs/eq-coefficients.md): parameter records, band bounds, and generated coefficient blocks.
 - [Audio data near the end of XIP](docs/xip-audio-tail.md).
 - [Dynamic EQ level and gain smoothing](docs/xip-dynamic-eq-gain-update.md).
+- [Dynamic EQ blend and release](docs/ram2-playback-dynamic-eq-blend.md).
 - [Spatial PCM processing](docs/spatial-audio.md).
 - [Stereo mixing and lane scales](docs/xip-spatial-lane-transition.md).
 - [Stereo fade and high-rate sample expansion](docs/xip-spatial-transition-control.md).
@@ -93,6 +95,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [Audio gain and DRC](docs/audio-gain.md).
 - [PCM gain curves and timing](docs/xip-pcm-gain-curves.md).
 - [Decibels, linear gain and mute](docs/xip-playback-db-linear-gain.md).
+- [Playback level and envelope coefficients](docs/xip-playback-level-envelope.md).
 - [Software gain from the callback to PCM](docs/xip-playback-software-gain-route.md).
 - [Logarithm and exponential in PCM gain](docs/ram2-pcm-log-exp.md).
 - [DAC routing and playback rate keys](docs/xip-playback-dac-rate-paths.md).
@@ -159,6 +162,7 @@ The map covers every byte by address. It does not mean every function has been d
 **CP0 code and data**
 
 - [CP slot 0 module code](docs/cp0-code.md).
+- [CP0 layer scheduling and history moves](docs/cp0-layer-run-state.md).
 - [CP model data boundaries](docs/cp-model-map.md).
 - [CP slot 0 library boundaries](docs/cp0-tail.md).
 - [Resident codec-overlay audio utilities](docs/cp0-audio-utilities.md).
@@ -170,6 +174,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [CP0 FFT construction, packing and scaling](docs/cp0-audio-transform.md).
 - [CP0 voice DSP math](docs/cp0-voice-nominal-math.md).
 - [CP0 four-band RMS and held ratios](docs/cp0-ratio-smoothing.md).
+- [CP0 gain interpolation across bins](docs/cp0-band-gain-interpolation.md).
 - [CP0 local PCM reconstruction](docs/cp0-local-audio-math.md).
 - [CP0 voice filter literals](docs/cp0-voice-filter-literals.md).
 - [CP0 voice spectral kernels](docs/cp0-voice-bin-kernels.md).
@@ -288,6 +293,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Sensor hub DSP tables and consumers](docs/sensor2-dsp-tables.md).
 - [Sensor hub numeric helpers](docs/sensor0-numeric-math.md).
 - [Sensor PCM decimator arithmetic](docs/sensor-decimator-math.md).
+- [Sensor biquad fallback at half the sample rate](docs/sensor-biquad-nyquist-fallback.md).
 - [Sensor filter parameter bounds](docs/sensor-filter-parameter-bounds.md).
 - [Sensor FIR quantization and state](docs/sensor-fir-quantization.md).
 - [Sensor FIR signal staging](docs/sensor-fir-signal-path.md).
@@ -541,6 +547,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Вторая локальная ветка перекрытия LHDC v5](docs/cp8-synthesis-overlap-alternative.ru.md).
 - [Масштабирование пяти входов и округление в LHDC v5](docs/cp8-radix5-input-normalization.ru.md).
 - [Объединение трёх групп и знаковые сдвиги в LHDC v5](docs/cp8-radix3-combination.ru.md).
+- [Последние этапы БПФ по основанию 4 в LHDC v5](docs/cp8-radix4-final-combination.ru.md).
 
 </details>
 
@@ -561,6 +568,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Подготовка коэффициентов EQ](docs/eq-coefficients.ru.md): структура параметров, лимит полос и блоки коэффициентов.
 - [Данные аудиотракта в конце XIP](docs/xip-audio-tail.ru.md).
 - [Уровень и сглаживание усиления динамического эквалайзера](docs/xip-dynamic-eq-gain-update.ru.md).
+- [Смешивание и отключение динамического эквалайзера](docs/ram2-playback-dynamic-eq-blend.ru.md).
 - [Пространственная обработка PCM](docs/spatial-audio.ru.md).
 - [Смешивание и масштабирование стереоканалов](docs/xip-spatial-lane-transition.ru.md).
 - [Плавное смешивание стереосигнала и расширение при высокой частоте](docs/xip-spatial-transition-control.ru.md).
@@ -571,6 +579,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Громкость и DRC](docs/audio-gain.ru.md).
 - [Кривые усиления PCM и счётчик шагов](docs/xip-pcm-gain-curves.ru.md).
 - [Децибелы, линейное усиление и отключение звука](docs/xip-playback-db-linear-gain.ru.md).
+- [Уровень воспроизведения и коэффициенты огибающей](docs/xip-playback-level-envelope.ru.md).
 - [Программное усиление от обработчика до отсчётов PCM](docs/xip-playback-software-gain-route.ru.md).
 - [Логарифм и экспонента в регулировке усиления PCM](docs/ram2-pcm-log-exp.ru.md).
 - [Выбор ЦАП и частоты воспроизведения](docs/xip-playback-dac-rate-paths.ru.md).
@@ -637,6 +646,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 **Код и данные CP0**
 
 - [Код модулей слота CP 0](docs/cp0-code.ru.md).
+- [Порядок запуска слоёв CP0 и перенос истории](docs/cp0-layer-run-state.ru.md).
 - [Границы данных модели CP](docs/cp-model-map.ru.md).
 - [Библиотечные участки слота CP 0](docs/cp0-tail.ru.md).
 - [Аудиофункции базового оверлея CP](docs/cp0-audio-utilities.ru.md).
@@ -648,6 +658,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [БПФ на CP0: настройка, упаковка и масштабирование](docs/cp0-audio-transform.ru.md).
 - [Вычисления голосового DSP на CP0](docs/cp0-voice-nominal-math.ru.md).
 - [Среднеквадратичные значения и отношения в четырёх полосах CP0](docs/cp0-ratio-smoothing.ru.md).
+- [Интерполяция усиления по частотным отсчётам CP0](docs/cp0-band-gain-interpolation.ru.md).
 - [Локальное восстановление PCM на CP0](docs/cp0-local-audio-math.ru.md).
 - [Литералы голосовых фильтров CP0](docs/cp0-voice-filter-literals.ru.md).
 - [Спектральные операции голосового CP0](docs/cp0-voice-bin-kernels.ru.md).
@@ -766,6 +777,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Таблицы DSP и их потребители в sensor_hub](docs/sensor2-dsp-tables.ru.md).
 - [Вычислительные функции sensor_hub](docs/sensor0-numeric-math.ru.md).
 - [Арифметика дециматора PCM в sensor_hub](docs/sensor-decimator-math.ru.md).
+- [Замена секции БИХ на половине частоты дискретизации](docs/sensor-biquad-nyquist-fallback.ru.md).
 - [Границы параметров фильтров sensor_hub](docs/sensor-filter-parameter-bounds.ru.md).
 - [Квантование и состояние FIR в sensor_hub](docs/sensor-fir-quantization.ru.md).
 - [Подготовка сигнала FIR в sensor_hub](docs/sensor-fir-signal-path.ru.md).

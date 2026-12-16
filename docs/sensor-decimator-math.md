@@ -4,6 +4,8 @@
 
 Static evidence from unpacked **1.1.0.90**. This follows the previously traced [mode-4 decimator](sensor4-anc-constants.md#proven-pcm-decimator-entry) into its actual filtering and selection loops. Four new half-open data spans total **138 bytes**. No target code was executed.
 
+See also: [Sensor biquad fallback at half the sample rate](sensor-biquad-nyquist-fallback.md).
+
 ## Mode 4 uses float samples
 
 In the event path, `0x004c989c/0x004c98a0` loads the input count from the event context and calls the adapter. The previously traced configuration supplies 240 scalar inputs, selector 32, one lane and factor 2. At `0x004d2900` the adapter's decimator calls `0x0054b0ec` **before** any group selection. The width-32 worker loads, multiplies and stores each word as **binary32** in place (`0x0054b12c..0x0054b140`); it does not convert it from a 32-bit integer. It passes the same float pointer as source and destination to the biquad worker at `0x0054b1e6`.
@@ -41,7 +43,7 @@ As a check on the coefficient interpretation, evaluating the four verified facto
 | Unpacked range | Proven use |
 | --- | --- |
 | `[0x1d3d94, 0x1d3dc4)`, `[0x1d3dc4, 0x1d3dd3)` | NUL-terminated block-length diagnostic and `eq_arm_process` name referenced by `0x0054aee8/0x0054aeea`. |
-| `[0x1d7fac, 0x1d7fcc)` | Eight binary32 literals read by the initializer's exponential helper. The separate 0.05 literal is verified but not newly annotated because the existing walk overlaps it. |
+| `[0x1d7fac, 0x1d7fcc)` | Eight binary32 literals read by the initializer's exponential helper. The [separate 0.05 literal](sensor-biquad-nyquist-fallback.md#checked-file-spans) is now typed after a correction to the instruction walk. |
 | `[0x1e6531, 0x1e655c)` | Shared NUL-terminated block-length diagnostic used by the 24- and 32-selector workers. |
 
 The workers require an exact match to the initialized scalar count (`context+0xc`), not just an upper limit. Marking the known terminal diagnostic calls at `0x0054aeee`, `0x0054b0e8` and `0x0054b1fc` removes **66** false fallthrough candidate bytes in sensor segment 0, with no added roots or other sensor-code changes.

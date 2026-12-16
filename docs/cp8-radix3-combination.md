@@ -4,6 +4,8 @@ English | [Русский](cp8-radix3-combination.ru.md) · [Radix-5 input norma
 
 In **1.1.0.90** the CP8 transform's **240-complex-pair** case combines three completed local radix-5 groups with a rounded fixed-point radix-3 butterfly. This is an intermediate stage. The first of its three outputs is not necessarily the final FFT's DC bin, and the same geometry is not asserted for the 120- or 480-pair branches.
 
+See also: [LHDC v5 final radix-4 stages](cp8-radix4-final-combination.md).
+
 ## Three source lanes, five positions
 
 The preceding [radix-5 stage](cp8-radix5-input-normalization.md) lays out five consecutive complex pairs per group. The scratch record advances by 40 bytes at `0x0020198c..0x00201992`. Once its local group counter reaches **3**, `0x00201f72..0x00201f80` starts the radix-3 path. Relative to the resulting pointer, the three complex pairs at a position start at offsets −8, +0x20 and +0x48: successive lanes are therefore **40 bytes** apart. The loads at `0x00201fac/0x00201fb4/0x00201fc2/0x00202018/0x00202032` and the advancing pointer at `0x002020ec` show the same position in the three consecutive groups. The twiddle loop begins with one pointer at array +0x80, advances it by 0x80 after each position, and stops when it reaches array +0x300 (`0x00201f98..0x00201fa4/0x002020a6..0x002020a8/0x002021cc..0x002021d8`). Thus there are five positions, k=0–4.

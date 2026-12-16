@@ -4,6 +4,8 @@ English | [Русский](cp0-ratio-smoothing.ru.md) · [Other local CP0 ratios
 
 Stock **1.1.0.90** CP slot 0 computes four local band measurements, conditionally updates four held values and passes on four capped ratios. The update threshold and the final caps serve different purposes. This verifies compiled DSP arithmetic, not physical channel identities, model contents, a selected preset or observed device behavior.
 
+See also: [CP0 gain interpolation across bins](cp0-band-gain-interpolation.md).
+
 ## The two measurements use the same inclusive bands
 
 For the ordinary nonempty-band path, `0x002069ca..0x00206a32` uses the bin count **M** and rate word to form binary32 bin spacing **rate/(2(M−1))**. It divides three local edge values by that spacing and truncates each to an unsigned bin index. The resulting edges are **[0, b1, b2, b3, M−1]**. Bounds are **inclusive**: the loop uses **upper−lower+1** samples and starts the next band at the previous upper index. For example, with five bins and internal edges 1, 2 and 3, the four ranges are **[0,1]**, **[1,2]**, **[2,3]** and **[3,4]**. An internal boundary is included in both adjacent band measurements.
