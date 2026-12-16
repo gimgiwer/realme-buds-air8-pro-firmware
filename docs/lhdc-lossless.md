@@ -4,6 +4,8 @@ English | [Русский](lhdc-lossless.ru.md) · [Firmware analysis](firmware-
 
 **In stock 1.1.0.90, the inspected playback path advertises lossless-related capabilities but does not select a separate lossless decoder.** The owner reports having tested LHDC lossless and that it did not work. The two results are consistent. The static result is about the connected path, not proof that no lossless code exists anywhere in a stripped image. I did not operate the earbuds or execute their firmware in this pass.
 
+See also: [LHDC v5 nominal DSP data](cp8-data-map.md).
+
 ## What the flag reaches
 
 - The A2DP descriptor at file `0x209ec0` contains lossless-related flags. The active-device predicate at `0x0c14c3ec` checks the requested mask against `dev+0x42`. The `0x80` feature bit is separate from the `0x40` source bit whose Boolean is stored at `dev+0x40` by `0x0c14c36a`. The latter selects PCM buffer geometry in the traced stream open at `0x0c1a8fb2`; it is not the `0x80` lossless feature.

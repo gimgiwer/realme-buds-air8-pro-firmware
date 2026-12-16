@@ -4,6 +4,8 @@ English | [Русский](xip-label-dispatch.ru.md) · [Byte evidence](byte-evi
 
 In **1.1.0.90**, the fixed sound resolver and the separate catalogue path use the **same 24 nonempty 16 kHz clips**. The resolver also links one ID to the standalone **32 kHz** bank. The different dispatch tables, clip pointers and diagnostic names are not evidence that a sound was played. This is static analysis of the unpacked image.
 
+See also: [XIP calibration and audio records](xip-label-middle.md).
+
 ## Three different indices
 
 | Index | Bounded instruction and type | PC base | Unpacked file range |

@@ -6,6 +6,8 @@ For **1.1.0.90**, twelve non-overlapping annotations cover **6,980 of 10,016 byt
 
 See also: [Audio data near the end of XIP](xip-audio-tail.md).
 
+See also: [Initialized audio registry data](init-audio-state.md).
+
 ## Hearing and ear scan
 
 | File range | RAM start | Evidence |

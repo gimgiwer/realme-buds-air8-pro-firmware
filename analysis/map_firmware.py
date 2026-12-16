@@ -87,7 +87,10 @@ def walk_contexts(d, rows):
         ("Sensor segment 4", 0x4C071C): (0x1E7F2C, 8, 1),
         ("Sensor segment 4", 0x4C18E6): (0x1E90F6, 5, 1),
         ("Sensor segment 4", 0x4C4744): (0x1EBF54, 8, 1),
+        ("Sensor segment 4", 0x4C6C72): (0x1EE482, 31, 1),
         ("Sensor segment 4", 0x4C904A): (0x1F085A, 7, 1),
+        ("Sensor segment 4", 0x4CA6AE): (0x1F1EBE, 4, 2),
+        ("Sensor segment 4", 0x4CBA0C): (0x1F321C, 5, 2),
         ("Sensor segment 4", 0x4CD600): (0x1F4E10, 7, 1),
         ("Sensor segment 0", 0x54919C): (0x1D2040, 5, 1),
         ("Sensor segment 0", 0x54897E): (0x1D1822, 12, 1),
@@ -100,6 +103,7 @@ def walk_contexts(d, rows):
         ("Main XIP before sensor", 0x0C0EAC78): (0x0D2C7C, 3, 1),
         ("Main XIP before sensor", 0x0C0EAC8C): (0x0D2C90, 4, 1),
         ("Main XIP before sensor", 0x0C0FF92E): (0x0E7932, 12, 1),
+        ("Main XIP before sensor", 0x0C138338): (0x12033C, 5, 1),
         ("Main XIP before sensor", 0x0C1AAEA6): (0x192EAA, 12, 2),
         ("Main XIP before sensor", 0x0C1AB650): (0x193654, 95, 2),
         ("Main XIP before sensor", 0x0C196AA2): (0x17EAA6, 31, 2),
@@ -269,6 +273,12 @@ def walk_contexts(d, rows):
     ]
     # Module-1 prompt callback installed by the ordinary audio service.
     main_roots += [0x0C0FF8FC]
+    # Call-audio plugin callbacks and timing helpers reached via XIP veneers.
+    main_roots += [
+        0x200B2E60, 0x200B2F70, 0x200B2F94, 0x200B6E7C, 0x200B6E88,
+        0x200B6F94, 0x200B6FBC, 0x200B6FE4, 0x200B7034, 0x200B7288,
+        0x200B7294, 0x200B72DC, 0x200B7344,
+    ]
     # Indirect targets verified by verify_sensor_callbacks.py.
     sensor_capture = unpack_from("<5I", d, 0x1E53AC)
     sensor_task8 = unpack_from("<I", d, 0x1E6010)[0]

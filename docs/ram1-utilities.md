@@ -18,6 +18,8 @@ The formerly unclassified RAM1 range `[0x00214e, 0x0048b8)` in **1.1.0.90** cont
 
 The eight veneers save `r0`, load an odd instruction pointer from veneer +12, move it to `ip`, restore `r0`, then branch via `bx ip`. The table gives even instruction addresses without the Thumb bit.
 
+See also: [RAM1 voice and timing routines](ram1-audio.md).
+
 ## Memory and flash support
 
 - **Two actions through the same address.** The fill and copy shims read the literal `0x2200ff58` and branch to the function pointers at +0x30 and +0x34, respectively. Their argument roles are evident in the [CVSD path](cp0-tail.md): `0x0c100efe..0x0c100f04` passes a PCM buffer, zero and 120 bytes; `0x0c100ec8..0x0c100ed2` passes a destination, source and 120 bytes. These are dispatch shims, not the bodies of the two runtime routines. The checked callsites do not establish overlap semantics for the copy shim.

@@ -8,6 +8,8 @@ ordinary callback roots, and refines the instruction walk. It does
 not measure real-time load, verify audio output on an earbud, or
 identify physical microphone channels.
 
+See also: [Sensor DSP dispatch tables](sensor4-modes.md).
+
 ## Audio callbacks resolved by user ID
 
 The capture dispatcher `0x00549188` uses its bounded table at

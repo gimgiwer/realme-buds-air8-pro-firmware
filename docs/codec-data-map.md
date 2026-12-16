@@ -4,6 +4,8 @@ English | [Русский](codec-data-map.ru.md) · [CP audio](cp-audio.md) · [
 
 These annotations describe stored **decoder data** in **1.1.0.90**. Slot 6 has code at unpacked file offsets `0x02d13c..0x039884` and initialized data at `0x050f24..0x05a4c8`. Code addresses below use the slot's `0x00200b80` execution alias; data addresses use RAM base `0x20010300`. **All file spans are half-open.** The checker verifies 16 disjoint spans totaling 26,371 bytes, not the entire slot.
 
+See also: [LLAC synthesis window data](cp6-coefficients.md).
+
 ## Nominal decoder tables
 
 The registered CP worker calls `0x00209a70` at `0x00208ce6`. The branch identified by the LLAC initialization and decode strings reaches `0x00208aa4` at `0x00209db0`. From there the calls at `0x00208bcc` and `0x00201048` reach `0x00200b84`. It calls the indexed lookup routine at `0x00200ebe` and the signal-scaling routine at `0x00200f9c`.

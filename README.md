@@ -61,6 +61,12 @@ OTA image for firmware `1.1.0.90`, reported by the repository author as captured
 - [XIP audio labels and callers](docs/xip-label-dispatch.md).
 - [XIP peripheral literals](docs/xip-peripheral-literals.md).
 - [Sensor runtime callbacks](docs/sensor0-runtime.md).
+- [LLAC synthesis window data](docs/cp6-coefficients.md).
+- [RAM1 voice and timing routines](docs/ram1-audio.md).
+- [XIP calibration and audio records](docs/xip-label-middle.md).
+- [LHDC v5 nominal DSP data](docs/cp8-data-map.md).
+- [Initialized audio registry data](docs/init-audio-state.md).
+- [Sensor DSP dispatch tables](docs/sensor4-modes.md).
 
 ## File metadata
 
@@ -219,6 +225,12 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Аудиометки XIP и их вызывающий код](docs/xip-label-dispatch.ru.md).
 - [Литералы периферии в XIP](docs/xip-peripheral-literals.ru.md).
 - [Колбэки выполнения sensor_hub](docs/sensor0-runtime.ru.md).
+- [Таблицы синтеза LLAC](docs/cp6-coefficients.ru.md).
+- [Речевые и тактовые функции RAM1](docs/ram1-audio.ru.md).
+- [Аудио- и калибровочные записи XIP](docs/xip-label-middle.ru.md).
+- [Данные штатного DSP LHDC v5](docs/cp8-data-map.ru.md).
+- [Данные реестров аудиомодулей](docs/init-audio-state.ru.md).
+- [Таблицы ветвления сенсорного DSP](docs/sensor4-modes.ru.md).
 
 OTA: **1 454 206 байт**, 19 потоков LZMA1. После распаковки: **2 377 308 байт**. Идентификатор изделия `0x066C12`, контрольная сумма контейнера `0x4E9CC64B`. [Хеши и пример распаковки](#file-metadata). [Статическая проверка](#reproduce-the-static-checks) читает файл и не запускает прошивку.
 
