@@ -4,6 +4,8 @@ English | [Русский](cp0-voice-nominal-math.ru.md) · [Call PCM](call-audi
 
 Static trace for firmware **1.1.0.90**. The previously identified `ns_3mic_vpu` table points to the ordinary processing callback `0x0020722c`. These local complex bins and ratios do not identify physical inputs, establish bin frequencies, or describe an acoustic measurement.
 
+See also: [CP0 local PCM reconstruction](cp0-local-audio-math.md).
+
 ## The second comparison range is empty
 
 The callback calls the flag helper at `0x00207334` → `0x00205e00` and stores its result in a byte at context +0x72 (`0x0020733c`). The helper passes the same two ranges for both complex vectors to the [complex RMS utility](cp0-audio-utilities.md): **4 through 12 inclusive** and then **17 through 15** (calls at `0x00205e28` and `0x00205e44`). It does not swap the last pair of bounds. At `0x00207fae`, the unsigned lower-than branch skips the entire accumulation loop for that pair. The divisor is the unsigned conversion of `15 − 17 + 1` modulo 2³²; it is positive, while the initial sum is zero. Both second-range results are therefore zero.

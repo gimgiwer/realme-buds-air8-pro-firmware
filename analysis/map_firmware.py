@@ -79,7 +79,7 @@ def walk_contexts(d, rows):
         ("Main XIP before sensor", 0x0C1ABB34): 0x0C1B60C0,
         **{("Sensor segment 0", va): 0x00543298 for va in (
             0x005491B2, 0x005491BA, 0x005493F6, 0x00549638, 0x00549640,
-            0x00557730, 0x005577CC)},
+            0x00557730, 0x005577CC, 0x0054AEEE, 0x0054B0E8, 0x0054B1FC)},
     }
     # Proven unconditional CP0 calls to the external terminal path; the
     # Slot-0 walker uses the RAM alias while the evidence uses exec addresses.
@@ -306,6 +306,9 @@ def walk_contexts(d, rows):
     main_roots += [0x2015E7CC, 0x2015E7E4, 0x2015EB04, 0x2015EB6C, 0x2015EC0C,
                    0x2015ECEC, 0x2015ED30, 0x2015EBB4, 0x2015EBD8, 0x2015EBE8,
                    0x2015EBFC]
+    # Normal local STFT constructors and audio transform adapters.
+    main_roots += [0x0C1084C0, 0x0C108618, 0x0C108634, 0x0C10866C,
+                   0x0C1086EC, 0x0C108770, 0x0C1089A8, 0x0C1089D0]
     # Verified normal call state readers and playback EQ.
     main_roots += [0x0C0EAB8C, 0x0C0EAB98, 0x0C0E1A20, 0x0C0E1CF4]
     # Module-1 prompt callback installed by the ordinary audio service.

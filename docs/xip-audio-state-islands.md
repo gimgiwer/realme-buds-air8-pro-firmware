@@ -4,6 +4,8 @@ English | [Русский](xip-audio-state-islands.ru.md) · [Call audio](call-a
 
 Static evidence for stock firmware **1.1.0.90**. Unpacked file offsets use half-open intervals. Main XIP instructions map from file by adding `0x0c018000`; flash-data pointers use `0x2c018000`. No firmware or device was run.
 
+See also: [Local XIP audio arithmetic](xip-local-audio-math.md).
+
 ## Uplink state reads in the scoped gap
 
 The original search interval was `0x0cf334..0x0d2ba4`. Two read-only helpers at the end of the gap have direct ordinary callers in `process_uplink_bt_voice_frames`. Each is a six-byte Thumb stub: load a pointer, read an unsigned byte and return. Its alignment halfword is not part of the function.

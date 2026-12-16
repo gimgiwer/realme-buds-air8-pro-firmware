@@ -4,6 +4,8 @@
 
 Static evidence from unpacked **1.1.0.90**. Unpacked file ranges are half-open; instruction addresses are even Thumb execution addresses. Ten new ranges cover **148 data bytes** and do not duplicate the [secondary ANC dispatch tables](sensor4-modes.md). The work does not establish hardware behavior.
 
+See also: [Sensor PCM decimator arithmetic](sensor-decimator-math.md).
+
 ## FIR power and sample scale
 
 In the [FIR-LMS processor](sensor-fir.md), the paired frame loop squares two raw vectors into accumulated fields `F+0x40/+0x44`. It also forms separate sums with a factor `2^-23` applied **before** squaring (`0x004c4a28/0x004c4a6c/0x004c4a7c`; analogous second lane at `0x004c4a8c/0x004c4a94`). The output at `F+0x20/+0x24` is separate: for positive block length, `0x004c4c42..0x004c4c86` writes `0.7 * previous + 0.3 * sum(scaled_samples²) / block_length` for each vector.

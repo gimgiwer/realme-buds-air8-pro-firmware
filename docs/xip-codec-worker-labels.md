@@ -12,6 +12,8 @@ This pass types **160 bytes and five diagnostic formats** at unpacked file range
 | `0x1a1ce8` | `0x00209012`, `0x00209036` and `0x00209086`: shared dtype format with separate PReLU, tanh and sigmoid tags. |
 | `0x1a1d00` | `0x002090e4`, `enn_get_afun` selector diagnostic. |
 
+See also: [XIP voice DSP and audio labels](xip-voice-dsp-labels.md).
+
 ## From a local layer to an activation routine
 
 The CP slot-0 graph setup calls the activation resolver at `0x00208570` and stores its result in the layer instance at +`0x40` on `0x00208576`. The linked CONV1 run callback reads that field at `0x00208e1e` and can call it at `0x00208e2c`. This is a separate dispatch from the operator constructor registry.

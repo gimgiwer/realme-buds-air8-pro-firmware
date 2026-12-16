@@ -97,6 +97,12 @@ OTA image for firmware `1.1.0.90`, reported by the repository author as captured
 - [Sensor hub ANC constants](docs/sensor4-anc-constants.md).
 - [Upper-RAM voice processing helpers](docs/upper-ram-voice-init.md).
 - [XIP codec worker labels](docs/xip-codec-worker-labels.md).
+- [LHDC v5 local output conversion](docs/cp8-local-audio-math.md).
+- [Capsensor state initializers](docs/capsensor-state-init.md).
+- [CP0 local PCM reconstruction](docs/cp0-local-audio-math.md).
+- [Sensor PCM decimator arithmetic](docs/sensor-decimator-math.md).
+- [XIP voice DSP and audio labels](docs/xip-voice-dsp-labels.md).
+- [Local XIP audio arithmetic](docs/xip-local-audio-math.md).
 
 ## File metadata
 
@@ -291,6 +297,12 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Константы ANC в sensor_hub](docs/sensor4-anc-constants.ru.md).
 - [Функции голосовой обработки в верхней RAM](docs/upper-ram-voice-init.ru.md).
 - [Метки потоков кодеков в XIP](docs/xip-codec-worker-labels.ru.md).
+- [Преобразование выходных данных LHDC v5](docs/cp8-local-audio-math.ru.md).
+- [Начальное состояние ёмкостного датчика](docs/capsensor-state-init.ru.md).
+- [Локальное восстановление PCM на CP0](docs/cp0-local-audio-math.ru.md).
+- [Арифметика дециматора PCM в sensor_hub](docs/sensor-decimator-math.ru.md).
+- [Метки голосового DSP и аудио в XIP](docs/xip-voice-dsp-labels.ru.md).
+- [Локальная аудиообработка в XIP](docs/xip-local-audio-math.ru.md).
 
 OTA: **1 454 206 байт**, 19 потоков LZMA1. После распаковки: **2 377 308 байт**. Идентификатор изделия `0x066C12`, контрольная сумма контейнера `0x4E9CC64B`. [Хеши и пример распаковки](#file-metadata). [Статическая проверка](#reproduce-the-static-checks) читает файл и не запускает прошивку.
 

@@ -20,7 +20,7 @@ The create/reinitialize branch at `0x0035ec0c` clears an existing encoder handle
 
 ## Exact Opus control requests
 
-Five calls to the wrapper at `0x0035f368` lead to the checked Opus control dispatcher in XIP. The table pairs the emitted request numbers with standard Opus control names; it does not depend on firmware logs.
+Five calls to the wrapper at `0x0035f368` lead to the checked Opus control dispatcher in XIP. The table matches the emitted numbers to names and values in the [public Opus header](https://opus-codec.org/docs/opus_api-1.3.1/opus__defines_8h_source.html). The header confirms the constants, not the version embedded in this firmware.
 
 | Upper-RAM call | Local selector | API request | Value supplied |
 |---|---:|---|---|
