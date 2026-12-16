@@ -4,6 +4,8 @@
 
 The local real forward wrapper `0x0054f410` in 1.1.0.90 copies its input into work space and can expose one of two packed output layouts. The observed 512-point [AEC path](sensor-aec.md) selects the endpoint-last layout to match its [inverse wrapper](sensor-aec-tap-extraction.md). The compiled 128-, 256- and 512-length initializers below belong to this transform family; this does not put the separately traced 256-point [event FFT](sensor-event-fft-plan.md) on the same path.
 
+See also: [Sensor real FFT: paired interior bins](sensor-real-fft-interior-pairs.md).
+
 ## Three compiled initializer branches
 
 The size selector `0x00541094` tests 256, 512 and 128 by equality. Each branch loads an odd Thumb pointer and tail-branches to the corresponding initializer. The initializer sets the half-size complex length and the real transform length, copies the complex descriptor's coefficient pointer, permutation pointer and halfword count, then installs the real split table. The tables themselves are [already mapped](sensor-tables.md).

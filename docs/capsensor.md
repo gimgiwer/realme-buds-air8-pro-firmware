@@ -12,6 +12,8 @@ See also: [Local case or wear state transition](case-and-wear-transition.md).
 
 See also: [Capacitive gesture timing and candidate selection](capsensor-gesture-timing.md).
 
+See also: [Wear detection: reference updates and moving averages](capsensor-wear-working-differences.md).
+
 ## From register reads to seven records
 
 - The call at `0x0c0fd814` reaches `0x0c0feda0`, which registers callback `0x0c0fec99` through `0x0c10b8ac` in RAM at `0x20102100`. It then reaches `0x0c10b8e4`, which creates the thread only if the handle at `0x20102104` is null. The descriptor at `0x2c21f444` contains entry pointer `0x0c10b725`, name `capsensor_thread`, stack `0x20102108`, size `0x800`, priority 40.
@@ -43,7 +45,7 @@ The thread reads through `0x0c10f9b8`. A result of 1 causes one retry after a de
 
 The gesture table at `0x0c10de68` has 52 entries. Only codes **1, 4, 6–12, 21–22, 41–52** select the store at `0x0c10df38`. Others skip it. In the outer scan the last accepted return value wins: each store at `0x0c10df38` overwrites the same result slot. The inner three-lane finalizer instead selects the highest saved code before checking its timing condition. This filter specifically excludes 23 and 24. The wear code, by contrast, writes 23 at `0x0c10cf12` and 24 at `0x0c10c9fc`, among other sites.
 
-One path to 24 starts at `0x0c10c9c6` when the candidate is 23. It compares the absolute sum of two working values with **5,500** (configuration +`0x14`). Below that threshold it increments `0x20102f74`; otherwise it resets that counter. At **12** (configuration +`0x18`) the code emits 24 and clears the counter. This is not a universal delay: `0x0c10c6c6` can also change 23 to 24.
+One path to 24 starts at `0x0c10c9c6` when the candidate is 23. It first adds the two working values and compares `abs(A + B)` with **5,500** (configuration +`0x14`). It does not add their individual magnitudes. Below that threshold it increments `0x20102f74`; otherwise it resets that counter. At **12** (configuration +`0x18`) the code emits 24 and clears the counter. This is not a universal delay: `0x0c10c6c6` can also change 23 to 24.
 
 ## What the application actually receives
 

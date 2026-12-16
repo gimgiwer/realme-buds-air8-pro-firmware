@@ -4,6 +4,8 @@ English | [Русский](cp8-outer-radix4-merges.ru.md) · [Two-way merge](cp8
 
 Stock 1.1.0.90 CP8 combines **four 30-pair groups** at length 120. At length 480 it performs that same operation four times on disjoint blocks, then combines the resulting four 120-pair groups. The code has three different instruction sequences, but they produce the same expressions after accounting for the spacing of the input pairs and the rotation indices.
 
+See also: [LHDC v5: complete checks for all three transform sizes](cp8-joined-transforms.md).
+
 ## Group sizes and addressing
 
 Let R denote the length in complex pairs. Each four-way merge covers 4L pairs. For positions k from 0 to L−1 it replaces local slots k, k+L, k+2L and k+3L, using rotations numbered sk, 2sk and 3sk in the R-pair table. In all three rows s = R/(4L).

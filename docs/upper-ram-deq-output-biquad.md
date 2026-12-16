@@ -4,6 +4,8 @@
 
 The stock 1.1.0.90 dynamic-EQ worker passes the [installed type-8 row](xip-type8-eq-coefficients.md), `[b0,b1,b2,−a1,−a2]`, to a separate upper-RAM output filter. It is not the 32-byte per-band analysis recurrence at `0x0035ed84` documented in the [upper-RAM audio map](upper-ram-audio.md). The output filter has a 20-byte coefficient row and a separate 16-byte history per section. The following describes a finite local arithmetic path, not whether a filter is active on hardware.
 
+See also: [Dynamic EQ per-band levels and state](upper-ram-deq-band-analysis.md).
+
 ## Caller, rows and histories
 
 The worker builds the count at `C+0x204` and reads the coefficient-array pointer from `C+0x20c` (`0x0c0de92a..0x0c0de932`, `0x0c0de960`). Both nominal output calls (`0x0c0dea1c`, `0x0c0ded56`) pass `C+0x204` as their descriptor, `N = *(C+8)` as the sample count, and the same binary32 scratch pointer for input and output. The veneer `0x0c1b5530` loads odd pointer `0x0035d2e1`; its target begins at `0x0035d2e0`. The callee reads descriptor `[section_count, state_ptr, coeff_ptr]` and separates `N >> 2` four-sample groups and remainder `N & 3` (`0x0035d2e4..0x0035d31e`). The supplied PCM widths are distinct before the two calls; inside this routine the buffers are both binary32.

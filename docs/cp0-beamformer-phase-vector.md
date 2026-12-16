@@ -4,6 +4,8 @@ English | [Русский](cp0-beamformer-phase-vector.ru.md) · [Cross-statisti
 
 Stock **1.1.0.90** slot 0 initializes a vector of complex phase pairs for the companion beamformer worker. It builds this vector numerically and initializes a separate four-word state per bin. Neither operation identifies a physical microphone, measures a direction or proves that a particular configuration ran on hardware.
 
+See also: [CP0 beamformer complex weights and output](cp0-beamformer-complex-output.md).
+
 ## Two different constructor calls
 
 The local `bf_3mic_vpu` constructor calls `0x00204a3c` with **104** at `0x002056a0..0x002056a4` and stores that ANF object at +`0x10`. Separately, `0x002056ac..0x002056b4` calls `0x002053d0` with **160** and stores this object at +`0x14`. The latter pointer goes to the checked cross-statistic call `0x002057c8` → `0x00205444`. The two counts therefore describe different instances, not inconsistent dimensions of one array.

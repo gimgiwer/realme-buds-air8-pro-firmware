@@ -48,6 +48,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [LLAC 15-pair stage: outputs 3, 6, 9 and 12](docs/cp6-radix15-fifth-harmonics.md).
 - [LLAC 15-pair stage: last eight outputs and full check](docs/cp6-radix15-mixed-outputs.md).
 - [LLAC: full 120-pair transform and output order](docs/cp6-r120-joined-transform.md).
+- [LLAC rotations around the 120-pair transform](docs/cp6-r120-rotation-wrapper.md).
 - [LLAC numeric table consumers](docs/cp6-numeric-tables.md).
 - [LLAC synthesis state and scalars](docs/cp6-synthesis-state.md).
 - [LLAC post-transform arithmetic](docs/cp6-post-transform-math.md).
@@ -79,6 +80,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [LHDC v5 three-way merges at lengths 120 and 480](docs/cp8-three-way-merges.md).
 - [LHDC v5 two-way merge at lengths 120 and 480](docs/cp8-radix2-combination.md).
 - [LHDC v5 four-way merges at lengths 120 and 480](docs/cp8-outer-radix4-merges.md).
+- [LHDC v5: complete checks for all three transform sizes](docs/cp8-joined-transforms.md).
 
 </details>
 
@@ -103,6 +105,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [Angle reduction in the binary32 EQ path](docs/xip-f32-medium-angle-reduction.md).
 - [Dynamic EQ type 8: all five coefficients](docs/xip-type8-eq-coefficients.md).
 - [Dynamic EQ sample order and filter state](docs/upper-ram-deq-output-biquad.md).
+- [Dynamic EQ per-band levels and state](docs/upper-ram-deq-band-analysis.md).
 - [Audio data near the end of XIP](docs/xip-audio-tail.md).
 - [Dynamic EQ level and gain smoothing](docs/xip-dynamic-eq-gain-update.md).
 - [Dynamic EQ blend and release](docs/ram2-playback-dynamic-eq-blend.md).
@@ -165,6 +168,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [Call DSP buffers and connections](docs/xip-voice-route-buffers.md).
 - [CP0 beamformer and noise-suppression routes](docs/cp0-voice-route-rows.md).
 - [CP0 beamformer phase vector](docs/cp0-beamformer-phase-vector.md).
+- [CP0 beamformer complex weights and output](docs/cp0-beamformer-complex-output.md).
 - [Voice callback order and final PCM conversion](docs/xip-voice-process-order.md).
 - [CP0 voice frame handoff and worker order](docs/cp0-voice-frame-dispatch.md).
 - [Voice workspace requests and layout](docs/voice-workspace-sizing.md).
@@ -351,6 +355,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Optional gain in the sensor echo canceller](docs/sensor-aec-optional-gain.md).
 - [Recovering filter taps from the sensor echo canceller](docs/sensor-aec-tap-extraction.md).
 - [Sensor real FFT input and output layouts](docs/sensor-real-fft-forward-layout.md).
+- [Sensor real FFT: paired interior bins](docs/sensor-real-fft-interior-pairs.md).
 - [FIR stage counters and coefficient updates](docs/sensor-fir-stage-config.md).
 - [FIR controller snapshots and diagnostic cadence](docs/sensor-fir-controller-snapshot.md).
 
@@ -372,6 +377,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Peripheral state machines](docs/peripherals.md).
 - [Capacitive wear and gestures](docs/capsensor.md).
 - [Capacitive gesture timing and candidate selection](docs/capsensor-gesture-timing.md).
+- [Wear detection: reference updates and moving averages](docs/capsensor-wear-working-differences.md).
 - [Wear detection: two history stability tests](docs/capsensor-wear-history-stability.md).
 - [Key dispatch](docs/key-dispatch.md).
 - [Battery reporting](docs/battery-reporting.md).
@@ -601,6 +607,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Этап LLAC из 15 пар: выходы 3, 6, 9 и 12](docs/cp6-radix15-fifth-harmonics.ru.md).
 - [Этап LLAC из 15 пар: остальные восемь выходов и полная сверка](docs/cp6-radix15-mixed-outputs.ru.md).
 - [LLAC: полное преобразование 120 пар и порядок выходов](docs/cp6-r120-joined-transform.ru.md).
+- [Повороты вокруг преобразования 120 пар в LLAC](docs/cp6-r120-rotation-wrapper.ru.md).
 - [Потребители числовых таблиц LLAC](docs/cp6-numeric-tables.ru.md).
 - [Состояние и коэффициенты синтеза LLAC](docs/cp6-synthesis-state.ru.md).
 - [Арифметика LLAC после преобразования](docs/cp6-post-transform-math.ru.md).
@@ -632,6 +639,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Объединения по три в LHDC v5 при длине 120 и 480](docs/cp8-three-way-merges.ru.md).
 - [Попарное объединение в LHDC v5 при длине 120 и 480](docs/cp8-radix2-combination.ru.md).
 - [Объединения по четыре в LHDC v5 при длине 120 и 480](docs/cp8-outer-radix4-merges.ru.md).
+- [LHDC v5: полная сверка трёх размеров преобразования](docs/cp8-joined-transforms.ru.md).
 
 </details>
 
@@ -656,6 +664,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Приведение аргумента в ветви эквалайзера с binary32](docs/xip-f32-medium-angle-reduction.ru.md).
 - [Динамический эквалайзер типа 8: все пять коэффициентов](docs/xip-type8-eq-coefficients.ru.md).
 - [Порядок вычисления отсчётов и состояние динамического эквалайзера](docs/upper-ram-deq-output-biquad.ru.md).
+- [Уровни и состояние отдельных полос динамического эквалайзера](docs/upper-ram-deq-band-analysis.ru.md).
 - [Данные аудиотракта в конце XIP](docs/xip-audio-tail.ru.md).
 - [Уровень и сглаживание усиления динамического эквалайзера](docs/xip-dynamic-eq-gain-update.ru.md).
 - [Смешивание и отключение динамического эквалайзера](docs/ram2-playback-dynamic-eq-blend.ru.md).
@@ -718,6 +727,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Буферы и связи между модулями обработки звонков](docs/xip-voice-route-buffers.ru.md).
 - [Связи формирования луча и шумоподавления на CP0](docs/cp0-voice-route-rows.ru.md).
 - [Вектор фаз формирования луча на CP0](docs/cp0-beamformer-phase-vector.ru.md).
+- [Комплексные веса и выход формирования луча на CP0](docs/cp0-beamformer-complex-output.ru.md).
 - [Порядок вызовов в голосовом тракте и преобразование в PCM](docs/xip-voice-process-order.ru.md).
 - [Передача речевого блока и порядок обработки на CP0](docs/cp0-voice-frame-dispatch.ru.md).
 - [Размеры рабочих областей голосового тракта](docs/voice-workspace-sizing.ru.md).
@@ -904,6 +914,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Дополнительное усиление в эхокомпенсаторе сенсорного ядра](docs/sensor-aec-optional-gain.ru.md).
 - [Получение коэффициентов фильтра из эхокомпенсатора датчика](docs/sensor-aec-tap-extraction.ru.md).
 - [Расположение входов и выходов вещественного БПФ датчика](docs/sensor-real-fft-forward-layout.ru.md).
+- [Вещественное БПФ датчика: пары внутренних отсчётов спектра](docs/sensor-real-fft-interior-pairs.ru.md).
 - [Счётчики этапов FIR и обновление коэффициентов](docs/sensor-fir-stage-config.ru.md).
 - [Состояние контроллера КИХ и периодичность диагностики](docs/sensor-fir-controller-snapshot.ru.md).
 
@@ -925,6 +936,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Состояния периферии](docs/peripherals.ru.md).
 - [Касания и посадка](docs/capsensor.ru.md).
 - [Временные условия ёмкостных жестов и выбор кандидата](docs/capsensor-gesture-timing.ru.md).
+- [Определение посадки: обновление опорных значений и скользящие средние](docs/capsensor-wear-working-differences.ru.md).
 - [Определение посадки: две проверки стабильности истории](docs/capsensor-wear-history-stability.ru.md).
 - [Маршрутизация кнопочных событий](docs/key-dispatch.ru.md).
 - [Передача заряда](docs/battery-reporting.ru.md).

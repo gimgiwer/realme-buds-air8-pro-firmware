@@ -4,6 +4,8 @@ English | [Русский](cp6-r120-joined-transform.ru.md) · [Mixed-radix gath
 
 In stock **1.1.0.90** CP6, the synthesis length 240 takes a **120-complex-pair** path. In addition to its input gather and intermediate transpose, this transform has a dedicated **output scatter**. The scatter restores natural frequency order before the separate post-rotation. With that scatter, the recovered binary32 butterfly arithmetic agrees with an independent, unnormalized forward DFT on the four checked host inputs. This is the transform scratch only, not the surrounding MDCT rotation, normalization or overlap stage.
 
+See also: [LLAC rotations around the 120-pair transform](cp6-r120-rotation-wrapper.md).
+
 ## The exact output scatter
 
 The final size-240 second-stage call at `0x00205d9a` finishes the eighth in-place 15-pair group. Let n = 0–7 index these groups and m = 0–14 the output position within each group. The following straight-line copy reads from r5 and writes to r4. It maps the source **15n+m** to output **(8m+15n) mod 120** without changing either binary32 word. The move instructions are at `[0x00205d9e,0x0020649e)`; the branch at `0x0020649e` rejoins the common post-rotation at `0x00203a96`.
