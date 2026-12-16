@@ -203,8 +203,9 @@ The flash capability descriptor carries lossless feature bits. The configuration
 
 ### Call ENC: 4-channel Elevoc VocPlus (`ovl[0]`)
 
-- **Loader & model**: MCU SRAM (`0x200b2e60`) loads `eve_plugin_xtm_ecns_dc` (`0x200b8078`), calls `elevoc_vocplus_initial` (`0x200b2c58`), and registers `enn_register_model_ops_jieli_11M_ep119_4_4`. `ovl[0]` runs `mdl.elevoc.ns.xtm_vpu_4ch` (`TWS_3MIC_VPU-11M-ep199-UID_20251026_162619_4_4`).
-- **Channel & DSP pipeline**: Enforces 4 near channels `{0=TALK, 1=FF, 2=FB, 0x101=VPU}` (`0x00207698..0x0020780e`), 1 far reference, 1 output, `15/16 ms` frames. `bf_3mic_vpu` (`0x00205678`) runs 3-stage beamforming (`ele_fb_anf`, `ele_tm_fusion_v2`), feeding `ns_3mic_vpu` / `enn_xtm_ns_vpu_4ch` (`257` FFT bins = 512-pt FFT, `0x1000` B tensor buffer) on `CP` via `elevoc_cp_accel_*` (`0x20010214` handshake, `5000`-iter timeout).
+- **Model identification.** The [CP0 provider](cp-model-map.md) for `mdl.elevoc.ns.xtm_vpu_4ch` returns a 56,064-byte package and a pointer to `TWS_3MIC_VPU-11M-ep199-UID_20251026_162619_4_4`. The MCU operation-registration diagnostic at `0x002b2c86` contains `ep119`, a different string. A label is not evidence that the model ran on a particular call.
+- **Call setup.** The [RAM1 initializer](ram1-voice-dsp.md) uses 16 kHz, four logical near inputs, one far input and one output. It replaces the initial 16 ms / 256 samples with 15 ms / 240 samples per channel in the checked setup. The corresponding 512-point real transform has 257 independent bins. The stream keys do not by themselves prove the earlier mapping to physical TALK, FF, FB and VPU sensors.
+- **Signal dependencies.** In the [voice routing graph](voice-module-registry.md), the [CP0 beamformer](cp0-voice-route-rows.md) has constructor `0x00205670` and process entry `0x00205730`. Noise suppression (`0x0020722c`) has eight input slots: all five incoming spectra and three beamformer results. This is not a simple serial path or proof that all modules are enabled.
 
 ### Dual-DAC hardware path, AEQ, EQ, and prompts
 

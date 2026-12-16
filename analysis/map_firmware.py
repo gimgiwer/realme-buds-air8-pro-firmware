@@ -405,6 +405,17 @@ def walk_contexts(d, rows):
     if voice_engine != [0x0C107B79, 0x0C1076DD, 0x0C107A45, 0x0C107FE5]:
         raise ValueError("Unexpected voice engine veneer")
     main_roots += voice_engine
+    # The voice format converter installs one callback per port pair.
+    # These are the six compiled choices, not six active stock conversions.
+    format_methods = unpack_from("<3I", d, 0x206B4C)
+    format_callbacks = unpack_from("<6I", d, 0x0EDA48)
+    if unpack_from("<2I", d, 0x206E60) != (FLASH + 0x206B4C, 0x300):
+        raise ValueError("Unexpected voice format registration")
+    if format_methods != (0x0C105975, 0x0C105915, 0x0C105971):
+        raise ValueError("Unexpected voice format methods")
+    if format_callbacks != (0x0C105A61, 0x0C105B05, 0x0C105A6D, 0x0C105B45, 0x0C105BA9, 0x0C105BFD):
+        raise ValueError("Unexpected voice format conversion callback")
+    main_roots += format_methods + format_callbacks
     # Indirect targets verified by verify_sensor_callbacks.py.
     sensor_capture = unpack_from("<5I", d, 0x1E53AC)
     sensor_task8 = unpack_from("<I", d, 0x1E6010)[0]

@@ -4,6 +4,20 @@ English | [Русский](voice-module-registry.ru.md) · [Call DSP presets](ra
 
 Static evidence for stock firmware **1.1.0.90**. File spans are half-open offsets in the unpacked image. XIP instructions use the `0x0c018000` base; Main image data pointers use the `0x2c018000` base. CP-resident code has a separate instruction view, and the two CP method tables below are in CP slot 0's data view. No device or firmware was run.
 
+## Where the voice samples go
+
+Matching the **(stream, domain)** keys recovers dependencies that the preset order cannot show. The five logical inputs are not five identified microphones. The numbers below count ports, not calls or separately allocated buffers.
+
+| Stage | What the stored rows connect |
+| --- | --- |
+| Input | [Scene analysis](xip-voice-scene-analysis.md) reads one of the five inputs. [Format conversion](xip-voice-format-conversion.md) reads all five and produces five float lanes. |
+| Spectrum | [STFT analysis](xip-voice-stft-analysis-module.md) has five output lanes. [LEC](cp0-cross-spectrum-cancellation.md) reads them as **2, 0, 3, 1, 4**, counting from zero. Matching the ports by index would give the wrong order. |
+| XIP and CP0 | [XIP module `0x000100`](xip-voice-route-buffers.md) exposes the same five inputs and one output as the [CP0 interface](cp0-voice-route-rows.md). Their output group words differ. This is a match of port keys and formats, not proof of a shared address. |
+| Inside CP0 | The beamformer reads three of the five inputs. Noise suppression gets its three outputs **and all five original inputs**, not just the beamformer result. |
+| Output | The single result `0x1101` in domain 1 feeds [inverse STFT](xip-stft-synthesis-lanes.md). In domain 0, `0x2309` feeds [Multi-EQ](xip-multi-eq-transitions.md), `0x2000` feeds [DRC](xip-call-drc-gain.md), and `0x1400` leaves this graph. |
+
+The [graph checker](../analysis/verify_voice_route_graph.py) joins the stored rows directly. Run `python3 -B analysis/verify_voice_route_graph.py unpacked.bin --edges` for a tab-separated list. It counts a dependency for each matching input; the two views have separate boundaries. Neither the rows nor their display order prove a runtime schedule.
+
 ## Two directories, not a processing chain
 
 The plugin descriptor at file `0x2065d4` points to the initialized interface at `0x200cce04`. Its words **+0x24** and **+0x20** point to `0x2c21ee1c` and `0x2c21ee24`, respectively. Each target is a **(u32 count, pointer to u32 IDs)** pair. The first pair points to `0x2c21ee2c`, the second to `0x2c21ee44`. These pointers establish the directories' attachment to the plugin, not execution in directory order.

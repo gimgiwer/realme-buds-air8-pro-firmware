@@ -112,6 +112,11 @@ The map covers every byte by address. It does not mean every function has been d
 - [Voice scene history and decisions](docs/xip-voice-scene-analysis.md).
 - [Crossfades between voice EQ profiles](docs/xip-multi-eq-transitions.md).
 - [Call compressor gain and smoothing](docs/xip-call-drc-gain.md).
+- [Call DSP buffers and connections](docs/xip-voice-route-buffers.md).
+- [CP0 beamformer and noise-suppression routes](docs/cp0-voice-route-rows.md).
+- [Voice sample format conversion](docs/xip-voice-format-conversion.md).
+- [Voice STFT input lanes](docs/xip-voice-stft-analysis-module.md).
+- [Voice inverse transform and overlap](docs/xip-stft-synthesis-lanes.md).
 
 </details>
 
@@ -353,7 +358,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 
 - Hybrid adaptive ANC includes FIR-LMS code in the embedded sensor-hub image, with CP-offload identifiers (`voice_assist_anc_ff_fir_lms_process`, `FIRCHOOSE`, `FIRSWITCH`, `TLANCSETGAIN`) using feedforward (`FF`) and feedback (`FB`) microphones.
 - ANC assist routines handle ambient noise adaptation (`voice_assist_noise_adapt_anc_process`), wind detection (`voice_assist_wd_process`), howling detection (`HOWLING_STATUS_INVALID`), and ear-tip leakage testing (`voice_assist_custom_leak_detect_peocess`).
-- Call noise suppression uses the 4-channel Elevoc VocPlus neural network (`TWS_3MIC_VPU-11M-ep199`, `mdl.elevoc.ns.xtm_vpu_4ch`) on `CP` with `FF`, `FB`, `TALK`, and bone-conduction `VPU` inputs.
+- The stock [call DSP setup](docs/ram1-voice-dsp.md) configures four logical near inputs, one far input and one output. In the [voice graph](docs/voice-module-registry.md), noise suppression can use five incoming spectra and three beamformer outputs. The [CP0 model label](docs/cp-model-map.md) includes `3MIC_VPU`; those names and stream IDs do not identify the physical sensor behind each channel.
 
 ## Sound, sensors, and connectivity
 
@@ -367,6 +372,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 
 Образ штатного OTA-обновления **realme Buds Air 8 Pro 1.1.0.90**. По сведениям автора репозитория, пакет получен из приложения Realme Link на Android. Разбор относится к этому образу, а не ко всем версиям прошивки и ревизиям устройства.
 
+- В [настройках обработки звонков](docs/ram1-voice-dsp.ru.md) заданы четыре логических ближних входа, один дальний и один выход. По [схеме голосового тракта](docs/voice-module-registry.ru.md) шумоподавителю доступны пять входных спектров и три выхода модуля формирования луча. В [подписи модели CP0](docs/cp-model-map.ru.md) есть `3MIC_VPU`, но названия и номера потоков не устанавливают, какой физический датчик стоит за каждым каналом.
 - [Карта образа](docs/firmware-map.ru.md): все области файла, таблица загрузки `sensor_hub`, охват анализа Thumb-кода.
 - [Разбор прошивки](docs/firmware-analysis.ru.md): загрузка, RTOS, аудиотракт, Bluetooth и периферия.
 - [Указатель по байтам](docs/byte-evidence.ru.md): поиск по смещению и статус доказательности. [Снимок покрытия](docs/coverage-report.ru.md) показывает крупнейшие пробелы.
@@ -471,6 +477,11 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [История и определение звуковой обстановки](docs/xip-voice-scene-analysis.ru.md).
 - [Плавная смена профилей голосового эквалайзера](docs/xip-multi-eq-transitions.ru.md).
 - [Усиление и сглаживание в компрессоре для звонков](docs/xip-call-drc-gain.ru.md).
+- [Буферы и связи между модулями обработки звонков](docs/xip-voice-route-buffers.ru.md).
+- [Связи формирования луча и шумоподавления на CP0](docs/cp0-voice-route-rows.ru.md).
+- [Преобразование форматов речевых отсчётов](docs/xip-voice-format-conversion.ru.md).
+- [Входные каналы оконного преобразования Фурье](docs/xip-voice-stft-analysis-module.ru.md).
+- [Обратное преобразование и перекрытие речевых блоков](docs/xip-stft-synthesis-lanes.ru.md).
 
 </details>
 

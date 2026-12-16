@@ -4,6 +4,8 @@
 
 The compiled input plugin first transfers whole sample blocks with an optional delay, then applies per-lane high-pass filtering and gain in place. Its matched binary32 and signed-halfword cases use different output scaling. This static trace does not establish a physical microphone assignment, active configuration or device result.
 
+See also: [Voice sample format conversion](xip-voice-format-conversion.md).
+
 ## Linked method table and working blocks
 
 The known table at file `0x206cd8` holds constructor `0x0c108139` and process `0x0c1080a5` (odd Thumb pointers). The audio-graph setup loads `0x2c21ecd8` at `0x0c107d4e`, stores the table pointer, and calls its first entry at `0x0c107ddc`. The plugin constructor installs the same pointer at `0x0c1081b2`. These words were already recorded; neither neighboring bytes nor uncalled methods are needed for this trace.

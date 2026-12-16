@@ -4,6 +4,8 @@ English | [Русский](xip-local-audio-math.ru.md) · [Call audio](call-audi
 
 Static evidence for stock firmware **1.1.0.90** in unpacked file range `0x0f0300..0x0f2de4`. File spans are half-open. Main XIP instruction addresses are file offsets plus `0x0c018000`. No firmware or device was run.
 
+See also: [Voice STFT input lanes](xip-voice-stft-analysis-module.md).
+
 ## An ordinary voice STFT, separate from the other FFT path
 
 The Vocplus core calls its STFT constructor at `0x0c107d14` → `0x0c1084c0`. The CP-side setup also reaches it via the call at `0x00207a8a` and veneer `0x0020e100`. The constructor passes the transform length **N** to the real FFT factory through `0x0c1084fc` and passes **2 × hop** to the window constructor at `0x0c10850c`. Both the CP real FFT factory at `0x00204118` and the window constructor at `0x0c1087e8` accept **240, 256, 480 or 512** points. Those generic limits are not the sizes selected for every call.
