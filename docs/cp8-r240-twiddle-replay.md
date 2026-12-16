@@ -4,6 +4,8 @@ English | [Русский](cp8-r240-twiddle-replay.ru.md) · [Earlier check with
 
 The local arithmetic reconstructed from stock 1.1.0.90 generates a slightly different complex table than the earlier ideal-root reference. In the 240-pair case, **477 of 480 scalar words differ**. With the mixed synthetic input this changes **28 of 240 output pairs**, by at most one integer unit in a component. This is a calculation on a computer, not a readout from a running earbud.
 
+See also: [LHDC v5 two-way merge at lengths 120 and 480](cp8-radix2-combination.md).
+
 ## Three comparisons
 
 1. **Reconstructed kernels versus host math, same angles.** The checker uses the stored constant and the observed order (j × constant) / R with the state flag zero. It applies the [binary64 reduction](ram2-f64-medium-angle-reduction.md) and [sine and cosine polynomials](ram2-f64-trig-kernels.md), then scales by 2³¹−1, adds 0.5 and takes the floor. A separate call to the host math library at the same angles gives the same rounded integer pairs for all three sizes. That does not imply equality of the intermediate floating-point results. An independent 48-term Taylor series for each component at 80 decimal digits also reproduces all 840 integer pairs. For R = 120, 240 and 480 the exact phases are −878453j divided by 2²⁴, 2²⁵ and 2²⁶, respectively: the stored numerator 13176795 and each size share the factor 15.

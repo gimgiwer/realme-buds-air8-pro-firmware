@@ -4,6 +4,8 @@ English | [Русский](cp0-anf-dual-level-adaptation.ru.md) · [ANF statisti
 
 Stock **1.1.0.90** slot 0 updates two local level factors with the same three-branch rule. Each has a separate counter. They are distinct from the two companion trackers and from the 160-bin beamformer phase-vector instance. The observations below concern the reached finite arithmetic, not physical levels, measured timing or which settings were active.
 
+See also: [CP0 threshold between two level comparisons](cp0-anf-level-comparison.md).
+
 ## Paired level updates
 
 The ordinary voice call at `0x002057a2` enters the ANF worker at `0x00204b2c`. In the checked update path let **C** be its context, **G** the old level factor, and **x** the already-computed local observation for that lane. Lane 0 uses C+`0x48` with a counter at C+`0x20`; lane 1 uses C+`0x4c` with its counter at C+`0x24`. The two lanes use the same local gate multiplier **K** and counter limit **L**, read from their parameter base at +`0x24` and +`0x28` by `0x00204e9a` and `0x00204ea2`. This does not assign physical units or default values to K or L.

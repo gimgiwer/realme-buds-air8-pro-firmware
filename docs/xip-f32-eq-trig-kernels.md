@@ -4,6 +4,8 @@
 
 In stock 1.1.0.90 the dynamic-EQ type-8 coefficient branch sends the same normalized angle to two Main XIP binary32 wrappers. Their sine and cosine kernels use hardware floating-point **fused** operations, unlike the [separately rounded binary64 kernels](ram2-f64-trig-kernels.md). This is local coefficient arithmetic, not evidence that a specific preset or sample rate is active.
 
+See also: [Angle reduction in the binary32 EQ path](xip-f32-medium-angle-reduction.md).
+
 ## Angle and finite dispatch
 
 The branch at `0x0c0e17f0` reads the stock binary32 turn constant `0x40c90fdb` (an approximation of `2π`). It converts the two signed integers to binary32, multiplies the frequency by that constant, then divides the rounded product by the converted sample rate (`0x0c0e17f4..0x0c0e1800`). The saved `s19` angle reaches sine (`0x0c0e1808` → `0x0c1b2fb0`) and cosine (`0x0c0e188a` → `0x0c1b2f28`).

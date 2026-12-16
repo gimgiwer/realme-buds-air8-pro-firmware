@@ -4,6 +4,8 @@ English | [Русский](cp6-radix15-third-harmonics.ru.md) · [First-stage ra
 
 In stock **1.1.0.90** CP6, the second stage of the 240-sample synthesis transform uses an in-place 15-pair butterfly. Three of its local outputs, at indices **0, 5 and 10**, use pair sums from the three residue classes modulo 3. This account reconstructs those three outputs, with their actual binary32 operation order. It does not characterize the other twelve outputs or the final synthesis samples.
 
+See also: [LLAC 15-pair stage: outputs 3, 6, 9 and 12](cp6-radix15-fifth-harmonics.md).
+
 ## Groups and the exact sum order
 
 After the first eight-pair stage and the transpose, eight calls at `0x00205d62..0x00205d9a` enter `0x00203458` on consecutive 120-byte groups. Each group consists of 15 complex binary32 pairs. The code at `0x002034cc..0x00203538` adds or subtracts selected pairs before working on the outputs. A0 and B0 belong to residue class 1, A1 and B1 to class 2. The code adds across the classes **before** the next reduction. Treating the whole computation as three independently accumulated sums would give the same symbolic DFT but can round differently.

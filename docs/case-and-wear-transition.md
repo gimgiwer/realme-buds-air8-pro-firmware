@@ -6,6 +6,8 @@ In 1.1.0.90 a debounced case-related event can change the **mode of the wear cla
 
 See also: [Capsensor calibration arithmetic](capsensor-calibration-arithmetic.md).
 
+See also: [Shared application timer queue](xip-app-timer-queue.md).
+
 ## From the local case handler to the wear worker
 
 | Ordinary branch | Effect on application case state | Immediate and delayed wear mode |

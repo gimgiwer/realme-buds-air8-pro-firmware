@@ -69,7 +69,7 @@ Seeds include reset, visible exception pointers, previously checked audio/DSP an
 
 | Context | Roots | Roots + distinct direct call targets | Instructions visited | Distinct bytes visited |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 295 | 3506 | 202853 | 553754 |
+| Main MCU | 297 | 3508 | 202945 | 554012 |
 | Sensor hub | 53 | 518 | 51104 | 150550 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
@@ -111,6 +111,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Six-band EQ overlay and gain caps](xip-playback-six-band-overlay.md)
 - [Playback EQ reference and header offset](xip-playback-eq-reference-preset.md)
 - [Equalizer sine and cosine kernels](xip-f32-eq-trig-kernels.md)
+- [Angle reduction in the binary32 EQ path](xip-f32-medium-angle-reduction.md)
 - [Audio data near the end of XIP](xip-audio-tail.md)
 - [Dynamic EQ level and gain smoothing](xip-dynamic-eq-gain-update.md)
 - [Dynamic EQ blend and release](ram2-playback-dynamic-eq-blend.md)
@@ -222,6 +223,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Peripheral sample and state transitions](peripheral-sampling-state.md)
 - [Local battery level state](battery-level-state.md)
 - [Local case or wear state transition](case-and-wear-transition.md)
+- [Shared application timer queue](xip-app-timer-queue.md)
 - [Capsensor calibration arithmetic](capsensor-calibration-arithmetic.md)
 - [Capsensor calibration code adjustment](xip-capsensor-adjustment.md)
 
@@ -298,6 +300,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Small sensor-hub records](sensor-small-records.md)
 - [Sensor hub DSP tables and consumers](sensor2-dsp-tables.md)
 - [Sensor hub numeric helpers](sensor0-numeric-math.md)
+- [Base-10 approximations for gain and noise levels](sensor-base10-approximations.md)
 - [Sensor PCM decimator arithmetic](sensor-decimator-math.md)
 - [Sensor sample expansion and filter order](sensor-rate-expansion.md)
 - [Sensor resampler frequency response](sensor-resampler-response.md)
@@ -337,6 +340,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [LLAC DSP code boundaries](cp6-dsp-code.md)
 - [LLAC eight-pair transform and rounding](cp6-radix8-butterfly.md)
 - [LLAC 15-pair stage: outputs 0, 5 and 10](cp6-radix15-third-harmonics.md)
+- [LLAC 15-pair stage: outputs 3, 6, 9 and 12](cp6-radix15-fifth-harmonics.md)
 - [LLAC numeric table consumers](cp6-numeric-tables.md)
 - [LLAC synthesis state and scalars](cp6-synthesis-state.md)
 - [LLAC post-transform arithmetic](cp6-post-transform-math.md)
@@ -359,6 +363,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [LHDC v5 final radix-4 stages](cp8-radix4-final-combination.md)
 - [LHDC v5 comparison with a direct 240-point transform](cp8-r240-numeric-check.md)
 - [LHDC v5 transform with reconstructed coefficients](cp8-r240-twiddle-replay.md)
+- [LHDC v5 two-way merge at lengths 120 and 480](cp8-radix2-combination.md)
 
 **EQ, gain and spatial audio**
 
@@ -388,6 +393,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [CP0 logarithmic magnitudes and source order](cp0-voice-log-magnitude.md)
 - [CP0 local voice statistics](cp0-voice-statistic-update.md)
 - [CP0 adaptation of two level estimates](cp0-anf-dual-level-adaptation.md)
+- [CP0 threshold between two level comparisons](cp0-anf-level-comparison.md)
 - [CP0 local voice analysis arithmetic](cp0-voice-analysis-arithmetic.md)
 - [CP0 spectral means and residual restore](cp0-local-spectral-reduction.md)
 - [CP0 spectral statistics and reset gate](cp0-spectral-normalization.md)

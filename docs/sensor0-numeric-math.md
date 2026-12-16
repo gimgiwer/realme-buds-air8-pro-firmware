@@ -4,6 +4,8 @@
 
 Static analysis of unpacked firmware **1.1.0.90**. Most evidence is in sensor segment 0; four exactly referenced filter presets are in segment 5. All file ranges are half-open, and instruction addresses are even Thumb execution addresses. This pass adds **877 typed data bytes in 33 disjoint spans** (430 in segment 0 and 447 in segment 5) and refines the instruction walk without adding speculative roots.
 
+See also: [Base-10 approximations for gain and noise levels](sensor-base10-approximations.md).
+
 ## Resampler selector and constructor
 
 The ratio helper `0x00557780` divides the greater positive rate by the lesser, checks that the remainder is zero (`0x00557786..0x0055778e` and `0x005577a6..0x005577ae`), and indexes a byte table with `ratio − 2` only if that unsigned index is below 5. The indexed loads at `0x0055779e` and `0x005577c2` use the following exact table bytes:

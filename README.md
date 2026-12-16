@@ -45,6 +45,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [LLAC DSP code boundaries](docs/cp6-dsp-code.md).
 - [LLAC eight-pair transform and rounding](docs/cp6-radix8-butterfly.md).
 - [LLAC 15-pair stage: outputs 0, 5 and 10](docs/cp6-radix15-third-harmonics.md).
+- [LLAC 15-pair stage: outputs 3, 6, 9 and 12](docs/cp6-radix15-fifth-harmonics.md).
 - [LLAC numeric table consumers](docs/cp6-numeric-tables.md).
 - [LLAC synthesis state and scalars](docs/cp6-synthesis-state.md).
 - [LLAC post-transform arithmetic](docs/cp6-post-transform-math.md).
@@ -64,12 +65,16 @@ The map covers every byte by address. It does not mean every function has been d
 - [LHDC v5 synthesis rotations and scratch reuse](docs/cp8-synthesis-rotations.md).
 - [LHDC v5 overlap reconstruction](docs/cp8-overlap-reconstruction.md).
 - [LHDC v5 alternate local overlap path](docs/cp8-synthesis-overlap-alternative.md).
+
+**LHDC v5 transform stages and numerical checks**
+
 - [LHDC v5 five-way input scaling and rounding](docs/cp8-radix5-input-normalization.md).
 - [LHDC v5 symmetric radix-5 outputs](docs/cp8-radix5-symmetric-outputs.md).
 - [LHDC v5 three-way combination and signed shifts](docs/cp8-radix3-combination.md).
 - [LHDC v5 final radix-4 stages](docs/cp8-radix4-final-combination.md).
 - [LHDC v5 comparison with a direct 240-point transform](docs/cp8-r240-numeric-check.md).
 - [LHDC v5 transform with reconstructed coefficients](docs/cp8-r240-twiddle-replay.md).
+- [LHDC v5 two-way merge at lengths 120 and 480](docs/cp8-radix2-combination.md).
 
 </details>
 
@@ -91,6 +96,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [Playback EQ reference and header offset](docs/xip-playback-eq-reference-preset.md).
 - [Equalizer coefficient preparation](docs/eq-coefficients.md): parameter records, band bounds, and generated coefficient blocks.
 - [Equalizer sine and cosine kernels](docs/xip-f32-eq-trig-kernels.md).
+- [Angle reduction in the binary32 EQ path](docs/xip-f32-medium-angle-reduction.md).
 - [Audio data near the end of XIP](docs/xip-audio-tail.md).
 - [Dynamic EQ level and gain smoothing](docs/xip-dynamic-eq-gain-update.md).
 - [Dynamic EQ blend and release](docs/ram2-playback-dynamic-eq-blend.md).
@@ -193,11 +199,18 @@ The map covers every byte by address. It does not mean every function has been d
 - [CP0 complex audio post-filter](docs/cp0-complex-audio-gain.md).
 - [CP0 scalar output and optional complex phase](docs/cp0-complex-phase-restoration.md).
 - [CP0 logarithmic magnitudes and source order](docs/cp0-voice-log-magnitude.md).
+
+**CP0 voice statistics and level estimates**
+
 - [CP0 local voice statistics](docs/cp0-voice-statistic-update.md).
 - [CP0 adaptation of two level estimates](docs/cp0-anf-dual-level-adaptation.md).
+- [CP0 threshold between two level comparisons](docs/cp0-anf-level-comparison.md).
 - [CP0 local voice analysis arithmetic](docs/cp0-voice-analysis-arithmetic.md).
 - [CP0 spectral means and residual restore](docs/cp0-local-spectral-reduction.md).
 - [CP0 spectral statistics and reset gate](docs/cp0-spectral-normalization.md).
+
+**Quantization, activation and workspace**
+
 - [CP0 signed-16 sigmoid and tanh arithmetic](docs/cp0-quantized-activation.md).
 - [Voice workspace and overlapping STFT copies](docs/ram1-voice-work-and-overlap-copy.md).
 - [CP0 PReLU groups and signed quantization](docs/cp0-prelu-quantization.md).
@@ -297,6 +310,8 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 <details>
 <summary>Sensor DSP, FIR and spectrum analysis</summary>
 
+**Callbacks and data layout**
+
 - [Adaptive FIR updates](docs/sensor-fir.md).
 - [Sensor DSP callbacks](docs/sensor-callbacks.md).
 - [Sensor transform tables](docs/sensor-tables.md).
@@ -306,12 +321,19 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Sensor segment 5 data](docs/sensor5-data.md).
 - [Small sensor-hub records](docs/sensor-small-records.md).
 - [Sensor hub DSP tables and consumers](docs/sensor2-dsp-tables.md).
+
+**Resampling, filter limits and local arithmetic**
+
 - [Sensor hub numeric helpers](docs/sensor0-numeric-math.md).
+- [Base-10 approximations for gain and noise levels](docs/sensor-base10-approximations.md).
 - [Sensor PCM decimator arithmetic](docs/sensor-decimator-math.md).
 - [Sensor sample expansion and filter order](docs/sensor-rate-expansion.md).
 - [Sensor resampler frequency response](docs/sensor-resampler-response.md).
 - [Sensor biquad fallback at half the sample rate](docs/sensor-biquad-nyquist-fallback.md).
 - [Sensor filter parameter bounds](docs/sensor-filter-parameter-bounds.md).
+
+**Adaptive filters and state updates**
+
 - [Sensor FIR quantization and state](docs/sensor-fir-quantization.md).
 - [Sensor FIR signal staging](docs/sensor-fir-signal-path.md).
 - [Sensor spectral state update](docs/sensor-spectral-state-update.md).
@@ -321,6 +343,9 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Optional gain in the sensor echo canceller](docs/sensor-aec-optional-gain.md).
 - [FIR stage counters and coefficient updates](docs/sensor-fir-stage-config.md).
 - [FIR controller snapshots and diagnostic cadence](docs/sensor-fir-controller-snapshot.md).
+
+**Workspaces, transforms and windows**
+
 - [Sensor event and echo filter workspaces](docs/sensor-event-aec-workspaces.md).
 - [Sensor event FFT plan and generated twiddles](docs/sensor-event-fft-plan.md).
 - [Sensor window power and reference level](docs/sensor-event-window-power.md).
@@ -331,6 +356,8 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 <details>
 <summary>Touch, wear, battery and case</summary>
 
+**User actions and power states**
+
 - [Gesture settings](docs/gesture-settings.md).
 - [Peripheral state machines](docs/peripherals.md).
 - [Capacitive wear and gestures](docs/capsensor.md).
@@ -340,16 +367,23 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Battery warning sounds](docs/power-prompts.md).
 - [Board power states](docs/board-power.md).
 - [Wear and media controls](docs/wear-behavior.md).
+
+**Initial values and records**
+
 - [ANC and audio startup data](docs/init-peripherals.md).
 - [Peripheral initializer records](docs/init-peripheral-tail.md).
 - [Audio and peripheral initialization records](docs/init-audio-peripheral-state.md).
 - [Local UI and audio initializers](docs/init-ui-audio-defaults.md).
 - [Capsensor state initializers](docs/capsensor-state-init.md).
 - [Local audio control initializers](docs/init-local-audio-controls.md).
+
+**Measurements, calibration and timing**
+
 - [Capsensor baseline and state tracking](docs/capsensor-baseline-math.md).
 - [Peripheral sample and state transitions](docs/peripheral-sampling-state.md).
 - [Local battery level state](docs/battery-level-state.md).
 - [Local case or wear state transition](docs/case-and-wear-transition.md).
+- [Shared application timer queue](docs/xip-app-timer-queue.md).
 - [Capsensor calibration arithmetic](docs/capsensor-calibration-arithmetic.md).
 - [Capsensor calibration code adjustment](docs/xip-capsensor-adjustment.md).
 
@@ -552,6 +586,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Границы кода DSP LLAC](docs/cp6-dsp-code.ru.md).
 - [Преобразование восьми пар и округление в LLAC](docs/cp6-radix8-butterfly.ru.md).
 - [Этап LLAC из 15 пар: выходы 0, 5 и 10](docs/cp6-radix15-third-harmonics.ru.md).
+- [Этап LLAC из 15 пар: выходы 3, 6, 9 и 12](docs/cp6-radix15-fifth-harmonics.ru.md).
 - [Потребители числовых таблиц LLAC](docs/cp6-numeric-tables.ru.md).
 - [Состояние и коэффициенты синтеза LLAC](docs/cp6-synthesis-state.ru.md).
 - [Арифметика LLAC после преобразования](docs/cp6-post-transform-math.ru.md).
@@ -571,12 +606,16 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Вращения и повторное использование буферов синтеза LHDC v5](docs/cp8-synthesis-rotations.ru.md).
 - [Перекрытие блоков в LHDC v5](docs/cp8-overlap-reconstruction.ru.md).
 - [Вторая локальная ветка перекрытия LHDC v5](docs/cp8-synthesis-overlap-alternative.ru.md).
+
+**Этапы преобразования LHDC v5 и численные проверки**
+
 - [Масштабирование пяти входов и округление в LHDC v5](docs/cp8-radix5-input-normalization.ru.md).
 - [Симметричные выходы этапа по основанию 5 в LHDC v5](docs/cp8-radix5-symmetric-outputs.ru.md).
 - [Объединение трёх групп и знаковые сдвиги в LHDC v5](docs/cp8-radix3-combination.ru.md).
 - [Последние этапы БПФ по основанию 4 в LHDC v5](docs/cp8-radix4-final-combination.ru.md).
 - [Сверка LHDC v5 с прямым 240-точечным преобразованием](docs/cp8-r240-numeric-check.ru.md).
 - [Преобразование LHDC v5 с восстановленными коэффициентами](docs/cp8-r240-twiddle-replay.ru.md).
+- [Попарное объединение в LHDC v5 при длине 120 и 480](docs/cp8-radix2-combination.ru.md).
 
 </details>
 
@@ -598,6 +637,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Опорный профиль эквалайзера и поправка усиления](docs/xip-playback-eq-reference-preset.ru.md).
 - [Подготовка коэффициентов EQ](docs/eq-coefficients.ru.md): структура параметров, лимит полос и блоки коэффициентов.
 - [Вычисление синуса и косинуса для эквалайзера](docs/xip-f32-eq-trig-kernels.ru.md).
+- [Приведение аргумента в ветви эквалайзера с binary32](docs/xip-f32-medium-angle-reduction.ru.md).
 - [Данные аудиотракта в конце XIP](docs/xip-audio-tail.ru.md).
 - [Уровень и сглаживание усиления динамического эквалайзера](docs/xip-dynamic-eq-gain-update.ru.md).
 - [Смешивание и отключение динамического эквалайзера](docs/ram2-playback-dynamic-eq-blend.ru.md).
@@ -700,11 +740,18 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Комплексная постфильтрация на CP0](docs/cp0-complex-audio-gain.ru.md).
 - [Скалярный выход и необязательное восстановление фазы на CP0](docs/cp0-complex-phase-restoration.ru.md).
 - [Логарифмы модулей и порядок источников CP0](docs/cp0-voice-log-magnitude.ru.md).
+
+**Статистики речи и оценки уровней на CP0**
+
 - [Обновление голосовых статистик CP0](docs/cp0-voice-statistic-update.ru.md).
 - [Адаптация двух оценок уровня на CP0](docs/cp0-anf-dual-level-adaptation.ru.md).
+- [Порог выбора между двумя сравнениями уровней на CP0](docs/cp0-anf-level-comparison.ru.md).
 - [Локальная арифметика анализа голоса на CP0](docs/cp0-voice-analysis-arithmetic.ru.md).
 - [Спектральные средние и восстановление сигнала на CP0](docs/cp0-local-spectral-reduction.ru.md).
 - [Спектральная статистика CP0 и условие сброса](docs/cp0-spectral-normalization.ru.md).
+
+**Квантование, функции активации и рабочая память**
+
 - [Арифметика сигмоиды и tanh с выходом int16 на CP0](docs/cp0-quantized-activation.ru.md).
 - [Рабочая память обработки речи и копирование с перекрытием в STFT](docs/ram1-voice-work-and-overlap-copy.ru.md).
 - [Группы PReLU и знаковое квантование на CP0](docs/cp0-prelu-quantization.ru.md).
@@ -804,6 +851,8 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 <details>
 <summary>Сигнальный процессор датчиков, КИХ и анализ спектра</summary>
 
+**Обработчики и расположение данных**
+
 - [Адаптивные коэффициенты FIR](docs/sensor-fir.ru.md).
 - [Обработчики сенсорного DSP](docs/sensor-callbacks.ru.md).
 - [Таблицы преобразований sensor_hub](docs/sensor-tables.ru.md).
@@ -813,12 +862,19 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Данные сегмента 5 sensor_hub](docs/sensor5-data.ru.md).
 - [Малые записи sensor_hub](docs/sensor-small-records.ru.md).
 - [Таблицы DSP и их потребители в sensor_hub](docs/sensor2-dsp-tables.ru.md).
+
+**Передискретизация, ограничения фильтров и локальные вычисления**
+
 - [Вычислительные функции sensor_hub](docs/sensor0-numeric-math.ru.md).
+- [Приближения десятичной степени и логарифма для усиления и оценки шума](docs/sensor-base10-approximations.ru.md).
 - [Арифметика дециматора PCM в sensor_hub](docs/sensor-decimator-math.ru.md).
 - [Повторение отсчётов и порядок фильтрации на сенсорном ядре](docs/sensor-rate-expansion.ru.md).
 - [Частотная характеристика передискретизации датчика](docs/sensor-resampler-response.ru.md).
 - [Замена секции БИХ на половине частоты дискретизации](docs/sensor-biquad-nyquist-fallback.ru.md).
 - [Границы параметров фильтров sensor_hub](docs/sensor-filter-parameter-bounds.ru.md).
+
+**Адаптивные фильтры и обновление состояния**
+
 - [Квантование и состояние FIR в sensor_hub](docs/sensor-fir-quantization.ru.md).
 - [Подготовка сигнала FIR в sensor_hub](docs/sensor-fir-signal-path.ru.md).
 - [Обновление спектрального состояния sensor_hub](docs/sensor-spectral-state-update.ru.md).
@@ -828,6 +884,9 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Дополнительное усиление в эхокомпенсаторе сенсорного ядра](docs/sensor-aec-optional-gain.ru.md).
 - [Счётчики этапов FIR и обновление коэффициентов](docs/sensor-fir-stage-config.ru.md).
 - [Состояние контроллера КИХ и периодичность диагностики](docs/sensor-fir-controller-snapshot.ru.md).
+
+**Рабочие буферы, преобразования и окна**
+
 - [Рабочая память обработки событий и эхокомпенсации](docs/sensor-event-aec-workspaces.ru.md).
 - [План БПФ для событий и расчёт поворотных множителей](docs/sensor-event-fft-plan.ru.md).
 - [Мощность оконного сигнала и опорный уровень](docs/sensor-event-window-power.ru.md).
@@ -838,6 +897,8 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 <details>
 <summary>Касания, посадка, заряд и кейс</summary>
 
+**Действия пользователя и состояния питания**
+
 - [Назначения жестов](docs/gesture-settings.ru.md).
 - [Состояния периферии](docs/peripherals.ru.md).
 - [Касания и посадка](docs/capsensor.ru.md).
@@ -847,16 +908,23 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Звуковые предупреждения о заряде](docs/power-prompts.ru.md).
 - [Состояния питания платы](docs/board-power.ru.md).
 - [Посадка и управление воспроизведением](docs/wear-behavior.ru.md).
+
+**Начальные значения и записи**
+
 - [Начальные данные ANC и аудиотракта](docs/init-peripherals.ru.md).
 - [Начальные записи периферии](docs/init-peripheral-tail.ru.md).
 - [Начальные записи аудио и периферии](docs/init-audio-peripheral-state.ru.md).
 - [Начальные данные интерфейса и аудио](docs/init-ui-audio-defaults.ru.md).
 - [Начальное состояние ёмкостного датчика](docs/capsensor-state-init.ru.md).
 - [Начальные значения аудиорегуляторов](docs/init-local-audio-controls.ru.md).
+
+**Измерения, калибровка и таймеры**
+
 - [Базовый уровень и состояние ёмкостного датчика](docs/capsensor-baseline-math.ru.md).
 - [Выборки и состояния периферии](docs/peripheral-sampling-state.ru.md).
 - [Локальное состояние уровня заряда](docs/battery-level-state.ru.md).
 - [Локальный переход состояния кейса или ношения](docs/case-and-wear-transition.ru.md).
+- [Общая очередь таймеров приложения](docs/xip-app-timer-queue.ru.md).
 - [Арифметика калибровки ёмкостного датчика](docs/capsensor-calibration-arithmetic.ru.md).
 - [Коррекция кода калибровки ёмкостного датчика](docs/xip-capsensor-adjustment.ru.md).
 

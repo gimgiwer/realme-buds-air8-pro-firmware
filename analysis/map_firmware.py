@@ -367,6 +367,16 @@ def walk_contexts(d, rows):
     if dynamic_eq_target != 0x0C0DEF05:
         raise ValueError("Unexpected dynamic EQ target setter")
     main_roots += [dynamic_eq, dynamic_eq_target]
+    # Application timer dispatcher, separate from the prompt protector.
+    app_timer = unpack_from("<I", d, 0x1C021C)[0]
+    if app_timer != 0x0C07B5D9:
+        raise ValueError("Unexpected shared application timer entry")
+    main_roots.append(app_timer)
+    # The XIP angle reducer calls a RAM2 absolute-value leaf through a veneer.
+    eq_abs = unpack_from("<I", d, 0x19E21C)[0]
+    if eq_abs != 0x002BA0C1:
+        raise ValueError("Unexpected binary32 absolute-value target")
+    main_roots.append(cp_view(eq_abs))
     # Playback timer and prompt protector records; the getter is called at 0x0c104af8.
     local_timers = [unpack_from("<I", d, off)[0] for off in (0x20BD30, 0x23499C)]
     if local_timers != [0x0C1A785D, 0x0C1AAB0D]:

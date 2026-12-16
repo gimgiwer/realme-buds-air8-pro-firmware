@@ -69,7 +69,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 | Контекст | Начальные точки | Начальные точки и уникальные цели прямых вызовов | Инструкции | Уникальные байты |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 295 | 3506 | 202853 | 553754 |
+| Main MCU | 297 | 3508 | 202945 | 554012 |
 | Sensor hub | 53 | 518 | 51104 | 150550 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
@@ -111,6 +111,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Добавление шести полос эквалайзера и пределы усиления](xip-playback-six-band-overlay.ru.md)
 - [Опорный профиль эквалайзера и поправка усиления](xip-playback-eq-reference-preset.ru.md)
 - [Вычисление синуса и косинуса для эквалайзера](xip-f32-eq-trig-kernels.ru.md)
+- [Приведение аргумента в ветви эквалайзера с binary32](xip-f32-medium-angle-reduction.ru.md)
 - [Данные аудиотракта в конце XIP](xip-audio-tail.ru.md)
 - [Уровень и сглаживание усиления динамического эквалайзера](xip-dynamic-eq-gain-update.ru.md)
 - [Смешивание и отключение динамического эквалайзера](ram2-playback-dynamic-eq-blend.ru.md)
@@ -222,6 +223,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Выборки и состояния периферии](peripheral-sampling-state.ru.md)
 - [Локальное состояние уровня заряда](battery-level-state.ru.md)
 - [Локальный переход состояния кейса или ношения](case-and-wear-transition.ru.md)
+- [Общая очередь таймеров приложения](xip-app-timer-queue.ru.md)
 - [Арифметика калибровки ёмкостного датчика](capsensor-calibration-arithmetic.ru.md)
 - [Коррекция кода калибровки ёмкостного датчика](xip-capsensor-adjustment.ru.md)
 
@@ -298,6 +300,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Малые записи sensor_hub](sensor-small-records.ru.md)
 - [Таблицы DSP и их потребители в sensor_hub](sensor2-dsp-tables.ru.md)
 - [Вычислительные функции sensor_hub](sensor0-numeric-math.ru.md)
+- [Приближения десятичной степени и логарифма для усиления и оценки шума](sensor-base10-approximations.ru.md)
 - [Арифметика дециматора PCM в sensor_hub](sensor-decimator-math.ru.md)
 - [Повторение отсчётов и порядок фильтрации на сенсорном ядре](sensor-rate-expansion.ru.md)
 - [Частотная характеристика передискретизации датчика](sensor-resampler-response.ru.md)
@@ -337,6 +340,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Границы кода DSP LLAC](cp6-dsp-code.ru.md)
 - [Преобразование восьми пар и округление в LLAC](cp6-radix8-butterfly.ru.md)
 - [Этап LLAC из 15 пар: выходы 0, 5 и 10](cp6-radix15-third-harmonics.ru.md)
+- [Этап LLAC из 15 пар: выходы 3, 6, 9 и 12](cp6-radix15-fifth-harmonics.ru.md)
 - [Потребители числовых таблиц LLAC](cp6-numeric-tables.ru.md)
 - [Состояние и коэффициенты синтеза LLAC](cp6-synthesis-state.ru.md)
 - [Арифметика LLAC после преобразования](cp6-post-transform-math.ru.md)
@@ -359,6 +363,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Последние этапы БПФ по основанию 4 в LHDC v5](cp8-radix4-final-combination.ru.md)
 - [Сверка LHDC v5 с прямым 240-точечным преобразованием](cp8-r240-numeric-check.ru.md)
 - [Преобразование LHDC v5 с восстановленными коэффициентами](cp8-r240-twiddle-replay.ru.md)
+- [Попарное объединение в LHDC v5 при длине 120 и 480](cp8-radix2-combination.ru.md)
 
 **Эквалайзер, усиление и пространственный звук**
 
@@ -388,6 +393,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Логарифмы модулей и порядок источников CP0](cp0-voice-log-magnitude.ru.md)
 - [Обновление голосовых статистик CP0](cp0-voice-statistic-update.ru.md)
 - [Адаптация двух оценок уровня на CP0](cp0-anf-dual-level-adaptation.ru.md)
+- [Порог выбора между двумя сравнениями уровней на CP0](cp0-anf-level-comparison.ru.md)
 - [Локальная арифметика анализа голоса на CP0](cp0-voice-analysis-arithmetic.ru.md)
 - [Спектральные средние и восстановление сигнала на CP0](cp0-local-spectral-reduction.ru.md)
 - [Спектральная статистика CP0 и условие сброса](cp0-spectral-normalization.ru.md)
