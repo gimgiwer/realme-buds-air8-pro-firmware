@@ -4,6 +4,8 @@ English | [Русский](cp0-fft-pair-permutation.ru.md) · [Real FFT construc
 
 Stock **1.1.0.90**. In the linked real FFT, `0x0020313c` does an in-place **bit reversal of complete pairs of 32-bit words**. It is called both on the first generated coefficient row and on the complex scratch pairs. It is not a reversal of byte order, a sign flip, or a permutation of the individual words inside each pair.
 
+See also: [CP0 FFT: first complex radix-4 stage](cp0-fft-first-radix4-stage.md).
+
 ## Three witnessed call arguments
 
 | Caller | n in words | Pairs moved or retained |

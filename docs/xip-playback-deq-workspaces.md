@@ -4,6 +4,8 @@ English | [Русский](xip-playback-deq-workspaces.ru.md) · [Preset layout]
 
 Stock **1.1.0.90** creates a local software dynamic-EQ object, one shared float frame buffer and two independent zero-filled buffers per configured internal lane. The three stored design bands and the configured lane count are different inputs. These are direct local allocation requests, not measured memory use or evidence of active processing.
 
+See also: [Dynamic EQ: analysis filters and shared history](xip-deq-analysis-band-constructor.md).
+
 ## Object, shared frame and per-lane arrays
 
 Main playback setup at `0x0c1a3ada..0x0c1a3af4` passes the existing preset pointer, calls `0x0c0de610` and stores its result in the [playback setup record](ram2-playback-eq-lane-adapter.md) at +0x10. In that constructor, C is the object, N is the incoming frame count and L is the configured lane count. Stores at `0x0c0de62a` and `0x0c0de62e` give C+4 the rate, C+8 the count N, C+0xc the width and C+0x10 the count L. The lane loop does not use the band count at C+0x140.

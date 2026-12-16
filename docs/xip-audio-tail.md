@@ -38,7 +38,9 @@ For row `i` and group `j`, let `p = 0x2352c4 + 0xaa0 × i + 0x2a8 × j` (`i=0..8
 
 Playback setup loads `0x2c253270` (file `0x23b270`) at `0x0c1a3ada`, supplies the pointer on the stack, then creates the state with `0x0c1a3af0` → `0x0c0de610`. The parser at `0x0c0de378` reads count 3 from header `+0x10`, then traverses 28-byte entries. The header's float at `+8` is approximately 3.9; the code uses it as an exponent-scaled processing parameter, not a blanket 3.9 dB boost. The three populated bands occupy `0x23b284..0x23b2d8`:
 
-| Band | Type | Gain input | Frequency | Q | Level comparison | Smoothing inputs A / B |
+Type 8 and the Q values in the table describe the output sections. The [analysis filters](xip-deq-analysis-band-constructor.md) use type 5 and derive Q from frequency.
+
+| Band | Output type | Gain input | Frequency | Output Q | Level comparison | Smoothing inputs A / B |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 0 | 8 | 10 | 100 Hz | 0.5 | −50 | 20 / 200 |
 | 1 | 8 | 10 | 3,000 Hz | 1.0 | −50 | 20 / 200 |

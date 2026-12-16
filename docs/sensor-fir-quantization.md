@@ -6,6 +6,8 @@ Static reconstruction from unpacked firmware **1.1.0.90**. This follows the init
 
 See also: [Sensor FIR signal staging](sensor-fir-signal-path.md).
 
+See also: [Sensor FIR: full convolution and retained prefix](sensor-fir-coefficient-convolution.md).
+
 ## Reconstructed operation
 
 The initializer scans exactly 240 binary32 coefficients to find their peak magnitude, then makes one reciprocal for the block. Each coefficient is multiplied by **32768**, multiplied by that reciprocal, truncated to a signed integer and saturated to a signed halfword. Separately it stores **peak / 32768** as the reconstruction gain.

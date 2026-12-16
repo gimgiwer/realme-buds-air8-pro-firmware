@@ -69,7 +69,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 | Контекст | Начальные точки | Начальные точки и уникальные цели прямых вызовов | Инструкции | Уникальные байты |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 326 | 3654 | 209281 | 571584 |
+| Main MCU | 328 | 3672 | 209884 | 573102 |
 | Sensor hub | 55 | 520 | 51135 | 150626 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
@@ -110,6 +110,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 - [Синтез и изменение громкости тестового тона](xip-hearing-tone-renderer.ru.md)
 - [Спектр и усреднение при сканировании уха](xip-ear-scan-spectrum.ru.md)
+- [Верхняя область ОЗУ: вещественное БПФ и зеркальные пары](upper-ram-real-fft-forward-fold.ru.md)
 - [Коррекция слухового профиля в эквалайзере воспроизведения](hearing-compensation-playback-eq.ru.md)
 - [Коэффициенты полочных фильтров коррекции слуха](hearing-compensation-shelf-coefficients.ru.md)
 - [Установка коэффициентов EQ](eq-installation.ru.md)
@@ -123,6 +124,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Уровни и состояние отдельных полос динамического эквалайзера](upper-ram-deq-band-analysis.ru.md)
 - [Начальные усиления и коэффициенты огибающей динамического эквалайзера](xip-deq-setup-envelope-coefficients.ru.md)
 - [Динамический эквалайзер: размеры и время жизни буферов](xip-playback-deq-workspaces.ru.md)
+- [Динамический эквалайзер: фильтры анализа и общая история](xip-deq-analysis-band-constructor.ru.md)
 - [Динамический эквалайзер: от синтетического входа до фильтрации](deq-synthetic-numeric-chain.ru.md)
 - [Выход динамического эквалайзера в 16- и 24-битном PCM](deq-synthetic-pcm-output.ru.md)
 - [Данные аудиотракта в конце XIP](xip-audio-tail.ru.md)
@@ -266,6 +268,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Уровень заряда: накопитель и целочисленные шаги](xip-battery-gauge-accumulator.ru.md)
 - [Отсчёты батареи: среднее по пяти значениям и грубая оценка заряда](xip-battery-sample-window.ru.md)
 - [Опрос батареи: один таймер и два запрашиваемых периода](xip-battery-sample-cadence.ru.md)
+- [События подключения питания: подтверждение и перезапуск таймера](xip-battery-plug-debounce.ru.md)
 - [Локальный переход состояния кейса или ношения](case-and-wear-transition.ru.md)
 - [Общая очередь таймеров приложения](xip-app-timer-queue.ru.md)
 - [Арифметика калибровки ёмкостного датчика](capsensor-calibration-arithmetic.ru.md)
@@ -362,6 +365,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Замена секции БИХ на половине частоты дискретизации](sensor-biquad-nyquist-fallback.ru.md)
 - [Границы параметров фильтров sensor_hub](sensor-filter-parameter-bounds.ru.md)
 - [Квантование и состояние FIR в sensor_hub](sensor-fir-quantization.ru.md)
+- [КИХ датчика: полная свёртка и сохранённая часть](sensor-fir-coefficient-convolution.ru.md)
 - [Подготовка сигнала FIR в sensor_hub](sensor-fir-signal-path.ru.md)
 - [КИХ датчика: накопление при обучении и история отсчётов](sensor-training-fir-accumulation.ru.md)
 - [Обновление спектрального состояния sensor_hub](sensor-spectral-state-update.ru.md)
@@ -456,6 +460,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Синтез LHDC v5 и косинусное преобразование IV типа](cp8-real-synthesis-dct.ru.md)
 - [Обратное преобразование и перекрытие двух блоков LHDC v5](cp8-imdct-overlap.ru.md)
 - [LHDC v5: квантованный выход и исходная история перекрытия](cp8-quantized-overlap-replay.ru.md)
+- [LHDC v5: представление выходных данных и порядок каналов](cp8-pcm-output-layout.ru.md)
 
 **Эквалайзер, усиление и пространственный звук**
 
@@ -482,6 +487,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [БПФ на CP0: настройка, упаковка и масштабирование](cp0-audio-transform.ru.md)
 - [Вещественное БПФ на CP0: зеркальные пары и крайние частоты](cp0-real-fft-mirror-fold.ru.md)
 - [БПФ на CP0: перестановка комплексных пар](cp0-fft-pair-permutation.ru.md)
+- [БПФ на CP0: первый комплексный этап по основанию 4](cp0-fft-first-radix4-stage.ru.md)
 - [Вычисления голосового DSP на CP0](cp0-voice-nominal-math.ru.md)
 - [Среднеквадратичные значения и отношения в четырёх полосах CP0](cp0-ratio-smoothing.ru.md)
 - [Настройка речи на CP0: пересчёт коэффициентов усиления и мощности](cp0-voice-setup-scalar-maps.ru.md)

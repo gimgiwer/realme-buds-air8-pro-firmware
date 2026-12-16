@@ -4,6 +4,8 @@ English | [Русский](xip-battery-sample-cadence.ru.md) · [Battery sample 
 
 Stock **1.1.0.90** can request a period of 200 or 10,000 RTX ticks on **the same** `APP_BATTERY` timer. A local byte controls when these requests are issued; it is not a readback of whether the timer is running. This timer schedules a sample request, not the gauge conversion or a low-battery sound.
 
+See also: [Battery plug events: qualification and timer restarts](xip-battery-plug-debounce.md).
+
 ## One named periodic timer
 
 Initialization reads the handle at `0x200f80a8` (`0x0c0fca1e..0x0c0fca24`). If it is zero, the code at `0x0c0fcad0..0x0c0fcad8` passes descriptor `0x2c21de78` and type 1 to the creator, then stores the returned handle back to the same slot. The helper at `0x0c1accd8` loads the record's callback and passes the following 16 bytes as attributes. The 20-byte record starts at file `0x205e78`: `0x0c0fc525` is the odd sample-request callback, and `0x2c1b99b4` points to the exact NUL-terminated name `APP_BATTERY`. Its three remaining attribute words are zero.

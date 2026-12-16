@@ -4,6 +4,8 @@ English | [Русский](cp8-quantized-overlap-replay.ru.md) · [Two-block ove
 
 Stock **1.1.0.90** CP8 retains a raw overlap slice for the next block. The quantizer runs on the completed current output, not on that slice. This joins the earlier two-block transform/overlap replay with the exact local 16- and 24-bit selector arithmetic. The destination still contains full signed **32-bit words**. The report stops there, before any external PCM packing, format negotiation or device behavior.
 
+See also: [LHDC v5: output representation and lane order](cp8-pcm-output-layout.md).
+
 ## Exact handoff between the two loops
 
 The outer worker saves its destination argument r3 at stack +`0x30` (`0x00204a86`), and puts the scratch pointer from context +`0x998` at stack +`0x34` (`0x00204b2c..0x00204b32`). At `0x002058c6..0x002058d6` it calls synthesis with third argument 1 and passes the latter pointer as its second argument. Synthesis saves that output argument at `0x002073c2`; it separately obtains history through its own state +`0x24` (`0x002073b4..0x002073bc`). The retained history comes from T[L+P:L+P+W] and is not the quantizer input.

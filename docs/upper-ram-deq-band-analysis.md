@@ -12,6 +12,8 @@ For each selected band, the 24-bit path rereads signed words from the original c
 
 The calls at `0x0c0de8c6` and `0x0c0dec14` pass the current row in the array starting at `C+0x144`, count **1** for the section argument and the float scratch array as data. Veneer `0x0c1b5e70` loads `0x0035ed85` for the routine at `0x0035ed84`. Each processed sample replaces its scratch input with its filtered result; sample feedback is local to the row.
 
+Both width paths restart the section pointer at `C+0x144` for the next lane without clearing the rows. Consecutive lanes therefore [share each band’s history](xip-deq-analysis-band-constructor.md), although their mean slots are 24 bytes apart.
+
 ## Recurrence state and the mean
 
 The analyzer reads coefficients `[a1,a2,b0,b1,b2]` at row offsets `+0,+4,+8,+0xc,+0x10`. It reads and updates `D2` and `D1` at `+0x14` and `+0x18`, in that order. The last output is written to `+0x1c` but not read in this routine (`0x0035ed9c..0x0035edf0`). In particular, the D2 feedback product rounds separately, while both D1 updates use fused operations. The two feedback words here are the original `a1,a2` signs; the separate output biquad instead reads already negated feedback coefficients.

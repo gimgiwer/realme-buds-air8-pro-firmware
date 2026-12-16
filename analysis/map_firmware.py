@@ -659,6 +659,12 @@ def walk_contexts(d, rows):
     if bud_callback != 0x0C110961:
         raise ValueError("Unexpected local case and wear timer callback")
     main_roots += [0x0C110BD8, bud_callback]
+    # Battery plug debounce: one timer entry and the callback reinstalled
+    # after a qualified reading. These aren't the periodic sample timer.
+    plug_callbacks = [unpack_from("<I", d, off)[0] for off in (0x205E8C, 0x0E44F0)]
+    if plug_callbacks != [0x0C0FC389, 0x0C0FC4F9]:
+        raise ValueError("Unexpected battery plug callback pair")
+    main_roots += plug_callbacks
     # Indirect targets verified by verify_sensor_callbacks.py.
     sensor_capture = unpack_from("<5I", d, 0x1E53AC)
     sensor_task8 = unpack_from("<I", d, 0x1E6010)[0]

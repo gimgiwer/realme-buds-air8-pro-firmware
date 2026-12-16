@@ -103,6 +103,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [LHDC v5 synthesis and the type-IV cosine transform](docs/cp8-real-synthesis-dct.md).
 - [LHDC v5 two-block inverse transform and overlap](docs/cp8-imdct-overlap.md).
 - [LHDC v5: quantized output and raw overlap history](docs/cp8-quantized-overlap-replay.md).
+- [LHDC v5: output representation and lane order](docs/cp8-pcm-output-layout.md).
 
 </details>
 
@@ -114,6 +115,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [Hearing and ear scan](docs/hearing-and-ear-scan.md).
 - [Hearing test tone synthesis and fades](docs/xip-hearing-tone-renderer.md).
 - [Ear scan spectrum and averaging](docs/xip-ear-scan-spectrum.md).
+- [Upper RAM: real FFT and mirror arithmetic](docs/upper-ram-real-fft-forward-fold.md).
 - [Hearing compensation in playback EQ](docs/hearing-compensation-playback-eq.md).
 - [Hearing compensation shelf coefficients](docs/hearing-compensation-shelf-coefficients.md).
 
@@ -131,6 +133,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [Dynamic EQ per-band levels and state](docs/upper-ram-deq-band-analysis.md).
 - [Dynamic EQ initial gains and envelope coefficients](docs/xip-deq-setup-envelope-coefficients.md).
 - [Playback dynamic EQ: buffer sizes and lifetime](docs/xip-playback-deq-workspaces.md).
+- [Dynamic EQ: analysis filters and shared history](docs/xip-deq-analysis-band-constructor.md).
 - [Dynamic EQ from a synthetic input to the filtered samples](docs/deq-synthetic-numeric-chain.md).
 - [Dynamic EQ to signed 16-bit and 24-bit PCM](docs/deq-synthetic-pcm-output.md).
 - [Audio data near the end of XIP](docs/xip-audio-tail.md).
@@ -244,6 +247,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [CP0 FFT construction, packing and scaling](docs/cp0-audio-transform.md).
 - [CP0 real FFT: mirrored bins and endpoints](docs/cp0-real-fft-mirror-fold.md).
 - [CP0 FFT: reordering complex pairs](docs/cp0-fft-pair-permutation.md).
+- [CP0 FFT: first complex radix-4 stage](docs/cp0-fft-first-radix4-stage.md).
 - [CP0 voice DSP math](docs/cp0-voice-nominal-math.md).
 - [CP0 four-band RMS and held ratios](docs/cp0-ratio-smoothing.md).
 - [CP0 voice setup: conversion of gain and power factors](docs/cp0-voice-setup-scalar-maps.md).
@@ -408,6 +412,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 **Adaptive filters and state updates**
 
 - [Sensor FIR quantization and state](docs/sensor-fir-quantization.md).
+- [Sensor FIR: full convolution and retained prefix](docs/sensor-fir-coefficient-convolution.md).
 - [Sensor FIR signal staging](docs/sensor-fir-signal-path.md).
 - [Sensor FIR: training accumulators and sample history](docs/sensor-training-fir-accumulation.md).
 - [Sensor spectral state update](docs/sensor-spectral-state-update.md).
@@ -483,6 +488,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Battery level: accumulator and integer steps](docs/xip-battery-gauge-accumulator.md).
 - [Battery samples: five-slot average and coarse level](docs/xip-battery-sample-window.md).
 - [Battery sampling: one timer and two requested periods](docs/xip-battery-sample-cadence.md).
+- [Battery plug events: qualification and timer restarts](docs/xip-battery-plug-debounce.md).
 - [Local case or wear state transition](docs/case-and-wear-transition.md).
 - [Shared application timer queue](docs/xip-app-timer-queue.md).
 - [Capsensor calibration arithmetic](docs/capsensor-calibration-arithmetic.md).
@@ -752,6 +758,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Синтез LHDC v5 и косинусное преобразование IV типа](docs/cp8-real-synthesis-dct.ru.md).
 - [Обратное преобразование и перекрытие двух блоков LHDC v5](docs/cp8-imdct-overlap.ru.md).
 - [LHDC v5: квантованный выход и исходная история перекрытия](docs/cp8-quantized-overlap-replay.ru.md).
+- [LHDC v5: представление выходных данных и порядок каналов](docs/cp8-pcm-output-layout.ru.md).
 
 </details>
 
@@ -763,6 +770,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Слуховой тест и сканирование уха](docs/hearing-and-ear-scan.ru.md).
 - [Синтез и изменение громкости тестового тона](docs/xip-hearing-tone-renderer.ru.md).
 - [Спектр и усреднение при сканировании уха](docs/xip-ear-scan-spectrum.ru.md).
+- [Верхняя область ОЗУ: вещественное БПФ и зеркальные пары](docs/upper-ram-real-fft-forward-fold.ru.md).
 - [Коррекция слухового профиля в эквалайзере воспроизведения](docs/hearing-compensation-playback-eq.ru.md).
 - [Коэффициенты полочных фильтров коррекции слуха](docs/hearing-compensation-shelf-coefficients.ru.md).
 
@@ -780,6 +788,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Уровни и состояние отдельных полос динамического эквалайзера](docs/upper-ram-deq-band-analysis.ru.md).
 - [Начальные усиления и коэффициенты огибающей динамического эквалайзера](docs/xip-deq-setup-envelope-coefficients.ru.md).
 - [Динамический эквалайзер: размеры и время жизни буферов](docs/xip-playback-deq-workspaces.ru.md).
+- [Динамический эквалайзер: фильтры анализа и общая история](docs/xip-deq-analysis-band-constructor.ru.md).
 - [Динамический эквалайзер: от синтетического входа до фильтрации](docs/deq-synthetic-numeric-chain.ru.md).
 - [Выход динамического эквалайзера в 16- и 24-битном PCM](docs/deq-synthetic-pcm-output.ru.md).
 - [Данные аудиотракта в конце XIP](docs/xip-audio-tail.ru.md).
@@ -893,6 +902,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [БПФ на CP0: настройка, упаковка и масштабирование](docs/cp0-audio-transform.ru.md).
 - [Вещественное БПФ на CP0: зеркальные пары и крайние частоты](docs/cp0-real-fft-mirror-fold.ru.md).
 - [БПФ на CP0: перестановка комплексных пар](docs/cp0-fft-pair-permutation.ru.md).
+- [БПФ на CP0: первый комплексный этап по основанию 4](docs/cp0-fft-first-radix4-stage.ru.md).
 - [Вычисления голосового DSP на CP0](docs/cp0-voice-nominal-math.ru.md).
 - [Среднеквадратичные значения и отношения в четырёх полосах CP0](docs/cp0-ratio-smoothing.ru.md).
 - [Настройка речи на CP0: пересчёт коэффициентов усиления и мощности](docs/cp0-voice-setup-scalar-maps.ru.md).
@@ -1057,6 +1067,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 **Адаптивные фильтры и обновление состояния**
 
 - [Квантование и состояние FIR в sensor_hub](docs/sensor-fir-quantization.ru.md).
+- [КИХ датчика: полная свёртка и сохранённая часть](docs/sensor-fir-coefficient-convolution.ru.md).
 - [Подготовка сигнала FIR в sensor_hub](docs/sensor-fir-signal-path.ru.md).
 - [КИХ датчика: накопление при обучении и история отсчётов](docs/sensor-training-fir-accumulation.ru.md).
 - [Обновление спектрального состояния sensor_hub](docs/sensor-spectral-state-update.ru.md).
@@ -1132,6 +1143,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Уровень заряда: накопитель и целочисленные шаги](docs/xip-battery-gauge-accumulator.ru.md).
 - [Отсчёты батареи: среднее по пяти значениям и грубая оценка заряда](docs/xip-battery-sample-window.ru.md).
 - [Опрос батареи: один таймер и два запрашиваемых периода](docs/xip-battery-sample-cadence.ru.md).
+- [События подключения питания: подтверждение и перезапуск таймера](docs/xip-battery-plug-debounce.ru.md).
 - [Локальный переход состояния кейса или ношения](docs/case-and-wear-transition.ru.md).
 - [Общая очередь таймеров приложения](docs/xip-app-timer-queue.ru.md).
 - [Арифметика калибровки ёмкостного датчика](docs/capsensor-calibration-arithmetic.ru.md).

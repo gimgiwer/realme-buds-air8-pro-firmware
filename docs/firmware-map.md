@@ -69,7 +69,7 @@ Seeds include reset, visible exception pointers, previously checked audio/DSP an
 
 | Context | Roots | Roots + distinct direct call targets | Instructions visited | Distinct bytes visited |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 326 | 3654 | 209281 | 571584 |
+| Main MCU | 328 | 3672 | 209884 | 573102 |
 | Sensor hub | 55 | 520 | 51135 | 150626 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
@@ -110,6 +110,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 
 - [Hearing test tone synthesis and fades](xip-hearing-tone-renderer.md)
 - [Ear scan spectrum and averaging](xip-ear-scan-spectrum.md)
+- [Upper RAM: real FFT and mirror arithmetic](upper-ram-real-fft-forward-fold.md)
 - [Hearing compensation in playback EQ](hearing-compensation-playback-eq.md)
 - [Hearing compensation shelf coefficients](hearing-compensation-shelf-coefficients.md)
 - [EQ coefficient installation](eq-installation.md)
@@ -123,6 +124,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Dynamic EQ per-band levels and state](upper-ram-deq-band-analysis.md)
 - [Dynamic EQ initial gains and envelope coefficients](xip-deq-setup-envelope-coefficients.md)
 - [Playback dynamic EQ: buffer sizes and lifetime](xip-playback-deq-workspaces.md)
+- [Dynamic EQ: analysis filters and shared history](xip-deq-analysis-band-constructor.md)
 - [Dynamic EQ from a synthetic input to the filtered samples](deq-synthetic-numeric-chain.md)
 - [Dynamic EQ to signed 16-bit and 24-bit PCM](deq-synthetic-pcm-output.md)
 - [Audio data near the end of XIP](xip-audio-tail.md)
@@ -266,6 +268,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Battery level: accumulator and integer steps](xip-battery-gauge-accumulator.md)
 - [Battery samples: five-slot average and coarse level](xip-battery-sample-window.md)
 - [Battery sampling: one timer and two requested periods](xip-battery-sample-cadence.md)
+- [Battery plug events: qualification and timer restarts](xip-battery-plug-debounce.md)
 - [Local case or wear state transition](case-and-wear-transition.md)
 - [Shared application timer queue](xip-app-timer-queue.md)
 - [Capsensor calibration arithmetic](capsensor-calibration-arithmetic.md)
@@ -362,6 +365,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Sensor biquad fallback at half the sample rate](sensor-biquad-nyquist-fallback.md)
 - [Sensor filter parameter bounds](sensor-filter-parameter-bounds.md)
 - [Sensor FIR quantization and state](sensor-fir-quantization.md)
+- [Sensor FIR: full convolution and retained prefix](sensor-fir-coefficient-convolution.md)
 - [Sensor FIR signal staging](sensor-fir-signal-path.md)
 - [Sensor FIR: training accumulators and sample history](sensor-training-fir-accumulation.md)
 - [Sensor spectral state update](sensor-spectral-state-update.md)
@@ -456,6 +460,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [LHDC v5 synthesis and the type-IV cosine transform](cp8-real-synthesis-dct.md)
 - [LHDC v5 two-block inverse transform and overlap](cp8-imdct-overlap.md)
 - [LHDC v5: quantized output and raw overlap history](cp8-quantized-overlap-replay.md)
+- [LHDC v5: output representation and lane order](cp8-pcm-output-layout.md)
 
 **EQ, gain and spatial audio**
 
@@ -482,6 +487,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [CP0 FFT construction, packing and scaling](cp0-audio-transform.md)
 - [CP0 real FFT: mirrored bins and endpoints](cp0-real-fft-mirror-fold.md)
 - [CP0 FFT: reordering complex pairs](cp0-fft-pair-permutation.md)
+- [CP0 FFT: first complex radix-4 stage](cp0-fft-first-radix4-stage.md)
 - [CP0 voice DSP math](cp0-voice-nominal-math.md)
 - [CP0 four-band RMS and held ratios](cp0-ratio-smoothing.md)
 - [CP0 voice setup: conversion of gain and power factors](cp0-voice-setup-scalar-maps.md)
