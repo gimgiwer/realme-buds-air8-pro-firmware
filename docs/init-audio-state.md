@@ -44,4 +44,29 @@ The register-all helper at `0x0c108da8` loads the 18-pointer base at `0x0c108db0
 
 The separately traced [four-pointer CP registration](cp0-code.md) at file `0x24252c` names **CONV1, RESHAPE, GRU and VMUL**. Each points to the exact same descriptor that appears in the 18-entry list. The four pointers are not four additional unique operator IDs.
 
+### Operator index
+
+Each entry in the 18-pointer list selects a 12-byte descriptor: a 32-bit ID, an odd Thumb constructor pointer and a pointer to a NUL-terminated name. The table gives unpacked file offsets for the descriptor and name, but the **stored pointer** for the constructor. CP shows the zero-based slot in the separate four-pointer list; a dash means absent from that list. Shared code is not double-counted: `CONV1` and `DCNN1_X` have different IDs but point to the same constructor.
+
+| Index | Name | ID | Descriptor | Constructor | Name offset | CP |
+| ---: | --- | --- | --- | --- | --- | ---: |
+| 0 | [`CONV1`](cp0-code.md) | `0x0002` | `0x207300` | `0x00208b6d` | `0x1a2678` | 0 |
+| 1 | `DCNN1_X` | `0x0003` | `0x2072f4` | `0x00208b6d` | `0x1a2670` | – |
+| 2 | `DEPTH_CONV1` | `0x0201` | `0x207320` | `0x0c1099f5` | `0x1a2680` | – |
+| 3 | `TCN` | `0x0004` | `0x207420` | `0x0c10abf9` | `0x1a2924` | – |
+| 4 | [`GRU`](cp0-code.md) | `0x000d` | `0x20737c` | `0x00209249` | `0x1a2794` | 2 |
+| 5 | `B_GRU` | `0x000e` | `0x20727c` | `0x0c109009` | `0x1a233c` | – |
+| 6 | `LSTM` | `0x0005` | `0x2073b8` | `0x0c10a695` | `0x1a284c` | – |
+| 7 | `FC` | `0x0006` | `0x207358` | `0x0c109e9d` | `0x1a2704` | – |
+| 8 | [`ADD`](xip-add-operator.md) | `0x000f` | `0x207260` | `0x0c108fbd` | `0x1a2310` | – |
+| 9 | [`VMUL`](cp0-code.md) | `0x010a` | `0x207438` | `0x00209685` | `0x1a298c` | 3 |
+| 10 | [`MEAN`](xip-mean-operator.md) | `0x0008` | `0x2073e0` | `0x0c10a9f1` | `0x1a2878` | – |
+| 11 | [`MEAN_SQUARE`](xip-mean-square-operator.md) | `0x0202` | `0x2073ec` | `0x0c10ab89` | `0x1a28ac` | – |
+| 12 | [`CHUNK`](xip-chunk-operator.md) | `0x0102` | `0x207288` | `0x0c109649` | `0x1a239c` | – |
+| 13 | [`RESHAPE`](cp0-code.md) | `0x0105` | `0x207408` | `0x0020912d` | `0x1a28e8` | 1 |
+| 14 | [`CONCAT`](xip-concat-operator.md) | `0x000a` | `0x2072c4` | `0x0c109909` | `0x1a24f8` | – |
+| 15 | `LAYER_NORM2` | `0x0013` | `0x20739c` | `0x0c10a501` | `0x1a27e4` | – |
+| 16 | [`FEATNORM`](xip-feature-normalization.md) | `0x0200` | `0x207364` | `0x0c10a47d` | `0x1a2750` | – |
+| 17 | `DSTCN_DSCNN` | `0x0203` | `0x207340` | `0x0c109bdd` | `0x1a26dc` | – |
+
 **Check:** `python3 analysis/verify_init_audio_state.py unpacked.bin`. It validates the image, the run lengths, the anchored consumers, the lookup formulas and the linked descriptors without executing firmware.

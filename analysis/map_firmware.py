@@ -335,6 +335,18 @@ def walk_contexts(d, rows):
     if audio_refs != [0x0C10AB89, 0x0C10AA59, 0x0C0EDC99, 0x0C0EDC9D, 0x0C0EDCA1, 0x0C0EDCA5]:
         raise ValueError("Unexpected mean-square or local audio entry")
     main_roots += audio_refs
+    # Verified constructor and run entries for MEAN, ADD, CHUNK, CONCAT
+    # (two layouts), and FEATNORM. Presence does not imply live selection.
+    operators = [unpack_from("<I", d, off)[0] for off in (
+        0x2073E4, 0x0F2A4C, 0x207264, 0x0F1004, 0x20728C, 0x0F1688,
+        0x2072C8, 0x0F192C, 0x0F1930, 0x207368, 0x0F24F0,
+    )]
+    if operators != [
+        0x0C10A9F1, 0x0C10A8CD, 0x0C108FBD, 0x0C108EBD, 0x0C109649, 0x0C109511,
+        0x0C109909, 0x0C109769, 0x0C109699, 0x0C10A47D, 0x0C10A0C1,
+    ]:
+        raise ValueError("Unexpected compiled DSP operator entry")
+    main_roots += operators
     # Indirect targets verified by verify_sensor_callbacks.py.
     sensor_capture = unpack_from("<5I", d, 0x1E53AC)
     sensor_task8 = unpack_from("<I", d, 0x1E6010)[0]

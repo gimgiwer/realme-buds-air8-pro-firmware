@@ -100,6 +100,11 @@ The map covers every byte by address. It does not mean every function has been d
 - [Voice DSP buffer reset](docs/xip-voice-buffer-reset.md).
 - [Mean-square operator and its constructor](docs/xip-mean-square-operator.md).
 - [CP0 spectral statistics and reset gate](docs/cp0-spectral-normalization.md).
+- [MEAN across input buffers](docs/xip-mean-operator.md).
+- [ADD scaling and signed output](docs/xip-add-operator.md).
+- [CHUNK output layout](docs/xip-chunk-operator.md).
+- [CONCAT memory layouts](docs/xip-concat-operator.md).
+- [FEATNORM and per-row RMS](docs/xip-feature-normalization.md).
 
 </details>
 
@@ -421,6 +426,11 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Сброс буферов голосового DSP](docs/xip-voice-buffer-reset.ru.md).
 - [Оператор среднего квадрата и его конструктор](docs/xip-mean-square-operator.ru.md).
 - [Спектральная статистика CP0 и условие сброса](docs/cp0-spectral-normalization.ru.md).
+- [MEAN: усреднение нескольких входных буферов](docs/xip-mean-operator.ru.md).
+- [ADD: масштабирование и знаковый результат](docs/xip-add-operator.ru.md).
+- [CHUNK: разбиение выходных данных](docs/xip-chunk-operator.ru.md).
+- [CONCAT: способы объединения данных](docs/xip-concat-operator.ru.md).
+- [FEATNORM: нормализация по среднеквадратичному значению строки](docs/xip-feature-normalization.ru.md).
 
 </details>
 

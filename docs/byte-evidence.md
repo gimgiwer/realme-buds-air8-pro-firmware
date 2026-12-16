@@ -27,11 +27,11 @@ The [per-region snapshot](coverage-report.md) lists all 44 regions and ranks the
 | --- | --- | ---: | --- |
 | OTA | `container-field` | 373 | Preamble, length words, LZMA headers and the two trailer lines. |
 | OTA | `compressed-stream` | 1,453,833 | Coded bodies of the 19 streams. Several compressed bits may influence multiple output bytes; there is no one-to-one byte mapping. |
-| Unpacked | `documented-data` | 391,882 | Data ranges linked to evidence, including SBC storage, directories, tables and alignment. Not all records in a documented span have consumer-facing meanings. |
+| Unpacked | `documented-data` | 392,420 | Data ranges linked to evidence, including SBC storage, directories, tables and alignment. Not all records in a documented span have consumer-facing meanings. |
 | Unpacked | `bounded-opaque` | 74,052 | Exact stored interval with a proven consumer, but the interior is not interpreted. |
-| Unpacked | `thumb-candidate` | 801,776 | Decoded by the conservative seeded Thumb walk; may contain false positives and does not establish runtime reachability. |
+| Unpacked | `thumb-candidate` | 804,654 | Decoded by the conservative seeded Thumb walk; may contain false positives and does not establish runtime reachability. |
 | Unpacked | `conflict` | 0 | Bytes with both a data annotation and a walk hit. A conflict is a review queue, not proof of code. |
-| Unpacked | `unclassified` | 1,109,598 | Physically mapped but outside this registry of documented data and the current walk. Includes missing indirect paths and as-yet-unindexed data. |
+| Unpacked | `unclassified` | 1,106,182 | Physically mapped but outside this registry of documented data and the current walk. Includes missing indirect paths and as-yet-unindexed data. |
 
 The unpacked classes are mutually exclusive. Notably, `documented-data` reflects registered spans, not all known data in the repository. The walk can miss code because it does not resolve all indirect calls or untyped tables; decoding data as plausible Thumb does not turn it into code. When adding an annotation, identify its precise endpoints, evidence source and limits. Keep broad region names separate from assigned per-byte roles.
 
