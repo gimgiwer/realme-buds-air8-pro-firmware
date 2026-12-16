@@ -4,6 +4,8 @@ English | [Русский](sensor-frame-processing.ru.md) · [Capture and CP rou
 
 This note follows one static path in **1.1.0.90**. It distinguishes window history, the **20-byte per-frame control area** read by FIR-LMS, and the optional **52-byte event result**. Neither record is a Bluetooth packet. No target code was run.
 
+See also: [Leakage detection by power ratio](sensor-leak-power-ratio.md).
+
 ## The next frame retains raw samples
 
 The detector dispatcher at `0x004c8cac` calls the same transform helper `0x0054eb04` from `0x004c8d16/0x004c8d96/0x004c8e16`. These three call sites pass stride 1. Each uses its own history pointer from the buffer groups at `E+0x60/+0x6c/+0x78`, where E is the event context. The allocation size at `0x004c8a62..0x004c8a68` is four bytes times (FFT length − hop), or **544 bytes** at the observed 256/120 configuration. The allocator clears the storage when it is created. The first 70 eligible event calls skip analysis, so their resampled audio does not populate this particular history.

@@ -145,6 +145,11 @@ OTA image for firmware `1.1.0.90`, reported by the repository author as captured
 - [MCU noise and wind callbacks](docs/main-anc-event-consumers.md).
 - [Voice DSP buffer reset](docs/xip-voice-buffer-reset.md).
 - [PCM gain curves and timing](docs/xip-pcm-gain-curves.md).
+- [Capsensor calibration code adjustment](docs/xip-capsensor-adjustment.md).
+- [Noise thresholds and transition counters](docs/sensor-noise-transitions.md).
+- [Leakage detection by power ratio](docs/sensor-leak-power-ratio.md).
+- [ANC-assist FIR processing and history](docs/xip-assist-fir-processing.md).
+- [Stereo fade and high-rate sample expansion](docs/xip-spatial-transition-control.md).
 
 ## File metadata
 
@@ -387,6 +392,11 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Обработчики шума и ветра на MCU](docs/main-anc-event-consumers.ru.md).
 - [Сброс буферов голосового DSP](docs/xip-voice-buffer-reset.ru.md).
 - [Кривые усиления PCM и счётчик шагов](docs/xip-pcm-gain-curves.ru.md).
+- [Коррекция кода калибровки ёмкостного датчика](docs/xip-capsensor-adjustment.ru.md).
+- [Пороги шума и счётчики переходов](docs/sensor-noise-transitions.ru.md).
+- [Оценка утечки по отношению мощностей](docs/sensor-leak-power-ratio.ru.md).
+- [Обработка КИХ и история ANC assist](docs/xip-assist-fir-processing.ru.md).
+- [Плавное смешивание стереосигнала и расширение при высокой частоте](docs/xip-spatial-transition-control.ru.md).
 
 OTA: **1 454 206 байт**, 19 потоков LZMA1. После распаковки: **2 377 308 байт**. Идентификатор изделия `0x066C12`, контрольная сумма контейнера `0x4E9CC64B`. [Хеши и пример распаковки](#file-metadata). [Статическая проверка](#reproduce-the-static-checks) читает файл и не запускает прошивку.
 

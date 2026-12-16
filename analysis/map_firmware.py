@@ -75,6 +75,7 @@ def walk_contexts(d, rows):
     # Specific terminal paths reached through independently checked veneers.
     # Do not assume that arbitrary assertion-looking calls fail to return.
     in_context_terminal_calls = {
+        ("Main XIP before sensor", 0x0C0DF49E): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0E1DBA): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C1ABB34): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0F7B92): 0x0C1B60C0,

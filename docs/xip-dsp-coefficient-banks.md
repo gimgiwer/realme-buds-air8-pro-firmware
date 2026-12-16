@@ -4,6 +4,8 @@ English | [Русский](xip-dsp-coefficient-banks.ru.md) · [Upper SRAM FIR w
 
 The main firmware contains four mirrored binary32 FIR banks and eight 16-byte descriptors. One interpolation and one decimation descriptor share each bank. The constructor at `0x0c0ddfc4` reads a selected descriptor, copies and scales its coefficients, and passes the working copy to an initializer in upper SRAM. These filters are separate from the spatial FIR and the adjacent transition curves.
 
+See also: [ANC-assist FIR processing and history](xip-assist-fir-processing.md).
+
 ## Banks and selector order
 
 The coefficient pointer in each descriptor uses the flash data alias; subtract `0x2c018000` to get its unpacked file offset. Every tap has the exact same binary32 word as its opposite tap. Both middle taps are therefore equal in all four even-length banks.

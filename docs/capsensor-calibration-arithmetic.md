@@ -4,6 +4,8 @@ English | [Русский](capsensor-calibration-arithmetic.ru.md) · [Capacitiv
 
 The local baseline calibration at `0x0c10f450` in 1.1.0.90 separates phase bytes, sample records, calibration records and visit counters. It runs on digital sample words; the acceptance interval below is not a touch trigger or a raw electrode threshold. The caller at `0x0c10f73c` passes the sample-buffer base and slot count after updating the working buffer.
 
+See also: [Capsensor calibration code adjustment](xip-capsensor-adjustment.md).
+
 ## Phase and slot layout
 
 | Address or stride | What the loop uses |
