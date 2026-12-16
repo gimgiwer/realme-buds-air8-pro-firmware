@@ -4,6 +4,8 @@ English | [Русский](ram1-voice-dsp.ru.md) · [Firmware map](firmware-map.
 
 Static evidence for stock firmware **1.1.0.90**. File spans are half-open offsets in the unpacked image. Main RAM1 file offset `0x0020b0` maps to the instruction view `0x002b0200` and the load view `0x200b0200`. The device and firmware were not run.
 
+See also: [Crossfades between voice EQ profiles](xip-multi-eq-transitions.md).
+
 ## PCM format passed to the call plugin
 
 The voice setup at `0x0c0fff6a` supplies the intermediate capture rate to `0x0c1002b8`, which forwards it to the Elevoc initialization path via `0x0c1003ac`. Both nominal call setups pass **16,000 Hz** for this rate. Inside RAM1, the preset initializer at `0x002b2e8e` calls `0x002b2c58` with that rate, **15 ms** and **four near-input channels**. This rate is after local rate conversion. It is not the Bluetooth CVSD rate or the local capture stream's 32 kHz; see [Call audio](call-audio.md).

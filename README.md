@@ -107,6 +107,11 @@ The map covers every byte by address. It does not mean every function has been d
 - [CP0 spectral statistics and reset gate](docs/cp0-spectral-normalization.md).
 - [CP0 FFT construction, packing and scaling](docs/cp0-audio-transform.md).
 - [CP0 reference spectra and residual selection](docs/cp0-cross-spectrum-cancellation.md).
+- [Voice module lists and preset order](docs/voice-module-registry.md).
+- [Voice input gain and high-pass processing](docs/xip-input-plugin-process.md).
+- [Voice scene history and decisions](docs/xip-voice-scene-analysis.md).
+- [Crossfades between voice EQ profiles](docs/xip-multi-eq-transitions.md).
+- [Call compressor gain and smoothing](docs/xip-call-drc-gain.md).
 
 </details>
 
@@ -461,6 +466,11 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Спектральная статистика CP0 и условие сброса](docs/cp0-spectral-normalization.ru.md).
 - [БПФ на CP0: настройка, упаковка и масштабирование](docs/cp0-audio-transform.ru.md).
 - [Опорный спектр и выбор остатка на CP0](docs/cp0-cross-spectrum-cancellation.ru.md).
+- [Списки голосовых модулей и порядок настроек](docs/voice-module-registry.ru.md).
+- [Усиление и фильтр высоких частот на голосовом входе](docs/xip-input-plugin-process.ru.md).
+- [История и определение звуковой обстановки](docs/xip-voice-scene-analysis.ru.md).
+- [Плавная смена профилей голосового эквалайзера](docs/xip-multi-eq-transitions.ru.md).
+- [Усиление и сглаживание в компрессоре для звонков](docs/xip-call-drc-gain.ru.md).
 
 </details>
 

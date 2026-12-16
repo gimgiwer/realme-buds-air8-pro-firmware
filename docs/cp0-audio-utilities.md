@@ -8,6 +8,8 @@ See also: [CP0 voice DSP math](cp0-voice-nominal-math.md).
 
 See also: [CP0 FFT construction, packing and scaling](cp0-audio-transform.md).
 
+See also: [Voice scene history and decisions](xip-voice-scene-analysis.md).
+
 ## Three grounded entries
 
 | Role | CP instruction entry | XIP veneer | Example MCU call |

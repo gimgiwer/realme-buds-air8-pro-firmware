@@ -4,6 +4,8 @@
 
 In **1.1.0.90**, three mechanisms must be kept separate. The playback path selects a signed volume curve. PCM code scales and saturates samples. A **different** path, the Elevoc ECNS plugin, has a concrete dynamic range control (DRC) preset. The DRC thresholds below are **not established playback limits**.
 
+See also: [Call compressor gain and smoothing](xip-call-drc-gain.md).
+
 ## Three 18-entry volume tables
 
 The following are signed bytes in order, at **unpacked** file offsets. Values act as dB steps on the conversion path below. The list positions are internal indices, not phone volume percentages.

@@ -382,6 +382,29 @@ def walk_contexts(d, rows):
     if lec != (0x0C106A79, 0x0C106995, 0x0C106925):
         raise ValueError("Unexpected LEC method table")
     main_roots += lec
+    # DRC, multi-EQ and scene each record three methods. Only two
+    # input-plugin pointers are established; do not infer the following word.
+    for descriptor, module, table, methods in (
+        (0x206EF0, 0x10800, 0x206B40, (0x0C10524D, 0x0C105311, 0x0C105109)),
+        (0x206ED8, 0x10B00, 0x206CC0, (0x0C106F19, 0x0C107005, 0x0C107155)),
+        (0x206E48, 0x10C00, 0x206CCC, (0x0C1071F9, 0x0C107229, 0x0C1075D9)),
+    ):
+        if unpack_from("<2I", d, descriptor) != (FLASH + table, module):
+            raise ValueError("Unexpected voice module registration")
+        callbacks = unpack_from("<3I", d, table)
+        if callbacks != methods:
+            raise ValueError("Unexpected voice module methods")
+        main_roots += callbacks
+    input_plugin = unpack_from("<2I", d, 0x206CD8)
+    if unpack_from("<I", d, 0x0EFEE0)[0] != FLASH + 0x206CD8 or input_plugin != (0x0C108139, 0x0C1080A5):
+        raise ValueError("Unexpected input plugin methods")
+    main_roots += input_plugin
+    # Four direct CP0 calls reach the voice engine setup, row preparation,
+    # construction and ID-based configuration through distinct veneers.
+    voice_engine = [unpack_from("<I", d, off)[0] for off in (0x02B284, 0x02B314, 0x02B244, 0x02B1E4)]
+    if voice_engine != [0x0C107B79, 0x0C1076DD, 0x0C107A45, 0x0C107FE5]:
+        raise ValueError("Unexpected voice engine veneer")
+    main_roots += voice_engine
     # Indirect targets verified by verify_sensor_callbacks.py.
     sensor_capture = unpack_from("<5I", d, 0x1E53AC)
     sensor_task8 = unpack_from("<I", d, 0x1E6010)[0]

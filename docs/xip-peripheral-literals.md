@@ -6,6 +6,8 @@ In **1.1.0.90** the Elevoc input plugin links two sample-rate banks of high-pass
 
 In the assigned `0x0edde2..0x0f2de4` interval, six local literal pools account for **112 of 20,482 bytes**. Four linked spans outside it add **384 bytes** of structurally described data. All file ranges below are half-open offsets in the unpacked image. Code addresses use the Thumb execution alias.
 
+See also: [Voice input gain and high-pass processing](xip-input-plugin-process.md).
+
 ## Input plugin high-pass filter
 
 The constructor named `plugin_input` at `0x0c108138` installs the method table at file `0x206cd8`. It logs two separate HPF mode/gain settings at `0x0c1081e0..0x0c10820c`. When creating a filter at `0x0c1082b4`, it reserves one working parameter slot; the HPF setter call at `0x0c1082c6` then invokes `0x0c1065d8`. The latter tests the rate against exactly 8,000 and 16,000. Selector 0 sets the section count to zero, separately from calculating the gain. Selectors 1–4 use index `mode−1`; the setter populates two coefficient sections for each selected row.
