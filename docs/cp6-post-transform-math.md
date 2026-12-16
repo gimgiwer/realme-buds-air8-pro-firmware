@@ -6,6 +6,8 @@ In firmware **1.1.0.90**, the length-220 and length-240 LLAC synthesis paths use
 
 See also: [LLAC spectral scaling routines](cp6-spectral-scale-reconstruction.md).
 
+See also: [CP6 envelope exponent interpolation](cp6-envelope-exponent-interpolation.md).
+
 ## Which samples use history?
 
 The synthesis call at `0x00200c00` uses the working output at channel `+0x7f0` and the retained overlap buffer H at channel `+0xbb0`. The branch at `0x002064ea..0x002064f2` chooses the kernel by transform length N. All intervals below are half-open in float sample positions. The products use the selected window coefficients and transform scratch; this pass does not reconstruct the coefficients.

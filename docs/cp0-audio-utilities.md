@@ -6,6 +6,8 @@ In firmware **1.1.0.90**, three audio math helpers in CP text slot 0 are called 
 
 See also: [CP0 voice DSP math](cp0-voice-nominal-math.md).
 
+See also: [CP0 FFT construction, packing and scaling](cp0-audio-transform.md).
+
 ## Three grounded entries
 
 | Role | CP instruction entry | XIP veneer | Example MCU call |

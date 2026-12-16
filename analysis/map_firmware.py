@@ -77,6 +77,7 @@ def walk_contexts(d, rows):
     in_context_terminal_calls = {
         ("Main XIP before sensor", 0x0C0DF49E): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0E1DBA): 0x0C1B60C0,
+        ("Main XIP before sensor", 0x0C0E1E4A): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C1ABB34): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0F7B92): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0F7C50): 0x0C1B60C0,
@@ -363,6 +364,14 @@ def walk_contexts(d, rows):
     if temporal != [0x0C10ABF9, 0x0C10AC59, 0x0C109BDD, 0x0C109C69]:
         raise ValueError("Unexpected temporal operator callback")
     main_roots += temporal
+    # RAM2 expansion dispatches the word/float filter via this veneer.
+    rate_filter = unpack_from("<I", d, 0x016344)[0]
+    if rate_filter != 0x0C0E1DC5:
+        raise ValueError("Unexpected 32-bit expansion filter")
+    main_roots.append(rate_filter)
+    # Two local clock initializers and the incremental PID helper have
+    # specific direct calls checked by verify_xip_playback_sync_records.
+    main_roots += [0x0C125AE0, 0x0C1267A0, 0x0C10174C]
     # Indirect targets verified by verify_sensor_callbacks.py.
     sensor_capture = unpack_from("<5I", d, 0x1E53AC)
     sensor_task8 = unpack_from("<I", d, 0x1E6010)[0]
@@ -408,7 +417,13 @@ def walk_contexts(d, rows):
     temporal_kernels = [unpack_from("<I", d, off)[0] for off in (0x19D5CC, 0x19E17C, 0x19DCFC)]
     if temporal_kernels != [0x00201AED, 0x002020D1, 0x00202915]:
         raise ValueError("Unexpected temporal operator kernel")
+    # The FFT factory calls the CP0 constructor through one veneer and
+    # installs the other three pointers in the returned method table.
+    fft_methods = [unpack_from("<I", d, off)[0] for off in (0x19E2AC, 0x0F0428, 0x0F042C, 0x0F0430)]
+    if fft_methods != [0x00204119, 0x00204231, 0x002042CD, 0x0020438D]:
+        raise ValueError("Unexpected real FFT method pointer")
     cp0_roots = [
+        *fft_methods,
         *numeric, *temporal_kernels,
         # Nominal MCU veneers into CP0 sample headroom and RMS.
         0x00207F38, 0x00207FE4, 0x00208088,
