@@ -118,6 +118,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Stereo fade and high-rate sample expansion](xip-spatial-transition-control.md)
 - [PCM gain curves and timing](xip-pcm-gain-curves.md)
 - [Decibels, linear gain and mute](xip-playback-db-linear-gain.md)
+- [Capture, main and DAC2 gain conversion](xip-codec-gain-quantizers.md)
 - [Playback level and envelope coefficients](xip-playback-level-envelope.md)
 - [Software gain from the callback to PCM](xip-playback-software-gain-route.md)
 - [Logarithm and exponential in PCM gain](ram2-pcm-log-exp.md)
@@ -233,10 +234,12 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 
 **Memory regions and code layout**
 
+- [AudioFlinger objects and operation names](xip-audioflinger-records.md)
 - [Runtime event dispatch](runtime-dispatch.md)
 - [MCU initialized data](init-data-map.md)
 - [Main RAM2 code and tables](ram2-map.md)
 - [RAM2 angle reduction for sine and cosine](ram2-f64-medium-angle-reduction.md)
+- [RAM2 sine and cosine polynomial kernels](ram2-f64-trig-kernels.md)
 - [Main XIP data tables](xip-tables.md)
 - [Codec clock and gain tables](xip-layout.md)
 - [Main XIP dispatch evidence](xip-mixed.md)
@@ -295,6 +298,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Sensor hub numeric helpers](sensor0-numeric-math.md)
 - [Sensor PCM decimator arithmetic](sensor-decimator-math.md)
 - [Sensor sample expansion and filter order](sensor-rate-expansion.md)
+- [Sensor resampler frequency response](sensor-resampler-response.md)
 - [Sensor biquad fallback at half the sample rate](sensor-biquad-nyquist-fallback.md)
 - [Sensor filter parameter bounds](sensor-filter-parameter-bounds.md)
 - [Sensor FIR quantization and state](sensor-fir-quantization.md)
@@ -328,6 +332,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [AAC local PCM staging](aac-pcm-local-staging.md)
 - [LLAC synthesis window data](cp6-coefficients.md)
 - [LLAC DSP code boundaries](cp6-dsp-code.md)
+- [LLAC eight-pair transform and rounding](cp6-radix8-butterfly.md)
 - [LLAC numeric table consumers](cp6-numeric-tables.md)
 - [LLAC synthesis state and scalars](cp6-synthesis-state.md)
 - [LLAC post-transform arithmetic](cp6-post-transform-math.md)
@@ -358,6 +363,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 **Call audio, voice processing and CP0**
 
 - [CP0 beamformer and noise-suppression routes](cp0-voice-route-rows.md)
+- [CP0 beamformer phase vector](cp0-beamformer-phase-vector.md)
 - [CP0 voice frame handoff and worker order](cp0-voice-frame-dispatch.md)
 - [CP0 reference spectra and residual selection](cp0-cross-spectrum-cancellation.md)
 - [CP slot 0 module code](cp0-code.md)

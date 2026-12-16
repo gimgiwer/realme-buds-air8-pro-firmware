@@ -4,6 +4,8 @@ English | [Русский](cp6-dsp-code.ru.md) · [MDCT coefficient windows](cp6
 
 In **1.1.0.90**, the ordinary LLAC MDCT path calls a floating-point transform helper at `0x002039a8`. Its size-220 and size-240 branches use different mixed-radix pipelines on **110 and 120 complex pairs**, respectively. This pass proves the data movement, four in-place kernel sizes, normalization and six literal pools. It does not derive a complete numerical replacement for the transform or test firmware execution.
 
+See also: [LLAC eight-pair transform and rounding](cp6-radix8-butterfly.md).
+
 ## Pre-rotation, sizes and normalization
 
 The MDCT synthesis helper `0x002064d0` calls `0x002039a8` at `0x002064e6`. The latter computes the half-length at `0x002039c2` and the scalar `1/sqrt(N/2)` at `0x002039dc..0x002039e6` for the nonnegative length. It passes through a square-root fallback at `0x002064a6` on the other branch. In the first rotation at `0x002039fc..0x00203a30`, an even-position sample and the corresponding reverse-order input sample form a pair. With pair `(x,y)` and rotation coefficients `(a,b)`, the operations give `(x*a - y*b, x*b + y*a)`, including fused operations. After the mixed-radix stages, the post-rotation writes the scaled real component forward and the scaled negative imaginary component in reverse order (`0x00203abe..0x00203ace`). The branch test at `0x00203a84..0x00203a8a` selects on the actual MDCT length, not on a codec identifier.

@@ -4,6 +4,8 @@ English | [Русский](ram2-f64-medium-angle-reduction.ru.md) · [Reduction 
 
 The stock **1.1.0.90** double-precision sine path can call the RAM2 reducer at `0x002c0a88` through the veneer at `0x0c1b5da0` from `0x0c1b2eae`. It returns an integer multiple n and writes **two** binary64 words, y0 and y1, to represent the reduced remainder of x−nπ/2. This page covers the finite small, near and medium arithmetic, not the large-argument convolution, sine kernel accuracy, a firmware execution, or a negotiated playback mode.
 
+See also: [RAM2 sine and cosine polynomial kernels](ram2-f64-trig-kernels.md).
+
 ## Small and near arguments
 
 The first comparison uses the **absolute high 32 bits** of x, not a full binary64 comparison. At or below `0x3fe921fb` it returns n=0, y0=x and y1=+0 (`0x002c0a90..0x002c0aa0/0x002c0bbc..0x002c0bc8`). The next gate, up to high word `0x4002d97b`, takes the near reduction by one multiple. The split constants `P1`, `T1`, `P2` and `T2` are read from the inline pools. For a positive near argument it forms `z=x−P1`, writes `y0=z−T1` and `y1=(z−y0)−T1`, and returns n=1. If its absolute high word equals **`0x3ff921fb`**, it instead subtracts another high split P2 from z and uses the smaller tail T2 (`0x002c0ab4..0x002c0af4/0x002c0bec..0x002c0c20`). For negative near arguments the corresponding split terms are **added** and n is −1 (`0x002c0e2e..0x002c0e98`). Equality to that high word is not equality to π/2 as a double.

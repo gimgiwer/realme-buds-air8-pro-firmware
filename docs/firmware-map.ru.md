@@ -118,6 +118,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Плавное смешивание стереосигнала и расширение при высокой частоте](xip-spatial-transition-control.ru.md)
 - [Кривые усиления PCM и счётчик шагов](xip-pcm-gain-curves.ru.md)
 - [Децибелы, линейное усиление и отключение звука](xip-playback-db-linear-gain.ru.md)
+- [Преобразование усиления записи, основного выхода и DAC2](xip-codec-gain-quantizers.ru.md)
 - [Уровень воспроизведения и коэффициенты огибающей](xip-playback-level-envelope.ru.md)
 - [Программное усиление от обработчика до отсчётов PCM](xip-playback-software-gain-route.ru.md)
 - [Логарифм и экспонента в регулировке усиления PCM](ram2-pcm-log-exp.ru.md)
@@ -233,10 +234,12 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 **Области памяти и размещение кода**
 
+- [Объекты AudioFlinger и имена операций](xip-audioflinger-records.ru.md)
 - [Диспетчеризация событий](runtime-dispatch.ru.md)
 - [Инициализируемые данные MCU](init-data-map.ru.md)
 - [Код и таблицы Main RAM2](ram2-map.ru.md)
 - [Приведение аргумента синуса и косинуса в RAM2](ram2-f64-medium-angle-reduction.ru.md)
+- [Полиномиальные ядра синуса и косинуса в RAM2](ram2-f64-trig-kernels.ru.md)
 - [Таблицы данных основного XIP](xip-tables.ru.md)
 - [Таблицы частоты и усиления кодека](xip-layout.ru.md)
 - [Таблицы переходов основного XIP](xip-mixed.ru.md)
@@ -295,6 +298,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Вычислительные функции sensor_hub](sensor0-numeric-math.ru.md)
 - [Арифметика дециматора PCM в sensor_hub](sensor-decimator-math.ru.md)
 - [Повторение отсчётов и порядок фильтрации на сенсорном ядре](sensor-rate-expansion.ru.md)
+- [Частотная характеристика передискретизации датчика](sensor-resampler-response.ru.md)
 - [Замена секции БИХ на половине частоты дискретизации](sensor-biquad-nyquist-fallback.ru.md)
 - [Границы параметров фильтров sensor_hub](sensor-filter-parameter-bounds.ru.md)
 - [Квантование и состояние FIR в sensor_hub](sensor-fir-quantization.ru.md)
@@ -328,6 +332,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Подготовка PCM на выходе AAC](aac-pcm-local-staging.ru.md)
 - [Таблицы синтеза LLAC](cp6-coefficients.ru.md)
 - [Границы кода DSP LLAC](cp6-dsp-code.ru.md)
+- [Преобразование восьми пар и округление в LLAC](cp6-radix8-butterfly.ru.md)
 - [Потребители числовых таблиц LLAC](cp6-numeric-tables.ru.md)
 - [Состояние и коэффициенты синтеза LLAC](cp6-synthesis-state.ru.md)
 - [Арифметика LLAC после преобразования](cp6-post-transform-math.ru.md)
@@ -358,6 +363,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 **Звонки, обработка речи и CP0**
 
 - [Связи формирования луча и шумоподавления на CP0](cp0-voice-route-rows.ru.md)
+- [Вектор фаз формирования луча на CP0](cp0-beamformer-phase-vector.ru.md)
 - [Передача речевого блока и порядок обработки на CP0](cp0-voice-frame-dispatch.ru.md)
 - [Опорный спектр и выбор остатка на CP0](cp0-cross-spectrum-cancellation.ru.md)
 - [Код модулей слота CP 0](cp0-code.ru.md)

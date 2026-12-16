@@ -43,6 +43,7 @@ The map covers every byte by address. It does not mean every function has been d
 
 - [LLAC synthesis window data](docs/cp6-coefficients.md).
 - [LLAC DSP code boundaries](docs/cp6-dsp-code.md).
+- [LLAC eight-pair transform and rounding](docs/cp6-radix8-butterfly.md).
 - [LLAC numeric table consumers](docs/cp6-numeric-tables.md).
 - [LLAC synthesis state and scalars](docs/cp6-synthesis-state.md).
 - [LLAC post-transform arithmetic](docs/cp6-post-transform-math.md).
@@ -101,6 +102,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [Audio gain and DRC](docs/audio-gain.md).
 - [PCM gain curves and timing](docs/xip-pcm-gain-curves.md).
 - [Decibels, linear gain and mute](docs/xip-playback-db-linear-gain.md).
+- [Capture, main and DAC2 gain conversion](docs/xip-codec-gain-quantizers.md).
 - [Playback level and envelope coefficients](docs/xip-playback-level-envelope.md).
 - [Software gain from the callback to PCM](docs/xip-playback-software-gain-route.md).
 - [Logarithm and exponential in PCM gain](docs/ram2-pcm-log-exp.md).
@@ -147,6 +149,7 @@ The map covers every byte by address. It does not mean every function has been d
 
 - [Call DSP buffers and connections](docs/xip-voice-route-buffers.md).
 - [CP0 beamformer and noise-suppression routes](docs/cp0-voice-route-rows.md).
+- [CP0 beamformer phase vector](docs/cp0-beamformer-phase-vector.md).
 - [Voice callback order and final PCM conversion](docs/xip-voice-process-order.md).
 - [CP0 voice frame handoff and worker order](docs/cp0-voice-frame-dispatch.md).
 - [Voice workspace requests and layout](docs/voice-workspace-sizing.md).
@@ -302,6 +305,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Sensor hub numeric helpers](docs/sensor0-numeric-math.md).
 - [Sensor PCM decimator arithmetic](docs/sensor-decimator-math.md).
 - [Sensor sample expansion and filter order](docs/sensor-rate-expansion.md).
+- [Sensor resampler frequency response](docs/sensor-resampler-response.md).
 - [Sensor biquad fallback at half the sample rate](docs/sensor-biquad-nyquist-fallback.md).
 - [Sensor filter parameter bounds](docs/sensor-filter-parameter-bounds.md).
 - [Sensor FIR quantization and state](docs/sensor-fir-quantization.md).
@@ -364,10 +368,12 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 <summary>Memory regions and code layout</summary>
 
 - [RTOS thread creation](docs/rtos-threads.md).
+- [AudioFlinger objects and operation names](docs/xip-audioflinger-records.md).
 - [Runtime event dispatch](docs/runtime-dispatch.md).
 - [MCU initialized data](docs/init-data-map.md).
 - [Main RAM2 code and tables](docs/ram2-map.md).
 - [RAM2 angle reduction for sine and cosine](docs/ram2-f64-medium-angle-reduction.md).
+- [RAM2 sine and cosine polynomial kernels](docs/ram2-f64-trig-kernels.md).
 - [Main XIP data tables](docs/xip-tables.md).
 - [Codec clock and gain tables](docs/xip-layout.md).
 - [Main XIP dispatch evidence](docs/xip-mixed.md).
@@ -538,6 +544,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 
 - [Таблицы синтеза LLAC](docs/cp6-coefficients.ru.md).
 - [Границы кода DSP LLAC](docs/cp6-dsp-code.ru.md).
+- [Преобразование восьми пар и округление в LLAC](docs/cp6-radix8-butterfly.ru.md).
 - [Потребители числовых таблиц LLAC](docs/cp6-numeric-tables.ru.md).
 - [Состояние и коэффициенты синтеза LLAC](docs/cp6-synthesis-state.ru.md).
 - [Арифметика LLAC после преобразования](docs/cp6-post-transform-math.ru.md).
@@ -596,6 +603,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Громкость и DRC](docs/audio-gain.ru.md).
 - [Кривые усиления PCM и счётчик шагов](docs/xip-pcm-gain-curves.ru.md).
 - [Децибелы, линейное усиление и отключение звука](docs/xip-playback-db-linear-gain.ru.md).
+- [Преобразование усиления записи, основного выхода и DAC2](docs/xip-codec-gain-quantizers.ru.md).
 - [Уровень воспроизведения и коэффициенты огибающей](docs/xip-playback-level-envelope.ru.md).
 - [Программное усиление от обработчика до отсчётов PCM](docs/xip-playback-software-gain-route.ru.md).
 - [Логарифм и экспонента в регулировке усиления PCM](docs/ram2-pcm-log-exp.ru.md).
@@ -642,6 +650,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 
 - [Буферы и связи между модулями обработки звонков](docs/xip-voice-route-buffers.ru.md).
 - [Связи формирования луча и шумоподавления на CP0](docs/cp0-voice-route-rows.ru.md).
+- [Вектор фаз формирования луча на CP0](docs/cp0-beamformer-phase-vector.ru.md).
 - [Порядок вызовов в голосовом тракте и преобразование в PCM](docs/xip-voice-process-order.ru.md).
 - [Передача речевого блока и порядок обработки на CP0](docs/cp0-voice-frame-dispatch.ru.md).
 - [Размеры рабочих областей голосового тракта](docs/voice-workspace-sizing.ru.md).
@@ -797,6 +806,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Вычислительные функции sensor_hub](docs/sensor0-numeric-math.ru.md).
 - [Арифметика дециматора PCM в sensor_hub](docs/sensor-decimator-math.ru.md).
 - [Повторение отсчётов и порядок фильтрации на сенсорном ядре](docs/sensor-rate-expansion.ru.md).
+- [Частотная характеристика передискретизации датчика](docs/sensor-resampler-response.ru.md).
 - [Замена секции БИХ на половине частоты дискретизации](docs/sensor-biquad-nyquist-fallback.ru.md).
 - [Границы параметров фильтров sensor_hub](docs/sensor-filter-parameter-bounds.ru.md).
 - [Квантование и состояние FIR в sensor_hub](docs/sensor-fir-quantization.ru.md).
@@ -859,10 +869,12 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 <summary>Области памяти и размещение кода</summary>
 
 - [Создание потоков RTOS](docs/rtos-threads.ru.md).
+- [Объекты AudioFlinger и имена операций](docs/xip-audioflinger-records.ru.md).
 - [Диспетчеризация событий](docs/runtime-dispatch.ru.md).
 - [Инициализируемые данные MCU](docs/init-data-map.ru.md).
 - [Код и таблицы Main RAM2](docs/ram2-map.ru.md).
 - [Приведение аргумента синуса и косинуса в RAM2](docs/ram2-f64-medium-angle-reduction.ru.md).
+- [Полиномиальные ядра синуса и косинуса в RAM2](docs/ram2-f64-trig-kernels.ru.md).
 - [Таблицы данных основного XIP](docs/xip-tables.ru.md).
 - [Таблицы частоты и усиления кодека](docs/xip-layout.ru.md).
 - [Таблицы переходов основного XIP](docs/xip-mixed.ru.md).

@@ -14,6 +14,8 @@ This pass types **253 bytes and nine names** in the unpacked **1.1.0.90** image.
 
 See also: [Media startup labels](xip-media-init-labels.md).
 
+See also: [AudioFlinger objects and operation names](xip-audioflinger-records.md).
+
 ## Separate playback timers
 
 The text pairs appear in descending slot order in the image. Each pair names `APP_A2DP_DELAY_PLAY_A2DP_TIMERn` and `APP_CHECK_A2DP_RESTERAMING_TIMERn`; the spelling `RESTERAMING` is literal. Their descriptors use one shared callback per timer kind, with the corresponding local device record passed as the callback argument. The resulting handles go to record +`0x160` and +`0x158` respectively. The **2,000** and **3,000** timer arguments belong to different conditional actions, not two measured streaming delays or two modes of a single timer.
@@ -22,7 +24,7 @@ The separate `APP_MULTIPOINT_TIMER` descriptor at file `0x20bd30` is used at `0x
 
 ## Two PCM workers, one signal-bit convention
 
-The descriptor calls at `0x0c1a4a54` and `0x0c1a4a30` create the capture and general flinger threads, with priorities 40 and 48 respectively and a `0x2800`-byte stack each. Their handles are stored separately at `0x20136d18` and `0x20136d1c`.
+When the respective handle is zero, calls at `0x0c1a4a54` and `0x0c1a4a30` request creation of the capture and general flinger threads, with priorities 40 and 48 respectively and a `0x2800`-byte stack each. The returned handles are stored separately at `0x20136d18` and `0x20136d1c`.
 
 - **Consumer:** After signal-wait status 8, both workers scan signal bits 0–9. A set bit with index `k` passes stream index `k >> 1` and direction `k & 1` to the same worker `0x0c1a57e4` (calls at `0x0c1a5b5a` and `0x0c1a5b1e`). The thread name does not hardcode the direction inside this bit decoder.
 - **Producer:** Stream-open paths reference two distinct Thumb completion callbacks. The one at `0x0c1a475c` signals bit `2 × slot + 1` to the capture thread; the one at `0x0c1a47d8` signals bit `2 × slot` to the general thread, both via the same signal-set wrapper. This establishes the checked local split, not ten simultaneously active streams or evidence of DMA transfers observed on a device.

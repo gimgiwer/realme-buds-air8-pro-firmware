@@ -4,6 +4,8 @@
 
 The Sensor Hub callback `0x004d1eac` in stock 1.1.0.90 copies each whole interleaved sample group several times, working from the last input group back to the first. Its filter then reads the expanded data in the usual forward sample order. This is separate code from the [Main RAM2 expansion callback](ram2-rate-expansion.md), and its ordering differs from the sensor's [mode-4 reduction path](sensor-decimator-math.md).
 
+See also: [Sensor resampler frequency response](sensor-resampler-response.md).
+
 ## Constructor and callback arguments
 
 The [eight-mode constructor](sensor0-numeric-math.md) sets up expansion for modes 0–3. Each branch builds the same odd pointer `0x004d1ead` from two immediate halves, then writes factor and state at `0x0055771a` and the callback at `0x00557720`.

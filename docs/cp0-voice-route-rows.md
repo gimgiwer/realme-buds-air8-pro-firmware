@@ -6,6 +6,8 @@ Static evidence for stock firmware **1.1.0.90**. The report follows fixed local 
 
 See also: [CP0 voice frame handoff and worker order](cp0-voice-frame-dispatch.md).
 
+See also: [CP0 beamformer phase vector](cp0-beamformer-phase-vector.md).
+
 ## Which rows the builders read
 
 Stock CP setup at `0x002077ea..0x002077fc` passes a six-row interface header at flash pointer `0x2c21edd4` followed by the two module records at `0x2c21ed0c`. The interface header points to `0x2c21ede0`. The module records select beamformer **0x031100**, table `0x2c21ed98`, count 6, and noise suppression (NS) **0x042200**, table `0x2c21ed3c`, count 9. After copying the records locally, the setup calls the interface direction counter via `0x00207ad6`, the buffer-layout builder via `0x00207ae2`, and the per-module builder via `0x00207af2`. These are construction steps, not the per-frame execution sequence.

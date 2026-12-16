@@ -6,6 +6,8 @@ Firmware **1.1.0.90** converts ordinary signed playback volume steps with a smal
 
 See also: [Playback level and envelope coefficients](xip-playback-level-envelope.md).
 
+See also: [Capture, main and DAC2 gain conversion](xip-codec-gain-quantizers.md).
+
 ## Mute state, mute step and unity are different paths
 
 The wrapper at `0x0c09c728` reads its local mute byte and stores the low byte of the requested step even if muted (`0x0c09c72c..0x0c09c730`). If the mute byte is nonzero, the wrapper presents **+0.0** directly to the volume callback when installed and bypasses both later factors. That is a software mute route, not proof of an analog amplifier state.
@@ -14,7 +16,7 @@ With the local mute byte clear, `0x0c09c742..0x0c09c748` selects **1.0** for ste
 
 ## The reduction is greedy, with a rounding threshold on the last chunk
 
-Ordinary converted steps are passed from `0x0c09c75a` to `0x0c0b3924`. The core initializes the result to 1.0 and chooses a sign branch **once**. It reduces the magnitude using the first applicable chunk in the following order. A negative step multiplies by the corresponding factor; a positive step divides by it. The gain and remainder operations each round separately in binary32. Zero returns the initial 1.0 in the core too, although the playback wrapper does not call it for zero.
+The wrapper caps positive arguments at +50 before passing the converted step from `0x0c09c75a` to `0x0c0b3924`. The core initializes the result to 1.0 and chooses a sign branch **once**. It reduces the magnitude using the first applicable chunk in the following order. A negative step multiplies by the corresponding factor; a positive step divides by it. The gain and remainder operations each round separately in binary32. Zero returns the initial 1.0 in the core too, although the playback wrapper does not call it for zero.
 
 | Test in priority order (remainder in the original sign direction) | Chunk taken | Stored positive multiplier word |
 | --- | ---: | --- |
