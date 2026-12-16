@@ -4,6 +4,8 @@ English | [Русский](main-call-pcm-output.ru.md) · [Call audio](call-audi
 
 In **1.1.0.90**, the call playback callback can duplicate a mono PCM half-buffer into two interleaved lanes **without changing the sample values**. It does this only when no output hook is installed and the channel byte is exactly 2. The checked playback setup writes **1**, so the presence of the duplication code is not evidence that the checked setup uses two-channel output.
 
+See also: [Local call PCM gain processing](main-call-gain-processing.md).
+
 ## Half-buffer address and final lane writes
 
 Setup at `0x0c1a9520..0x0c1a954a` installs Thumb callback `0x0c1a7ed9` for stream 0, direction 0, with 24-bit values in 32-bit words. Setup stores the output-buffer base at `0x2013bf10`, full byte size at `0x2013bf18` and channel byte at `0x2013beec`. The latter gets the same constant 1 as the stream configuration at `0x0c1a94d6..0x0c1a94da`.

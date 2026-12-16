@@ -4,6 +4,8 @@ English | [Русский](cp8-overlap-reconstruction.ru.md) · [Synthesis and f
 
 The ordinary synthesis call at `0x002058d6` passes 1 as its third argument. This selects the windowed branch of `0x002073a0` at `0x00207abe..0x00207ac2`. On this path, the worker combines old history with the current transform at the start of the output, copies the rest directly, then saves a different transform slice as history for the next call.
 
+See also: [LHDC v5 alternate local overlap path](cp8-synthesis-overlap-alternative.md).
+
 ## Inputs and exact slices
 
 These are local state fields. P is the output word count at `+8`, W is the overlap length at `+4`, and L is the starting scratch index at `+0x10`. For the positive setup lengths, `P = floor(N/2)` and `L = floor(N/4) − floor(W/2)` from the constructor at `0x00207040`. The reconstruction covers the ordinary `0 < W ≤ P` branch with separate working arrays, not the disabled-window path.

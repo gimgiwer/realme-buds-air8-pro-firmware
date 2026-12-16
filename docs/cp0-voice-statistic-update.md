@@ -4,6 +4,8 @@ English | [Русский](cp0-voice-statistic-update.ru.md) · [Noise-suppressi
 
 In firmware **1.1.0.90**, the ordinary `ns_3mic_vpu` callback calls `0x00205fc0` at `0x00207352`, before the separate fusion worker. This reconstructs the intermediate worker's two statistic updates, not the subsequent calculation that consumes the updated rows.
 
+See also: [CP0 local voice analysis arithmetic](cp0-voice-analysis-arithmetic.md).
+
 ## Two records for each complex bin
 
 The callback passes two complex spectra in r1/r2, the scalar mask from module +0x124 in r3, and an output pointer from module +0x13c as the fifth argument. The worker's context has the count at +0, pointers to statistic arrays A and B at +4 and +8, and a parameter-block pointer at +0xc. Each input complex pair is eight bytes; each statistic row is four binary32 values (**16 bytes**). In both arrays the slots are ordered **power of X, power of Y, real cross term, imaginary cross term**, where the cross term is `X × conj(Y)`.

@@ -4,6 +4,8 @@
 
 Static reconstruction of the single-partition, 320-point path in unpacked **1.1.0.90**. `F` denotes the parent FIR context and `S` the secondary context stored at `F+0x60`. `X`, `E` and `W` below are local names for DSP buffers, not names of physical microphones or firmware symbols.
 
+See also: [Sensor spectral convergence metric](sensor-spectral-metric-readout.md).
+
 ## Inputs and initial state
 
 The caller creates `S` for one partition (`r2=1` at `0x004c3bd2`, stored at `S+0x18` at `0x004c6c62`). Its worker call at `0x004c5872` passes the oldest 160 words of the first and second staged lanes as stack arguments; their source pointers are `F+0x4c` and `F+0x50` (`0x004c45ba..0x004c45c6`, `0x004c57c8..0x004c5812`, `0x004c583e..0x004c5870`). The first lane is joined with its preceding 160 time-domain words before the forward transform into `Xnow = S[+0x38]` (`0x004c75c4..0x004c7610`). At the end of the worker the second lane is instead prefixed with 160 **zero** words and transformed into `E = S[+0x3c]` for the **next** invocation (`0x004c8346..0x004c837e`). Both call paths multiply all output words by `N=320` after the forward wrapper, which itself multiplies by `1/N` (`0x004c9cc4..0x004c9d2e`); the two binary32 operations are not assumed to cancel bit for bit.

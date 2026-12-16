@@ -127,6 +127,12 @@ OTA image for firmware `1.1.0.90`, reported by the repository author as captured
 - [Local battery level state](docs/battery-level-state.md).
 - [Local prompt playback configuration](docs/xip-prompt-playback-config.md).
 - [Sensor spectral state update](docs/sensor-spectral-state-update.md).
+- [LHDC v5 alternate local overlap path](docs/cp8-synthesis-overlap-alternative.md).
+- [CP0 local voice analysis arithmetic](docs/cp0-voice-analysis-arithmetic.md).
+- [Sensor spectral convergence metric](docs/sensor-spectral-metric-readout.md).
+- [Local call PCM gain processing](docs/main-call-gain-processing.md).
+- [Local prompt sample worker](docs/xip-prompt-sample-worker.md).
+- [Local case or wear state transition](docs/case-and-wear-transition.md).
 
 ## File metadata
 
@@ -351,6 +357,12 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Локальное состояние уровня заряда](docs/battery-level-state.ru.md).
 - [Локальная настройка воспроизведения подсказок](docs/xip-prompt-playback-config.ru.md).
 - [Обновление спектрального состояния sensor_hub](docs/sensor-spectral-state-update.ru.md).
+- [Вторая локальная ветка перекрытия LHDC v5](docs/cp8-synthesis-overlap-alternative.ru.md).
+- [Локальная арифметика анализа голоса на CP0](docs/cp0-voice-analysis-arithmetic.ru.md).
+- [Спектральная метрика сходимости sensor_hub](docs/sensor-spectral-metric-readout.ru.md).
+- [Локальное усиление PCM для звонков](docs/main-call-gain-processing.ru.md).
+- [Локальная обработка отсчётов подсказки](docs/xip-prompt-sample-worker.ru.md).
+- [Локальный переход состояния кейса или ношения](docs/case-and-wear-transition.ru.md).
 
 OTA: **1 454 206 байт**, 19 потоков LZMA1. После распаковки: **2 377 308 байт**. Идентификатор изделия `0x066C12`, контрольная сумма контейнера `0x4E9CC64B`. [Хеши и пример распаковки](#file-metadata). [Статическая проверка](#reproduce-the-static-checks) читает файл и не запускает прошивку.
 

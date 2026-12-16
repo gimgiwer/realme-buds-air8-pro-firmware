@@ -48,6 +48,8 @@ cfg.dma_ptr = local_audio_alloc(cfg.dma_bytes) & ~0x04000000u;
 af_stream_open(3, 0, &cfg);
 ```
 
+See also: [Local prompt sample worker](xip-prompt-sample-worker.md).
+
 ## Effective volume-index sources
 
 Values in the last column are the stock initialized bytes, not gains in dB. The two other RAM sources are read at setup time; their contents are not inferred from nearby initializers.
