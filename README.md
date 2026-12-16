@@ -121,6 +121,12 @@ OTA image for firmware `1.1.0.90`, reported by the repository author as captured
 - [Peripheral sample and state transitions](docs/peripheral-sampling-state.md).
 - [Sensor FIR signal staging](docs/sensor-fir-signal-path.md).
 - [Local PCM ring reader](docs/xip-local-pcm-worker.md).
+- [LLAC local sample staging](docs/cp6-local-sample-staging.md).
+- [CP0 local voice statistics](docs/cp0-voice-statistic-update.md).
+- [Main MCU call PCM output](docs/main-call-pcm-output.md).
+- [Local battery level state](docs/battery-level-state.md).
+- [Local prompt playback configuration](docs/xip-prompt-playback-config.md).
+- [Sensor spectral state update](docs/sensor-spectral-state-update.md).
 
 ## File metadata
 
@@ -339,6 +345,12 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Выборки и состояния периферии](docs/peripheral-sampling-state.ru.md).
 - [Подготовка сигнала FIR в sensor_hub](docs/sensor-fir-signal-path.ru.md).
 - [Чтение локального кольца PCM](docs/xip-local-pcm-worker.ru.md).
+- [Локальная подготовка отсчётов LLAC](docs/cp6-local-sample-staging.ru.md).
+- [Обновление голосовых статистик CP0](docs/cp0-voice-statistic-update.ru.md).
+- [Вывод PCM для звонков на MCU](docs/main-call-pcm-output.ru.md).
+- [Локальное состояние уровня заряда](docs/battery-level-state.ru.md).
+- [Локальная настройка воспроизведения подсказок](docs/xip-prompt-playback-config.ru.md).
+- [Обновление спектрального состояния sensor_hub](docs/sensor-spectral-state-update.ru.md).
 
 OTA: **1 454 206 байт**, 19 потоков LZMA1. После распаковки: **2 377 308 байт**. Идентификатор изделия `0x066C12`, контрольная сумма контейнера `0x4E9CC64B`. [Хеши и пример распаковки](#file-metadata). [Статическая проверка](#reproduce-the-static-checks) читает файл и не запускает прошивку.
 

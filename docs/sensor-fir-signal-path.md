@@ -4,6 +4,8 @@
 
 Static reconstruction of unpacked **1.1.0.90**. This follows the initialized [240-tap banks](sensor-filter-parameter-bounds.md) into their block worker, then follows the portable subtraction and staging that feed the [secondary spectral processor](sensor4-modes.md). The checked case uses 240 input samples and 240 taps. No firmware was executed and no coefficient values are reproduced.
 
+See also: [Sensor spectral state update](sensor-spectral-state-update.md).
+
 ## In-place output preserves the input history
 
 Both selected-bank calls can pass the same sample pointer as source and destination (`0x004c5038/3a` or `0x004c565e/60` before `0x004c12a8`). The wrapper loads the state and coefficient pointers from descriptor `+4/+8`, takes the halfword tap count from `+0`, and passes tap and block counts to `0x004c10b0` (`0x004c12b0..0x004c12ce`). The checked path requires both counts divisible by four; the example here uses an exact multiple of 16 for block length.

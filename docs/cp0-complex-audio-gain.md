@@ -4,6 +4,8 @@ English | [Русский](cp0-complex-audio-gain.ru.md) · [Fusion kernel](cp0-
 
 In firmware **1.1.0.90**, the ordinary `ns_3mic_vpu` callback calls its downstream worker at `0x00206938` from `0x002073ac`. This reconstructs the worker's final gain and mix loops. It does not reconstruct the upstream state that produces its shaping arrays or claim a measured audio response.
 
+See also: [CP0 local voice statistics](cp0-voice-statistic-update.md).
+
 ## Input and output roles
 
 The callback has already run the fusion worker and computed its last, capped ratio array. The new call passes the local **reference spectrum** in r1, the **fused spectrum** from module +0x140 in r2, the **ratio mask** from module +0x124 in r3, and an output pointer on the stack. Each spectrum contains real/imaginary float32 pairs, eight bytes per bin; the mask contains one float32 per bin. “Reference” names the operand in this calculation, not a physical reference input.

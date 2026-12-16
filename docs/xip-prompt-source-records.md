@@ -4,6 +4,8 @@ English | [Русский](xip-prompt-source-records.ru.md) · [Prompt dispatch]
 
 In **1.1.0.90**, the decimal source path selects ten catalogue records that all have zero length. Three small gaps next to SBC runs instead hold the decoder-rate lookup and the prompt mutex name and attributes. These findings do not identify spoken content or establish audible playback.
 
+See also: [Local prompt playback configuration](xip-prompt-playback-config.md).
+
 ## What the decimal path reads
 
 When setup accepts sound `0x16` with the map selector zero, it installs the catalogue pointer at `0x0c1abc76` and stores the length of the local NUL-terminated source at `0x0c1abc86`. The conversion loop at `0x0c1abc92..0x0c1abc9e` subtracts ASCII `0x30` from each byte and stores its result in state starting at offset `+0x0c`. For an ordinary decimal digit, the result is a physical row number from 0 to 9, not a sound ID.

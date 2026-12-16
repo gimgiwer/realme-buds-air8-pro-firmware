@@ -4,6 +4,8 @@ English | [Русский](main-voice-pcm-adapter.ru.md) · [Call audio](call-au
 
 In **1.1.0.90**, a separate local capture callback writes pairs of upper halfwords to RAM. The direct voice adapter reads **the first halfword of each pair** into its fourth planar input. The code identifies which bits are used, not which physical source produced them.
 
+See also: [Main MCU call PCM output](main-call-pcm-output.md).
+
 ## Producer: two 32-bit words become two 16-bit values
 
 Setup at `0x0c07f244` configures stream **4, direction 1** with 16 kHz, two channels, width 32, a buffer at `0x200cf4d0` of 3,840 bytes and Thumb callback `0x0c07f205`; it calls `af_stream_open` at `0x0c07f2b4`. The buffer size is a configuration value, not the size of every callback.

@@ -4,6 +4,8 @@ English | [Русский](cp6-spectral-scale-reconstruction.ru.md) · [Overlap 
 
 The nominal call at `0x00200f4e` reaches `0x00206c04`. The earlier report identified a four-word loop and an unnamed float helper. This pass reconstructs the loop and identifies the helper's ordinary positive-base operation: **raise 10 to the power `(a+b)/28`**, then multiply each processed spectral value by that gain.
 
+See also: [LLAC local sample staging](cp6-local-sample-staging.md).
+
 ## Checked C-like reconstruction
 
 The names are descriptive, not recovered symbols. At entry, `r0` is the buffer, `r1` its count, and `r2` and `r3` are the two scalar arguments. `f32` denotes binary32 operations, `s32_bits` reinterprets a 32-bit pattern, and `asr32` is an arithmetic shift. The helper call below denotes the firmware operation, not a promise of bit-exact results from a host's `powf`.

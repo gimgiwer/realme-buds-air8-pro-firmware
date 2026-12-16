@@ -4,6 +4,8 @@ English | [Русский](peripheral-sampling-state.ru.md) · [NTC and case inp
 
 The local policy at `0x0c075f2c` consumes the **cached numeric NTC class**, not a raw ADC reading or temperature. In 1.1.0.90 it keeps a separate last-applied class and can react differently to a repeated class 3 than to other repeated classes. The reconstruction stops at two local downstream calls. It does not measure charging, set device state, identify a physical cutoff, or describe the case firmware.
 
+See also: [Local battery level state](battery-level-state.md).
+
 ## Data and dispatch
 
 - The image stores `[4, 1, 2]` at file `0x23e118..0x23e11b`: last class `0x200c8194`, enable byte `0x200c8195`, profile byte `0x200c8196`. These are initial bytes, not readbacks. The battery gauge chooses one increment table when the profile equals 1, and its other table otherwise, at `0x0c0766a8..0x0c0766b6`. Thus the stored 2 is not a third gauge table.
