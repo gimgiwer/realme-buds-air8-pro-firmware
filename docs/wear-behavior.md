@@ -4,6 +4,8 @@ English | [Русский](wear-behavior.ru.md) · [Capacitive sensing](capsenso
 
 **Putting on or taking off a bud does not unconditionally send Play or Pause.** The sensor callback both posts a wear-state event and calls a separate media-policy helper. The regular Play path requires a per-device marker; the wait before a command varies. Only the earbud firmware was examined. A phone may handle a request differently or not act on it.
 
+See also: [Wear controls: three separate time intervals](xip-wear-media-timing.md).
+
 ## State update and media policy are separate
 
 After the sensor callback's existing gates, removal (sensor code 24) calls `0x0c081158` at `0x0c0fed3c` to post application event 14, then calls `0x0c081fe4(0)`. Insertion (sensor code 23) calls `0x0c08103c` at `0x0c0fed4a` to post event 13, then calls `0x0c081fe4(1)`. The media helper does not wait for the state-event handler to run. The state numbering and sensor gates are described in [capacitive sensing](capsensor.md).

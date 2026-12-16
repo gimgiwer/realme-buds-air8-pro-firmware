@@ -707,6 +707,16 @@ def walk_contexts(d, rows):
     if analysis_timer != [0x0C125EE1, 0x0C1AD0F5]:
         raise ValueError("Unexpected audio analysis timer or RTX service")
     main_roots += analysis_timer
+    # Wear media: one cooldown release and two deferred callbacks.
+    wear_timers = [unpack_from("<I", d, off)[0] for off in (0x069D50, 0x069E3C, 0x069F38)]
+    if wear_timers != [0x0C081A19, 0x0C081C39, 0x0C081C6D]:
+        raise ValueError("Unexpected local media timer targets")
+    main_roots += wear_timers
+    # Four direct calls witness distinct per-slot marker and timestamp helpers.
+    for site, dest in ((0x0C14B66C, 0x0C081E44), (0x0C14B750, 0x0C081D54),
+                       (0x0C14B75E, 0x0C081D64), (0x0C080736, 0x0C081E7C)):
+        require_bl(site, dest, site - 0x0C018000)
+        main_roots.append(dest)
     # Indirect targets verified by verify_sensor_callbacks.py.
     sensor_capture = unpack_from("<5I", d, 0x1E53AC)
     sensor_task8 = unpack_from("<I", d, 0x1E6010)[0]

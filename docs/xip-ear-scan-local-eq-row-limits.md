@@ -4,6 +4,8 @@ English | [Русский](xip-ear-scan-local-eq-row-limits.ru.md) · [Earlier s
 
 The local ear-scan output in stock **1.1.0.90** has three six-word columns. It separately limits a gain-like value, converts a selected signed bin to frequency, and limits or clears a Q-like value. A frequency that is rejected here does **not** make the gain word zero. This starts with already selected local rows, not their ranking, later packing, registration or any physical or clinical interpretation.
 
+See also: [Ear scan: sorting and tied rows](xip-ear-scan-local-row-ordering.md).
+
 ## Selected fields and independent gain limit
 
 At `0x0c09456c..0x0c09459e` the worker reads a signed selected-row index to fetch the two numerical words from separate source arrays. It also reads a separate signed bin halfword from its own cursor. Both source-word reads use the same selected-row index; the signed bin is the value converted, not that scratch index. The routine writes the three columns to distinct local destinations.

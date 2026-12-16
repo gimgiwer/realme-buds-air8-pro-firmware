@@ -4,6 +4,8 @@ English | [Русский](cp8-quantized-pcm-lane-join.ru.md) · [Overlap and qu
 
 The ordinary CP8 path in stock **1.1.0.90** writes quantized 32-bit sample words into the same contiguous planes read by the output packer. A packing selector of 32 asks the checked initializer to use the **24-bit** quantizer, then stores those words shifted left by eight. This does not infer a rate, a negotiated mode or any property of the upstream signal.
 
+See also: [LHDC v5: separate lane histories for overlap](cp8-overlap-lane-history.md).
+
 ## A shared sample count and the two plane addresses
 
 The utility passes its workspace pointer from context +`0x28` at `0x002062da` to the count getter (`0x002062dc` → `0x00205ea4`). That getter loads workspace slot 5 at `0x00205eb0` and reads its +`0x24` word at `0x00205eb6`. The caller saves the result in utility context +`0x30` at `0x0020630a`. Call this count P.

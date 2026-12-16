@@ -8,6 +8,8 @@ See also: [Optional gain in the sensor echo canceller](sensor-aec-optional-gain.
 
 See also: [Sensor event and echo filter workspaces](sensor-event-aec-workspaces.md).
 
+See also: [Sensor echo cancellation: spectral prediction](sensor-aec-spectral-synthesis.md).
+
 ## Callers and state allocation
 
 | Role | Entry | File offset | Call site |

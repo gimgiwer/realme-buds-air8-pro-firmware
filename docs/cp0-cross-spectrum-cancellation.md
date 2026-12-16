@@ -6,6 +6,8 @@ Static evidence for stock firmware **1.1.0.90**. Instructions use the slot-0 CP 
 
 See also: [Voice echo cancellation: reference level and update decision](xip-lec-reference-update-gate.md).
 
+See also: [CP0 echo cancellation: reusing the previous estimates](cp0-lec-two-frame-cancellation.md).
+
 ## Registration, state and call order
 
 The LEC descriptor (module `0x020000`) at unpacked offset `0x206e90` points to method table `0x2c21ecb4`. Its three words are the constructor `0x0c106a79`, process callback `0x0c106995` and parameter setter `0x0c106925`, all with the Thumb bit set. The constructor loads and installs this table at `0x0c106af8..0x0c106afc`. It reserves one power array of N floats and an array of N complex pairs per input lane, as shown by `0x0c106ab4..0x0c106ac2` and `0x0c106b0c..0x0c106b1a`. N is the smaller of the two supplied lengths selected at `0x0c106aa4..0x0c106ab0`. The number of input lanes is the input count minus one; the separate reference occupies the intervening descriptor. The helpers' local layout lists up to six per-lane entries. That is not a physical microphone count.

@@ -69,7 +69,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 | Контекст | Начальные точки | Начальные точки и уникальные цели прямых вызовов | Инструкции | Уникальные байты |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 339 | 3705 | 210813 | 575454 |
+| Main MCU | 346 | 3712 | 210882 | 575630 |
 | Sensor hub | 55 | 520 | 51079 | 150514 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
@@ -117,6 +117,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Спектр и усреднение при сканировании уха](xip-ear-scan-spectrum.ru.md)
 - [Сканирование уха: сглаживание и проверка знаков](xip-ear-scan-spectrum-smoothing.ru.md)
 - [Сканирование уха: границы частоты, усиления и добротности](xip-ear-scan-local-eq-row-limits.ru.md)
+- [Сканирование уха: сортировка и совпадения](xip-ear-scan-local-row-ordering.ru.md)
 - [Верхняя область ОЗУ: вещественное БПФ и зеркальные пары](upper-ram-real-fft-forward-fold.ru.md)
 - [Коррекция слухового профиля в эквалайзере воспроизведения](hearing-compensation-playback-eq.ru.md)
 - [Коэффициенты полочных фильтров коррекции слуха](hearing-compensation-shelf-coefficients.ru.md)
@@ -143,6 +144,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Пространственный звук: смешивание пар линий задержки](xip-spatial-delay-pair-mix.ru.md)
 - [Пространственный звук: какие буферы очищаются при переключении](xip-spatial-transition-clears.ru.md)
 - [Пространственный КИХ: выделение и освобождение буферов](xip-spatial-fir-workspace-lifetime.ru.md)
+- [Пространственный звук: два блока через линии задержки](xip-spatial-delay-block-replay.ru.md)
 - [Смешивание и масштабирование стереоканалов](xip-spatial-lane-transition.ru.md)
 - [Плавное смешивание стереосигнала и расширение при высокой частоте](xip-spatial-transition-control.ru.md)
 - [Кривые усиления PCM и счётчик шагов](xip-pcm-gain-curves.ru.md)
@@ -271,6 +273,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Определение посадки: две проверки стабильности истории](capsensor-wear-history-stability.ru.md)
 - [Подавление дребезга: устойчивые состояния и сбросы](xip-key-debounce-state.ru.md)
 - [Уровень заряда: три отдельных счётчика условий](xip-battery-local-qualification.ru.md)
+- [Управление по датчику ношения: три разных интервала](xip-wear-media-timing.ru.md)
 - [Начальные данные ANC и аудиотракта](init-peripherals.ru.md)
 - [Начальные записи периферии](init-peripheral-tail.ru.md)
 - [Начальные записи аудио и периферии](init-audio-peripheral-state.ru.md)
@@ -346,6 +349,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 **Звонки, обработка речи и CP0**
 
 - [Эхоподавление в sensor_hub](sensor-aec.ru.md)
+- [Эхоподавление на датчике: спектральный прогноз](sensor-aec-spectral-synthesis.ru.md)
 
 **ANC, ветер, утечка и классификация шума**
 
@@ -486,6 +490,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [LHDC v5: квантованный выход и исходная история перекрытия](cp8-quantized-overlap-replay.ru.md)
 - [LHDC v5: представление выходных данных и порядок каналов](cp8-pcm-output-layout.ru.md)
 - [LHDC v5: от квантованных слов к каналам PCM](cp8-quantized-pcm-lane-join.ru.md)
+- [LHDC v5: раздельная история перекрытия каналов](cp8-overlap-lane-history.ru.md)
 
 **Эквалайзер, усиление и пространственный звук**
 
@@ -505,6 +510,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Речевые модули CP0: объекты и привязка обработчиков](cp0-voice-module-construction.ru.md)
 - [Постфильтр CP0: 16 запросов рабочей памяти](cp0-postfilter-workspace-layout.ru.md)
 - [Опорный спектр и выбор остатка на CP0](cp0-cross-spectrum-cancellation.ru.md)
+- [Эхоподавление на CP0: повторное использование оценок](cp0-lec-two-frame-cancellation.ru.md)
 - [Код модулей слота CP 0](cp0-code.ru.md)
 - [Порядок запуска слоёв CP0 и перенос истории](cp0-layer-run-state.ru.md)
 - [Границы данных модели CP](cp-model-map.ru.md)

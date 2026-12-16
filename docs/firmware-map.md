@@ -69,7 +69,7 @@ Seeds include reset, visible exception pointers, previously checked audio/DSP an
 
 | Context | Roots | Roots + distinct direct call targets | Instructions visited | Distinct bytes visited |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 339 | 3705 | 210813 | 575454 |
+| Main MCU | 346 | 3712 | 210882 | 575630 |
 | Sensor hub | 55 | 520 | 51079 | 150514 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
@@ -117,6 +117,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Ear scan spectrum and averaging](xip-ear-scan-spectrum.md)
 - [Ear scan: smoothing and mixed signs](xip-ear-scan-spectrum-smoothing.md)
 - [Ear scan: frequency, gain and Q limits](xip-ear-scan-local-eq-row-limits.md)
+- [Ear scan: sorting and tied rows](xip-ear-scan-local-row-ordering.md)
 - [Upper RAM: real FFT and mirror arithmetic](upper-ram-real-fft-forward-fold.md)
 - [Hearing compensation in playback EQ](hearing-compensation-playback-eq.md)
 - [Hearing compensation shelf coefficients](hearing-compensation-shelf-coefficients.md)
@@ -143,6 +144,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Spatial PCM: mixing paired delay lines](xip-spatial-delay-pair-mix.md)
 - [Spatial PCM: which buffers reset on transitions](xip-spatial-transition-clears.md)
 - [Spatial FIR: allocation and lifetime of the buffers](xip-spatial-fir-workspace-lifetime.md)
+- [Spatial PCM: two blocks through the delay stage](xip-spatial-delay-block-replay.md)
 - [Stereo mixing and lane scales](xip-spatial-lane-transition.md)
 - [Stereo fade and high-rate sample expansion](xip-spatial-transition-control.md)
 - [PCM gain curves and timing](xip-pcm-gain-curves.md)
@@ -271,6 +273,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Wear detection: two history stability tests](capsensor-wear-history-stability.md)
 - [Key debounce: stable states and resets](xip-key-debounce-state.md)
 - [Battery level: three independent qualification counters](xip-battery-local-qualification.md)
+- [Wear controls: three separate time intervals](xip-wear-media-timing.md)
 - [ANC and audio startup data](init-peripherals.md)
 - [Peripheral initializer records](init-peripheral-tail.md)
 - [Audio and peripheral initialization records](init-audio-peripheral-state.md)
@@ -346,6 +349,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 **Call audio, voice processing and CP0**
 
 - [Sensor echo cancellation](sensor-aec.md)
+- [Sensor echo cancellation: spectral prediction](sensor-aec-spectral-synthesis.md)
 
 **ANC, wind, leakage and noise classification**
 
@@ -486,6 +490,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [LHDC v5: quantized output and raw overlap history](cp8-quantized-overlap-replay.md)
 - [LHDC v5: output representation and lane order](cp8-pcm-output-layout.md)
 - [LHDC v5: following quantized words into PCM lanes](cp8-quantized-pcm-lane-join.md)
+- [LHDC v5: separate lane histories for overlap](cp8-overlap-lane-history.md)
 
 **EQ, gain and spatial audio**
 
@@ -505,6 +510,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [CP0 voice modules: objects and callback binding](cp0-voice-module-construction.md)
 - [CP0 postfilter: 16 workspace requests](cp0-postfilter-workspace-layout.md)
 - [CP0 reference spectra and residual selection](cp0-cross-spectrum-cancellation.md)
+- [CP0 echo cancellation: reusing the previous estimates](cp0-lec-two-frame-cancellation.md)
 - [CP slot 0 module code](cp0-code.md)
 - [CP0 layer scheduling and history moves](cp0-layer-run-state.md)
 - [CP model data boundaries](cp-model-map.md)
