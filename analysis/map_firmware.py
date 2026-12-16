@@ -576,6 +576,19 @@ def walk_contexts(d, rows):
     if key_timers != [0x0C09667D, 0x0C096329]:
         raise ValueError("Unexpected key timer callbacks")
     main_roots.extend(key_timers)
+    # RTX thread startup, deferred timer expiry and queue construction.
+    # See verify_rtx_timer_callback_queue for the three exact references.
+    require_bl(0x0C1ADC7A, 0x0C1AEDDC, 0x195C7A)
+    jobs = [unpack_from("<I", d, off)[0] for off in (0x19535C, 0x195990)]
+    if jobs != [0x0C1AD091, 0x0C1AD71D]:
+        raise ValueError("Unexpected RTX timer or queue entry")
+    main_roots += [0x0C1AEDDC, *jobs]
+    # The prompt configuration reads the local saved rate metadata.
+    require_bl(0x0C1ABCEA, 0x0C1B5C80, 0x193CEA)
+    prompt_snapshot = unpack_from("<I", d, 0x19DC8C)[0]
+    if prompt_snapshot != 0x0035E819:
+        raise ValueError("Unexpected prompt metadata accessor")
+    main_roots.append(cp_view(prompt_snapshot))
     # The voice capture callback directly calls this lane projection
     # wrapper at 0x0C1A796A, as checked by verify_xip_input_path_config.
     main_roots.append(0x0C0F627C)

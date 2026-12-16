@@ -4,6 +4,8 @@ English | [Русский](battery-level-state.ru.md) · [Battery reporting](bat
 
 The local gauge worker reaches `0x0c08909c` from `0x0c076608`, `0x0c0767b0` and `0x0c0767c0`. The history worker uses the mapped local gauge byte returned by `0x0c07b9a8`, not a raw reading, the minimum of two earbuds, or the phone's 0–9 bucket. It tracks time between **changes** in the mapped level rather than averaging voltage samples or measuring battery capacity.
 
+See also: [Battery level: accumulator and integer steps](xip-battery-gauge-accumulator.md).
+
 ## Data
 
 | Item | Location | Role |

@@ -6,6 +6,8 @@ The local fixed-point transforms for **120, 240 and 480 complex pairs** in stock
 
 See also: [LHDC v5 synthesis and the type-IV cosine transform](cp8-real-synthesis-dct.md).
 
+See also: [LHDC v5 transform setup: stored factors and lengths](cp8-transform-factor-cursors.md).
+
 ## Five-pair groups
 
 The 120-pair branch reads 24 base indices at file offset `0x05a6c0`; the 480-pair branch reads 96 at `0x05a708`. In either case let n = R/5. For each stored byte p the gather copies the five complex pairs numbered p, p+n, p+2n, p+3n and p+4n to consecutive slots. Each input pair is read once.

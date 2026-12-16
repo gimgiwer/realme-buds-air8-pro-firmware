@@ -88,6 +88,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [LHDC v5 two-way merge at lengths 120 and 480](docs/cp8-radix2-combination.md).
 - [LHDC v5 four-way merges at lengths 120 and 480](docs/cp8-outer-radix4-merges.md).
 - [LHDC v5: complete checks for all three transform sizes](docs/cp8-joined-transforms.md).
+- [LHDC v5 transform setup: stored factors and lengths](docs/cp8-transform-factor-cursors.md).
 - [LHDC v5 synthesis and the type-IV cosine transform](docs/cp8-real-synthesis-dct.md).
 - [LHDC v5 two-block inverse transform and overlap](docs/cp8-imdct-overlap.md).
 
@@ -226,6 +227,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [CP0 voice spectral kernels](docs/cp0-voice-bin-kernels.md).
 - [CP0 voice fusion: two history ratios and one phase control](docs/cp0-voice-fusion-history-control.md).
 - [CP0 postfilter: smoothing 40 spectral groups](docs/cp0-postfilter-run-smoothing.md).
+- [CP0 postfilter: gain curves for two spectral groups](docs/cp0-postfilter-run-gain-curves.md).
 - [CP0 complex audio post-filter](docs/cp0-complex-audio-gain.md).
 - [CP0 scalar output and optional complex phase](docs/cp0-complex-phase-restoration.md).
 - [CP0 logarithmic magnitudes and source order](docs/cp0-voice-log-magnitude.md).
@@ -346,6 +348,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 
 - [Adaptive FIR updates](docs/sensor-fir.md).
 - [Sensor DSP callbacks](docs/sensor-callbacks.md).
+- [Tonly score: exact boundaries between four references](docs/sensor-tonly-nearest-reference.md).
 - [Sensor transform tables](docs/sensor-tables.md).
 - [Sensor library dispatch](docs/sensor0-code.md).
 - [Sensor segment 2 data](docs/sensor2-data.md).
@@ -430,6 +433,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Capsensor baseline and state tracking](docs/capsensor-baseline-math.md).
 - [Peripheral sample and state transitions](docs/peripheral-sampling-state.md).
 - [Local battery level state](docs/battery-level-state.md).
+- [Battery level: accumulator and integer steps](docs/xip-battery-gauge-accumulator.md).
 - [Local case or wear state transition](docs/case-and-wear-transition.md).
 - [Shared application timer queue](docs/xip-app-timer-queue.md).
 - [Capsensor calibration arithmetic](docs/capsensor-calibration-arithmetic.md).
@@ -446,6 +450,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Playback timing flag and prompt protection timer](docs/xip-playback-timer-records.md).
 - [Voice prompt source records](docs/xip-prompt-source-records.md).
 - [Local prompt playback configuration](docs/xip-prompt-playback-config.md).
+- [Prompt playback rate from a saved 12-byte record](docs/xip-prompt-rate-config.md).
 - [Local prompt sample worker](docs/xip-prompt-sample-worker.md).
 - [Local prompt gain targets](docs/xip-prompt-playback-fade.md).
 - [Local audio and control labels](docs/xip-audio-ui-labels.md).
@@ -456,6 +461,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 <summary>Memory regions and code layout</summary>
 
 - [RTOS thread creation](docs/rtos-threads.md).
+- [RTX timer callbacks: deadlines, queue slots and execution](docs/rtx-timer-callback-queue.md).
 - [AudioFlinger objects and operation names](docs/xip-audioflinger-records.md).
 - [Runtime event dispatch](docs/runtime-dispatch.md).
 - [MCU initialized data](docs/init-data-map.md).
@@ -677,6 +683,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Попарное объединение в LHDC v5 при длине 120 и 480](docs/cp8-radix2-combination.ru.md).
 - [Объединения по четыре в LHDC v5 при длине 120 и 480](docs/cp8-outer-radix4-merges.ru.md).
 - [LHDC v5: полная сверка трёх размеров преобразования](docs/cp8-joined-transforms.ru.md).
+- [Подготовка преобразования LHDC v5: множители и длины](docs/cp8-transform-factor-cursors.ru.md).
 - [Синтез LHDC v5 и косинусное преобразование IV типа](docs/cp8-real-synthesis-dct.ru.md).
 - [Обратное преобразование и перекрытие двух блоков LHDC v5](docs/cp8-imdct-overlap.ru.md).
 
@@ -815,6 +822,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Спектральные операции голосового CP0](docs/cp0-voice-bin-kernels.ru.md).
 - [Объединение голоса на CP0: два отношения и управление фазой](docs/cp0-voice-fusion-history-control.ru.md).
 - [Постфильтр CP0: сглаживание 40 спектральных групп](docs/cp0-postfilter-run-smoothing.ru.md).
+- [Постфильтр CP0: расчёт усиления для двух групп спектра](docs/cp0-postfilter-run-gain-curves.ru.md).
 - [Комплексная постфильтрация на CP0](docs/cp0-complex-audio-gain.ru.md).
 - [Скалярный выход и необязательное восстановление фазы на CP0](docs/cp0-complex-phase-restoration.ru.md).
 - [Логарифмы модулей и порядок источников CP0](docs/cp0-voice-log-magnitude.ru.md).
@@ -935,6 +943,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 
 - [Адаптивные коэффициенты FIR](docs/sensor-fir.ru.md).
 - [Обработчики сенсорного DSP](docs/sensor-callbacks.ru.md).
+- [Оценка Tonly: точные границы между четырьмя эталонами](docs/sensor-tonly-nearest-reference.ru.md).
 - [Таблицы преобразований sensor_hub](docs/sensor-tables.ru.md).
 - [Диспетчеры библиотеки sensor_hub](docs/sensor0-code.ru.md).
 - [Данные сегмента 2 sensor_hub](docs/sensor2-data.ru.md).
@@ -1019,6 +1028,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Базовый уровень и состояние ёмкостного датчика](docs/capsensor-baseline-math.ru.md).
 - [Выборки и состояния периферии](docs/peripheral-sampling-state.ru.md).
 - [Локальное состояние уровня заряда](docs/battery-level-state.ru.md).
+- [Уровень заряда: накопитель и целочисленные шаги](docs/xip-battery-gauge-accumulator.ru.md).
 - [Локальный переход состояния кейса или ношения](docs/case-and-wear-transition.ru.md).
 - [Общая очередь таймеров приложения](docs/xip-app-timer-queue.ru.md).
 - [Арифметика калибровки ёмкостного датчика](docs/capsensor-calibration-arithmetic.ru.md).
@@ -1035,6 +1045,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Флаг времени воспроизведения и защитный таймер подсказок](docs/xip-playback-timer-records.ru.md).
 - [Записи источников голосовых подсказок](docs/xip-prompt-source-records.ru.md).
 - [Локальная настройка воспроизведения подсказок](docs/xip-prompt-playback-config.ru.md).
+- [Частота воспроизведения подсказки из 12-байтовой записи](docs/xip-prompt-rate-config.ru.md).
 - [Локальная обработка отсчётов подсказки](docs/xip-prompt-sample-worker.ru.md).
 - [Целевое усиление звуковых подсказок](docs/xip-prompt-playback-fade.ru.md).
 - [Локальные метки звука и управления](docs/xip-audio-ui-labels.ru.md).
@@ -1045,6 +1056,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 <summary>Области памяти и размещение кода</summary>
 
 - [Создание потоков RTOS](docs/rtos-threads.ru.md).
+- [Таймеры RTX: сроки, очередь и вызов обработчиков](docs/rtx-timer-callback-queue.ru.md).
 - [Объекты AudioFlinger и имена операций](docs/xip-audioflinger-records.ru.md).
 - [Диспетчеризация событий](docs/runtime-dispatch.ru.md).
 - [Инициализируемые данные MCU](docs/init-data-map.ru.md).

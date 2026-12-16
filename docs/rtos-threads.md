@@ -8,6 +8,8 @@ The 26 stack ranges are 8-byte aligned, pairwise disjoint and total **112,320 by
 
 See also: [Main RAM2 code and tables](ram2-map.md).
 
+See also: [RTX timer callbacks: deadlines, queue slots and execution](rtx-timer-callback-queue.md).
+
 ## How to read the evidence
 
 All **file** columns and instruction offsets refer to the **unpacked** image. A virtual address (VA) instead refers to an address in the MCU's memory map. Thumb pointers retain bit 0; clear it before mapping to the first instruction. For XIP, subtract `0x0c018000` from the cleared pointer. For relocated code, use the relevant copy segment and its instruction alias, not the XIP formula.

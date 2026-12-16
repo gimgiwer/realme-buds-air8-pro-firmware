@@ -4,6 +4,8 @@ English | [Русский](cp0-postfilter-run-smoothing.ru.md) · [Known weighte
 
 The stock **1.1.0.90** slot-0 post-filter gathers two different power arrays using the same fixed run layout and the same ordinary DSP coefficients. It divides those run sums, caps each ratio, then updates a per-run history with a separately derived retention factor. This is the finite local 257-bin, 40-run path, not an inspection of model parameters or a measurement on hardware.
 
+See also: [CP0 postfilter: gain curves for two spectral groups](cp0-postfilter-run-gain-curves.md).
+
 ## Gathered ratios and the separate smoothing factor
 
 Let **C** be this worker's context. It reads the bin count **N** from C+`0x00` and run count **M** from C+`0x08` (`0x0020696a`, `0x0020698c`). The checked setup uses **N=257, M=40**. The first weighted gather at `0x00206cc0` takes C+`0x24` as its source and writes C+`0x10`. The second at `0x00206cd0` takes C+`0x20` as source and writes C+`0x0c`. These are pointers to separate arrays. The preceding scalar loop fills the two sources from the same per-bin power factor P, using `(1−m)²×P` for C+`0x24` and `m²×P` for C+`0x20`, with the multiplications rounded separately (`0x00206c6c..0x00206cb4`). The shared run layout and weights are already documented; the pointers checked here are the literals actually passed at those two calls.

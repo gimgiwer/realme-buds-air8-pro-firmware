@@ -69,7 +69,7 @@ Seeds include reset, visible exception pointers, previously checked audio/DSP an
 
 | Context | Roots | Roots + distinct direct call targets | Instructions visited | Distinct bytes visited |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 316 | 3572 | 205532 | 560884 |
+| Main MCU | 320 | 3582 | 206070 | 562240 |
 | Sensor hub | 55 | 520 | 51142 | 150640 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
@@ -241,6 +241,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Capsensor baseline and state tracking](capsensor-baseline-math.md)
 - [Peripheral sample and state transitions](peripheral-sampling-state.md)
 - [Local battery level state](battery-level-state.md)
+- [Battery level: accumulator and integer steps](xip-battery-gauge-accumulator.md)
 - [Local case or wear state transition](case-and-wear-transition.md)
 - [Shared application timer queue](xip-app-timer-queue.md)
 - [Capsensor calibration arithmetic](capsensor-calibration-arithmetic.md)
@@ -251,12 +252,14 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Playback timing flag and prompt protection timer](xip-playback-timer-records.md)
 - [Voice prompt source records](xip-prompt-source-records.md)
 - [Local prompt playback configuration](xip-prompt-playback-config.md)
+- [Prompt playback rate from a saved 12-byte record](xip-prompt-rate-config.md)
 - [Local prompt sample worker](xip-prompt-sample-worker.md)
 - [Local prompt gain targets](xip-prompt-playback-fade.md)
 - [Local audio and control labels](xip-audio-ui-labels.md)
 
 **Memory regions and code layout**
 
+- [RTX timer callbacks: deadlines, queue slots and execution](rtx-timer-callback-queue.md)
 - [AudioFlinger objects and operation names](xip-audioflinger-records.md)
 - [Runtime event dispatch](runtime-dispatch.md)
 - [MCU initialized data](init-data-map.md)
@@ -311,6 +314,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 
 **Sensor DSP, FIR and spectrum analysis**
 
+- [Tonly score: exact boundaries between four references](sensor-tonly-nearest-reference.md)
 - [Sensor transform tables](sensor-tables.md)
 - [Sensor library dispatch](sensor0-code.md)
 - [Sensor segment 2 data](sensor2-data.md)
@@ -402,6 +406,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [LHDC v5 two-way merge at lengths 120 and 480](cp8-radix2-combination.md)
 - [LHDC v5 four-way merges at lengths 120 and 480](cp8-outer-radix4-merges.md)
 - [LHDC v5: complete checks for all three transform sizes](cp8-joined-transforms.md)
+- [LHDC v5 transform setup: stored factors and lengths](cp8-transform-factor-cursors.md)
 - [LHDC v5 synthesis and the type-IV cosine transform](cp8-real-synthesis-dct.md)
 - [LHDC v5 two-block inverse transform and overlap](cp8-imdct-overlap.md)
 
@@ -434,6 +439,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [CP0 voice spectral kernels](cp0-voice-bin-kernels.md)
 - [CP0 voice fusion: two history ratios and one phase control](cp0-voice-fusion-history-control.md)
 - [CP0 postfilter: smoothing 40 spectral groups](cp0-postfilter-run-smoothing.md)
+- [CP0 postfilter: gain curves for two spectral groups](cp0-postfilter-run-gain-curves.md)
 - [CP0 complex audio post-filter](cp0-complex-audio-gain.md)
 - [CP0 scalar output and optional complex phase](cp0-complex-phase-restoration.md)
 - [CP0 logarithmic magnitudes and source order](cp0-voice-log-magnitude.md)

@@ -69,7 +69,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 | Контекст | Начальные точки | Начальные точки и уникальные цели прямых вызовов | Инструкции | Уникальные байты |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 316 | 3572 | 205532 | 560884 |
+| Main MCU | 320 | 3582 | 206070 | 562240 |
 | Sensor hub | 55 | 520 | 51142 | 150640 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
@@ -241,6 +241,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Базовый уровень и состояние ёмкостного датчика](capsensor-baseline-math.ru.md)
 - [Выборки и состояния периферии](peripheral-sampling-state.ru.md)
 - [Локальное состояние уровня заряда](battery-level-state.ru.md)
+- [Уровень заряда: накопитель и целочисленные шаги](xip-battery-gauge-accumulator.ru.md)
 - [Локальный переход состояния кейса или ношения](case-and-wear-transition.ru.md)
 - [Общая очередь таймеров приложения](xip-app-timer-queue.ru.md)
 - [Арифметика калибровки ёмкостного датчика](capsensor-calibration-arithmetic.ru.md)
@@ -251,12 +252,14 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Флаг времени воспроизведения и защитный таймер подсказок](xip-playback-timer-records.ru.md)
 - [Записи источников голосовых подсказок](xip-prompt-source-records.ru.md)
 - [Локальная настройка воспроизведения подсказок](xip-prompt-playback-config.ru.md)
+- [Частота воспроизведения подсказки из 12-байтовой записи](xip-prompt-rate-config.ru.md)
 - [Локальная обработка отсчётов подсказки](xip-prompt-sample-worker.ru.md)
 - [Целевое усиление звуковых подсказок](xip-prompt-playback-fade.ru.md)
 - [Локальные метки звука и управления](xip-audio-ui-labels.ru.md)
 
 **Области памяти и размещение кода**
 
+- [Таймеры RTX: сроки, очередь и вызов обработчиков](rtx-timer-callback-queue.ru.md)
 - [Объекты AudioFlinger и имена операций](xip-audioflinger-records.ru.md)
 - [Диспетчеризация событий](runtime-dispatch.ru.md)
 - [Инициализируемые данные MCU](init-data-map.ru.md)
@@ -311,6 +314,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 **Сигнальный процессор датчиков, КИХ и анализ спектра**
 
+- [Оценка Tonly: точные границы между четырьмя эталонами](sensor-tonly-nearest-reference.ru.md)
 - [Таблицы преобразований sensor_hub](sensor-tables.ru.md)
 - [Диспетчеры библиотеки sensor_hub](sensor0-code.ru.md)
 - [Данные сегмента 2 sensor_hub](sensor2-data.ru.md)
@@ -402,6 +406,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Попарное объединение в LHDC v5 при длине 120 и 480](cp8-radix2-combination.ru.md)
 - [Объединения по четыре в LHDC v5 при длине 120 и 480](cp8-outer-radix4-merges.ru.md)
 - [LHDC v5: полная сверка трёх размеров преобразования](cp8-joined-transforms.ru.md)
+- [Подготовка преобразования LHDC v5: множители и длины](cp8-transform-factor-cursors.ru.md)
 - [Синтез LHDC v5 и косинусное преобразование IV типа](cp8-real-synthesis-dct.ru.md)
 - [Обратное преобразование и перекрытие двух блоков LHDC v5](cp8-imdct-overlap.ru.md)
 
@@ -434,6 +439,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Спектральные операции голосового CP0](cp0-voice-bin-kernels.ru.md)
 - [Объединение голоса на CP0: два отношения и управление фазой](cp0-voice-fusion-history-control.ru.md)
 - [Постфильтр CP0: сглаживание 40 спектральных групп](cp0-postfilter-run-smoothing.ru.md)
+- [Постфильтр CP0: расчёт усиления для двух групп спектра](cp0-postfilter-run-gain-curves.ru.md)
 - [Комплексная постфильтрация на CP0](cp0-complex-audio-gain.ru.md)
 - [Скалярный выход и необязательное восстановление фазы на CP0](cp0-complex-phase-restoration.ru.md)
 - [Логарифмы модулей и порядок источников CP0](cp0-voice-log-magnitude.ru.md)
