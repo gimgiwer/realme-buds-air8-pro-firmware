@@ -10,6 +10,8 @@ See also: [Board power states](board-power.md).
 
 See also: [Peripheral data in XIP](xip-peripheral-data.md).
 
+See also: [Peripheral sample and state transitions](peripheral-sampling-state.md).
+
 ## NTC: two paths to one converter
 
 The periodic path does more than look up an ADC reading:

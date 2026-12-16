@@ -4,6 +4,8 @@ English | [Русский](ram2-resample-recurrence.ru.md) · [RAM2 wrappers](ra
 
 In **1.1.0.90**, the checked 32→16 kHz local voice path first runs a four-section floating-point IIR on each of four interleaved signed-16 lanes. It rounds and saturates back to signed 16-bit, then keeps every other **complete group of four lanes**. This describes the linked path, not microphone identities or a measured capture.
 
+See also: [Main voice PCM adapter](main-voice-pcm-adapter.md).
+
 ## From the factory to one section
 
 The voice setup at `0x0c1a95e0..0x0c1a95f0` supplies 32 kHz, 16 kHz and four lanes. Its constructor call at `0x0c10005c` passes width 16; the rate selector and factory send mode 4 to `0x0c1b4616`. That branch installs factor 2 and RAM2 callback `0x002c2e48`, using the four-section table at file `0x016cbc`. The ordinary capture call at `0x0c0ffca0` passes the same buffer as input and output.

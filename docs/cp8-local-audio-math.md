@@ -4,6 +4,8 @@ English | [Русский](cp8-local-audio-math.ru.md) · [Windowed synthesis](c
 
 In firmware **1.1.0.90**, the checked slot-8 output path rounds and clips synthesized signed samples into 32-bit PCM work words. The 16- and 24-bit selectors use different limits. These are local digital limits, not a measurement of output hardware or proof of a negotiated mode. Three setup literal spans add **16 bytes** to the map of CP text 8.
 
+See also: [LHDC v5 overlap reconstruction](cp8-overlap-reconstruction.md).
+
 ## Output scaling and limits
 
 The setup predicate at `0x002047fa..0x00204800` admits format selectors B=16 and B=24: clearing bit 3 must give 16, in addition to the routine's other setup checks. Instructions `0x00204908..0x0020493e` build these values from B rather than looking them up in a PCM table:

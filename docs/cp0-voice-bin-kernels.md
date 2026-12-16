@@ -4,6 +4,8 @@ English | [Русский](cp0-voice-bin-kernels.ru.md) · [Upstream ratios and 
 
 The ordinary `ns_3mic_vpu` callback calls the local worker at `0x00206278` from `0x0020738c`. Its constructor's diagnostic names `ele_tm_fusion_v2_op_init`. This reconstructs the worker's **output stage** after the previously documented statistics, not its complete state machine or an observed audio response.
 
+See also: [CP0 complex audio post-filter](cp0-complex-audio-gain.md).
+
 ## Inputs and result
 
 The call at `0x0020738c` passes the **alternate** spectrum in r2, the **base** spectrum from the module's +0x13c pointer in r3, and the destination from +0x140 as stack argument nine. The first spectrum, passed in r1, is used by the earlier statistics, not by the output-phase selection below. Each pair is two float32 values, real then imaginary (eight bytes). The worker context stores the pair count at +0; the constructor allocates two arrays of **8 × count** bytes and stores their pointers at +0x44 and +0x48 (`0x002061f4..0x00206216`).

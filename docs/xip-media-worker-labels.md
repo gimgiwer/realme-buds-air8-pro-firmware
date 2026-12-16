@@ -11,6 +11,8 @@ This pass types **472 bytes and 16 strings** in the unpacked **1.1.0.90** image.
 | `0x1ab478..0x1ab491` | 25 | Local voice callback slot diagnostic. |
 | `0x1ab494..0x1ab596` | 258 | Nine diagnostics for compressor initialization, configuration, cleanup, output length and recording setup. |
 
+See also: [Local PCM ring reader](xip-local-pcm-worker.md).
+
 ## Three different PCM sizes and two return paths
 
 - **Read request:** The setter checks the requested byte count against **1,920** at `0x0c137890` before storing it at `0x200cdaf8`. A separate ring-offset check uses **32,000** at `0x0c13792c`; that is the ring capacity used at initialization, not the permitted size of a single read.

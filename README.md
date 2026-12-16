@@ -115,6 +115,12 @@ OTA image for firmware `1.1.0.90`, reported by the repository author as captured
 - [Sensor FIR quantization and state](docs/sensor-fir-quantization.md).
 - [RAM2 local resampling arithmetic](docs/ram2-resample-recurrence.md).
 - [Capsensor baseline and state tracking](docs/capsensor-baseline-math.md).
+- [CP0 complex audio post-filter](docs/cp0-complex-audio-gain.md).
+- [LHDC v5 overlap reconstruction](docs/cp8-overlap-reconstruction.md).
+- [Main voice PCM adapter](docs/main-voice-pcm-adapter.md).
+- [Peripheral sample and state transitions](docs/peripheral-sampling-state.md).
+- [Sensor FIR signal staging](docs/sensor-fir-signal-path.md).
+- [Local PCM ring reader](docs/xip-local-pcm-worker.md).
 
 ## File metadata
 
@@ -327,6 +333,12 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Квантование и состояние FIR в sensor_hub](docs/sensor-fir-quantization.ru.md).
 - [Локальный ресемплинг в RAM2](docs/ram2-resample-recurrence.ru.md).
 - [Базовый уровень и состояние ёмкостного датчика](docs/capsensor-baseline-math.ru.md).
+- [Комплексная постфильтрация на CP0](docs/cp0-complex-audio-gain.ru.md).
+- [Перекрытие блоков в LHDC v5](docs/cp8-overlap-reconstruction.ru.md).
+- [Преобразование голосового PCM на MCU](docs/main-voice-pcm-adapter.ru.md).
+- [Выборки и состояния периферии](docs/peripheral-sampling-state.ru.md).
+- [Подготовка сигнала FIR в sensor_hub](docs/sensor-fir-signal-path.ru.md).
+- [Чтение локального кольца PCM](docs/xip-local-pcm-worker.ru.md).
 
 OTA: **1 454 206 байт**, 19 потоков LZMA1. После распаковки: **2 377 308 байт**. Идентификатор изделия `0x066C12`, контрольная сумма контейнера `0x4E9CC64B`. [Хеши и пример распаковки](#file-metadata). [Статическая проверка](#reproduce-the-static-checks) читает файл и не запускает прошивку.
 
