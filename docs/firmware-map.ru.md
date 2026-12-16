@@ -69,8 +69,8 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 | Контекст | Начальные точки | Начальные точки и уникальные цели прямых вызовов | Инструкции | Уникальные байты |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 290 | 3498 | 202707 | 553342 |
-| Sensor hub | 52 | 517 | 51115 | 150572 |
+| Main MCU | 292 | 3503 | 202817 | 553666 |
+| Sensor hub | 53 | 518 | 51104 | 150550 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
 | CP overlay 1 | 15 | 35 | 1186 | 3048 |
@@ -109,6 +109,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Коэффициенты полочных фильтров коррекции слуха](hearing-compensation-shelf-coefficients.ru.md)
 - [Установка коэффициентов EQ](eq-installation.ru.md)
 - [Добавление шести полос эквалайзера и пределы усиления](xip-playback-six-band-overlay.ru.md)
+- [Опорный профиль эквалайзера и поправка усиления](xip-playback-eq-reference-preset.ru.md)
 - [Данные аудиотракта в конце XIP](xip-audio-tail.ru.md)
 - [Уровень и сглаживание усиления динамического эквалайзера](xip-dynamic-eq-gain-update.ru.md)
 - [Смешивание и отключение динамического эквалайзера](ram2-playback-dynamic-eq-blend.ru.md)
@@ -235,6 +236,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Диспетчеризация событий](runtime-dispatch.ru.md)
 - [Инициализируемые данные MCU](init-data-map.ru.md)
 - [Код и таблицы Main RAM2](ram2-map.ru.md)
+- [Приведение аргумента синуса и косинуса в RAM2](ram2-f64-medium-angle-reduction.ru.md)
 - [Таблицы данных основного XIP](xip-tables.ru.md)
 - [Таблицы частоты и усиления кодека](xip-layout.ru.md)
 - [Таблицы переходов основного XIP](xip-mixed.ru.md)
@@ -292,6 +294,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Таблицы DSP и их потребители в sensor_hub](sensor2-dsp-tables.ru.md)
 - [Вычислительные функции sensor_hub](sensor0-numeric-math.ru.md)
 - [Арифметика дециматора PCM в sensor_hub](sensor-decimator-math.ru.md)
+- [Повторение отсчётов и порядок фильтрации на сенсорном ядре](sensor-rate-expansion.ru.md)
 - [Замена секции БИХ на половине частоты дискретизации](sensor-biquad-nyquist-fallback.ru.md)
 - [Границы параметров фильтров sensor_hub](sensor-filter-parameter-bounds.ru.md)
 - [Квантование и состояние FIR в sensor_hub](sensor-fir-quantization.ru.md)
@@ -333,6 +336,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Интерполяция показательной функции огибающей на CP6](cp6-envelope-exponent-interpolation.ru.md)
 - [Данные штатного DSP LHDC v5](cp8-data-map.ru.md)
 - [Штатные ядра DSP LHDC v5](cp8-dsp-code.ru.md)
+- [Расчёт и округление поворотных множителей LHDC v5](cp8-generated-twiddles.ru.md)
 - [Данные и операции LHDC v5 с фиксированной точкой](cp8-fixed-point-detail.ru.md)
 - [Преобразование выходных данных LHDC v5](cp8-local-audio-math.ru.md)
 - [Заполнение пропусков в спектре LHDC v5](cp8-spectral-zero-run-fill.ru.md)
@@ -370,6 +374,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Спектральные операции голосового CP0](cp0-voice-bin-kernels.ru.md)
 - [Комплексная постфильтрация на CP0](cp0-complex-audio-gain.ru.md)
 - [Скалярный выход и необязательное восстановление фазы на CP0](cp0-complex-phase-restoration.ru.md)
+- [Логарифмы модулей и порядок источников CP0](cp0-voice-log-magnitude.ru.md)
 - [Обновление голосовых статистик CP0](cp0-voice-statistic-update.ru.md)
 - [Локальная арифметика анализа голоса на CP0](cp0-voice-analysis-arithmetic.ru.md)
 - [Спектральные средние и восстановление сигнала на CP0](cp0-local-spectral-reduction.ru.md)

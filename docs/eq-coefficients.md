@@ -6,6 +6,8 @@ The **1.1.0.90** image contains a hardware coefficient preparation path with evi
 
 See also: [EQ coefficient installation](eq-installation.md).
 
+See also: [Playback EQ reference and header offset](xip-playback-eq-reference-preset.md).
+
 ## How records get combined
 
 - At `0x0c1a39c0` a dispatch helper calls `0x0c1a38c0`, which copies **`0x28c` bytes** (652) from the supplied configuration. This is exactly `12 + 40 × 16`; the copy length does not imply all 40 positions are occupied. The first 12 bytes are two floats and a signed count, read at offsets 0, 4 and 8. The 16-byte entries begin at `+0x0c`.
@@ -17,7 +19,7 @@ See also: [EQ coefficient installation](eq-installation.md).
 
 | Location | Value in the checked path |
 | --- | --- |
-| Input + `0x00/0x04` | Two floats; both pass through a gain-like expression with base 10 and divisor 20 at `0x0c0ad976..0x0c0ad99e`. |
+| Input + `0x00/0x04` | Two floats. At `0x0c0ad95e..0x0c0ad99e`, the compiler selects offset 0.0 when the local getter `0x0c07e844` returns zero and 5.0 otherwise. It evaluates `10^((h + offset)/20)` for each header float `h`. This is separate from the zero additions in the merge helper. |
 | Input + `0x08` | Count, read as a word. The normal iteration steps through 16-byte entries. |
 | Entry + `0x00` | Type byte used by the coefficient selector `0x0c0ad830`. |
 | Entry + `0x04/0x08/0x0c` | Float operands; the middle value is compared against half the rate and divided by the rate on the design path. That supports interpreting it as a center/cutoff frequency. |

@@ -4,6 +4,8 @@ English | [Русский](cp0-complex-phase-restoration.ru.md) · [Local expone
 
 Stock **1.1.0.90** CP slot 0 includes an output stage that exponentiates a local real vector. It can write those values alone, or also use them to scale complex pairs after an optional magnitude division. The traced voice callback requests the **scalar output only**; the complex pair writes below are compiled alternatives, not a confirmed route in that callback or a device observation.
 
+See also: [CP0 logarithmic magnitudes and source order](cp0-voice-log-magnitude.md).
+
 ## What the traced caller requests
 
 At `0x002072a8`, the local `ns_3mic_vpu` path calls `0x002058b4`. It loads the scalar-output pointer from its module at +`0x128` and passes it at stack +`0x0c`. It explicitly passes zero at stack +8 for the complex-output pointer (`0x0020728c..0x00207294`). The callee's register and floating-point saves plus local stack allocation consume `0x58` bytes (`0x002058b4..0x002058bc`), so these two arguments appear as stack +`0x64` and +`0x60` inside the callee. The branch at `0x00205aae..0x00205ac2` distinguishes those destinations.

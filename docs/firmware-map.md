@@ -69,8 +69,8 @@ Seeds include reset, visible exception pointers, previously checked audio/DSP an
 
 | Context | Roots | Roots + distinct direct call targets | Instructions visited | Distinct bytes visited |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 290 | 3498 | 202707 | 553342 |
-| Sensor hub | 52 | 517 | 51115 | 150572 |
+| Main MCU | 292 | 3503 | 202817 | 553666 |
+| Sensor hub | 53 | 518 | 51104 | 150550 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
 | CP overlay 1 | 15 | 35 | 1186 | 3048 |
@@ -109,6 +109,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Hearing compensation shelf coefficients](hearing-compensation-shelf-coefficients.md)
 - [EQ coefficient installation](eq-installation.md)
 - [Six-band EQ overlay and gain caps](xip-playback-six-band-overlay.md)
+- [Playback EQ reference and header offset](xip-playback-eq-reference-preset.md)
 - [Audio data near the end of XIP](xip-audio-tail.md)
 - [Dynamic EQ level and gain smoothing](xip-dynamic-eq-gain-update.md)
 - [Dynamic EQ blend and release](ram2-playback-dynamic-eq-blend.md)
@@ -235,6 +236,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Runtime event dispatch](runtime-dispatch.md)
 - [MCU initialized data](init-data-map.md)
 - [Main RAM2 code and tables](ram2-map.md)
+- [RAM2 angle reduction for sine and cosine](ram2-f64-medium-angle-reduction.md)
 - [Main XIP data tables](xip-tables.md)
 - [Codec clock and gain tables](xip-layout.md)
 - [Main XIP dispatch evidence](xip-mixed.md)
@@ -292,6 +294,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Sensor hub DSP tables and consumers](sensor2-dsp-tables.md)
 - [Sensor hub numeric helpers](sensor0-numeric-math.md)
 - [Sensor PCM decimator arithmetic](sensor-decimator-math.md)
+- [Sensor sample expansion and filter order](sensor-rate-expansion.md)
 - [Sensor biquad fallback at half the sample rate](sensor-biquad-nyquist-fallback.md)
 - [Sensor filter parameter bounds](sensor-filter-parameter-bounds.md)
 - [Sensor FIR quantization and state](sensor-fir-quantization.md)
@@ -333,6 +336,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [CP6 envelope exponent interpolation](cp6-envelope-exponent-interpolation.md)
 - [LHDC v5 nominal DSP data](cp8-data-map.md)
 - [LHDC v5 nominal DSP kernels](cp8-dsp-code.md)
+- [LHDC v5 twiddle generation and rounding](cp8-generated-twiddles.md)
 - [LHDC v5 fixed-point data and operations](cp8-fixed-point-detail.md)
 - [LHDC v5 local output conversion](cp8-local-audio-math.md)
 - [LHDC v5 spectral gap filling](cp8-spectral-zero-run-fill.md)
@@ -370,6 +374,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [CP0 voice spectral kernels](cp0-voice-bin-kernels.md)
 - [CP0 complex audio post-filter](cp0-complex-audio-gain.md)
 - [CP0 scalar output and optional complex phase](cp0-complex-phase-restoration.md)
+- [CP0 logarithmic magnitudes and source order](cp0-voice-log-magnitude.md)
 - [CP0 local voice statistics](cp0-voice-statistic-update.md)
 - [CP0 local voice analysis arithmetic](cp0-voice-analysis-arithmetic.md)
 - [CP0 spectral means and residual restore](cp0-local-spectral-reduction.md)

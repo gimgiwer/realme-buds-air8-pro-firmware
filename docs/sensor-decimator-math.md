@@ -6,6 +6,8 @@ Static evidence from unpacked **1.1.0.90**. This follows the previously traced [
 
 See also: [Sensor biquad fallback at half the sample rate](sensor-biquad-nyquist-fallback.md).
 
+See also: [Sensor sample expansion and filter order](sensor-rate-expansion.md).
+
 ## Mode 4 uses float samples
 
 In the event path, `0x004c989c/0x004c98a0` loads the input count from the event context and calls the adapter. The previously traced configuration supplies 240 scalar inputs, selector 32, one lane and factor 2. At `0x004d2900` the adapter's decimator calls `0x0054b0ec` **before** any group selection. The width-32 worker loads, multiplies and stores each word as **binary32** in place (`0x0054b12c..0x0054b140`); it does not convert it from a 32-bit integer. It passes the same float pointer as source and destination to the biquad worker at `0x0054b1e6`.

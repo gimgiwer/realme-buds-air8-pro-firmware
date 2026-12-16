@@ -98,9 +98,11 @@ def walk_contexts(d, rows):
             0x0C0F70FE, 0x0C0F7EF6, 0x0C0F97C8)},
         ("Main XIP before sensor", 0x0C1A57C6): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C1A57D0): 0x0C1B60C0,
+        ("Main XIP before sensor", 0x0C1A8430): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C1ABB34): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0F7B92): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0F7C50): 0x0C1B60C0,
+        ("Sensor segment 4", 0x004D1E92): 0x00543298,
         ("Sensor segment 4", 0x004C8B64): 0x0054280C,
         ("Sensor segment 0", 0x0054ACF2): 0x0054280C,
         **{("Sensor segment 0", va): 0x00543298 for va in (
@@ -536,6 +538,20 @@ def walk_contexts(d, rows):
             or sensor_audio_rx != (0x549015,0x5490C1,0x549159,0x549171,0x5490E5)
             or (sensor_rx_thread, sensor_tx_thread) != (0x545791,0x545695)):
         raise ValueError("Unexpected audio/bridge sensor callback pointers")
+    # The CP8 twiddle factory calls RAM2 cosine directly and reaches Main
+    # XIP sine via its own veneer. Add the destinations to their owner's walk.
+    cosine = next(md.disasm(d[0x03A420:0x03A424], 0x00201718, count=1), None)
+    sine = unpack_from("<I", d, 0x042084)[0]
+    if (not cosine or cosine.mnemonic != "bl" or cosine.operands[0].type != ARM_OP_IMM
+            or cosine.operands[0].imm != 0x002C05D0 or sine != 0x0C1B2E81):
+        raise ValueError("Unexpected CP8 trigonometric call")
+    main_roots += [cosine.operands[0].imm + 0x1FE00000, sine]
+    # The sensor constructor forms the expansion callback in r2 for all
+    # four expansion selectors. Keep this explicit root after the terminal stop.
+    for p in (0x1E04AC, 0x1E0542, 0x1E04D0, 0x1E04F8):
+        if d[p:p+4] != bytes.fromhex("41f6ad62") or d[p+6:p+10] != bytes.fromhex("c0f24d02"):
+            raise ValueError("Unexpected sensor expansion callback")
+    sensor_expand = 0x004D1EAD
     contexts = [("Main MCU",main,main_roots),
                 ("Sensor hub",{"Sensor segment 0":0x00540000,"Sensor segment 4":0x004C0000},
                  [0x00540000,0x0054256C,0x004C0000,0x004C2F80,0x004C4560,
@@ -544,7 +560,7 @@ def walk_contexts(d, rows):
                   0x004C656C,0x004C600C,0x004C662C,0x004C05D8,0x004C0E78,
                   0x004C0F84,0x004C0D7C,0x00549188,*sensor_capture,sensor_task8,
                   0x00548954,0x00556D50,*sensor_call_tx,*sensor_call_rx,*sensor_audio_rx,
-                  sensor_rx_thread,sensor_tx_thread,0x0054F9DC,0x0054F5BC,0x00546E10,0x004D27F8]),
+                  sensor_rx_thread,sensor_tx_thread,0x0054F9DC,0x0054F5BC,0x00546E10,sensor_expand,0x004D27F8]),
                 ("CP base",{"CP resident":0x20000000},
                  [0x20000000,0x20000850,0x200008C0,0x20000900,0x20000958,
                   0x20000994,0x200009A0,0x200009FC,

@@ -8,6 +8,8 @@ All file intervals are half-open in the unpacked image. For RAM2, file `0x00b5a8
 
 See also: [RAM2 library helpers](ram2-utilities.md).
 
+See also: [RAM2 angle reduction for sine and cosine](ram2-f64-medium-angle-reduction.md).
+
 ## Grounded entries
 
 The XIP stubs below preserve `r0`, load an odd target into `ip`, and branch there. Each row has an example direct caller, the stub, and the exact unpacked entry. Behavioral labels describe the observed operation, not a recovered SDK symbol or source version.

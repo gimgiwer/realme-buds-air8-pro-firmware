@@ -54,6 +54,7 @@ The map covers every byte by address. It does not mean every function has been d
 
 - [LHDC v5 nominal DSP data](docs/cp8-data-map.md).
 - [LHDC v5 nominal DSP kernels](docs/cp8-dsp-code.md).
+- [LHDC v5 twiddle generation and rounding](docs/cp8-generated-twiddles.md).
 - [LHDC v5 fixed-point data and operations](docs/cp8-fixed-point-detail.md).
 - [LHDC v5 local output conversion](docs/cp8-local-audio-math.md).
 - [LHDC v5 spectral gap filling](docs/cp8-spectral-zero-run-fill.md).
@@ -84,6 +85,7 @@ The map covers every byte by address. It does not mean every function has been d
 
 - [EQ coefficient installation](docs/eq-installation.md).
 - [Six-band EQ overlay and gain caps](docs/xip-playback-six-band-overlay.md).
+- [Playback EQ reference and header offset](docs/xip-playback-eq-reference-preset.md).
 - [Equalizer coefficient preparation](docs/eq-coefficients.md): parameter records, band bounds, and generated coefficient blocks.
 - [Audio data near the end of XIP](docs/xip-audio-tail.md).
 - [Dynamic EQ level and gain smoothing](docs/xip-dynamic-eq-gain-update.md).
@@ -184,6 +186,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [CP0 voice spectral kernels](docs/cp0-voice-bin-kernels.md).
 - [CP0 complex audio post-filter](docs/cp0-complex-audio-gain.md).
 - [CP0 scalar output and optional complex phase](docs/cp0-complex-phase-restoration.md).
+- [CP0 logarithmic magnitudes and source order](docs/cp0-voice-log-magnitude.md).
 - [CP0 local voice statistics](docs/cp0-voice-statistic-update.md).
 - [CP0 local voice analysis arithmetic](docs/cp0-voice-analysis-arithmetic.md).
 - [CP0 spectral means and residual restore](docs/cp0-local-spectral-reduction.md).
@@ -298,6 +301,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Sensor hub DSP tables and consumers](docs/sensor2-dsp-tables.md).
 - [Sensor hub numeric helpers](docs/sensor0-numeric-math.md).
 - [Sensor PCM decimator arithmetic](docs/sensor-decimator-math.md).
+- [Sensor sample expansion and filter order](docs/sensor-rate-expansion.md).
 - [Sensor biquad fallback at half the sample rate](docs/sensor-biquad-nyquist-fallback.md).
 - [Sensor filter parameter bounds](docs/sensor-filter-parameter-bounds.md).
 - [Sensor FIR quantization and state](docs/sensor-fir-quantization.md).
@@ -363,6 +367,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Runtime event dispatch](docs/runtime-dispatch.md).
 - [MCU initialized data](docs/init-data-map.md).
 - [Main RAM2 code and tables](docs/ram2-map.md).
+- [RAM2 angle reduction for sine and cosine](docs/ram2-f64-medium-angle-reduction.md).
 - [Main XIP data tables](docs/xip-tables.md).
 - [Codec clock and gain tables](docs/xip-layout.md).
 - [Main XIP dispatch evidence](docs/xip-mixed.md).
@@ -544,6 +549,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 
 - [Данные штатного DSP LHDC v5](docs/cp8-data-map.ru.md).
 - [Штатные ядра DSP LHDC v5](docs/cp8-dsp-code.ru.md).
+- [Расчёт и округление поворотных множителей LHDC v5](docs/cp8-generated-twiddles.ru.md).
 - [Данные и операции LHDC v5 с фиксированной точкой](docs/cp8-fixed-point-detail.ru.md).
 - [Преобразование выходных данных LHDC v5](docs/cp8-local-audio-math.ru.md).
 - [Заполнение пропусков в спектре LHDC v5](docs/cp8-spectral-zero-run-fill.ru.md).
@@ -574,6 +580,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 
 - [Установка коэффициентов EQ](docs/eq-installation.ru.md).
 - [Добавление шести полос эквалайзера и пределы усиления](docs/xip-playback-six-band-overlay.ru.md).
+- [Опорный профиль эквалайзера и поправка усиления](docs/xip-playback-eq-reference-preset.ru.md).
 - [Подготовка коэффициентов EQ](docs/eq-coefficients.ru.md): структура параметров, лимит полос и блоки коэффициентов.
 - [Данные аудиотракта в конце XIP](docs/xip-audio-tail.ru.md).
 - [Уровень и сглаживание усиления динамического эквалайзера](docs/xip-dynamic-eq-gain-update.ru.md).
@@ -674,6 +681,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Спектральные операции голосового CP0](docs/cp0-voice-bin-kernels.ru.md).
 - [Комплексная постфильтрация на CP0](docs/cp0-complex-audio-gain.ru.md).
 - [Скалярный выход и необязательное восстановление фазы на CP0](docs/cp0-complex-phase-restoration.ru.md).
+- [Логарифмы модулей и порядок источников CP0](docs/cp0-voice-log-magnitude.ru.md).
 - [Обновление голосовых статистик CP0](docs/cp0-voice-statistic-update.ru.md).
 - [Локальная арифметика анализа голоса на CP0](docs/cp0-voice-analysis-arithmetic.ru.md).
 - [Спектральные средние и восстановление сигнала на CP0](docs/cp0-local-spectral-reduction.ru.md).
@@ -788,6 +796,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Таблицы DSP и их потребители в sensor_hub](docs/sensor2-dsp-tables.ru.md).
 - [Вычислительные функции sensor_hub](docs/sensor0-numeric-math.ru.md).
 - [Арифметика дециматора PCM в sensor_hub](docs/sensor-decimator-math.ru.md).
+- [Повторение отсчётов и порядок фильтрации на сенсорном ядре](docs/sensor-rate-expansion.ru.md).
 - [Замена секции БИХ на половине частоты дискретизации](docs/sensor-biquad-nyquist-fallback.ru.md).
 - [Границы параметров фильтров sensor_hub](docs/sensor-filter-parameter-bounds.ru.md).
 - [Квантование и состояние FIR в sensor_hub](docs/sensor-fir-quantization.ru.md).
@@ -853,6 +862,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Диспетчеризация событий](docs/runtime-dispatch.ru.md).
 - [Инициализируемые данные MCU](docs/init-data-map.ru.md).
 - [Код и таблицы Main RAM2](docs/ram2-map.ru.md).
+- [Приведение аргумента синуса и косинуса в RAM2](docs/ram2-f64-medium-angle-reduction.ru.md).
 - [Таблицы данных основного XIP](docs/xip-tables.ru.md).
 - [Таблицы частоты и усиления кодека](docs/xip-layout.ru.md).
 - [Таблицы переходов основного XIP](docs/xip-mixed.ru.md).
