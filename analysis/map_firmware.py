@@ -65,8 +65,18 @@ def walk_contexts(d, rows):
     md.detail = True
     by_name = {r[2]:r for r in rows}
     ram2_jump_tables = {0x200BD35C: (0xEDE8, 22), 0x200BFFC6: (0x11A54, 33)}
+    # Specific terminal paths reached through independently checked veneers.
+    # Do not assume that arbitrary assertion-looking calls fail to return.
+    in_context_terminal_calls = {
+        ("Main XIP before sensor", 0x0C1ABB34): 0x0C1B60C0,
+        **{("Sensor segment 0", va): 0x00543298 for va in (
+            0x005491B2, 0x005491BA, 0x005493F6, 0x00549638, 0x00549640)},
+    }
     # Proven unconditional CP0 calls to the external terminal path; the
     # Slot-0 walker uses the RAM alias while the evidence uses exec addresses.
+    ram1_terminal_calls = {
+        0x200B0892, 0x200B0898, 0x200B090C, 0x200B0912, 0x200B098C, 0x200B0992,
+    }
     cp0_terminal_calls = {
         0x002098D2, 0x002098DA, 0x0020994A, 0x00209A7C, 0x00209A82,
         0x0020BC90, 0x0020BC98, 0x0020C74A, 0x0020C752, 0x0020C75A,
@@ -75,6 +85,7 @@ def walk_contexts(d, rows):
     # Bounds are from the referenced reports/checkers, never guessed by a scan.
     relative_tables = {
         ("Sensor segment 4", 0x4C071C): (0x1E7F2C, 8, 1),
+        ("Sensor segment 4", 0x4C18E6): (0x1E90F6, 5, 1),
         ("Sensor segment 4", 0x4C4744): (0x1EBF54, 8, 1),
         ("Sensor segment 4", 0x4C904A): (0x1F085A, 7, 1),
         ("Sensor segment 4", 0x4CD600): (0x1F4E10, 7, 1),
@@ -88,6 +99,9 @@ def walk_contexts(d, rows):
         ("Main XIP before sensor", 0x0C0E71DA): (0x0CF1DE, 4, 1),
         ("Main XIP before sensor", 0x0C0EAC78): (0x0D2C7C, 3, 1),
         ("Main XIP before sensor", 0x0C0EAC8C): (0x0D2C90, 4, 1),
+        ("Main XIP before sensor", 0x0C0FF92E): (0x0E7932, 12, 1),
+        ("Main XIP before sensor", 0x0C1AAEA6): (0x192EAA, 12, 2),
+        ("Main XIP before sensor", 0x0C1AB650): (0x193654, 95, 2),
         ("Main XIP before sensor", 0x0C196AA2): (0x17EAA6, 31, 2),
         ("Main XIP before sensor", 0x0C199F5A): (0x181F5E, 81, 2),
         ("Main XIP before sensor", 0x0C19B7C8): (0x1837CC, 7, 1),
@@ -142,10 +156,21 @@ def walk_contexts(d, rows):
                 if it:
                     q.append((nxt,n_it))
                 continue
-            if name == "CP text 0" and va - 0x1FE00000 in cp0_terminal_calls:
+            if ((name == "CP text 0" and va - 0x1FE00000 in cp0_terminal_calls)
+                    or (name == "Main RAM1" and va in ram1_terminal_calls)
+                    or (name == "Main RAM2" and va in (
+                        0x200C2D68, 0x200C2DFC, 0x200C2E06, 0x200C2E10, 0x200C36D2, 0x200C36DC))
+                    or (name == "Main upper RAM" and va == 0x2015C0D8)):
                 if (m != "bl" or it or i.operands[0].type != ARM_OP_IMM
                         or i.operands[0].imm != 0x200B4A48):
-                    raise ValueError(f"Unexpected terminal CP0 call at {va:#x}")
+                    raise ValueError(f"Unexpected terminal call at {va:#x}")
+                continue
+            if (target := in_context_terminal_calls.get((name, va))) is not None:
+                if (m != "bl" or it or i.operands[0].type != ARM_OP_IMM
+                        or i.operands[0].imm != target or not find(target)):
+                    raise ValueError(f"Unexpected scoped terminal call at {va:#x}")
+                called.add(target)
+                q.append((target, 0))
                 continue
             if m in ("bl","blx"):
                 if m == "bl" and i.operands and i.operands[-1].type == ARM_OP_IMM:
@@ -225,12 +250,42 @@ def walk_contexts(d, rows):
         0x200C08F8, 0x200BD958, 0x200BCFBA, 0x200BD882, 0x200BFDFE,
         0x200BFE78,
     ]
+    # Observed RAM1 veneers and nominal audio/geometry helpers.
+    main_roots += [
+        0x200B028C, 0x200B0298, 0x200B084C, 0x200B08A8, 0x200B095C,
+        0x200B0E88, 0x200B28A0, 0x200B2960, 0x200B2A08,
+    ]
+    # Upper-RAM audio DSP and wrapper roots from verified call/descriptor edges.
+    main_roots += [
+        0x2015C088, 0x2015C0E0, 0x2015C104, 0x2015C164, 0x2015C19C, 0x2015C1D4,
+        0x2015D05C, 0x2015D134, 0x2015D164, 0x2015D1C8, 0x2015D27C, 0x2015D2E0,
+        0x2015D460, 0x2015D7A0, 0x2015DAD0, 0x2015DB04, 0x2015DF14, 0x2015DF38,
+        0x2015E360, 0x2015ED68, 0x2015ED84, 0x2015EDF8,
+    ]
+    # Window selection, audio callbacks and timebase utilities called from XIP.
+    main_roots += [
+        0x200C2D50, 0x200C2E48, 0x200C3000, 0x200C32B8, 0x200C367C,
+        0x200C36EC, 0x200C37B4,
+    ]
+    # Module-1 prompt callback installed by the ordinary audio service.
+    main_roots += [0x0C0FF8FC]
     # Indirect targets verified by verify_sensor_callbacks.py.
     sensor_capture = unpack_from("<5I", d, 0x1E53AC)
     sensor_task8 = unpack_from("<I", d, 0x1E6010)[0]
     if (sensor_capture != (0x548C55, 0x548C2D, 0x548D05, 0x548C01, 0x548B29)
             or sensor_task8 != 0x4C09F5):
         raise ValueError("Unexpected sensor callback pointers")
+    # Registered sensor audio/bridge callbacks and nominal clock/DSP roots.
+    sensor_call_tx = unpack_from("<5I", d, 0x1E54FC)
+    sensor_call_rx = unpack_from("<5I", d, 0x1E5510)
+    sensor_audio_rx = unpack_from("<5I", d, 0x1E55BC)
+    sensor_rx_thread = unpack_from("<I", d, 0x1E41B4)[0]
+    sensor_tx_thread = unpack_from("<I", d, 0x1E41DC)[0]
+    if (sensor_call_tx != (0x548D1D,0x548E81,0x548FB5,0x548FCD,0x548EC9)
+            or sensor_call_rx != (0x548DD5,0x548EA5,0x548FE5,0x548FFD,0x548F41)
+            or sensor_audio_rx != (0x549015,0x5490C1,0x549159,0x549171,0x5490E5)
+            or (sensor_rx_thread, sensor_tx_thread) != (0x545791,0x545695)):
+        raise ValueError("Unexpected audio/bridge sensor callback pointers")
     contexts = [("Main MCU",main,main_roots),
                 ("Sensor hub",{"Sensor segment 0":0x00540000,"Sensor segment 4":0x004C0000},
                  [0x00540000,0x0054256C,0x004C0000,0x004C2F80,0x004C4560,
@@ -238,7 +293,8 @@ def walk_contexts(d, rows):
                   0x004C87CC,0x004CCE4C,0x004C8CAC,0x004C07B8,0x004C06E8,
                   0x004C656C,0x004C600C,0x004C662C,0x004C05D8,0x004C0E78,
                   0x004C0F84,0x004C0D7C,0x00549188,*sensor_capture,sensor_task8,
-                  0x00548954,0x00556D50]),
+                  0x00548954,0x00556D50,*sensor_call_tx,*sensor_call_rx,*sensor_audio_rx,
+                  sensor_rx_thread,sensor_tx_thread,0x0054F9DC,0x0054F5BC,0x00546E10]),
                 ("CP base",{"CP resident":0x20000000},
                  [0x20000000,0x20000850,0x200008C0,0x20000900,0x20000958,
                   0x20000994,0x200009A0,0x200009FC,

@@ -6,6 +6,8 @@ In **1.1.0.90** the MCU's sensor bridge has a byte ring for receive traffic, a s
 
 The assigned range `0x0d4ce2..0x0d9f58` receives **no** new annotations. The nearest ordinary resource initialization checked in this pass is instead at XIP `0x0c0f4e38`. Seven exact ranges outside the assigned gap account for **312 bytes**, of which 72 are the local literal pool and 240 are the referenced strings and descriptors. File offsets refer to the unpacked image and ranges are half-open.
 
+See also: [XIP peripheral literals](xip-peripheral-literals.md).
+
 ## What the MCU allocates
 
 - **Receive:** Setup at `0x0c0f4e72..0x0c0f4e86` clears 2,048 bytes at `0x200e09c0` and passes that buffer, capacity 2,048 and state `0x200e11cc` to the ring initializer. The veneer at `0x0c1b6320` leads to `0x0035e39c` (file `0x01bf24`). Capacity is stored at state +8, and the buffer pointer at +0x10. The backing range is `0x200e09c0..0x200e11c0`; that range does not determine the maximum size of one usable transfer.

@@ -6,6 +6,8 @@ The formerly unclassified RAM2 interval `0x00e8a8..0x012dc0` contains ordinary s
 
 All file intervals are half-open in the unpacked image. For RAM2, file `0x00b5a8` loads at `0x200b9b20` and has instruction alias `0x002b9b20`. The difference between load and instruction views is `0x1fe00000`. Both formatter tables store odd instruction-alias pointers, not load addresses or PC-relative displacements.
 
+See also: [RAM2 library helpers](ram2-utilities.md).
+
 ## Grounded entries
 
 The XIP stubs below preserve `r0`, load an odd target into `ip`, and branch there. Each row has an example direct caller, the stub, and the exact unpacked entry. Behavioral labels describe the observed operation, not a recovered SDK symbol or source version.

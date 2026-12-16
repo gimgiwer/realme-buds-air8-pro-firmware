@@ -37,7 +37,7 @@ The normal reschedule path at `0x0c07602e` posts event `0x16` and requests anoth
 | 1 | `0x2c1c58ac` | 86 at indices 0–75 | 8 |
 | Other | `0x2c1c5a3c` | 455 at indices 0–65 | 27 |
 
-Both tables taper after the plateau. The ordinary cap at `0x0c0766c6` is **64,350 = 99 × 650**. `0x0c075c3c` limits its input to 65,000 and divides by 650, dropping the remainder. A separate path at `0x0c076644..0x0c07667a` counts consecutive passes of three tests, including `0x0c075e0c`. On the fourth success from zero, it posts `0x19` and, if `0x0c07e89c() != 1`, requests 65,000. Otherwise it reconstructs the accumulator from the stored gauge at `0x0c07682e`. The registered `0x19` handler at `0x0c080570` simply returns zero. This does not demonstrate a “charge complete” sound or LED. The fourth success is not the only route to 100.
+Each table stores 100 four-byte records. The low halfword is read and the high halfword is zero in every record. The two file ranges are `0x1ad8ac..0x1ada3c` and `0x1ada3c..0x1adbcc`; the latter ends at the next SBC storage range. Both tables taper after the plateau. The ordinary cap at `0x0c0766c6` is **64,350 = 99 × 650**. `0x0c075c3c` limits its input to 65,000 and divides by 650, dropping the remainder. A separate path at `0x0c076644..0x0c07667a` counts consecutive passes of three tests, including `0x0c075e0c`. On the fourth success from zero, it posts `0x19` and, if `0x0c07e89c() != 1`, requests 65,000. Otherwise it reconstructs the accumulator from the stored gauge at `0x0c07682e`. The registered `0x19` handler at `0x0c080570` simply returns zero. This does not demonstrate a “charge complete” sound or LED. The fourth success is not the only route to 100.
 
 ## What the phone can receive
 

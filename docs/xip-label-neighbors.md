@@ -14,6 +14,8 @@ This pass classifies **491 bytes** in the **1.1.0.90** unpacked image. All 13 te
 | `0x1a99e4..0x1a9a2e` | 74 | Capacitive SDM calibration range format: `0x0c10f5ce` and `0x0c10f5d6`. |
 | `0x1a9a30..0x1a9b0c` | 220 | Six MCPP audio client startup formats, from server selection to separate capture/playback readiness checks. |
 
+See also: [XIP audio labels and callers](xip-label-dispatch.md).
+
 ## Ear-canal scan and ANC
 
 - **Ear-canal scan:** `0x0c0928cc` calls the initializer at `0x0c093d18`. It loads `OPLUS_REALME_AEQ_V2.2.12@2024-11-25-11-00!` and the format naming `aeq_ecd_init` as two distinct arguments. This is the library identifier, not the OTA release date or the current EQ setting. See [hearing test and ear-canal scan](hearing-and-ear-scan.md).

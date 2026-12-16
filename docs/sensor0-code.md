@@ -8,6 +8,8 @@ Static analysis of unpacked 1.1.0.90. Segment 0 maps file
 dispatch tables extend the instruction walk; they do not prove which
 paths run on an earbud. The data spans below are not code.
 
+See also: [Sensor runtime callbacks](sensor0-runtime.md).
+
 ## Two roots from capture-service startup
 
 Sensor startup calls `0x00546d04` at `0x0054009a`. The latter path

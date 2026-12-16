@@ -4,6 +4,8 @@ English | [Русский](spatial-audio.ru.md) · [Playback gain](audio-gain.md
 
 The normal A2DP path can request spatial PCM processing even though the four ATS spatial and low-EQ handlers are stubs. The traced path uses fixed coefficients and delay lines. It does not show head tracking, prove which modes are available in the app, or establish that any particular session enabled the processing.
 
+See also: [Upper RAM audio helpers](upper-ram-audio.md).
+
 ## Initialization and requests
 
 - The entry of `stereo_surround_init` is `0x0c0df258` (unpacked file `0x0c7258`), not `0x2c0df3c0`. The latter is the data alias of the second halfword of a `strd` at `0x0c0df3be`. The initializer's diagnostic loads the name at `0x0c0df49a`; `0x0c0df27a` allocates a `0x218`-byte state. A2DP setup calls `0x0c1a3a2c` from `0x0c1a899a`. That wrapper calls the initializer at `0x0c1a3ad2` with config `0x2c255c30` and stores the result at `0x20136100`.

@@ -55,6 +55,12 @@ OTA image for firmware `1.1.0.90`, reported by the repository author as captured
 - [Peripheral data in XIP](docs/xip-peripheral-data.md).
 - [Audio data near the end of XIP](docs/xip-audio-tail.md).
 - [CP slot 0 library boundaries](docs/cp0-tail.md).
+- [Upper RAM audio helpers](docs/upper-ram-audio.md).
+- [RAM2 library helpers](docs/ram2-utilities.md).
+- [RAM1 nominal utility entries](docs/ram1-utilities.md).
+- [XIP audio labels and callers](docs/xip-label-dispatch.md).
+- [XIP peripheral literals](docs/xip-peripheral-literals.md).
+- [Sensor runtime callbacks](docs/sensor0-runtime.md).
 
 ## File metadata
 
@@ -207,6 +213,12 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Данные периферии в XIP](docs/xip-peripheral-data.ru.md).
 - [Данные аудиотракта в конце XIP](docs/xip-audio-tail.ru.md).
 - [Библиотечные участки слота CP 0](docs/cp0-tail.ru.md).
+- [Аудиофункции верхней RAM](docs/upper-ram-audio.ru.md).
+- [Библиотечные функции RAM2](docs/ram2-utilities.ru.md).
+- [Штатные вспомогательные функции RAM1](docs/ram1-utilities.ru.md).
+- [Аудиометки XIP и их вызывающий код](docs/xip-label-dispatch.ru.md).
+- [Литералы периферии в XIP](docs/xip-peripheral-literals.ru.md).
+- [Колбэки выполнения sensor_hub](docs/sensor0-runtime.ru.md).
 
 OTA: **1 454 206 байт**, 19 потоков LZMA1. После распаковки: **2 377 308 байт**. Идентификатор изделия `0x066C12`, контрольная сумма контейнера `0x4E9CC64B`. [Хеши и пример распаковки](#file-metadata). [Статическая проверка](#reproduce-the-static-checks) читает файл и не запускает прошивку.
 

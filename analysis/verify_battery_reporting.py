@@ -69,7 +69,9 @@ def verify(image):
     site(0x0C0766C6, "4ff6 5e30 b042 28bf 3046")
     site(0x0C0766DC, "2b68 8342 8fd0 fff7 abfa")
     for table, plateau, stop, last in [(pointers[1], 455, 65, 27), (pointers[2], 86, 75, 8)]:
-        steps = read(table, "H2x" * 100)
+        halves = read(table, "200H")
+        check(halves[1::2], (0,) * 100, "zero upper halfwords in gauge increment records")
+        steps = halves[::2]
         check(steps[:stop+1], (plateau,) * (stop+1), "step plateau")
         check(all(a > b for a, b in zip(steps[stop:], steps[stop+1:])), True, "step taper")
         check(steps[-1], last, "last step")

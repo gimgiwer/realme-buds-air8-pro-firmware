@@ -6,6 +6,8 @@ In **1.1.0.90**, encoded frames and decoded PCM use shared frame queues. A separ
 
 See also: [CP model data boundaries](cp-model-map.md).
 
+See also: [RAM1 nominal utility entries](ram1-utilities.md).
+
 ## How the host asks for work
 
 The four codec overlays call the same resident helpers. Addresses in this table are **slot-relative execution aliases**: select the slot first.
