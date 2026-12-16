@@ -4,6 +4,8 @@ English | [Русский](cp0-local-spectral-reduction.ru.md) · [Complex subtr
 
 The local ANF worker at `0x00204b2c` consumes two normalized score arrays. The one reached through context +0x60 has 36 floats and supplies the two means used to decide whether to overwrite the calculated residual with the original target spectrum. The array at +0x6c supplies a separate state decision.
 
+See also: [CP0 spectral statistics and reset gate](cp0-spectral-normalization.md).
+
 ## Residual decisions
 
 The helper at `0x0020819c` adds one binary32 value at a time in index order, starting at positive zero. It converts the signed endpoint difference to binary32 and divides by it. This is the arithmetic mean of already-computed scores, not an RMS or a mean of the complex residual. The callers shown here always pass increasing bounds.

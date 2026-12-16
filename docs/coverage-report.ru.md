@@ -10,17 +10,17 @@
 
 | Физическая область | Смещения в файле | Документированные данные | Непрозрачный блок | Кандидат Thumb | Конфликт | Не размечено | Всего |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Main XIP before sensor | `0x05bc6c..0x1c8e10` | 88938 | 0 | 472694 | 0 | 933828 | 1495460 |
+| Main XIP before sensor | `0x05bc6c..0x1c8e10` | 89324 | 0 | 473100 | 0 | 933036 | 1495460 |
 | Main RAM2 | `0x00b5a8..0x019b88` | 4736 | 0 | 14932 | 0 | 39180 | 58848 |
-| Main XIP after sensor | `0x1fbf74..0x23e104` | 226359 | 11088 | 0 | 0 | 33289 | 270736 |
+| Main XIP after sensor | `0x1fbf74..0x23e104` | 226435 | 11088 | 0 | 0 | 33213 | 270736 |
 | Main RAM1 | `0x0020b0..0x00b5a8` | 1431 | 308 | 11606 | 0 | 24791 | 38136 |
-| Sensor segment 0 | `0x1c8ea0..0x1e0c80` | 893 | 0 | 77568 | 0 | 19299 | 97760 |
-| CP text 0 | `0x01dca8..0x02b3b8` | 418 | 0 | 42142 | 0 | 12496 | 55056 |
+| Sensor segment 0 | `0x1c8ea0..0x1e0c80` | 917 | 0 | 77568 | 0 | 19275 | 97760 |
+| CP text 0 | `0x01dca8..0x02b3b8` | 442 | 0 | 42142 | 0 | 12472 | 55056 |
 | Sensor segment 2 | `0x1e0ca0..0x1e780c` | 15194 | 0 | 0 | 0 | 12306 | 27500 |
 | Main initialized data | `0x23e104..0x2444c8` | 8385 | 6592 | 0 | 0 | 10563 | 25540 |
 | CP data 6 | `0x050f24..0x05a4c8` | 29693 | 0 | 0 | 0 | 8615 | 38308 |
 | Main upper RAM | `0x019b88..0x01d0c8` | 180 | 0 | 10522 | 0 | 2930 | 13632 |
-| Sensor segment 4 | `0x1e780c..0x1fa36c` | 1068 | 0 | 73156 | 0 | 2416 | 76640 |
+| Sensor segment 4 | `0x1e780c..0x1fa36c` | 1120 | 0 | 73156 | 0 | 2364 | 76640 |
 | CP data 8 | `0x05a4cc..0x05bc60` | 3924 | 0 | 0 | 0 | 2112 | 6036 |
 | Sensor segment 5 | `0x1fa36c..0x1fbef8` | 5089 | 0 | 0 | 0 | 1963 | 7052 |
 | CP resident | `0x01d0c8..0x01dc40` | 40 | 0 | 1204 | 0 | 1692 | 2936 |
@@ -54,21 +54,21 @@
 | CP data 9 | `0x05bc60..0x05bc64` | 4 | 0 | 0 | 0 | 0 | 4 |
 | CP data 10 | `0x05bc64..0x05bc68` | 4 | 0 | 0 | 0 | 0 | 4 |
 | CP data 11 | `0x05bc68..0x05bc6c` | 4 | 0 | 0 | 0 | 0 | 4 |
-| Итого |  | 391320 | 74052 | 801370 | 0 | 1110566 | 2377308 |
+| Итого |  | 391882 | 74052 | 801776 | 0 | 1109598 | 2377308 |
 
 ## Крупнейшие отдельные неразмеченные диапазоны
 
 | Физическая область | Смещения в файле | Байты |
 | --- | --- | ---: |
 | Main XIP before sensor | `0x1c1b61..0x1c8e10` | 29359 |
-| Main XIP before sensor | `0x0d4ce2..0x0d9ee8` | 20998 |
+| Main XIP before sensor | `0x0d5ca8..0x0d9ee8` | 16960 |
 | Main XIP before sensor | `0x0cf334..0x0d2b8c` | 14424 |
 | Main XIP before sensor | `0x156d4c..0x15a528` | 14300 |
 | Main XIP before sensor | `0x0ff98e..0x102fd0` | 13890 |
 | Main XIP before sensor | `0x142422..0x1459cc` | 13738 |
 | Main XIP before sensor | `0x17560e..0x177fe0` | 10706 |
-| Main XIP before sensor | `0x19f091..0x1a18d0` | 10303 |
 | Main XIP before sensor | `0x10eb24..0x111148` | 9764 |
-| Main XIP before sensor | `0x0f0ae4..0x0f2de4` | 8960 |
 | Main XIP before sensor | `0x11ae4a..0x11ce14` | 8138 |
 | Main XIP before sensor | `0x184080..0x186040` | 8128 |
+| Main XIP before sensor | `0x0f0ae4..0x0f2a58` | 8052 |
+| Main XIP before sensor | `0x198f02..0x19ad56` | 7764 |

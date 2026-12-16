@@ -16,6 +16,8 @@ The previously identified 32-byte ECNS vtable is not counted again. This pass le
 
 See also: [Peripheral initializer records](init-peripheral-tail.md).
 
+See also: [Mean-square operator and its constructor](xip-mean-square-operator.md).
+
 ## One weight stream, two directions
 
 The 257-bin path sets its run count to 40 at `0x002067bc..0x002067c4`. Its run table at file `0x050130` supplies **40** `(first_bin, count)` pairs. Each interval ends at or before bin index 257 (exclusive); the counts sum to **509**, not 257. The intervals overlap, so the 509 weights are organized by run, not by unique bin. The sampled coefficients are all strictly positive and no greater than 1.

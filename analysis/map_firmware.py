@@ -327,6 +327,14 @@ def walk_contexts(d, rows):
     # See verify_spatial_audio, verify_xip_voice_buffer_reset and
     # verify_main_anc_event_consumers for the four Thumb pointers.
     main_roots += [0x0C0DF690, 0x0C108A14, 0x0C0F7B4C, 0x0C0F7C28]
+    # Two MEAN_SQUARE entries and four constant-return local audio labels.
+    # Only use the descriptor fields confirmed by the corresponding checks.
+    audio_refs = [unpack_from("<I", d, off)[0] for off in (
+        0x2073F0, 0x0F2BE4, 0x204EF4, 0x204F04, 0x204F14, 0x204F24,
+    )]
+    if audio_refs != [0x0C10AB89, 0x0C10AA59, 0x0C0EDC99, 0x0C0EDC9D, 0x0C0EDCA1, 0x0C0EDCA5]:
+        raise ValueError("Unexpected mean-square or local audio entry")
+    main_roots += audio_refs
     # Indirect targets verified by verify_sensor_callbacks.py.
     sensor_capture = unpack_from("<5I", d, 0x1E53AC)
     sensor_task8 = unpack_from("<I", d, 0x1E6010)[0]

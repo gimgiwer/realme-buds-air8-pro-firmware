@@ -4,6 +4,8 @@ English | [Русский](xip-assist-fir-processing.ru.md) · [Resampler coeffi
 
 The local ANC Assist PCM path can compact five scratch lanes in place. The decimator stages each input block, emits fewer words into the front of the same lane, then keeps the exact input history needed for the next block. This is a static path through the stock image, not a recording or a physical microphone assignment.
 
+See also: [FIR interpolation phases and history](xip-assist-fir-interpolation.md).
+
 ## Frame handoff and layout
 
 At `0x0c0f6548..0x0c0f6554`, the caller shifts an incoming byte count right by two and divides by the configured word at `0x200ca840`, producing the per-lane input count. In the evidenced branch, the rate word `0x200ca858` is compared with 32,000 at `0x0c0f657c`, and the alternate-path word `0x200ca848` must be zero at `0x0c0f6588..0x0c0f658e`. The call at `0x0c0f6598` passes scratch base `0x200e3890`, a 720-word lane stride and that input count. The 16,000 branch skips that call. The other branches are not reconstructed here.

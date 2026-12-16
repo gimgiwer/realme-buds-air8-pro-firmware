@@ -10,6 +10,8 @@ See also: [Stereo mixing and lane scales](xip-spatial-lane-transition.md).
 
 See also: [Stereo fade and high-rate sample expansion](xip-spatial-transition-control.md).
 
+See also: [Local audio and control labels](xip-audio-ui-labels.md).
+
 ## Initialization and requests
 
 - The entry of `stereo_surround_init` is `0x0c0df258` (unpacked file `0x0c7258`), not `0x2c0df3c0`. The latter is the data alias of the second halfword of a `strd` at `0x0c0df3be`. The initializer's diagnostic loads the name at `0x0c0df49a`; `0x0c0df27a` allocates a `0x218`-byte state. A2DP setup calls `0x0c1a3a2c` from `0x0c1a899a`. That wrapper calls the initializer at `0x0c1a3ad2` with config `0x2c255c30` and stores the result at `0x20136100`.
