@@ -4,6 +4,8 @@
 
 Static evidence from unpacked firmware **1.1.0.90**. Sensor segment 2 maps file offset `0x1e0ca0` to load address `0x20300140`. Instruction addresses here are even Thumb execution addresses. All file ranges are half-open. The eight additions cover **468 bytes**. They do not duplicate the [fixed FFT tables](sensor-tables.md) or previously documented [binary32 trigonometric tables](sensor0-code.md#from-filter-coefficients-to-sinecosine).
 
+See also: [Sensor filter parameter bounds](sensor-filter-parameter-bounds.md).
+
 ## Trigonometric argument reduction
 
 The complex twiddle setup in [the factor-based FFT](sensor4-modes.md#factor-based-fft-worker) calls the binary64 trigonometric wrappers through `0x004ca458 → 0x0054f5b0 → 0x00552598` and `0x004ca470 → 0x0054f5ac → 0x00552748`. Their non-small finite paths call the same argument reducer `0x005529f8` (`0x005525c6` and `0x00552776`). Both mask the returned multiple to two bits before selecting the signed sine/cosine kernel. The generic reducer also supports large inputs; its presence does not show that the FFT's normal twiddle angles take that large-input branch.

@@ -18,6 +18,8 @@ Independent FFmpeg checks also decoded all five runs to a null sink with error c
 
 See also: [Voice prompt queue](prompt-queue.md).
 
+See also: [Voice prompt source records](xip-prompt-source-records.md).
+
 ## Two proven data references
 
 - At XIP `0x0c078164`, a short accessor returns the words in its literal pool `0x2c078170/0x2c078174`: flash pointer `0x2c1c5bcc` and length `0x1259c` (75,164 bytes). These match the complete 32 kHz run. The accessor alone does not establish a product event or spoken language.

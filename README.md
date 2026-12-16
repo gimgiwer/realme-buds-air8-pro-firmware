@@ -103,6 +103,12 @@ OTA image for firmware `1.1.0.90`, reported by the repository author as captured
 - [Sensor PCM decimator arithmetic](docs/sensor-decimator-math.md).
 - [XIP voice DSP and audio labels](docs/xip-voice-dsp-labels.md).
 - [Local XIP audio arithmetic](docs/xip-local-audio-math.md).
+- [CP0 voice filter literals](docs/cp0-voice-filter-literals.md).
+- [Media startup labels](docs/xip-media-init-labels.md).
+- [Sensor filter parameter bounds](docs/sensor-filter-parameter-bounds.md).
+- [LLAC post-transform arithmetic](docs/cp6-post-transform-math.md).
+- [Voice prompt source records](docs/xip-prompt-source-records.md).
+- [Local audio control initializers](docs/init-local-audio-controls.md).
 
 ## File metadata
 
@@ -303,6 +309,12 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Арифметика дециматора PCM в sensor_hub](docs/sensor-decimator-math.ru.md).
 - [Метки голосового DSP и аудио в XIP](docs/xip-voice-dsp-labels.ru.md).
 - [Локальная аудиообработка в XIP](docs/xip-local-audio-math.ru.md).
+- [Литералы голосовых фильтров CP0](docs/cp0-voice-filter-literals.ru.md).
+- [Метки запуска аудио](docs/xip-media-init-labels.ru.md).
+- [Границы параметров фильтров sensor_hub](docs/sensor-filter-parameter-bounds.ru.md).
+- [Арифметика LLAC после преобразования](docs/cp6-post-transform-math.ru.md).
+- [Записи источников голосовых подсказок](docs/xip-prompt-source-records.ru.md).
+- [Начальные значения аудиорегуляторов](docs/init-local-audio-controls.ru.md).
 
 OTA: **1 454 206 байт**, 19 потоков LZMA1. После распаковки: **2 377 308 байт**. Идентификатор изделия `0x066C12`, контрольная сумма контейнера `0x4E9CC64B`. [Хеши и пример распаковки](#file-metadata). [Статическая проверка](#reproduce-the-static-checks) читает файл и не запускает прошивку.
 

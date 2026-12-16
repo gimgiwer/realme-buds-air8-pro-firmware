@@ -14,6 +14,8 @@ Five exact spans add **38 bytes** of initialized main sound state in the **1.1.0
 
 See also: [Capsensor state initializers](capsensor-state-init.md).
 
+See also: [Local audio control initializers](init-local-audio-controls.md).
+
 ## Distinct volume pointer, IIR flags, and playback lane budgets
 
 - **DAC volume descriptor.** The stored pair is already cited in the [volume analysis](audio-gain.md). The setter at `0x0c097530` writes both fields on either branch: it stores a supplied pointer and length, or restores the 18-entry default on a null pointer. The getter at `0x0c09755c` loads both words, reads a signed byte by index, and uses the last byte for an out-of-range unsigned index on the normal nonempty-table path. The pair is not an immutable table choice.

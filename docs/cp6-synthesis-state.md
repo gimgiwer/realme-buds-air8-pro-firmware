@@ -4,6 +4,8 @@ English | [Русский](cp6-synthesis-state.ru.md) · [Generated rotations](c
 
 In firmware **1.1.0.90**, LLAC clears a transform workspace and converts synthesized floating-point samples directly into signed 32-bit work words. Both checked format branches write full words, but they quantize differently. This pass adds **24 bytes in three CP text 6 literal spans**; the initialized runtime buffers are not more bytes in the file map.
 
+See also: [LLAC post-transform arithmetic](cp6-post-transform-math.md).
+
 ## Workspace initialization and extent
 
 The length setup uses signed multiply-high and shifts at `0x00208382..0x00208388` to divide the positive context input by 100. The case tested against 44,100 at `0x002083a0` overrides the usual result with 440; the 48,000 setup divides to 480. On the checked synthesis setup path, the half-length write at `0x00208462..0x00208466` produces N=220 or N=240 at context `+0x20`.

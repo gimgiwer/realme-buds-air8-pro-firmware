@@ -12,6 +12,8 @@ This pass types **253 bytes and nine names** in the unpacked **1.1.0.90** image.
 | `0x1a5844..0x1a5866` | 34 | `audio_flinger_cap` and `audio_flinger` thread names. |
 | `0x1a58e4..0x1a58f9` | 21 | `APP_MULTIPOINT_TIMER`, the local playback timing-window timer. |
 
+See also: [Media startup labels](xip-media-init-labels.md).
+
 ## Separate playback timers
 
 The text pairs appear in descending slot order in the image. Each pair names `APP_A2DP_DELAY_PLAY_A2DP_TIMERn` and `APP_CHECK_A2DP_RESTERAMING_TIMERn`; the spelling `RESTERAMING` is literal. Their descriptors use one shared callback per timer kind, with the corresponding local device record passed as the callback argument. The resulting handles go to record +`0x160` and +`0x158` respectively. The **2,000** and **3,000** timer arguments belong to different conditional actions, not two measured streaming delays or two modes of a single timer.
