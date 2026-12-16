@@ -6,6 +6,8 @@ The 120- and 480-pair branches in stock 1.1.0.90 each have a merge that the [240
 
 See also: [LHDC v5 four-way merges at lengths 120 and 480](cp8-outer-radix4-merges.md).
 
+See also: [LHDC v5 three-way merges at lengths 120 and 480](cp8-three-way-merges.md).
+
 ## Which pairs meet
 
 The branch at `0x00201940` saves the state pointer and selects a working length. Write B for the incoming work pointer in r2. Both branches save a cursor that begins at B−72 bytes. It advances by 40 bytes between five-pair gathers. A counter advances on each gather, resets after three and increments a second counter. When the second counter reaches two, the merge consumes 30 pairs and clears that counter. This gives **four** merges for 120 pairs and **sixteen** for 480.

@@ -4,6 +4,8 @@ English | [Русский](cp0-anf-decision-streaks.ru.md) · [Upstream comparis
 
 After the paired comparisons, stock **1.1.0.90** slot 0 counts two different qualifying streaks. They share an unsigned count limit but write different state. This is the finite local ANF path, not a physical state label, an elapsed time or the separate divergence-counter reset.
 
+See also: [CP0 startup averaging and rounding](cp0-anf-startup-average.md).
+
 ## Factor seeds
 
 Before the comparison stage, `0x00204ca4..0x00204cfc` prepares two source factors in C+`0x40` and C+`0x44`. For finite inputs with positive denominators, the values are an upper cap of 10 on `b32(C[+0x78] / b32(C[+0x70] + eps))` and `b32(C[+0x7c] / b32(C[+0x74] + eps))`, respectively. `b32` rounds one operation to binary32 and **eps** is the exact word `0x322bcc77` (about 1e-8). The cap is not a two-sided clamp. Both later transitions copy the seed factors into C+`0x48` and C+`0x4c`.

@@ -4,6 +4,8 @@ English | [Русский](cp6-radix15-mixed-outputs.ru.md) · [Outputs 0, 5 and
 
 This pass traces the eight outputs of the stock **1.1.0.90** CP6 15-pair butterfly that are not at multiples of 3 or 5. Their exact binary32 calculation reuses intermediate values from the two complementary output sets. Together the three reports cover all fifteen outputs of the **local** butterfly at `0x00203458`, not the complete mixed-radix transform, synthesis path or firmware.
 
+See also: [LLAC: full 120-pair transform and output order](cp6-r120-joined-transform.md).
+
 ## Shared arithmetic
 
 Use A0, A1, B0 and B1 as defined in the [0/5/10 report](cp6-radix15-third-harmonics.md). Y[5] and Y[10] below are those same rounded pairs. The earlier [3/6/9/12 report](cp6-radix15-fifth-harmonics.md) defines the unshifted centers Cplus and Cminus and the swapped skew pairs A and B. These are inputs to the remaining formulas, not values recovered by subtracting already rounded final outputs. Each pair operation below rounds each component separately to binary32; the sign of a negated addend follows the observed fused instructions.

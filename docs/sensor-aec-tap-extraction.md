@@ -4,6 +4,8 @@
 
 The 1.1.0.90 Sensor Hub can turn the learned packed spectral weights of the first [AEC training model](sensor-aec.md) into a short time-domain tap vector. The routine applies a real inverse transform separately for each partition, copies only a prefix and reuses its inverse workspace. This trace stops at local FIR buffers; it does not prove a bank write or identify a physical input.
 
+See also: [Sensor real FFT input and output layouts](sensor-real-fft-forward-layout.md).
+
 ## Partition geometry and the observed call
 
 The FIR stage-3 path checks that the saved stage at `0x004c47b4..0x004c47ba` is 2 and that the local byte at `FIR+0x1c2` is zero. It passes the transfer-function object and the destination from `FIR+0x184` at `0x004c47c2..0x004c47ca`. The bridge `0x004c1a98` selects only the first model pointer at object `+0x2c` and tail-branches to `0x0054e9e4`.

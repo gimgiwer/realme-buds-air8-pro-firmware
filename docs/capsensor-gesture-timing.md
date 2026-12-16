@@ -4,6 +4,8 @@ English | [Русский](capsensor-gesture-timing.ru.md) · [Gesture settings]
 
 The local classifier in **1.1.0.90** separates a provisional result, the saved per-lane candidate and the final returned code. The exact timing comparisons below use unsigned halfword configuration fields and signed scaled differences of recorded counters. These values do not identify elapsed wall-clock time, a physical sensor or a public gesture event.
 
+See also: [Wear detection: two history stability tests](capsensor-wear-history-stability.md).
+
 ## Release and held phases
 
 The shared configuration begins at `0x2c21f4d0`. The two strict release bounds and two held-phase limits are distinct from the four previously documented fields equal to 400.

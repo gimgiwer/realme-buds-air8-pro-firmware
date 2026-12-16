@@ -4,6 +4,8 @@
 
 In stock 1.1.0.90 one normal path from the [dynamic-EQ worker](xip-dynamic-eq-gain-update.md) constructs a normalized five-word biquad row. This page traces filter **type 8**, the builder's coefficient and state layout, and the worker's subsequent reorder. It describes an internal argument and a synthetic host calculation, not a user-visible gain setting or which filter is active on hardware.
 
+See also: [Dynamic EQ sample order and filter state](upper-ram-deq-output-biquad.md).
+
 ## Call and angle
 
 The caller builds the output at `sp+0x20` and calls `0x0c0e13c4` at `0x0c0de95c`. Respectively, it passes the rate word from the context, a frequency obtained by signed truncation, the type byte, the working gain scalar `g`, and the band argument `Q` into the builder (`0x0c0de940..0x0c0de95c`). The guarded table subtracts 2 from the type and limits the index to 8. The type-8 index is 6: the [already mapped dispatch row](xip-audio-state-islands.md) at `0x0c93f4` contains halfword `0x0204`, selecting `0x0c0e17f0` from the PC base `0x0c0e13e8`.

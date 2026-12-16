@@ -569,10 +569,11 @@ def walk_contexts(d, rows):
         if d[p:p+4] != bytes.fromhex("41f6ad62") or d[p+6:p+10] != bytes.fromhex("c0f24d02"):
             raise ValueError("Unexpected sensor expansion callback")
     sensor_expand = 0x004D1EAD
-    # N=512 inverse initializer selected by the sensor echo-filter setup.
-    sensor_inverse = unpack_from("<I", d, 0x1C9F58)[0]
-    if sensor_inverse != 0x005400FD:
-        raise ValueError("Unexpected sensor inverse initializer")
+    # Real-transform initializers for 512, 128 and 256 points.
+    # The 256-point entry is already reached by the existing walk.
+    sensor_transforms = unpack_from("<3I", d, 0x1C9F58)
+    if sensor_transforms != (0x005400FD, 0x00540135, 0x005400C5):
+        raise ValueError("Unexpected sensor real-transform initializers")
     contexts = [("Main MCU",main,main_roots),
                 ("Sensor hub",{"Sensor segment 0":0x00540000,"Sensor segment 4":0x004C0000},
                  [0x00540000,0x0054256C,0x004C0000,0x004C2F80,0x004C4560,
@@ -582,7 +583,7 @@ def walk_contexts(d, rows):
                   0x004C0F84,0x004C0D7C,0x00549188,*sensor_capture,sensor_task8,
                   0x00548954,0x00556D50,*sensor_call_tx,*sensor_call_rx,*sensor_audio_rx,
                   sensor_rx_thread,sensor_tx_thread,0x0054F9DC,0x0054F5BC,0x00546E10,sensor_expand,
-                  0x004D27F8,sensor_inverse]),
+                  0x004D27F8,*sensor_transforms[:2]]),
                 ("CP base",{"CP resident":0x20000000},
                  [0x20000000,0x20000850,0x200008C0,0x20000900,0x20000958,
                   0x20000994,0x200009A0,0x200009FC,
