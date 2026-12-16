@@ -4,6 +4,8 @@ English | [Русский](xip-battery-gauge-accumulator.ru.md) · [Battery repo
 
 Stock **1.1.0.90** keeps a local integer accumulator and a coarser byte. On the ordinary increasing path, the remainder is saved even when the working index does not change. The stored voltage-bin threshold is a table entry for that index, not a new battery sample. These are local calculations, not a model of charge current, time to charge, state of health, or a phone's display.
 
+See also: [Battery samples: five-slot average and coarse level](xip-battery-sample-window.md).
+
 ## Three quantities and their initialization
 
 The initializer at `0x0c076284` installs the voltage-bin table and the two increment tables through getters at `0x0c076944`, `0x0c07694c` and `0x0c076954`. It sets the accumulator to 65,000 (`0x0c0762a8`), working index to 100 (`0x0c0762b0`), and the corresponding threshold to table index 100, 4,440 (`0x0c0762b8..0x0c0762c4`). Those are the initial writes at this point, not a reading or a guarantee of the eventual boot state. The [existing table census](battery-reporting.md#voltage-table-and-smoothing) describes the table bytes separately.

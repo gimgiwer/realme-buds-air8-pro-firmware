@@ -10,6 +10,8 @@ See also: [Sensor segment 5 data](sensor5-data.md).
 
 See also: [Sensor wind metric smoothing](sensor-wind-metric-smoothing.md).
 
+See also: [Wind status during a pending transition](sensor-wind-pending-transitions.md).
+
 ## Two additional named entries
 
 | Name | Entry | File offset | Direct call | Diagnostic reference |
@@ -69,7 +71,7 @@ The caller loads a pointer table at `0x20306aa0` (file `0x1e7600`) for the diagn
 
 1. **Raw state.** Reset clears the 100-byte history and writes bytes `01 01 01 00` at `W+0x68..0x6b`. The first `TBB` at `0x004cd600` checks `(unsigned)(previous - 1) <= 6`. Only 1, 3, 5 and 7 have dedicated branches. For finite indicator `v`, let `T14`, `T1c`, `T18` denote floats at the corresponding hexadecimal configuration offsets. The tests for 1→3, 3→5 and 5→7 use `v < T - 0.035` respectively. The reverse steps use `v > T + 0.035`. The state is retained between thresholds. The candidate byte is at `+0x69`; it is copied to `+0x68` at `0x004cd866`.
 2. **Vote.** At `0x004cd6fa`, the overlap-safe move `0x00554ad6` shifts 99 bytes from `W+4` to `W+5`. The candidate goes into `W+4`. Ten iterations of ten comparisons per class count codes 7, 5 and 3. If their **combined** count is at least 34 (`CMP #34; BLT` at `0x004cd800`), the most frequent of the three wins, ties favoring 7 over 5 over 3. Thus 12/11/11 votes suffice for a winner. Below 34, the result at `+0x6a` changes to 1 only when the unsigned counter at `+0x6c` reaches the threshold at configuration `+8`. The counter increments on 1 and clears after the test for other candidates.
-3. **Report.** The code compares the vote against `W+0x80`. With no transition pending, lower/higher targets must pass unsigned elapsed-count thresholds (`>=`, configuration `+0x3c/+0x44`). It emits an even intermediate code and saves the odd target at `W+0x6b`. Completion compares for **equality** with `+0x40/+0x48` and checks masks `0x2a/0xa8` respectively. For example, both 1→3 and 3→1 can emit 2 first despite its directional name. The code counts updates, not documented milliseconds.
+3. **Report.** The code compares the vote against `W+0x80`. With no transition pending, lower/higher targets must pass unsigned elapsed-count thresholds (`>=`, configuration `+0x3c/+0x44`). When the transition starts, it writes an even intermediate code to the output byte, saves the odd target at `W+0x6b` and copies the vote into `W+0x80`. It checks for completion in the same visit, so a zero duration may overwrite that intermediate before return. Completion compares for **equality** with `+0x40/+0x48` and checks masks `0x2a/0xa8` respectively. For example, both 1→3 and 3→1 can emit 2 first despite its directional name. The code counts updates, not documented milliseconds.
 4. **Caller.** On return 1, `0x004c9006..0x004c903c` writes 1, halfword `0x10` and the status byte at offsets `0/+0x10/+0x30` of the event routine's fourth argument. A *second* bounded `TBB` at `0x004c904a` maps codes 1–7 to configuration words `+0x20..0x38` and copies the selected word to output `+0x18`. This is an internal handoff, not a Bluetooth packet definition.
 
 ## Check the evidence

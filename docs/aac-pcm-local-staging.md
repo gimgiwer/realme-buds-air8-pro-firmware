@@ -4,6 +4,8 @@ English | [Русский](aac-pcm-local-staging.ru.md) · [Earlier SBC/AAC audi
 
 The AAC overlay's local adapter converts an output capacity in bytes to 16-bit slots, writes a PCM byte count to the output descriptor, and folds one interval of raw return codes into a single code. This is the output-side suffix of the adapter entered at `0x00201a58`, on the path from `0x00201a74` through the return at `0x00201aaa`.
 
+See also: [AAC PCM: two views of the output byte count](aac-pcm-info-bridge.md).
+
 ## Capacity and output size
 
 The instruction at `0x00201a5e` saves the adapter's third argument as the descriptor pointer. In the suffix, the load at `0x00201a74` reads the word at descriptor offset `0x04`. At `0x00201a7a`, a logical shift right by one divides this byte capacity by two, discarding the low bit. The call at `0x00201a7e` passes the buffer pointer at offset `0x00` and the resulting number of halfword slots. For example, 4,096 bytes become 2,048 slots. No division by a channel count occurs here, so the argument is not a count of PCM frames.

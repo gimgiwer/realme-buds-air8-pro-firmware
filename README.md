@@ -40,6 +40,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [SBC and AAC overlay data](docs/sbc-aac-data.md).
 - [SBC and AAC nominal audio helpers](docs/sbc-aac-kernels.md).
 - [AAC local PCM staging](docs/aac-pcm-local-staging.md).
+- [AAC PCM: two views of the output byte count](docs/aac-pcm-info-bridge.md).
 
 **LHDC and LLAC: slot 6**
 
@@ -190,6 +191,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [CP0 beamformer: 32 nonzero control weights](docs/cp0-beamformer-control-taper.md).
 - [Voice callback order and final PCM conversion](docs/xip-voice-process-order.md).
 - [CP0 voice frame handoff and worker order](docs/cp0-voice-frame-dispatch.md).
+- [CP0 voice modules: objects and callback binding](docs/cp0-voice-module-construction.md).
 - [Voice workspace requests and layout](docs/voice-workspace-sizing.md).
 - [RAM1 voice DSP helpers](docs/ram1-voice-dsp.md).
 
@@ -333,6 +335,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 **Sensor decisions**
 
 - [Sensor event and wind pipeline](docs/sensor-wind-event.md).
+- [Wind status during a pending transition](docs/sensor-wind-pending-transitions.md).
 - [Sensor wind metric smoothing](docs/sensor-wind-metric-smoothing.md).
 - [Tone peaks and the four howling tests](docs/sensor-tone-peak-classification.md).
 - [Noise thresholds and transition counters](docs/sensor-noise-transitions.md).
@@ -434,6 +437,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Peripheral sample and state transitions](docs/peripheral-sampling-state.md).
 - [Local battery level state](docs/battery-level-state.md).
 - [Battery level: accumulator and integer steps](docs/xip-battery-gauge-accumulator.md).
+- [Battery samples: five-slot average and coarse level](docs/xip-battery-sample-window.md).
 - [Local case or wear state transition](docs/case-and-wear-transition.md).
 - [Shared application timer queue](docs/xip-app-timer-queue.md).
 - [Capsensor calibration arithmetic](docs/capsensor-calibration-arithmetic.md).
@@ -451,6 +455,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Voice prompt source records](docs/xip-prompt-source-records.md).
 - [Local prompt playback configuration](docs/xip-prompt-playback-config.md).
 - [Prompt playback rate from a saved 12-byte record](docs/xip-prompt-rate-config.md).
+- [Prompt stream: start, fade and stop](docs/xip-prompt-stream-lifecycle.md).
 - [Local prompt sample worker](docs/xip-prompt-sample-worker.md).
 - [Local prompt gain targets](docs/xip-prompt-playback-fade.md).
 - [Local audio and control labels](docs/xip-audio-ui-labels.md).
@@ -462,6 +467,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 
 - [RTOS thread creation](docs/rtos-threads.md).
 - [RTX timer callbacks: deadlines, queue slots and execution](docs/rtx-timer-callback-queue.md).
+- [RTX: 21 thread records and their stack reservations](docs/rtx-thread-descriptor-index.md).
 - [AudioFlinger objects and operation names](docs/xip-audioflinger-records.md).
 - [Runtime event dispatch](docs/runtime-dispatch.md).
 - [MCU initialized data](docs/init-data-map.md).
@@ -635,6 +641,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Данные оверлеев SBC и AAC](docs/sbc-aac-data.ru.md).
 - [Штатные аудиофункции SBC и AAC](docs/sbc-aac-kernels.ru.md).
 - [Подготовка PCM на выходе AAC](docs/aac-pcm-local-staging.ru.md).
+- [Выход AAC: два способа подсчёта байтов PCM](docs/aac-pcm-info-bridge.ru.md).
 
 **LHDC и LLAC: слот 6**
 
@@ -785,6 +792,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Формирователь луча CP0: 32 ненулевых веса](docs/cp0-beamformer-control-taper.ru.md).
 - [Порядок вызовов в голосовом тракте и преобразование в PCM](docs/xip-voice-process-order.ru.md).
 - [Передача речевого блока и порядок обработки на CP0](docs/cp0-voice-frame-dispatch.ru.md).
+- [Речевые модули CP0: объекты и привязка обработчиков](docs/cp0-voice-module-construction.ru.md).
 - [Размеры рабочих областей голосового тракта](docs/voice-workspace-sizing.ru.md).
 - [Функции голосового DSP в RAM1](docs/ram1-voice-dsp.ru.md).
 
@@ -928,6 +936,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 **Классификация на сенсорном ядре**
 
 - [Детекторы событий и ветра](docs/sensor-wind-event.ru.md).
+- [Статус ветра во время перехода](docs/sensor-wind-pending-transitions.ru.md).
 - [Сглаживание метрики ветра в sensor_hub](docs/sensor-wind-metric-smoothing.ru.md).
 - [Тональные пики и четыре условия обнаружения свиста](docs/sensor-tone-peak-classification.ru.md).
 - [Пороги шума и счётчики переходов](docs/sensor-noise-transitions.ru.md).
@@ -1029,6 +1038,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Выборки и состояния периферии](docs/peripheral-sampling-state.ru.md).
 - [Локальное состояние уровня заряда](docs/battery-level-state.ru.md).
 - [Уровень заряда: накопитель и целочисленные шаги](docs/xip-battery-gauge-accumulator.ru.md).
+- [Отсчёты батареи: среднее по пяти значениям и грубая оценка заряда](docs/xip-battery-sample-window.ru.md).
 - [Локальный переход состояния кейса или ношения](docs/case-and-wear-transition.ru.md).
 - [Общая очередь таймеров приложения](docs/xip-app-timer-queue.ru.md).
 - [Арифметика калибровки ёмкостного датчика](docs/capsensor-calibration-arithmetic.ru.md).
@@ -1046,6 +1056,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Записи источников голосовых подсказок](docs/xip-prompt-source-records.ru.md).
 - [Локальная настройка воспроизведения подсказок](docs/xip-prompt-playback-config.ru.md).
 - [Частота воспроизведения подсказки из 12-байтовой записи](docs/xip-prompt-rate-config.ru.md).
+- [Поток подсказок: запуск, затухание и остановка](docs/xip-prompt-stream-lifecycle.ru.md).
 - [Локальная обработка отсчётов подсказки](docs/xip-prompt-sample-worker.ru.md).
 - [Целевое усиление звуковых подсказок](docs/xip-prompt-playback-fade.ru.md).
 - [Локальные метки звука и управления](docs/xip-audio-ui-labels.ru.md).
@@ -1057,6 +1068,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 
 - [Создание потоков RTOS](docs/rtos-threads.ru.md).
 - [Таймеры RTX: сроки, очередь и вызов обработчиков](docs/rtx-timer-callback-queue.ru.md).
+- [RTX: записи 21 потока и память для стеков](docs/rtx-thread-descriptor-index.ru.md).
 - [Объекты AudioFlinger и имена операций](docs/xip-audioflinger-records.ru.md).
 - [Диспетчеризация событий](docs/runtime-dispatch.ru.md).
 - [Инициализируемые данные MCU](docs/init-data-map.ru.md).

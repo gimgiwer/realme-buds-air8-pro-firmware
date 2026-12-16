@@ -52,6 +52,8 @@ See also: [Local prompt sample worker](xip-prompt-sample-worker.md).
 
 See also: [Prompt playback rate from a saved 12-byte record](xip-prompt-rate-config.md).
 
+See also: [Prompt stream: start, fade and stop](xip-prompt-stream-lifecycle.md).
+
 ## Effective volume-index sources
 
 Values in the last column are the stock initialized bytes, not gains in dB. The two other RAM sources are read at setup time; their contents are not inferred from nearby initializers.

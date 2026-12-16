@@ -69,7 +69,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 | Контекст | Начальные точки | Начальные точки и уникальные цели прямых вызовов | Инструкции | Уникальные байты |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 320 | 3582 | 206070 | 562240 |
+| Main MCU | 321 | 3583 | 206073 | 562252 |
 | Sensor hub | 55 | 520 | 51142 | 150640 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
@@ -242,6 +242,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Выборки и состояния периферии](peripheral-sampling-state.ru.md)
 - [Локальное состояние уровня заряда](battery-level-state.ru.md)
 - [Уровень заряда: накопитель и целочисленные шаги](xip-battery-gauge-accumulator.ru.md)
+- [Отсчёты батареи: среднее по пяти значениям и грубая оценка заряда](xip-battery-sample-window.ru.md)
 - [Локальный переход состояния кейса или ношения](case-and-wear-transition.ru.md)
 - [Общая очередь таймеров приложения](xip-app-timer-queue.ru.md)
 - [Арифметика калибровки ёмкостного датчика](capsensor-calibration-arithmetic.ru.md)
@@ -253,6 +254,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Записи источников голосовых подсказок](xip-prompt-source-records.ru.md)
 - [Локальная настройка воспроизведения подсказок](xip-prompt-playback-config.ru.md)
 - [Частота воспроизведения подсказки из 12-байтовой записи](xip-prompt-rate-config.ru.md)
+- [Поток подсказок: запуск, затухание и остановка](xip-prompt-stream-lifecycle.ru.md)
 - [Локальная обработка отсчётов подсказки](xip-prompt-sample-worker.ru.md)
 - [Целевое усиление звуковых подсказок](xip-prompt-playback-fade.ru.md)
 - [Локальные метки звука и управления](xip-audio-ui-labels.ru.md)
@@ -260,6 +262,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 **Области памяти и размещение кода**
 
 - [Таймеры RTX: сроки, очередь и вызов обработчиков](rtx-timer-callback-queue.ru.md)
+- [RTX: записи 21 потока и память для стеков](rtx-thread-descriptor-index.ru.md)
 - [Объекты AudioFlinger и имена операций](xip-audioflinger-records.ru.md)
 - [Диспетчеризация событий](runtime-dispatch.ru.md)
 - [Инициализируемые данные MCU](init-data-map.ru.md)
@@ -306,6 +309,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Таблицы ветвления сенсорного DSP](sensor4-modes.ru.md)
 - [Константы ANC в sensor_hub](sensor4-anc-constants.ru.md)
 - [Таблицы состояний шума, ветра и акустической обратной связи](sensor-event-state-labels.ru.md)
+- [Статус ветра во время перехода](sensor-wind-pending-transitions.ru.md)
 - [Сглаживание метрики ветра в sensor_hub](sensor-wind-metric-smoothing.ru.md)
 - [Тональные пики и четыре условия обнаружения свиста](sensor-tone-peak-classification.ru.md)
 - [Пороги шума и счётчики переходов](sensor-noise-transitions.ru.md)
@@ -367,6 +371,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Данные оверлеев SBC и AAC](sbc-aac-data.ru.md)
 - [Штатные аудиофункции SBC и AAC](sbc-aac-kernels.ru.md)
 - [Подготовка PCM на выходе AAC](aac-pcm-local-staging.ru.md)
+- [Выход AAC: два способа подсчёта байтов PCM](aac-pcm-info-bridge.ru.md)
 - [Таблицы синтеза LLAC](cp6-coefficients.ru.md)
 - [Границы кода DSP LLAC](cp6-dsp-code.ru.md)
 - [Преобразование восьми пар и округление в LLAC](cp6-radix8-butterfly.ru.md)
@@ -424,6 +429,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Сглаживание мощности и выбор альтернативного спектра на CP0](cp0-beamformer-alternate-selection.ru.md)
 - [Формирователь луча CP0: 32 ненулевых веса](cp0-beamformer-control-taper.ru.md)
 - [Передача речевого блока и порядок обработки на CP0](cp0-voice-frame-dispatch.ru.md)
+- [Речевые модули CP0: объекты и привязка обработчиков](cp0-voice-module-construction.ru.md)
 - [Опорный спектр и выбор остатка на CP0](cp0-cross-spectrum-cancellation.ru.md)
 - [Код модулей слота CP 0](cp0-code.ru.md)
 - [Порядок запуска слоёв CP0 и перенос истории](cp0-layer-run-state.ru.md)

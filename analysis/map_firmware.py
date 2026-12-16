@@ -75,6 +75,10 @@ def walk_contexts(d, rows):
     # Specific terminal paths reached through independently checked veneers.
     # Do not assume that arbitrary assertion-looking calls fail to return.
     in_context_terminal_calls = {
+        # Both ANC startup calls use the same terminal veneer. The
+        # adjacent pools contain thread descriptor literals, not code.
+        **{("Main XIP before sensor", va): 0x0C1B60C0 for va in (
+            0x0C0F612C, 0x0C0F6134, 0x0C0F613E, 0x0C0F8C96)},
         **{("Main XIP before sensor", va): 0x0C1B60C0 for va in (
             0x0C09EF9C, 0x0C09EFA4, 0x0C09EFAC, 0x0C09EFBA,
             0x0C09EFC4, 0x0C09EFCE, 0x0C09EFD6, 0x0C09EFDE)},
@@ -576,6 +580,12 @@ def walk_contexts(d, rows):
     if key_timers != [0x0C09667D, 0x0C096329]:
         raise ValueError("Unexpected key timer callbacks")
     main_roots.extend(key_timers)
+    # LDR r2 at 0x0C0FC52A passes this sample callback to the driver.
+    # See verify_xip_battery_sample_window for the five-slot average.
+    sample_callback = unpack_from("<I", d, 0x0E4530)[0]
+    if sample_callback != 0x0C0FC295:
+        raise ValueError("Unexpected battery sample callback")
+    main_roots.append(sample_callback)
     # RTX thread startup, deferred timer expiry and queue construction.
     # See verify_rtx_timer_callback_queue for the three exact references.
     require_bl(0x0C1ADC7A, 0x0C1AEDDC, 0x195C7A)
