@@ -11,6 +11,8 @@ Stock 1.1.0.90 has two adjacent audio timer records. Both start paths request **
 
 The record order is opposite the order of the handle slots. Each record is 20 bytes: an odd Thumb callback word, a name pointer and three zeros. Both constructor sites call `0x0c1accd8` with a zero second argument. That wrapper extracts the callback and advances the record pointer by four bytes.
 
+See also: [Audio startup: trigger countdown and exact masks](xip-audio-trigger-timer.md).
+
 ## Counter: start, renewal and stop
 
 The path at `0x0c101f38` retrieves or creates its handle, clears the eight bytes at `0x20100248` through a single D-register store and calls the timer-start wrapper. The arithmetic at `0x0c10192e..0x0c10193a` shows why this is a counter, not a floating-point measurement: the low word receives an integer addition and its carry feeds the high word. This check is intentionally local to the addition; it does not identify a unit for the increment.

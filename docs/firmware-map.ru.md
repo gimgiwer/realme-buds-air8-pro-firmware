@@ -69,8 +69,8 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 | Контекст | Начальные точки | Начальные точки и уникальные цели прямых вызовов | Инструкции | Уникальные байты |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 334 | 3696 | 210593 | 574896 |
-| Sensor hub | 55 | 520 | 51135 | 150626 |
+| Main MCU | 337 | 3703 | 210744 | 575290 |
+| Sensor hub | 55 | 520 | 51090 | 150536 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
 | CP overlay 1 | 15 | 35 | 1186 | 3048 |
@@ -99,6 +99,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 **Воспроизведение, A2DP и оверлеи кодеков**
 
 - [A2DP: два таймера на 10 секунд с разными задачами](xip-a2dp-two-timer-state.ru.md)
+- [Запуск аудио: таймер и точные маски готовности](xip-audio-trigger-timer.ru.md)
 - [PCM: расчёт периода полубуфера и сравнение со счётчиком](xip-stream-half-buffer-timing.ru.md)
 - [Блокировки при синхронизации воспроизведения и арифметика ПИД](xip-playback-sync-records.ru.md)
 - [Синхронизация воспроизведения: история и входы ПИД](xip-playback-difference-history.ru.md)
@@ -113,6 +114,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Компенсация слуха: пределы усиления и выбор класса](xip-hearing-compensation-gain-policy.ru.md)
 - [Синтез и изменение громкости тестового тона](xip-hearing-tone-renderer.ru.md)
 - [Спектр и усреднение при сканировании уха](xip-ear-scan-spectrum.ru.md)
+- [Сканирование уха: сглаживание и проверка знаков](xip-ear-scan-spectrum-smoothing.ru.md)
 - [Верхняя область ОЗУ: вещественное БПФ и зеркальные пары](upper-ram-real-fft-forward-fold.ru.md)
 - [Коррекция слухового профиля в эквалайзере воспроизведения](hearing-compensation-playback-eq.ru.md)
 - [Коэффициенты полочных фильтров коррекции слуха](hearing-compensation-shelf-coefficients.ru.md)
@@ -137,6 +139,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Пространственный звук: линии задержки и обратная связь](xip-spatial-delay-rings.ru.md)
 - [Пространственный звук: фильтр перед линиями задержки](xip-spatial-delay-prefilter.ru.md)
 - [Пространственный звук: смешивание пар линий задержки](xip-spatial-delay-pair-mix.ru.md)
+- [Пространственный звук: какие буферы очищаются при переключении](xip-spatial-transition-clears.ru.md)
 - [Смешивание и масштабирование стереоканалов](xip-spatial-lane-transition.ru.md)
 - [Плавное смешивание стереосигнала и расширение при высокой частоте](xip-spatial-transition-control.ru.md)
 - [Кривые усиления PCM и счётчик шагов](xip-pcm-gain-curves.ru.md)
@@ -358,6 +361,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 **Сигнальный процессор датчиков, КИХ и анализ спектра**
 
 - [КИХ датчика: какие коэффициенты читает квантователь](sensor-fir-tap-layout-and-raw-quantization.ru.md)
+- [КИХ датчика: расчёт отношения мощностей](sensor-fir-power-ratio-report.ru.md)
 - [Оценка Tonly: точные границы между четырьмя эталонами](sensor-tonly-nearest-reference.ru.md)
 - [Оценка Tonly: комплексное деление и усреднение логарифмов](sensor-tonly-ratio-aggregation.ru.md)
 - [Таблицы преобразований sensor_hub](sensor-tables.ru.md)
@@ -476,6 +480,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Обратное преобразование и перекрытие двух блоков LHDC v5](cp8-imdct-overlap.ru.md)
 - [LHDC v5: квантованный выход и исходная история перекрытия](cp8-quantized-overlap-replay.ru.md)
 - [LHDC v5: представление выходных данных и порядок каналов](cp8-pcm-output-layout.ru.md)
+- [LHDC v5: от квантованных слов к каналам PCM](cp8-quantized-pcm-lane-join.ru.md)
 
 **Эквалайзер, усиление и пространственный звук**
 
@@ -506,6 +511,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [БПФ на CP0: этапы с разным шагом и слитные операции поворота](cp0-fft-strided-radix4-stage.ru.md)
 - [БПФ на CP0: проверка прямого и обратного преобразований](cp0-real-fft-forward-inverse.ru.md)
 - [БПФ на CP0: вычисление коэффициентов по алгоритму прошивки](cp0-fft-stock-coefficient-generation.ru.md)
+- [Речь на CP0: проверка двух последовательных окон](cp0-voice-stft-two-hop-replay.ru.md)
 - [Вычисления голосового DSP на CP0](cp0-voice-nominal-math.ru.md)
 - [Среднеквадратичные значения и отношения в четырёх полосах CP0](cp0-ratio-smoothing.ru.md)
 - [Настройка речи на CP0: пересчёт коэффициентов усиления и мощности](cp0-voice-setup-scalar-maps.ru.md)

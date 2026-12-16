@@ -25,6 +25,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [Multipoint audio focus](docs/multipoint.md).
 - [A2DP buffering](docs/a2dp-latency-factor.md).
 - [A2DP: two 10-second timers with different roles](docs/xip-a2dp-two-timer-state.md).
+- [Audio startup: trigger countdown and exact masks](docs/xip-audio-trigger-timer.md).
 - [Playback clock correction](docs/playback-clock.md).
 - [A2DP stream lifecycle](docs/stream-lifecycle.md).
 - [PCM: nominal half-buffer period and counter comparison](docs/xip-stream-half-buffer-timing.md).
@@ -108,6 +109,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [LHDC v5 two-block inverse transform and overlap](docs/cp8-imdct-overlap.md).
 - [LHDC v5: quantized output and raw overlap history](docs/cp8-quantized-overlap-replay.md).
 - [LHDC v5: output representation and lane order](docs/cp8-pcm-output-layout.md).
+- [LHDC v5: following quantized words into PCM lanes](docs/cp8-quantized-pcm-lane-join.md).
 
 </details>
 
@@ -120,6 +122,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [Hearing compensation: gain limits and class selection](docs/xip-hearing-compensation-gain-policy.md).
 - [Hearing test tone synthesis and fades](docs/xip-hearing-tone-renderer.md).
 - [Ear scan spectrum and averaging](docs/xip-ear-scan-spectrum.md).
+- [Ear scan: smoothing and mixed signs](docs/xip-ear-scan-spectrum-smoothing.md).
 - [Upper RAM: real FFT and mirror arithmetic](docs/upper-ram-real-fft-forward-fold.md).
 - [Hearing compensation in playback EQ](docs/hearing-compensation-playback-eq.md).
 - [Hearing compensation shelf coefficients](docs/hearing-compensation-shelf-coefficients.md).
@@ -149,6 +152,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [Spatial PCM: delay lines and feedback](docs/xip-spatial-delay-rings.md).
 - [Spatial PCM: filtering before the delay lines](docs/xip-spatial-delay-prefilter.md).
 - [Spatial PCM: mixing paired delay lines](docs/xip-spatial-delay-pair-mix.md).
+- [Spatial PCM: which buffers reset on transitions](docs/xip-spatial-transition-clears.md).
 - [Stereo mixing and lane scales](docs/xip-spatial-lane-transition.md).
 - [Stereo fade and high-rate sample expansion](docs/xip-spatial-transition-control.md).
 - [Quiet PCM consumers](docs/quiet-routing.md).
@@ -263,6 +267,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [CP0 FFT: strided stages and fused rotations](docs/cp0-fft-strided-radix4-stage.md).
 - [CP0 FFT: complete forward and inverse host replay](docs/cp0-real-fft-forward-inverse.md).
 - [CP0 FFT: coefficients from the firmware arithmetic](docs/cp0-fft-stock-coefficient-generation.md).
+- [CP0 voice: two-hop spectral loopback](docs/cp0-voice-stft-two-hop-replay.md).
 - [CP0 voice DSP math](docs/cp0-voice-nominal-math.md).
 - [CP0 four-band RMS and held ratios](docs/cp0-ratio-smoothing.md).
 - [CP0 voice setup: conversion of gain and power factors](docs/cp0-voice-setup-scalar-maps.md).
@@ -403,6 +408,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 
 - [Adaptive FIR updates](docs/sensor-fir.md).
 - [Sensor FIR: which taps the quantizer reads](docs/sensor-fir-tap-layout-and-raw-quantization.md).
+- [Sensor FIR: power-ratio calculation](docs/sensor-fir-power-ratio-report.md).
 - [Sensor DSP callbacks](docs/sensor-callbacks.md).
 - [Tonly score: exact boundaries between four references](docs/sensor-tonly-nearest-reference.md).
 - [Tonly score: complex division and logarithmic averaging](docs/sensor-tonly-ratio-aggregation.md).
@@ -698,6 +704,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Переключение источников multipoint](docs/multipoint.ru.md).
 - [Буферизация A2DP](docs/a2dp-latency-factor.ru.md).
 - [A2DP: два таймера на 10 секунд с разными задачами](docs/xip-a2dp-two-timer-state.ru.md).
+- [Запуск аудио: таймер и точные маски готовности](docs/xip-audio-trigger-timer.ru.md).
 - [Синхронизация воспроизведения](docs/playback-clock.ru.md).
 - [Запуск и остановка A2DP](docs/stream-lifecycle.ru.md).
 - [PCM: расчёт периода полубуфера и сравнение со счётчиком](docs/xip-stream-half-buffer-timing.ru.md).
@@ -781,6 +788,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Обратное преобразование и перекрытие двух блоков LHDC v5](docs/cp8-imdct-overlap.ru.md).
 - [LHDC v5: квантованный выход и исходная история перекрытия](docs/cp8-quantized-overlap-replay.ru.md).
 - [LHDC v5: представление выходных данных и порядок каналов](docs/cp8-pcm-output-layout.ru.md).
+- [LHDC v5: от квантованных слов к каналам PCM](docs/cp8-quantized-pcm-lane-join.ru.md).
 
 </details>
 
@@ -793,6 +801,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Компенсация слуха: пределы усиления и выбор класса](docs/xip-hearing-compensation-gain-policy.ru.md).
 - [Синтез и изменение громкости тестового тона](docs/xip-hearing-tone-renderer.ru.md).
 - [Спектр и усреднение при сканировании уха](docs/xip-ear-scan-spectrum.ru.md).
+- [Сканирование уха: сглаживание и проверка знаков](docs/xip-ear-scan-spectrum-smoothing.ru.md).
 - [Верхняя область ОЗУ: вещественное БПФ и зеркальные пары](docs/upper-ram-real-fft-forward-fold.ru.md).
 - [Коррекция слухового профиля в эквалайзере воспроизведения](docs/hearing-compensation-playback-eq.ru.md).
 - [Коэффициенты полочных фильтров коррекции слуха](docs/hearing-compensation-shelf-coefficients.ru.md).
@@ -822,6 +831,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Пространственный звук: линии задержки и обратная связь](docs/xip-spatial-delay-rings.ru.md).
 - [Пространственный звук: фильтр перед линиями задержки](docs/xip-spatial-delay-prefilter.ru.md).
 - [Пространственный звук: смешивание пар линий задержки](docs/xip-spatial-delay-pair-mix.ru.md).
+- [Пространственный звук: какие буферы очищаются при переключении](docs/xip-spatial-transition-clears.ru.md).
 - [Смешивание и масштабирование стереоканалов](docs/xip-spatial-lane-transition.ru.md).
 - [Плавное смешивание стереосигнала и расширение при высокой частоте](docs/xip-spatial-transition-control.ru.md).
 - [Обработка тихого сигнала](docs/quiet-routing.ru.md).
@@ -936,6 +946,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [БПФ на CP0: этапы с разным шагом и слитные операции поворота](docs/cp0-fft-strided-radix4-stage.ru.md).
 - [БПФ на CP0: проверка прямого и обратного преобразований](docs/cp0-real-fft-forward-inverse.ru.md).
 - [БПФ на CP0: вычисление коэффициентов по алгоритму прошивки](docs/cp0-fft-stock-coefficient-generation.ru.md).
+- [Речь на CP0: проверка двух последовательных окон](docs/cp0-voice-stft-two-hop-replay.ru.md).
 - [Вычисления голосового DSP на CP0](docs/cp0-voice-nominal-math.ru.md).
 - [Среднеквадратичные значения и отношения в четырёх полосах CP0](docs/cp0-ratio-smoothing.ru.md).
 - [Настройка речи на CP0: пересчёт коэффициентов усиления и мощности](docs/cp0-voice-setup-scalar-maps.ru.md).
@@ -1076,6 +1087,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 
 - [Адаптивные коэффициенты FIR](docs/sensor-fir.ru.md).
 - [КИХ датчика: какие коэффициенты читает квантователь](docs/sensor-fir-tap-layout-and-raw-quantization.ru.md).
+- [КИХ датчика: расчёт отношения мощностей](docs/sensor-fir-power-ratio-report.ru.md).
 - [Обработчики сенсорного DSP](docs/sensor-callbacks.ru.md).
 - [Оценка Tonly: точные границы между четырьмя эталонами](docs/sensor-tonly-nearest-reference.ru.md).
 - [Оценка Tonly: комплексное деление и усреднение логарифмов](docs/sensor-tonly-ratio-aggregation.ru.md).

@@ -4,6 +4,8 @@ English | [Русский](cp0-fft-stock-coefficient-generation.ru.md) · [Real 
 
 The local CP0 real-FFT setup calls two XIP trigonometric wrappers to fill its coefficient rows. The earlier full replay used ideal mathematical sine and cosine rounded on the host. This companion keeps the same FFT fixture and replaces only the coefficient arithmetic with a host transcription of the compiled binary32 paths. The two midpoint calls take a different path from every other trigonometric call made by these builders.
 
+See also: [CP0 voice: two-hop spectral loopback](cp0-voice-stft-two-hop-replay.md).
+
 ## Two related rows
 
 The setup selects `M = 64` or `M = 128` at `0x002041f4` or `0x00204208` for `N = 256` or `N = 512` real samples. Both builder calls, at `0x002041de` and `0x002041ea`, receive `M`. They independently convert `h = M/2` to binary32, divide the stored angle word `0x3f490fdb` by it, then round each `j × delta` at its multiply. The constants are read from file offsets `0x020cc8` and `0x020d50` at `0x00203b18` and `0x00203bb8`. The steps are `0x3cc90fdb` and `0x3c490fdb`, respectively. Here `RN` denotes binary32 rounding to nearest, ties to even.

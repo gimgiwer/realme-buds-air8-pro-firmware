@@ -4,6 +4,8 @@ English | [Русский](xip-spatial-delay-pair-mix.ru.md) · [First delay rin
 
 The local spatial delay stage in **1.1.0.90** updates four more rings after finishing the first-ring loop. It handles them as **two ordered pairs**. Their contributions modify the same working output word one after the other, and each pair uses both **old** cell values. This describes the compiled finite calculation, not measured playback.
 
+See also: [Spatial PCM: which buffers reset on transitions](xip-spatial-transition-clears.md).
+
 ## Scratch heads and four distinct scales
 
 The ordinary first-lane caller at `0x0c0df8a6` passes the six descriptors in preset order. The worker at `0x0c0e03e0` first uses ring index 0 as [previously described](xip-spatial-delay-rings.md#first-ring-write-wrap-and-effect-on-the-mix). It then processes pairs **(1,2)** and **(3,4)** at `0x0c0e05aa..0x0c0e06d0`. The two pair inputs advance from the **heads** of the second and third scratch buffers: `0x0c0e05b0/0x0c0e05b8` recover their base pointers, and `0x0c0e05f0/0x0c0e0668` load successive words. Unlike the prefilter, they do not start at the newly appended region. For the existing prefixes of 215 words and a 128-sample working block, these pair reads are entirely inside the retained prefixes.

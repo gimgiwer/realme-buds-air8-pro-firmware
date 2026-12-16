@@ -135,6 +135,9 @@ def walk_contexts(d, rows):
         ("Main XIP before sensor", 0x0C1ABB34): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0F7B92): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0F7C50): 0x0C1B60C0,
+        # These two FIR exits target the checked sensor termination routine.
+        ("Sensor segment 4", 0x004C5E94): 0x00543298,
+        ("Sensor segment 4", 0x004C5EA6): 0x00543298,
         ("Sensor segment 4", 0x004D1E92): 0x00543298,
         ("Sensor segment 4", 0x004C8B64): 0x0054280C,
         ("Sensor segment 0", 0x0054A306): 0x0054280C,
@@ -686,6 +689,16 @@ def walk_contexts(d, rows):
     if boot_clock != 0x0C0FD041:
         raise ValueError("Unexpected boot clock timer callback")
     main_roots.append(boot_clock)
+    # Trigger expiry record and separately installed completion pointer.
+    trigger_callbacks = [unpack_from("<I", d, off)[0] for off in (0x2065C0, 0x192614)]
+    if trigger_callbacks != [0x0C103979, 0x0C1A8521]:
+        raise ValueError("Unexpected audio trigger callbacks")
+    main_roots += trigger_callbacks
+    # The RAM2 spatial transition veneer loads this odd XIP entry.
+    spatial_request = unpack_from("<I", d, 0x016034)[0]
+    if spatial_request != 0x0C0DF639:
+        raise ValueError("Unexpected spatial transition target")
+    main_roots.append(spatial_request)
     # Indirect targets verified by verify_sensor_callbacks.py.
     sensor_capture = unpack_from("<5I", d, 0x1E53AC)
     sensor_task8 = unpack_from("<I", d, 0x1E6010)[0]

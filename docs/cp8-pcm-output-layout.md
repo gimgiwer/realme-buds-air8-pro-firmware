@@ -4,6 +4,8 @@ English | [Русский](cp8-pcm-output-layout.ru.md) · [Slot-8 PCM rounding]
 
 The slot-8 output packer in stock **1.1.0.90** has three distinct word encodings and can either preserve two planes or interleave them. It works on already-produced 32-bit sample words; it is not the synthesis quantizer, a negotiated mode or a lossless selector. This covers the nominal, nonempty local path with one or two lanes and a separate output buffer.
 
+See also: [LHDC v5: following quantized words into PCM lanes](cp8-quantized-pcm-lane-join.md).
+
 ## Two planes, one local layout byte
 
 The utility retains its destination in r5 at `0x0020653c` and reads the staging base from object +`0x38` at `0x002065bc`. It also passes that base in r1 to the per-block decoder at `0x0020660e..0x00206612`. On the later packing path it reads the per-plane word count N from object +`0x30` and the lane count L from +`0x14`. At `0x002066b8..0x002066ca` it builds a temporary pointer array at sp+0x44 with a byte stride of 4N. Lane A is the first N work words, and B begins 4N bytes after A. These are local labels, not physical channel assignments.

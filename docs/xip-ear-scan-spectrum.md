@@ -6,6 +6,8 @@ Static evidence for stock firmware **1.1.0.90**. This report follows only the lo
 
 See also: [Upper RAM: real FFT and mirror arithmetic](upper-ram-real-fft-forward-fold.md).
 
+See also: [Ear scan: smoothing and mixed signs](xip-ear-scan-spectrum-smoothing.md).
+
 ## Which sample word enters the transform
 
 The stream setup loads odd callback pointer `0x0c092299` at `0x0c092a04` and stores it in the stream record at `0x0c092a08`. The callback at `0x0c092298` separates each pair of 32-bit words. Both raw lanes are stored, but only the **second** word in each pair supplies the numerical input followed here. At `0x0c0922ec..0x0c092308` it converts that word as signed to binary64, divides by the exact double **8,388,607** (bit pattern `0x415fffffc0000000`), then rounds to binary32 before saving to the upper half of the 256-word frame. The denominator is not 8,388,608; for example, synthetic input 4,194,304 rounds to binary32 word `0x3f000001`, slightly above 0.5.

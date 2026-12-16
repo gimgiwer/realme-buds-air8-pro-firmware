@@ -4,6 +4,8 @@ English | [Русский](sensor-fir-tap-layout-and-raw-quantization.ru.md) · 
 
 In stock **1.1.0.90**, one Sensor FIR update reads 160 time-domain taps from a private inverse result. It clips them for three working layouts, but the separate signed-32 conversion still uses the **raw** taps. The finite gate looks only at the first raw tap. This reconstruction stops at writes to the local buffers, not a coefficient-bank activation.
 
+See also: [Sensor FIR: power-ratio calculation](sensor-fir-power-ratio-report.md).
+
 ## Full inverse scratch, two clears and one scalar gate
 
 The ordinary parent constructor at `0x004c3bc4..0x004c3bca` requests `0x1e00` bytes for the scratch array pointed to by `F+0x5c`. When the modulo-four check at `0x004c58c2..0x004c58c8` passes, both that array and the separate spaced array at `0x20320308` are cleared via `0x004c58ee/0x004c5900 → 0x005411dc`. Each call passes `0x780` **float words**, not bytes: 1,920 words or 7,680 bytes per array.
