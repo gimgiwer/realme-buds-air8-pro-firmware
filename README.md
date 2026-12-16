@@ -202,6 +202,12 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [The FIR leak callback and its configuration flag](docs/xip-fir-anc-leak-assist.md).
 - [Noise configuration and result fields](docs/xip-noise-assist-setup.md).
 - [Wind module: target and per-step update](docs/xip-wd-guarded-state-step.md).
+- [ANC configuration: decoded fields and remaining gaps](docs/assist-config-coverage.md).
+- [Shared ANC setup fields and derived gates](docs/xip-anc-assist-config-prefix.md).
+- [Noise thresholds, polling and weighted score](docs/xip-noise-assist-score.md).
+- [Pilot delay and trend thresholds](docs/xip-anc-assist-pilot-config.md).
+- [Wind and leakage parameter selection](docs/xip-anc-assist-leak-wd-config.md).
+- [Partial updates before the full configuration copy](docs/xip-anc-assist-update-copy.md).
 
 </details>
 
@@ -607,6 +613,12 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Обработчик утечки FIR и его флаг настройки](docs/xip-fir-anc-leak-assist.ru.md).
 - [Настройка анализа шума и поля результата](docs/xip-noise-assist-setup.ru.md).
 - [Модуль ветра: цель и пошаговое обновление](docs/xip-wd-guarded-state-step.ru.md).
+- [Конфигурация ANC: разобранные поля и пробелы](docs/assist-config-coverage.ru.md).
+- [Общие поля настройки ANC и условия обработки](docs/xip-anc-assist-config-prefix.ru.md).
+- [Пороги шума, период опроса и взвешенная оценка](docs/xip-noise-assist-score.ru.md).
+- [Задержка опорного сигнала и пороги тренда](docs/xip-anc-assist-pilot-config.ru.md).
+- [Выбор параметров для ветра и утечки](docs/xip-anc-assist-leak-wd-config.ru.md).
+- [Частичные обновления перед полным копированием конфигурации](docs/xip-anc-assist-update-copy.ru.md).
 
 </details>
 

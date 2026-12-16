@@ -187,6 +187,12 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Обработчик утечки FIR и его флаг настройки](xip-fir-anc-leak-assist.ru.md)
 - [Настройка анализа шума и поля результата](xip-noise-assist-setup.ru.md)
 - [Модуль ветра: цель и пошаговое обновление](xip-wd-guarded-state-step.ru.md)
+- [Конфигурация ANC: разобранные поля и пробелы](assist-config-coverage.ru.md)
+- [Общие поля настройки ANC и условия обработки](xip-anc-assist-config-prefix.ru.md)
+- [Пороги шума, период опроса и взвешенная оценка](xip-noise-assist-score.ru.md)
+- [Задержка опорного сигнала и пороги тренда](xip-anc-assist-pilot-config.ru.md)
+- [Выбор параметров для ветра и утечки](xip-anc-assist-leak-wd-config.ru.md)
+- [Частичные обновления перед полным копированием конфигурации](xip-anc-assist-update-copy.ru.md)
 
 **Касания, посадка, заряд и кейс**
 

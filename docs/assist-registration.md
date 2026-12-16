@@ -4,6 +4,8 @@ English | [Русский](assist-registration.ru.md) · [Stored pairs](init-aud
 
 In stock firmware **1.1.0.90**, eight modules register in one local sequence. Seven return a processing rate of 16,000 and only `fir_lms` returns 32,000. The setup mask alone cannot identify the module: wind detection and custom leakage return the same mask but write opposite values to two configuration fields.
 
+See also: [Shared ANC setup fields and derived gates](xip-anc-assist-config-prefix.md).
+
 ## How the two tables stay paired
 
 Two call sites at `0x0c0fd78e` and `0x0c0fd95a` reach `0x0c0f7d38`. The eight calls starting at `0x0c0f7d3a` run in the order below. KWS takes a short detour via `0x0c0f6daa`. The first registrar at `0x0c0f621c` reads the current index from `0x200e7200`, saves the name and context at `0x200e7204 + 8×index`, and puts the first table in `0x200e7178 + 4×index`. It increments the count and returns the **old** index. Each initializer stores that index in its own handle word. The second registrar at `0x0c0f61f4` indexes `0x200e70f4` through that saved word, not through another name lookup.

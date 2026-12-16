@@ -4,6 +4,8 @@ English | [Русский](xip-anc-assist-core.ru.md) · [Local rate dispatch](x
 
 Static analysis of stock firmware **1.1.0.90**. Code uses the XIP view at **0x0c018000** and the stated RAM2/upper-SRAM views. File intervals are half-open in the unpacked image. This is the local **anc** module, not a description of all ANC modes, a hardware measurement or a claim that the module ran.
 
+See also: [Partial updates before the full configuration copy](xip-anc-assist-update-copy.md).
+
 ## Methods and ordinary setup
 
 The previously mapped pair at **0x240818** joins first table **0x2c21d89c** and second table **0x2c21d87c**. In the **anc** registration at **0x0c0f7198**, the object record gets the configuration pointer **0x200cbccc** and the result pointer **0x200f0f4c**. The first table's **+0x00** method **0x0c0f6f60** checks the compiled **0x5ec**-byte configuration length, initializes configuration fields and returns **7** as this module's contribution to the local selection mask. In particular it writes **1** to configuration offsets **+0x14**, **+0x18** and **+0x28** and **0** to **+0x20** and **+0x2c**. The common reader at **0x0c0f55e2** uses the method's result in a bitwise OR, not as a slot number.

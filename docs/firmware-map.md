@@ -187,6 +187,12 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [The FIR leak callback and its configuration flag](xip-fir-anc-leak-assist.md)
 - [Noise configuration and result fields](xip-noise-assist-setup.md)
 - [Wind module: target and per-step update](xip-wd-guarded-state-step.md)
+- [ANC configuration: decoded fields and remaining gaps](assist-config-coverage.md)
+- [Shared ANC setup fields and derived gates](xip-anc-assist-config-prefix.md)
+- [Noise thresholds, polling and weighted score](xip-noise-assist-score.md)
+- [Pilot delay and trend thresholds](xip-anc-assist-pilot-config.md)
+- [Wind and leakage parameter selection](xip-anc-assist-leak-wd-config.md)
+- [Partial updates before the full configuration copy](xip-anc-assist-update-copy.md)
 
 **Touch, wear, battery and case**
 

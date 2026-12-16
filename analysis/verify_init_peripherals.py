@@ -128,9 +128,10 @@ def verify(image):
         print(f"{start:#08x}\t{end:#08x}\t{label}")
     whole = sum(b-a for a, b in SCOPES)
     eq((len(RANGES), size, whole), (12, 6980, 10016), "coverage geometry")
-    opaque = (0x241BF4-0x240820) + (0x24223C-0x241C50)
-    eq(opaque, 6592, "bounded opaque bytes")
-    print(f"{len(RANGES)} spans; {size-opaque} structural + {opaque} bounded opaque of {whole} assigned bytes.")
+    blocks = (0x241BF4-0x240820) + (0x24223C-0x241C50)
+    eq(blocks, 6592, "configuration block bytes")
+    print(f"{len(RANGES)} original spans; {size-blocks} structural + {blocks} configuration bytes of {whole} assigned bytes.")
+    print("For the field-level split, see verify_assist_config_coverage.py.")
 
 
 if __name__ == "__main__":

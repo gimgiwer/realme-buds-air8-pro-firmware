@@ -2,7 +2,7 @@
 
 [Русский](init-peripherals.ru.md) · [Initial data map](init-data-map.md) · [Hearing and ear scan](hearing-and-ear-scan.md) · [Sensor result routing](sensor-results.md)
 
-For **1.1.0.90**, twelve non-overlapping annotations cover **6,980 of 10,016 bytes** in `0x23e438..0x23ec2c` and `0x2403f0..0x24231c`: **388 structurally characterized bytes** and **6,592 bytes** in two configuration blocks whose bounds and users are known but whose interiors remain opaque. These are **stored initializers**, not live values. All file ranges refer to the unpacked image and are half-open. Main initialized data is mapped by `file = 0x23e104 + (RAM − 0x200c8180)`.
+For **1.1.0.90**, the original twelve non-overlapping ranges cover **6,980 of 10,016 bytes** in `0x23e438..0x23ec2c` and `0x2403f0..0x24231c`: **388 structurally characterized bytes** and **6,592 bytes** in two configuration blocks. These are outer bounds: the [316 bytes of identified ANC-assist fields](assist-config-coverage.md) are part of those 6,592 bytes, not additional data. These are **stored initializers**, not live values. All file ranges refer to the unpacked image and are half-open. Main initialized data is mapped by `file = 0x23e104 + (RAM − 0x200c8180)`.
 
 See also: [Audio data near the end of XIP](xip-audio-tail.md).
 

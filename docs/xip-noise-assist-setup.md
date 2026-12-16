@@ -4,6 +4,8 @@ English | [Русский](xip-noise-assist-setup.ru.md) · [Existing counter co
 
 Static evidence from **1.1.0.90**. The registration named `noise_adapt_anc` sets a shared configuration word and contributes a setup mask. A separate local noise worker produces the status and metric later read by the [counter callback](main-anc-event-consumers.md). These are MCU fields, not sensor-hub result offsets or evidence of an audible ANC mode change.
 
+See also: [Noise thresholds, polling and weighted score](xip-noise-assist-score.md).
+
 ## Setup and two different flags
 
 The registered pair at `0x241c48` resolves to first table `0x2c21d920` and second table `0x2c21d900`; registration passes the initialized pair address `0x200cbcc4` at `0x0c0f7bbe`. First-table +0 targets `0x0c0f7bac`, which calls the size-checked getter `0x0c0f70e8`, writes a 32-bit **1** to configuration offset +0x20 and returns **1**. The common setup caller ORs this bit-0 contribution into its mask and keeps the low 20 bits (`0x0c0f55e2..0x0c0f55f0`). This return is not the assist registry slot index, which is saved separately at `0x200f6cac` by `0x0c0f7bce..0x0c0f7bd4`.

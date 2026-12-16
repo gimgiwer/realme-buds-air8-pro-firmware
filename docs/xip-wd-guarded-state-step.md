@@ -4,6 +4,8 @@ English | [Русский](xip-wd-guarded-state-step.ru.md) · [WD and KWS slots
 
 In **1.1.0.90** WD's separate lifecycle callback can set a local scalar's target to zero and choose a signed step toward it. It does not write the current value itself. The ordinary step reader later compares the residual before updating the scalar and can stop within a tolerance without snapping to the target. These are local state variables, not a measured amplitude, a device mode, or evidence that a call ran on hardware.
 
+See also: [Pilot delay and trend thresholds](xip-anc-assist-pilot-config.md).
+
 ## Which callback reaches the helper
 
 The [previously checked](xip-wd-kws-local-callbacks.md#setup-and-lifecycle-slots) WD second-table **+4** pointer at file `0x20593c` installs the odd address `0x0c0f7bf9`. The indexed read and call at `0x0c0f5ab0..0x0c0f5ab4` reach this slot, not second-table +0x0c or the frame callback at +0x1c.
