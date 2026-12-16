@@ -4,6 +4,8 @@ English | [Русский](xip-pilot-quarter-wave.ru.md) · [Pilot parameters](x
 
 The local pilot calculation in firmware **1.1.0.90** stores a quarter wave, not a 500-element buffer. All **126 signed 32-bit words** agree exactly with `round(0.014 × 2²³ × sin(π × k / 250))` for integer `k` from 0 through 125. This is a numerical match to the stored values, not a claim about the original table generator. It does not specify the physical output level or frequency.
 
+See also: [Pilot callback, sample count and rate](xip-pilot-reference-callback.md).
+
 ## Where the lookup runs
 
 The wrapper at `0x0c0f7138` reads the context and returns if it is null. A non-null context reaches `0x0c0e24f0`. That function tests the word at +`0x2c`. When it is zero, a nonzero gain-update latch at `0x200deabc` can still allow processing. If neither condition holds or the worker at +`0x648` is absent, the [byte-fill path](ram1-utilities.md) clears four bytes per requested output word and a separate state byte. Otherwise `0x0c0e2506` calls `0x0c0e3564`, which obtains a scalar from the worker at +`0xb5c` and calls `0x0c0e3c6c`.

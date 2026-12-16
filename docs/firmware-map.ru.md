@@ -69,10 +69,10 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 | Контекст | Начальные точки | Начальные точки и уникальные цели прямых вызовов | Инструкции | Уникальные байты |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 287 | 3491 | 202066 | 551324 |
+| Main MCU | 288 | 3493 | 202081 | 551368 |
 | Sensor hub | 52 | 517 | 51191 | 150724 |
 | CP base | 12 | 13 | 489 | 1204 |
-| CP overlay 0 | 52 | 154 | 16894 | 51600 |
+| CP overlay 0 | 55 | 158 | 17120 | 52272 |
 | CP overlay 1 | 15 | 35 | 1186 | 3048 |
 | CP overlay 4 | 17 | 53 | 1521 | 3912 |
 | CP overlay 6 | 15 | 100 | 16305 | 49374 |
@@ -103,34 +103,34 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 **Эквалайзер, усиление и пространственный звук**
 
+- [Синтез и изменение громкости тестового тона](xip-hearing-tone-renderer.ru.md)
+- [Спектр и усреднение при сканировании уха](xip-ear-scan-spectrum.ru.md)
+- [Коррекция слухового профиля в эквалайзере воспроизведения](hearing-compensation-playback-eq.ru.md)
+- [Коэффициенты полочных фильтров коррекции слуха](hearing-compensation-shelf-coefficients.ru.md)
 - [Установка коэффициентов EQ](eq-installation.ru.md)
 - [Данные аудиотракта в конце XIP](xip-audio-tail.ru.md)
+- [Смешивание и масштабирование стереоканалов](xip-spatial-lane-transition.ru.md)
+- [Плавное смешивание стереосигнала и расширение при высокой частоте](xip-spatial-transition-control.ru.md)
+- [Кривые усиления PCM и счётчик шагов](xip-pcm-gain-curves.ru.md)
+- [Децибелы, линейное усиление и отключение звука](xip-playback-db-linear-gain.ru.md)
+- [Программное усиление от обработчика до отсчётов PCM](xip-playback-software-gain-route.ru.md)
+- [Логарифм и экспонента в регулировке усиления PCM](ram2-pcm-log-exp.ru.md)
+- [Выбор ЦАП и частоты воспроизведения](xip-playback-dac-rate-paths.ru.md)
+- [Проверка смещения ЦАП и усиление при воспроизведении](xip-playback-dc-compensation.ru.md)
+- [Ступени аналогового усиления и цифровая компенсация](xip-analog-input-gain-balance.ru.md)
+- [Маски входов и порядок каналов захвата](xip-input-path-config.ru.md)
+- [Обратные вызовы тайминга воспроизведения](xip-playback-clock-logic.ru.md)
+- [Локальный ресемплинг в RAM2](ram2-resample-recurrence.ru.md)
+- [Чтение локального кольца PCM](xip-local-pcm-worker.ru.md)
+- [RAM2: повторение отсчётов перед фильтрацией](ram2-rate-expansion.ru.md)
+- [Позиция в кольцевом аудиобуфере по снимку RAM2](ram2-audio-ring-position.ru.md)
+- [Локальная аудиообработка в XIP](xip-local-audio-math.ru.md)
 - [Аудиофункции верхней RAM](upper-ram-audio.ru.md)
 - [Речевые и тактовые функции RAM1](ram1-audio.ru.md)
 - [Данные реестров аудиомодулей](init-audio-state.ru.md)
 - [Аудиоструктуры конечного участка RAM2](ram2-final-audio.ru.md)
 - [Локальные состояния и функции аудио в XIP](xip-audio-state-islands.ru.md)
 - [Начальное состояние аудио и интерфейса](init-sound-state.ru.md)
-- [Локальная аудиообработка в XIP](xip-local-audio-math.ru.md)
-- [Обратные вызовы тайминга воспроизведения](xip-playback-clock-logic.ru.md)
-- [Локальный ресемплинг в RAM2](ram2-resample-recurrence.ru.md)
-- [Чтение локального кольца PCM](xip-local-pcm-worker.ru.md)
-- [Смешивание и масштабирование стереоканалов](xip-spatial-lane-transition.ru.md)
-- [Кривые усиления PCM и счётчик шагов](xip-pcm-gain-curves.ru.md)
-- [Плавное смешивание стереосигнала и расширение при высокой частоте](xip-spatial-transition-control.ru.md)
-- [RAM2: повторение отсчётов перед фильтрацией](ram2-rate-expansion.ru.md)
-- [Позиция в кольцевом аудиобуфере по снимку RAM2](ram2-audio-ring-position.ru.md)
-- [Выбор ЦАП и частоты воспроизведения](xip-playback-dac-rate-paths.ru.md)
-- [Проверка смещения ЦАП и усиление при воспроизведении](xip-playback-dc-compensation.ru.md)
-- [Ступени аналогового усиления и цифровая компенсация](xip-analog-input-gain-balance.ru.md)
-- [Синтез и изменение громкости тестового тона](xip-hearing-tone-renderer.ru.md)
-- [Коррекция слухового профиля в эквалайзере воспроизведения](hearing-compensation-playback-eq.ru.md)
-- [Маски входов и порядок каналов захвата](xip-input-path-config.ru.md)
-- [Децибелы, линейное усиление и отключение звука](xip-playback-db-linear-gain.ru.md)
-- [Программное усиление от обработчика до отсчётов PCM](xip-playback-software-gain-route.ru.md)
-- [Спектр и усреднение при сканировании уха](xip-ear-scan-spectrum.ru.md)
-- [Коэффициенты полочных фильтров коррекции слуха](hearing-compensation-shelf-coefficients.ru.md)
-- [Логарифм и экспонента в регулировке усиления PCM](ram2-pcm-log-exp.ru.md)
 
 **Звонки, обработка речи и CP0**
 
@@ -175,27 +175,29 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 **ANC, ветер, утечка и классификация шума**
 
-- [Метки локальных потоков ANC и аудио в XIP](xip-anc-worker-labels.ru.md)
-- [Банки FIR и выбор частоты для ANC assist](xip-dsp-coefficient-banks.ru.md)
-- [Обработчики шума и ветра на MCU](main-anc-event-consumers.ru.md)
-- [Обработка КИХ и история ANC assist](xip-assist-fir-processing.ru.md)
-- [Фазы интерполяции КИХ и история отсчётов](xip-assist-fir-interpolation.ru.md)
-- [Помощники ANC: проверка частоты и группы входов](xip-assist-rate-dispatch.ru.md)
-- [Обработчики ветра и KWS: маски и PCM](xip-wd-kws-local-callbacks.ru.md)
-- [PNC и расчёт утечки в custom_leak_detect](xip-pnc-custom-leak-assist.ru.md)
 - [Восемь модулей ANC: маски настройки и частоты обработки](assist-registration.ru.md)
+- [Помощники ANC: проверка частоты и группы входов](xip-assist-rate-dispatch.ru.md)
 - [Запуск и спектральный анализ основного модуля ANC](xip-anc-assist-core.ru.md)
-- [Пять входных каналов и два звена ФВЧ](xip-fir-assist-front-end.ru.md)
-- [Обработчик утечки FIR и его флаг настройки](xip-fir-anc-leak-assist.ru.md)
-- [Настройка анализа шума и поля результата](xip-noise-assist-setup.ru.md)
-- [Модуль ветра: цель и пошаговое обновление](xip-wd-guarded-state-step.ru.md)
 - [Конфигурация ANC: разобранные поля и пробелы](assist-config-coverage.ru.md)
 - [Общие поля настройки ANC и условия обработки](xip-anc-assist-config-prefix.ru.md)
-- [Пороги шума, период опроса и взвешенная оценка](xip-noise-assist-score.ru.md)
-- [Задержка опорного сигнала и пороги тренда](xip-anc-assist-pilot-config.ru.md)
-- [Выбор параметров для ветра и утечки](xip-anc-assist-leak-wd-config.ru.md)
 - [Частичные обновления перед полным копированием конфигурации](xip-anc-assist-update-copy.ru.md)
+- [Метки локальных потоков ANC и аудио в XIP](xip-anc-worker-labels.ru.md)
+- [Обработчики шума и ветра на MCU](main-anc-event-consumers.ru.md)
+- [Обработчики ветра и KWS: маски и PCM](xip-wd-kws-local-callbacks.ru.md)
+- [PNC и расчёт утечки в custom_leak_detect](xip-pnc-custom-leak-assist.ru.md)
+- [Обработчик утечки FIR и его флаг настройки](xip-fir-anc-leak-assist.ru.md)
+- [Настройка анализа шума и поля результата](xip-noise-assist-setup.ru.md)
+- [Пороги шума, период опроса и взвешенная оценка](xip-noise-assist-score.ru.md)
+- [Выбор параметров для ветра и утечки](xip-anc-assist-leak-wd-config.ru.md)
+- [Опорный сигнал: обработчик, число отсчётов и частота](xip-pilot-reference-callback.ru.md)
+- [Задержка опорного сигнала и пороги тренда](xip-anc-assist-pilot-config.ru.md)
+- [Модуль ветра: цель и пошаговое обновление](xip-wd-guarded-state-step.ru.md)
 - [Фаза опорного сигнала и таблица четверти периода](xip-pilot-quarter-wave.ru.md)
+- [Интерполяция опорного сигнала и история фильтра](xip-anc-assist-interpolation.ru.md)
+- [Пять входных каналов и два звена ФВЧ](xip-fir-assist-front-end.ru.md)
+- [Банки FIR и выбор частоты для ANC assist](xip-dsp-coefficient-banks.ru.md)
+- [Обработка КИХ и история ANC assist](xip-assist-fir-processing.ru.md)
+- [Фазы интерполяции КИХ и история отсчётов](xip-assist-fir-interpolation.ru.md)
 
 **Касания, посадка, заряд и кейс**
 
@@ -264,12 +266,12 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Передача результатов датчиков на MCU](sensor-results.ru.md)
 - [Таблицы ветвления сенсорного DSP](sensor4-modes.ru.md)
 - [Константы ANC в sensor_hub](sensor4-anc-constants.ru.md)
-- [Сглаживание метрики ветра в sensor_hub](sensor-wind-metric-smoothing.ru.md)
 - [Таблицы состояний шума, ветра и акустической обратной связи](sensor-event-state-labels.ru.md)
+- [Сглаживание метрики ветра в sensor_hub](sensor-wind-metric-smoothing.ru.md)
+- [Тональные пики и четыре условия обнаружения свиста](sensor-tone-peak-classification.ru.md)
 - [Пороги шума и счётчики переходов](sensor-noise-transitions.ru.md)
 - [Оценка утечки по отношению мощностей](sensor-leak-power-ratio.ru.md)
 - [Детектор ближней речи и условие ANC](sensor-near-speech-metric.ru.md)
-- [Тональные пики и четыре условия обнаружения свиста](sensor-tone-peak-classification.ru.md)
 
 **Сигнальный процессор датчиков, КИХ и анализ спектра**
 
@@ -291,6 +293,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Выбор типа и усиление биквадратного фильтра датчика](sensor-biquad-design.ru.md)
 - [Дополнительное усиление в эхокомпенсаторе сенсорного ядра](sensor-aec-optional-gain.ru.md)
 - [Счётчики этапов FIR и обновление коэффициентов](sensor-fir-stage-config.ru.md)
+- [Рабочая память обработки событий и эхокомпенсации](sensor-event-aec-workspaces.ru.md)
 
 </details>
 
@@ -304,26 +307,27 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Передача PCM из декодера](codec-pcm.ru.md)
 - [Диспетчеризация аудио CP](cp-resident-audio.ru.md)
 - [Таблицы данных кодеков](codec-data-map.ru.md)
-- [Таблицы синтеза LLAC](cp6-coefficients.ru.md)
-- [Данные штатного DSP LHDC v5](cp8-data-map.ru.md)
-- [Границы кода DSP LLAC](cp6-dsp-code.ru.md)
-- [Штатные ядра DSP LHDC v5](cp8-dsp-code.ru.md)
-- [Данные оверлеев SBC и AAC](sbc-aac-data.ru.md)
 - [Литералы и начальные данные аудиотракта CP](cp-resident-data.ru.md)
-- [Потребители числовых таблиц LLAC](cp6-numeric-tables.ru.md)
-- [Данные и операции LHDC v5 с фиксированной точкой](cp8-fixed-point-detail.ru.md)
+- [Данные оверлеев SBC и AAC](sbc-aac-data.ru.md)
 - [Штатные аудиофункции SBC и AAC](sbc-aac-kernels.ru.md)
+- [Подготовка PCM на выходе AAC](aac-pcm-local-staging.ru.md)
+- [Таблицы синтеза LLAC](cp6-coefficients.ru.md)
+- [Границы кода DSP LLAC](cp6-dsp-code.ru.md)
+- [Потребители числовых таблиц LLAC](cp6-numeric-tables.ru.md)
 - [Состояние и коэффициенты синтеза LLAC](cp6-synthesis-state.ru.md)
-- [Преобразование выходных данных LHDC v5](cp8-local-audio-math.ru.md)
 - [Арифметика LLAC после преобразования](cp6-post-transform-math.ru.md)
 - [Спектральное масштабирование LLAC](cp6-spectral-scale-reconstruction.ru.md)
-- [Перекрытие блоков в LHDC v5](cp8-overlap-reconstruction.ru.md)
 - [Локальная подготовка отсчётов LLAC](cp6-local-sample-staging.ru.md)
-- [Вторая локальная ветка перекрытия LHDC v5](cp8-synthesis-overlap-alternative.ru.md)
-- [Подготовка PCM на выходе AAC](aac-pcm-local-staging.ru.md)
 - [Интерполяция показательной функции огибающей на CP6](cp6-envelope-exponent-interpolation.ru.md)
+- [Данные штатного DSP LHDC v5](cp8-data-map.ru.md)
+- [Штатные ядра DSP LHDC v5](cp8-dsp-code.ru.md)
+- [Данные и операции LHDC v5 с фиксированной точкой](cp8-fixed-point-detail.ru.md)
+- [Преобразование выходных данных LHDC v5](cp8-local-audio-math.ru.md)
+- [Заполнение пропусков в спектре LHDC v5](cp8-spectral-zero-run-fill.ru.md)
 - [Коэффициенты окна синтеза на CP8](cp8-window-coefficient-quantization.ru.md)
 - [Вращения и повторное использование буферов синтеза LHDC v5](cp8-synthesis-rotations.ru.md)
+- [Перекрытие блоков в LHDC v5](cp8-overlap-reconstruction.ru.md)
+- [Вторая локальная ветка перекрытия LHDC v5](cp8-synthesis-overlap-alternative.ru.md)
 
 **Эквалайзер, усиление и пространственный звук**
 
@@ -350,6 +354,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Спектральные средние и восстановление сигнала на CP0](cp0-local-spectral-reduction.ru.md)
 - [Спектральная статистика CP0 и условие сброса](cp0-spectral-normalization.ru.md)
 - [Арифметика сигмоиды и tanh с выходом int16 на CP0](cp0-quantized-activation.ru.md)
+- [Группы PReLU и знаковое квантование на CP0](cp0-prelu-quantization.ru.md)
 
 **Голосовой DSP: 18 операторов в прошивке**
 

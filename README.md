@@ -19,75 +19,101 @@ The map covers every byte by address. It does not mean every function has been d
 <details>
 <summary>Playback, A2DP and codec overlays</summary>
 
+**Playback, buffering and timing**
+
 - [CP audio dispatch](docs/cp-audio.md).
 - [Multipoint audio focus](docs/multipoint.md).
 - [A2DP buffering](docs/a2dp-latency-factor.md).
 - [Playback clock correction](docs/playback-clock.md).
 - [A2DP stream lifecycle](docs/stream-lifecycle.md).
+- [Playback synchronization guards and PID arithmetic](docs/xip-playback-sync-records.md).
+- [Fractional clock steps for playback and capture](docs/xip-codec-fractional-step.md).
+
+**Shared audio path, SBC and AAC**
+
 - [Decoder PCM handoff](docs/codec-pcm.md).
 - [Resident CP audio dispatch](docs/cp-resident-audio.md).
 - [Codec data tables](docs/codec-data-map.md).
-- [LLAC synthesis window data](docs/cp6-coefficients.md).
-- [LHDC v5 nominal DSP data](docs/cp8-data-map.md).
-- [LLAC DSP code boundaries](docs/cp6-dsp-code.md).
-- [LHDC v5 nominal DSP kernels](docs/cp8-dsp-code.md).
-- [SBC and AAC overlay data](docs/sbc-aac-data.md).
 - [Resident CP audio literals and initialization](docs/cp-resident-data.md).
-- [LLAC numeric table consumers](docs/cp6-numeric-tables.md).
-- [LHDC v5 fixed-point data and operations](docs/cp8-fixed-point-detail.md).
+- [SBC and AAC overlay data](docs/sbc-aac-data.md).
 - [SBC and AAC nominal audio helpers](docs/sbc-aac-kernels.md).
+- [AAC local PCM staging](docs/aac-pcm-local-staging.md).
+
+**LHDC and LLAC: slot 6**
+
+- [LLAC synthesis window data](docs/cp6-coefficients.md).
+- [LLAC DSP code boundaries](docs/cp6-dsp-code.md).
+- [LLAC numeric table consumers](docs/cp6-numeric-tables.md).
 - [LLAC synthesis state and scalars](docs/cp6-synthesis-state.md).
-- [LHDC v5 local output conversion](docs/cp8-local-audio-math.md).
 - [LLAC post-transform arithmetic](docs/cp6-post-transform-math.md).
 - [LLAC spectral scaling routines](docs/cp6-spectral-scale-reconstruction.md).
-- [LHDC v5 overlap reconstruction](docs/cp8-overlap-reconstruction.md).
 - [LLAC local sample staging](docs/cp6-local-sample-staging.md).
-- [LHDC v5 alternate local overlap path](docs/cp8-synthesis-overlap-alternative.md).
-- [AAC local PCM staging](docs/aac-pcm-local-staging.md).
 - [CP6 envelope exponent interpolation](docs/cp6-envelope-exponent-interpolation.md).
-- [Playback synchronization guards and PID arithmetic](docs/xip-playback-sync-records.md).
+
+**LHDC v5: slot 8**
+
+- [LHDC v5 nominal DSP data](docs/cp8-data-map.md).
+- [LHDC v5 nominal DSP kernels](docs/cp8-dsp-code.md).
+- [LHDC v5 fixed-point data and operations](docs/cp8-fixed-point-detail.md).
+- [LHDC v5 local output conversion](docs/cp8-local-audio-math.md).
+- [LHDC v5 spectral gap filling](docs/cp8-spectral-zero-run-fill.md).
 - [CP8 synthesis window coefficients](docs/cp8-window-coefficient-quantization.md).
-- [Fractional clock steps for playback and capture](docs/xip-codec-fractional-step.md).
 - [LHDC v5 synthesis rotations and scratch reuse](docs/cp8-synthesis-rotations.md).
+- [LHDC v5 overlap reconstruction](docs/cp8-overlap-reconstruction.md).
+- [LHDC v5 alternate local overlap path](docs/cp8-synthesis-overlap-alternative.md).
 
 </details>
 
 <details>
 <summary>EQ, gain and spatial audio</summary>
 
+**Hearing tests and compensation**
+
 - [Hearing and ear scan](docs/hearing-and-ear-scan.md).
-- [Audio gain and DRC](docs/audio-gain.md).
-- [Equalizer coefficient preparation](docs/eq-coefficients.md): parameter records, band bounds, and generated coefficient blocks.
-- [Spatial PCM processing](docs/spatial-audio.md).
+- [Hearing test tone synthesis and fades](docs/xip-hearing-tone-renderer.md).
+- [Ear scan spectrum and averaging](docs/xip-ear-scan-spectrum.md).
+- [Hearing compensation in playback EQ](docs/hearing-compensation-playback-eq.md).
+- [Hearing compensation shelf coefficients](docs/hearing-compensation-shelf-coefficients.md).
+
+**Equalization and spatial audio**
+
 - [EQ coefficient installation](docs/eq-installation.md).
-- [Quiet PCM consumers](docs/quiet-routing.md).
+- [Equalizer coefficient preparation](docs/eq-coefficients.md): parameter records, band bounds, and generated coefficient blocks.
 - [Audio data near the end of XIP](docs/xip-audio-tail.md).
+- [Spatial PCM processing](docs/spatial-audio.md).
+- [Stereo mixing and lane scales](docs/xip-spatial-lane-transition.md).
+- [Stereo fade and high-rate sample expansion](docs/xip-spatial-transition-control.md).
+- [Quiet PCM consumers](docs/quiet-routing.md).
+
+**Gain and converter settings**
+
+- [Audio gain and DRC](docs/audio-gain.md).
+- [PCM gain curves and timing](docs/xip-pcm-gain-curves.md).
+- [Decibels, linear gain and mute](docs/xip-playback-db-linear-gain.md).
+- [Software gain from the callback to PCM](docs/xip-playback-software-gain-route.md).
+- [Logarithm and exponential in PCM gain](docs/ram2-pcm-log-exp.md).
+- [DAC routing and playback rate keys](docs/xip-playback-dac-rate-paths.md).
+- [DAC offset checks and playback gain](docs/xip-playback-dc-compensation.md).
+- [Analog gain steps and digital compensation](docs/xip-analog-input-gain-balance.md).
+- [Capture path masks and channel order](docs/xip-input-path-config.md).
+
+**PCM buffers and resampling**
+
+- [Local playback timing callbacks](docs/xip-playback-clock-logic.md).
+- [RAM2 local resampling arithmetic](docs/ram2-resample-recurrence.md).
+- [Local PCM ring reader](docs/xip-local-pcm-worker.md).
+- [RAM2 sample repetition before filtering](docs/ram2-rate-expansion.md).
+- [Audio ring position from a RAM2 snapshot](docs/ram2-audio-ring-position.md).
+- [Local XIP audio arithmetic](docs/xip-local-audio-math.md).
+
+**Audio state and RAM helpers**
+
 - [Upper RAM audio helpers](docs/upper-ram-audio.md).
 - [RAM1 voice and timing routines](docs/ram1-audio.md).
 - [Initialized audio registry data](docs/init-audio-state.md).
 - [RAM2 terminal audio structures](docs/ram2-final-audio.md).
 - [Local XIP audio state and callbacks](docs/xip-audio-state-islands.md).
 - [Initial sound and UI state](docs/init-sound-state.md).
-- [Local XIP audio arithmetic](docs/xip-local-audio-math.md).
-- [Local playback timing callbacks](docs/xip-playback-clock-logic.md).
-- [RAM2 local resampling arithmetic](docs/ram2-resample-recurrence.md).
-- [Local PCM ring reader](docs/xip-local-pcm-worker.md).
-- [Stereo mixing and lane scales](docs/xip-spatial-lane-transition.md).
-- [PCM gain curves and timing](docs/xip-pcm-gain-curves.md).
-- [Stereo fade and high-rate sample expansion](docs/xip-spatial-transition-control.md).
-- [RAM2 sample repetition before filtering](docs/ram2-rate-expansion.md).
-- [Audio ring position from a RAM2 snapshot](docs/ram2-audio-ring-position.md).
-- [DAC routing and playback rate keys](docs/xip-playback-dac-rate-paths.md).
-- [DAC offset checks and playback gain](docs/xip-playback-dc-compensation.md).
-- [Analog gain steps and digital compensation](docs/xip-analog-input-gain-balance.md).
-- [Hearing test tone synthesis and fades](docs/xip-hearing-tone-renderer.md).
-- [Hearing compensation in playback EQ](docs/hearing-compensation-playback-eq.md).
-- [Capture path masks and channel order](docs/xip-input-path-config.md).
-- [Decibels, linear gain and mute](docs/xip-playback-db-linear-gain.md).
-- [Software gain from the callback to PCM](docs/xip-playback-software-gain-route.md).
-- [Ear scan spectrum and averaging](docs/xip-ear-scan-spectrum.md).
-- [Hearing compensation shelf coefficients](docs/hearing-compensation-shelf-coefficients.md).
-- [Logarithm and exponential in PCM gain](docs/ram2-pcm-log-exp.md).
 
 </details>
 
@@ -150,6 +176,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [CP0 spectral statistics and reset gate](docs/cp0-spectral-normalization.md).
 - [CP0 signed-16 sigmoid and tanh arithmetic](docs/cp0-quantized-activation.md).
 - [Voice workspace and overlapping STFT copies](docs/ram1-voice-work-and-overlap-copy.md).
+- [CP0 PReLU groups and signed quantization](docs/cp0-prelu-quantization.md).
 
 </details>
 
@@ -180,39 +207,58 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 <details>
 <summary>ANC, wind, leakage and noise classification</summary>
 
-- [Sensor event and wind pipeline](docs/sensor-wind-event.md).
+**Registration, rates and configuration**
+
+- [Eight ANC-assist modules: setup masks and frame rates](docs/assist-registration.md).
+- [ANC assist: rate checks and input groups](docs/xip-assist-rate-dispatch.md).
+- [ANC core startup and spectrum](docs/xip-anc-assist-core.md).
+- [ANC configuration: decoded fields and remaining gaps](docs/assist-config-coverage.md).
+- [Shared ANC setup fields and derived gates](docs/xip-anc-assist-config-prefix.md).
+- [Partial updates before the full configuration copy](docs/xip-anc-assist-update-copy.md).
+- [XIP local ANC and audio worker labels](docs/xip-anc-worker-labels.md).
+
+**Local wind, leakage and noise callbacks**
+
+- [MCU noise and wind callbacks](docs/main-anc-event-consumers.md).
+- [Wind and KWS callbacks: masks and PCM](docs/xip-wd-kws-local-callbacks.md).
+- [PNC and custom leak calculations](docs/xip-pnc-custom-leak-assist.md).
+- [The FIR leak callback and its configuration flag](docs/xip-fir-anc-leak-assist.md).
+- [Noise configuration and result fields](docs/xip-noise-assist-setup.md).
+- [Noise thresholds, polling and weighted score](docs/xip-noise-assist-score.md).
+- [Wind and leakage parameter selection](docs/xip-anc-assist-leak-wd-config.md).
+
+**Pilot and gain state**
+
+- [Pilot callback, sample count and rate](docs/xip-pilot-reference-callback.md).
+- [Pilot delay and trend thresholds](docs/xip-anc-assist-pilot-config.md).
+- [Wind module: target and per-step update](docs/xip-wd-guarded-state-step.md).
+- [Pilot phase and quarter-wave lookup](docs/xip-pilot-quarter-wave.md).
+- [Pilot interpolation and filter history](docs/xip-anc-assist-interpolation.md).
+
+**FIR processing and coefficient banks**
+
+- [Five input planes and two high-pass sections](docs/xip-fir-assist-front-end.md).
+- [ANC-assist FIR banks and rate selectors](docs/xip-dsp-coefficient-banks.md).
+- [ANC-assist FIR processing and history](docs/xip-assist-fir-processing.md).
+- [FIR interpolation phases and history](docs/xip-assist-fir-interpolation.md).
+
+**Sensor data flow and modes**
+
 - [Sensor-hub DSP entry points](docs/sensor-dsp.md): recovered FIR-LMS, event and wind processing routines.
 - [Sensor DSP frames and results](docs/sensor-frame-processing.md).
 - [Sensor results reaching the MCU](docs/sensor-results.md).
 - [Sensor DSP dispatch tables](docs/sensor4-modes.md).
-- [XIP local ANC and audio worker labels](docs/xip-anc-worker-labels.md).
 - [Sensor hub ANC constants](docs/sensor4-anc-constants.md).
-- [Sensor wind metric smoothing](docs/sensor-wind-metric-smoothing.md).
-- [ANC-assist FIR banks and rate selectors](docs/xip-dsp-coefficient-banks.md).
 - [Noise, wind and howling status tables](docs/sensor-event-state-labels.md).
-- [MCU noise and wind callbacks](docs/main-anc-event-consumers.md).
+
+**Sensor decisions**
+
+- [Sensor event and wind pipeline](docs/sensor-wind-event.md).
+- [Sensor wind metric smoothing](docs/sensor-wind-metric-smoothing.md).
+- [Tone peaks and the four howling tests](docs/sensor-tone-peak-classification.md).
 - [Noise thresholds and transition counters](docs/sensor-noise-transitions.md).
 - [Leakage detection by power ratio](docs/sensor-leak-power-ratio.md).
-- [ANC-assist FIR processing and history](docs/xip-assist-fir-processing.md).
 - [Near-speech detector and ANC gate](docs/sensor-near-speech-metric.md).
-- [FIR interpolation phases and history](docs/xip-assist-fir-interpolation.md).
-- [ANC assist: rate checks and input groups](docs/xip-assist-rate-dispatch.md).
-- [Wind and KWS callbacks: masks and PCM](docs/xip-wd-kws-local-callbacks.md).
-- [PNC and custom leak calculations](docs/xip-pnc-custom-leak-assist.md).
-- [Tone peaks and the four howling tests](docs/sensor-tone-peak-classification.md).
-- [Eight ANC-assist modules: setup masks and frame rates](docs/assist-registration.md).
-- [ANC core startup and spectrum](docs/xip-anc-assist-core.md).
-- [Five input planes and two high-pass sections](docs/xip-fir-assist-front-end.md).
-- [The FIR leak callback and its configuration flag](docs/xip-fir-anc-leak-assist.md).
-- [Noise configuration and result fields](docs/xip-noise-assist-setup.md).
-- [Wind module: target and per-step update](docs/xip-wd-guarded-state-step.md).
-- [ANC configuration: decoded fields and remaining gaps](docs/assist-config-coverage.md).
-- [Shared ANC setup fields and derived gates](docs/xip-anc-assist-config-prefix.md).
-- [Noise thresholds, polling and weighted score](docs/xip-noise-assist-score.md).
-- [Pilot delay and trend thresholds](docs/xip-anc-assist-pilot-config.md).
-- [Wind and leakage parameter selection](docs/xip-anc-assist-leak-wd-config.md).
-- [Partial updates before the full configuration copy](docs/xip-anc-assist-update-copy.md).
-- [Pilot phase and quarter-wave lookup](docs/xip-pilot-quarter-wave.md).
 
 </details>
 
@@ -239,6 +285,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Sensor biquad type selection and gain](docs/sensor-biquad-design.md).
 - [Optional gain in the sensor echo canceller](docs/sensor-aec-optional-gain.md).
 - [FIR stage counters and coefficient updates](docs/sensor-fir-stage-config.md).
+- [Sensor event and echo filter workspaces](docs/sensor-event-aec-workspaces.md).
 
 </details>
 
@@ -436,75 +483,101 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 <details>
 <summary>Воспроизведение, A2DP и оверлеи кодеков</summary>
 
+**Воспроизведение, буферы и синхронизация**
+
 - [Диспетчеризация аудио CP](docs/cp-audio.ru.md).
 - [Переключение источников multipoint](docs/multipoint.ru.md).
 - [Буферизация A2DP](docs/a2dp-latency-factor.ru.md).
 - [Синхронизация воспроизведения](docs/playback-clock.ru.md).
 - [Запуск и остановка A2DP](docs/stream-lifecycle.ru.md).
+- [Блокировки при синхронизации воспроизведения и арифметика ПИД](docs/xip-playback-sync-records.ru.md).
+- [Дробный шаг частоты для воспроизведения и записи](docs/xip-codec-fractional-step.ru.md).
+
+**Общий звуковой тракт, SBC и AAC**
+
 - [Передача PCM из декодера](docs/codec-pcm.ru.md).
 - [Резидентный диспетчер аудио CP](docs/cp-resident-audio.ru.md).
 - [Таблицы данных кодеков](docs/codec-data-map.ru.md).
-- [Таблицы синтеза LLAC](docs/cp6-coefficients.ru.md).
-- [Данные штатного DSP LHDC v5](docs/cp8-data-map.ru.md).
-- [Границы кода DSP LLAC](docs/cp6-dsp-code.ru.md).
-- [Штатные ядра DSP LHDC v5](docs/cp8-dsp-code.ru.md).
-- [Данные оверлеев SBC и AAC](docs/sbc-aac-data.ru.md).
 - [Литералы и начальные данные аудиотракта CP](docs/cp-resident-data.ru.md).
-- [Потребители числовых таблиц LLAC](docs/cp6-numeric-tables.ru.md).
-- [Данные и операции LHDC v5 с фиксированной точкой](docs/cp8-fixed-point-detail.ru.md).
+- [Данные оверлеев SBC и AAC](docs/sbc-aac-data.ru.md).
 - [Штатные аудиофункции SBC и AAC](docs/sbc-aac-kernels.ru.md).
+- [Подготовка PCM на выходе AAC](docs/aac-pcm-local-staging.ru.md).
+
+**LHDC и LLAC: слот 6**
+
+- [Таблицы синтеза LLAC](docs/cp6-coefficients.ru.md).
+- [Границы кода DSP LLAC](docs/cp6-dsp-code.ru.md).
+- [Потребители числовых таблиц LLAC](docs/cp6-numeric-tables.ru.md).
 - [Состояние и коэффициенты синтеза LLAC](docs/cp6-synthesis-state.ru.md).
-- [Преобразование выходных данных LHDC v5](docs/cp8-local-audio-math.ru.md).
 - [Арифметика LLAC после преобразования](docs/cp6-post-transform-math.ru.md).
 - [Спектральное масштабирование LLAC](docs/cp6-spectral-scale-reconstruction.ru.md).
-- [Перекрытие блоков в LHDC v5](docs/cp8-overlap-reconstruction.ru.md).
 - [Локальная подготовка отсчётов LLAC](docs/cp6-local-sample-staging.ru.md).
-- [Вторая локальная ветка перекрытия LHDC v5](docs/cp8-synthesis-overlap-alternative.ru.md).
-- [Подготовка PCM на выходе AAC](docs/aac-pcm-local-staging.ru.md).
 - [Интерполяция показательной функции огибающей на CP6](docs/cp6-envelope-exponent-interpolation.ru.md).
-- [Блокировки при синхронизации воспроизведения и арифметика ПИД](docs/xip-playback-sync-records.ru.md).
+
+**LHDC v5: слот 8**
+
+- [Данные штатного DSP LHDC v5](docs/cp8-data-map.ru.md).
+- [Штатные ядра DSP LHDC v5](docs/cp8-dsp-code.ru.md).
+- [Данные и операции LHDC v5 с фиксированной точкой](docs/cp8-fixed-point-detail.ru.md).
+- [Преобразование выходных данных LHDC v5](docs/cp8-local-audio-math.ru.md).
+- [Заполнение пропусков в спектре LHDC v5](docs/cp8-spectral-zero-run-fill.ru.md).
 - [Коэффициенты окна синтеза на CP8](docs/cp8-window-coefficient-quantization.ru.md).
-- [Дробный шаг частоты для воспроизведения и записи](docs/xip-codec-fractional-step.ru.md).
 - [Вращения и повторное использование буферов синтеза LHDC v5](docs/cp8-synthesis-rotations.ru.md).
+- [Перекрытие блоков в LHDC v5](docs/cp8-overlap-reconstruction.ru.md).
+- [Вторая локальная ветка перекрытия LHDC v5](docs/cp8-synthesis-overlap-alternative.ru.md).
 
 </details>
 
 <details>
 <summary>Эквалайзер, усиление и пространственный звук</summary>
 
+**Проверка и коррекция слуха**
+
 - [Слуховой тест и сканирование уха](docs/hearing-and-ear-scan.ru.md).
-- [Громкость и DRC](docs/audio-gain.ru.md).
-- [Подготовка коэффициентов EQ](docs/eq-coefficients.ru.md): структура параметров, лимит полос и блоки коэффициентов.
-- [Пространственная обработка PCM](docs/spatial-audio.ru.md).
+- [Синтез и изменение громкости тестового тона](docs/xip-hearing-tone-renderer.ru.md).
+- [Спектр и усреднение при сканировании уха](docs/xip-ear-scan-spectrum.ru.md).
+- [Коррекция слухового профиля в эквалайзере воспроизведения](docs/hearing-compensation-playback-eq.ru.md).
+- [Коэффициенты полочных фильтров коррекции слуха](docs/hearing-compensation-shelf-coefficients.ru.md).
+
+**Эквалайзер и пространственный звук**
+
 - [Установка коэффициентов EQ](docs/eq-installation.ru.md).
-- [Обработка тихого сигнала](docs/quiet-routing.ru.md).
+- [Подготовка коэффициентов EQ](docs/eq-coefficients.ru.md): структура параметров, лимит полос и блоки коэффициентов.
 - [Данные аудиотракта в конце XIP](docs/xip-audio-tail.ru.md).
+- [Пространственная обработка PCM](docs/spatial-audio.ru.md).
+- [Смешивание и масштабирование стереоканалов](docs/xip-spatial-lane-transition.ru.md).
+- [Плавное смешивание стереосигнала и расширение при высокой частоте](docs/xip-spatial-transition-control.ru.md).
+- [Обработка тихого сигнала](docs/quiet-routing.ru.md).
+
+**Усиление и параметры преобразователей**
+
+- [Громкость и DRC](docs/audio-gain.ru.md).
+- [Кривые усиления PCM и счётчик шагов](docs/xip-pcm-gain-curves.ru.md).
+- [Децибелы, линейное усиление и отключение звука](docs/xip-playback-db-linear-gain.ru.md).
+- [Программное усиление от обработчика до отсчётов PCM](docs/xip-playback-software-gain-route.ru.md).
+- [Логарифм и экспонента в регулировке усиления PCM](docs/ram2-pcm-log-exp.ru.md).
+- [Выбор ЦАП и частоты воспроизведения](docs/xip-playback-dac-rate-paths.ru.md).
+- [Проверка смещения ЦАП и усиление при воспроизведении](docs/xip-playback-dc-compensation.ru.md).
+- [Ступени аналогового усиления и цифровая компенсация](docs/xip-analog-input-gain-balance.ru.md).
+- [Маски входов и порядок каналов захвата](docs/xip-input-path-config.ru.md).
+
+**Буферы PCM и передискретизация**
+
+- [Обратные вызовы тайминга воспроизведения](docs/xip-playback-clock-logic.ru.md).
+- [Локальный ресемплинг в RAM2](docs/ram2-resample-recurrence.ru.md).
+- [Чтение локального кольца PCM](docs/xip-local-pcm-worker.ru.md).
+- [RAM2: повторение отсчётов перед фильтрацией](docs/ram2-rate-expansion.ru.md).
+- [Позиция в кольцевом аудиобуфере по снимку RAM2](docs/ram2-audio-ring-position.ru.md).
+- [Локальная аудиообработка в XIP](docs/xip-local-audio-math.ru.md).
+
+**Состояние звукового тракта и функции в ОЗУ**
+
 - [Аудиофункции верхней RAM](docs/upper-ram-audio.ru.md).
 - [Речевые и тактовые функции RAM1](docs/ram1-audio.ru.md).
 - [Данные реестров аудиомодулей](docs/init-audio-state.ru.md).
 - [Аудиоструктуры конечного участка RAM2](docs/ram2-final-audio.ru.md).
 - [Локальные состояния и функции аудио в XIP](docs/xip-audio-state-islands.ru.md).
 - [Начальное состояние аудио и интерфейса](docs/init-sound-state.ru.md).
-- [Локальная аудиообработка в XIP](docs/xip-local-audio-math.ru.md).
-- [Обратные вызовы тайминга воспроизведения](docs/xip-playback-clock-logic.ru.md).
-- [Локальный ресемплинг в RAM2](docs/ram2-resample-recurrence.ru.md).
-- [Чтение локального кольца PCM](docs/xip-local-pcm-worker.ru.md).
-- [Смешивание и масштабирование стереоканалов](docs/xip-spatial-lane-transition.ru.md).
-- [Кривые усиления PCM и счётчик шагов](docs/xip-pcm-gain-curves.ru.md).
-- [Плавное смешивание стереосигнала и расширение при высокой частоте](docs/xip-spatial-transition-control.ru.md).
-- [RAM2: повторение отсчётов перед фильтрацией](docs/ram2-rate-expansion.ru.md).
-- [Позиция в кольцевом аудиобуфере по снимку RAM2](docs/ram2-audio-ring-position.ru.md).
-- [Выбор ЦАП и частоты воспроизведения](docs/xip-playback-dac-rate-paths.ru.md).
-- [Проверка смещения ЦАП и усиление при воспроизведении](docs/xip-playback-dc-compensation.ru.md).
-- [Ступени аналогового усиления и цифровая компенсация](docs/xip-analog-input-gain-balance.ru.md).
-- [Синтез и изменение громкости тестового тона](docs/xip-hearing-tone-renderer.ru.md).
-- [Коррекция слухового профиля в эквалайзере воспроизведения](docs/hearing-compensation-playback-eq.ru.md).
-- [Маски входов и порядок каналов захвата](docs/xip-input-path-config.ru.md).
-- [Децибелы, линейное усиление и отключение звука](docs/xip-playback-db-linear-gain.ru.md).
-- [Программное усиление от обработчика до отсчётов PCM](docs/xip-playback-software-gain-route.ru.md).
-- [Спектр и усреднение при сканировании уха](docs/xip-ear-scan-spectrum.ru.md).
-- [Коэффициенты полочных фильтров коррекции слуха](docs/hearing-compensation-shelf-coefficients.ru.md).
-- [Логарифм и экспонента в регулировке усиления PCM](docs/ram2-pcm-log-exp.ru.md).
 
 </details>
 
@@ -567,6 +640,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Спектральная статистика CP0 и условие сброса](docs/cp0-spectral-normalization.ru.md).
 - [Арифметика сигмоиды и tanh с выходом int16 на CP0](docs/cp0-quantized-activation.ru.md).
 - [Рабочая память обработки речи и копирование с перекрытием в STFT](docs/ram1-voice-work-and-overlap-copy.ru.md).
+- [Группы PReLU и знаковое квантование на CP0](docs/cp0-prelu-quantization.ru.md).
 
 </details>
 
@@ -597,39 +671,58 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 <details>
 <summary>ANC, ветер, утечка и классификация шума</summary>
 
-- [Детекторы событий и ветра](docs/sensor-wind-event.ru.md).
+**Регистрация, частоты и конфигурация**
+
+- [Восемь модулей ANC: маски настройки и частоты обработки](docs/assist-registration.ru.md).
+- [Помощники ANC: проверка частоты и группы входов](docs/xip-assist-rate-dispatch.ru.md).
+- [Запуск и спектральный анализ основного модуля ANC](docs/xip-anc-assist-core.ru.md).
+- [Конфигурация ANC: разобранные поля и пробелы](docs/assist-config-coverage.ru.md).
+- [Общие поля настройки ANC и условия обработки](docs/xip-anc-assist-config-prefix.ru.md).
+- [Частичные обновления перед полным копированием конфигурации](docs/xip-anc-assist-update-copy.ru.md).
+- [Метки локальных потоков ANC и аудио в XIP](docs/xip-anc-worker-labels.ru.md).
+
+**Локальные обработчики ветра, утечки и шума**
+
+- [Обработчики шума и ветра на MCU](docs/main-anc-event-consumers.ru.md).
+- [Обработчики ветра и KWS: маски и PCM](docs/xip-wd-kws-local-callbacks.ru.md).
+- [PNC и расчёт утечки в custom_leak_detect](docs/xip-pnc-custom-leak-assist.ru.md).
+- [Обработчик утечки FIR и его флаг настройки](docs/xip-fir-anc-leak-assist.ru.md).
+- [Настройка анализа шума и поля результата](docs/xip-noise-assist-setup.ru.md).
+- [Пороги шума, период опроса и взвешенная оценка](docs/xip-noise-assist-score.ru.md).
+- [Выбор параметров для ветра и утечки](docs/xip-anc-assist-leak-wd-config.ru.md).
+
+**Опорный сигнал и состояние усиления**
+
+- [Опорный сигнал: обработчик, число отсчётов и частота](docs/xip-pilot-reference-callback.ru.md).
+- [Задержка опорного сигнала и пороги тренда](docs/xip-anc-assist-pilot-config.ru.md).
+- [Модуль ветра: цель и пошаговое обновление](docs/xip-wd-guarded-state-step.ru.md).
+- [Фаза опорного сигнала и таблица четверти периода](docs/xip-pilot-quarter-wave.ru.md).
+- [Интерполяция опорного сигнала и история фильтра](docs/xip-anc-assist-interpolation.ru.md).
+
+**Обработка FIR и банки коэффициентов**
+
+- [Пять входных каналов и два звена ФВЧ](docs/xip-fir-assist-front-end.ru.md).
+- [Банки FIR и выбор частоты для ANC assist](docs/xip-dsp-coefficient-banks.ru.md).
+- [Обработка КИХ и история ANC assist](docs/xip-assist-fir-processing.ru.md).
+- [Фазы интерполяции КИХ и история отсчётов](docs/xip-assist-fir-interpolation.ru.md).
+
+**Поток данных и режимы сенсорного ядра**
+
 - [Функции DSP в sensor_hub](docs/sensor-dsp.ru.md): FIR-LMS, детекторы событий и ветра.
 - [Кадры и результаты сенсорного DSP](docs/sensor-frame-processing.ru.md).
 - [Передача результатов датчиков на MCU](docs/sensor-results.ru.md).
 - [Таблицы ветвления сенсорного DSP](docs/sensor4-modes.ru.md).
-- [Метки локальных потоков ANC и аудио в XIP](docs/xip-anc-worker-labels.ru.md).
 - [Константы ANC в sensor_hub](docs/sensor4-anc-constants.ru.md).
-- [Сглаживание метрики ветра в sensor_hub](docs/sensor-wind-metric-smoothing.ru.md).
-- [Банки FIR и выбор частоты для ANC assist](docs/xip-dsp-coefficient-banks.ru.md).
 - [Таблицы состояний шума, ветра и акустической обратной связи](docs/sensor-event-state-labels.ru.md).
-- [Обработчики шума и ветра на MCU](docs/main-anc-event-consumers.ru.md).
+
+**Классификация на сенсорном ядре**
+
+- [Детекторы событий и ветра](docs/sensor-wind-event.ru.md).
+- [Сглаживание метрики ветра в sensor_hub](docs/sensor-wind-metric-smoothing.ru.md).
+- [Тональные пики и четыре условия обнаружения свиста](docs/sensor-tone-peak-classification.ru.md).
 - [Пороги шума и счётчики переходов](docs/sensor-noise-transitions.ru.md).
 - [Оценка утечки по отношению мощностей](docs/sensor-leak-power-ratio.ru.md).
-- [Обработка КИХ и история ANC assist](docs/xip-assist-fir-processing.ru.md).
 - [Детектор ближней речи и условие ANC](docs/sensor-near-speech-metric.ru.md).
-- [Фазы интерполяции КИХ и история отсчётов](docs/xip-assist-fir-interpolation.ru.md).
-- [Помощники ANC: проверка частоты и группы входов](docs/xip-assist-rate-dispatch.ru.md).
-- [Обработчики ветра и KWS: маски и PCM](docs/xip-wd-kws-local-callbacks.ru.md).
-- [PNC и расчёт утечки в custom_leak_detect](docs/xip-pnc-custom-leak-assist.ru.md).
-- [Тональные пики и четыре условия обнаружения свиста](docs/sensor-tone-peak-classification.ru.md).
-- [Восемь модулей ANC: маски настройки и частоты обработки](docs/assist-registration.ru.md).
-- [Запуск и спектральный анализ основного модуля ANC](docs/xip-anc-assist-core.ru.md).
-- [Пять входных каналов и два звена ФВЧ](docs/xip-fir-assist-front-end.ru.md).
-- [Обработчик утечки FIR и его флаг настройки](docs/xip-fir-anc-leak-assist.ru.md).
-- [Настройка анализа шума и поля результата](docs/xip-noise-assist-setup.ru.md).
-- [Модуль ветра: цель и пошаговое обновление](docs/xip-wd-guarded-state-step.ru.md).
-- [Конфигурация ANC: разобранные поля и пробелы](docs/assist-config-coverage.ru.md).
-- [Общие поля настройки ANC и условия обработки](docs/xip-anc-assist-config-prefix.ru.md).
-- [Пороги шума, период опроса и взвешенная оценка](docs/xip-noise-assist-score.ru.md).
-- [Задержка опорного сигнала и пороги тренда](docs/xip-anc-assist-pilot-config.ru.md).
-- [Выбор параметров для ветра и утечки](docs/xip-anc-assist-leak-wd-config.ru.md).
-- [Частичные обновления перед полным копированием конфигурации](docs/xip-anc-assist-update-copy.ru.md).
-- [Фаза опорного сигнала и таблица четверти периода](docs/xip-pilot-quarter-wave.ru.md).
 
 </details>
 
@@ -656,6 +749,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Выбор типа и усиление биквадратного фильтра датчика](docs/sensor-biquad-design.ru.md).
 - [Дополнительное усиление в эхокомпенсаторе сенсорного ядра](docs/sensor-aec-optional-gain.ru.md).
 - [Счётчики этапов FIR и обновление коэффициентов](docs/sensor-fir-stage-config.ru.md).
+- [Рабочая память обработки событий и эхокомпенсации](docs/sensor-event-aec-workspaces.ru.md).
 
 </details>
 

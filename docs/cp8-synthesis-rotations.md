@@ -4,6 +4,8 @@ English | [Русский](cp8-synthesis-rotations.ru.md) · [Synthesis and fixe
 
 In **1.1.0.90** the CP8 synthesis worker first rotates two interleaved views of one signed-word input into **R complex pairs**. After the transform it multiplies both components by R, rotates them back into a **P-word** real intermediate, and expands that intermediate to **N words** for the overlap stage. This is static local DSP, not a reconstruction of decoder input fields or evidence of any negotiated mode.
 
+See also: [LHDC v5 spectral gap filling](cp8-spectral-zero-run-fill.md).
+
 ## Buffers and admitted sizes
 
 The ordinary call at `0x002058d6` enters `0x002073a0`. Use the positive checked transform lengths **R=120, 240 or 480** (dispatch at `0x00201944..0x0020195a`), with `P=2R` and `N=4R` from state +8 and +0x0c (`0x002070ac..0x002070c0`). All three R are multiples of four, so the corresponding four-at-a-time loops do not need a remainder. The reconstruction below traces the working buffers along this route, including one intentional reuse of storage.

@@ -69,10 +69,10 @@ Seeds include reset, visible exception pointers, previously checked audio/DSP an
 
 | Context | Roots | Roots + distinct direct call targets | Instructions visited | Distinct bytes visited |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 287 | 3491 | 202066 | 551324 |
+| Main MCU | 288 | 3493 | 202081 | 551368 |
 | Sensor hub | 52 | 517 | 51191 | 150724 |
 | CP base | 12 | 13 | 489 | 1204 |
-| CP overlay 0 | 52 | 154 | 16894 | 51600 |
+| CP overlay 0 | 55 | 158 | 17120 | 52272 |
 | CP overlay 1 | 15 | 35 | 1186 | 3048 |
 | CP overlay 4 | 17 | 53 | 1521 | 3912 |
 | CP overlay 6 | 15 | 100 | 16305 | 49374 |
@@ -103,34 +103,34 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 
 **EQ, gain and spatial audio**
 
+- [Hearing test tone synthesis and fades](xip-hearing-tone-renderer.md)
+- [Ear scan spectrum and averaging](xip-ear-scan-spectrum.md)
+- [Hearing compensation in playback EQ](hearing-compensation-playback-eq.md)
+- [Hearing compensation shelf coefficients](hearing-compensation-shelf-coefficients.md)
 - [EQ coefficient installation](eq-installation.md)
 - [Audio data near the end of XIP](xip-audio-tail.md)
+- [Stereo mixing and lane scales](xip-spatial-lane-transition.md)
+- [Stereo fade and high-rate sample expansion](xip-spatial-transition-control.md)
+- [PCM gain curves and timing](xip-pcm-gain-curves.md)
+- [Decibels, linear gain and mute](xip-playback-db-linear-gain.md)
+- [Software gain from the callback to PCM](xip-playback-software-gain-route.md)
+- [Logarithm and exponential in PCM gain](ram2-pcm-log-exp.md)
+- [DAC routing and playback rate keys](xip-playback-dac-rate-paths.md)
+- [DAC offset checks and playback gain](xip-playback-dc-compensation.md)
+- [Analog gain steps and digital compensation](xip-analog-input-gain-balance.md)
+- [Capture path masks and channel order](xip-input-path-config.md)
+- [Local playback timing callbacks](xip-playback-clock-logic.md)
+- [RAM2 local resampling arithmetic](ram2-resample-recurrence.md)
+- [Local PCM ring reader](xip-local-pcm-worker.md)
+- [RAM2 sample repetition before filtering](ram2-rate-expansion.md)
+- [Audio ring position from a RAM2 snapshot](ram2-audio-ring-position.md)
+- [Local XIP audio arithmetic](xip-local-audio-math.md)
 - [Upper RAM audio helpers](upper-ram-audio.md)
 - [RAM1 voice and timing routines](ram1-audio.md)
 - [Initialized audio registry data](init-audio-state.md)
 - [RAM2 terminal audio structures](ram2-final-audio.md)
 - [Local XIP audio state and callbacks](xip-audio-state-islands.md)
 - [Initial sound and UI state](init-sound-state.md)
-- [Local XIP audio arithmetic](xip-local-audio-math.md)
-- [Local playback timing callbacks](xip-playback-clock-logic.md)
-- [RAM2 local resampling arithmetic](ram2-resample-recurrence.md)
-- [Local PCM ring reader](xip-local-pcm-worker.md)
-- [Stereo mixing and lane scales](xip-spatial-lane-transition.md)
-- [PCM gain curves and timing](xip-pcm-gain-curves.md)
-- [Stereo fade and high-rate sample expansion](xip-spatial-transition-control.md)
-- [RAM2 sample repetition before filtering](ram2-rate-expansion.md)
-- [Audio ring position from a RAM2 snapshot](ram2-audio-ring-position.md)
-- [DAC routing and playback rate keys](xip-playback-dac-rate-paths.md)
-- [DAC offset checks and playback gain](xip-playback-dc-compensation.md)
-- [Analog gain steps and digital compensation](xip-analog-input-gain-balance.md)
-- [Hearing test tone synthesis and fades](xip-hearing-tone-renderer.md)
-- [Hearing compensation in playback EQ](hearing-compensation-playback-eq.md)
-- [Capture path masks and channel order](xip-input-path-config.md)
-- [Decibels, linear gain and mute](xip-playback-db-linear-gain.md)
-- [Software gain from the callback to PCM](xip-playback-software-gain-route.md)
-- [Ear scan spectrum and averaging](xip-ear-scan-spectrum.md)
-- [Hearing compensation shelf coefficients](hearing-compensation-shelf-coefficients.md)
-- [Logarithm and exponential in PCM gain](ram2-pcm-log-exp.md)
 
 **Call audio, voice processing and CP0**
 
@@ -175,27 +175,29 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 
 **ANC, wind, leakage and noise classification**
 
-- [XIP local ANC and audio worker labels](xip-anc-worker-labels.md)
-- [ANC-assist FIR banks and rate selectors](xip-dsp-coefficient-banks.md)
-- [MCU noise and wind callbacks](main-anc-event-consumers.md)
-- [ANC-assist FIR processing and history](xip-assist-fir-processing.md)
-- [FIR interpolation phases and history](xip-assist-fir-interpolation.md)
-- [ANC assist: rate checks and input groups](xip-assist-rate-dispatch.md)
-- [Wind and KWS callbacks: masks and PCM](xip-wd-kws-local-callbacks.md)
-- [PNC and custom leak calculations](xip-pnc-custom-leak-assist.md)
 - [Eight ANC-assist modules: setup masks and frame rates](assist-registration.md)
+- [ANC assist: rate checks and input groups](xip-assist-rate-dispatch.md)
 - [ANC core startup and spectrum](xip-anc-assist-core.md)
-- [Five input planes and two high-pass sections](xip-fir-assist-front-end.md)
-- [The FIR leak callback and its configuration flag](xip-fir-anc-leak-assist.md)
-- [Noise configuration and result fields](xip-noise-assist-setup.md)
-- [Wind module: target and per-step update](xip-wd-guarded-state-step.md)
 - [ANC configuration: decoded fields and remaining gaps](assist-config-coverage.md)
 - [Shared ANC setup fields and derived gates](xip-anc-assist-config-prefix.md)
-- [Noise thresholds, polling and weighted score](xip-noise-assist-score.md)
-- [Pilot delay and trend thresholds](xip-anc-assist-pilot-config.md)
-- [Wind and leakage parameter selection](xip-anc-assist-leak-wd-config.md)
 - [Partial updates before the full configuration copy](xip-anc-assist-update-copy.md)
+- [XIP local ANC and audio worker labels](xip-anc-worker-labels.md)
+- [MCU noise and wind callbacks](main-anc-event-consumers.md)
+- [Wind and KWS callbacks: masks and PCM](xip-wd-kws-local-callbacks.md)
+- [PNC and custom leak calculations](xip-pnc-custom-leak-assist.md)
+- [The FIR leak callback and its configuration flag](xip-fir-anc-leak-assist.md)
+- [Noise configuration and result fields](xip-noise-assist-setup.md)
+- [Noise thresholds, polling and weighted score](xip-noise-assist-score.md)
+- [Wind and leakage parameter selection](xip-anc-assist-leak-wd-config.md)
+- [Pilot callback, sample count and rate](xip-pilot-reference-callback.md)
+- [Pilot delay and trend thresholds](xip-anc-assist-pilot-config.md)
+- [Wind module: target and per-step update](xip-wd-guarded-state-step.md)
 - [Pilot phase and quarter-wave lookup](xip-pilot-quarter-wave.md)
+- [Pilot interpolation and filter history](xip-anc-assist-interpolation.md)
+- [Five input planes and two high-pass sections](xip-fir-assist-front-end.md)
+- [ANC-assist FIR banks and rate selectors](xip-dsp-coefficient-banks.md)
+- [ANC-assist FIR processing and history](xip-assist-fir-processing.md)
+- [FIR interpolation phases and history](xip-assist-fir-interpolation.md)
 
 **Touch, wear, battery and case**
 
@@ -264,12 +266,12 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Sensor results reaching the MCU](sensor-results.md)
 - [Sensor DSP dispatch tables](sensor4-modes.md)
 - [Sensor hub ANC constants](sensor4-anc-constants.md)
-- [Sensor wind metric smoothing](sensor-wind-metric-smoothing.md)
 - [Noise, wind and howling status tables](sensor-event-state-labels.md)
+- [Sensor wind metric smoothing](sensor-wind-metric-smoothing.md)
+- [Tone peaks and the four howling tests](sensor-tone-peak-classification.md)
 - [Noise thresholds and transition counters](sensor-noise-transitions.md)
 - [Leakage detection by power ratio](sensor-leak-power-ratio.md)
 - [Near-speech detector and ANC gate](sensor-near-speech-metric.md)
-- [Tone peaks and the four howling tests](sensor-tone-peak-classification.md)
 
 **Sensor DSP, FIR and spectrum analysis**
 
@@ -291,6 +293,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Sensor biquad type selection and gain](sensor-biquad-design.md)
 - [Optional gain in the sensor echo canceller](sensor-aec-optional-gain.md)
 - [FIR stage counters and coefficient updates](sensor-fir-stage-config.md)
+- [Sensor event and echo filter workspaces](sensor-event-aec-workspaces.md)
 
 </details>
 
@@ -304,26 +307,27 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Decoder PCM handoff](codec-pcm.md)
 - [Resident CP audio dispatch](cp-resident-audio.md)
 - [Codec data tables](codec-data-map.md)
-- [LLAC synthesis window data](cp6-coefficients.md)
-- [LHDC v5 nominal DSP data](cp8-data-map.md)
-- [LLAC DSP code boundaries](cp6-dsp-code.md)
-- [LHDC v5 nominal DSP kernels](cp8-dsp-code.md)
-- [SBC and AAC overlay data](sbc-aac-data.md)
 - [Resident CP audio literals and initialization](cp-resident-data.md)
-- [LLAC numeric table consumers](cp6-numeric-tables.md)
-- [LHDC v5 fixed-point data and operations](cp8-fixed-point-detail.md)
+- [SBC and AAC overlay data](sbc-aac-data.md)
 - [SBC and AAC nominal audio helpers](sbc-aac-kernels.md)
+- [AAC local PCM staging](aac-pcm-local-staging.md)
+- [LLAC synthesis window data](cp6-coefficients.md)
+- [LLAC DSP code boundaries](cp6-dsp-code.md)
+- [LLAC numeric table consumers](cp6-numeric-tables.md)
 - [LLAC synthesis state and scalars](cp6-synthesis-state.md)
-- [LHDC v5 local output conversion](cp8-local-audio-math.md)
 - [LLAC post-transform arithmetic](cp6-post-transform-math.md)
 - [LLAC spectral scaling routines](cp6-spectral-scale-reconstruction.md)
-- [LHDC v5 overlap reconstruction](cp8-overlap-reconstruction.md)
 - [LLAC local sample staging](cp6-local-sample-staging.md)
-- [LHDC v5 alternate local overlap path](cp8-synthesis-overlap-alternative.md)
-- [AAC local PCM staging](aac-pcm-local-staging.md)
 - [CP6 envelope exponent interpolation](cp6-envelope-exponent-interpolation.md)
+- [LHDC v5 nominal DSP data](cp8-data-map.md)
+- [LHDC v5 nominal DSP kernels](cp8-dsp-code.md)
+- [LHDC v5 fixed-point data and operations](cp8-fixed-point-detail.md)
+- [LHDC v5 local output conversion](cp8-local-audio-math.md)
+- [LHDC v5 spectral gap filling](cp8-spectral-zero-run-fill.md)
 - [CP8 synthesis window coefficients](cp8-window-coefficient-quantization.md)
 - [LHDC v5 synthesis rotations and scratch reuse](cp8-synthesis-rotations.md)
+- [LHDC v5 overlap reconstruction](cp8-overlap-reconstruction.md)
+- [LHDC v5 alternate local overlap path](cp8-synthesis-overlap-alternative.md)
 
 **EQ, gain and spatial audio**
 
@@ -350,6 +354,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [CP0 spectral means and residual restore](cp0-local-spectral-reduction.md)
 - [CP0 spectral statistics and reset gate](cp0-spectral-normalization.md)
 - [CP0 signed-16 sigmoid and tanh arithmetic](cp0-quantized-activation.md)
+- [CP0 PReLU groups and signed quantization](cp0-prelu-quantization.md)
 
 **Voice DSP: 18 compiled operators**
 

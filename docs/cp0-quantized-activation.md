@@ -4,6 +4,8 @@ English | [Русский](cp0-quantized-activation.ru.md) · [Stored tables and
 
 The stock **1.1.0.90** slot-0 image contains two wrappers that compute table-interpolated sigmoid and tanh and write signed 16-bit values. The separately traced GRU uses the **float-output** wrappers, not these signed-output entries. This page describes compiled arithmetic, not a confirmed call on the earbuds or a Bluetooth PCM format.
 
+See also: [CP0 PReLU groups and signed quantization](cp0-prelu-quantization.md).
+
 ## Wrapper arguments and one shared worker
 
 Both signed-output wrappers take a binary32 input vector, a signed 16-bit output vector, an element count and a scale argument `Q`. At each entry, the fourth integer register computes `1 << (15 − Q)`, which is converted from signed 32-bit to binary32 before that register is replaced by the table pointer. For ordinary `0 ≤ Q ≤ 15`, the result is the gain `2^(15 − Q)`. This is a local scale, not a bit depth negotiation.

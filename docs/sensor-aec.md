@@ -6,6 +6,8 @@ In **1.1.0.90** the sensor-hub FIR-LMS path uses the same acoustic echo cancella
 
 See also: [Optional gain in the sensor echo canceller](sensor-aec-optional-gain.md).
 
+See also: [Sensor event and echo filter workspaces](sensor-event-aec-workspaces.md).
+
 ## Callers and state allocation
 
 | Role | Entry | File offset | Call site |

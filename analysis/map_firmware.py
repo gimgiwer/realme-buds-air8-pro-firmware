@@ -89,6 +89,7 @@ def walk_contexts(d, rows):
             0x0C1B4D24)},
         ("Main XIP before sensor", 0x0C0E4260): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0E427A): 0x0C1B60C0,
+        ("Main XIP before sensor", 0x0C0F5B82): 0x0C0F575C,
         ("Main XIP before sensor", 0x0C0F5C2A): 0x0C0F575C,
         **{("Main XIP before sensor", va): 0x0C1B60C0 for va in (
             0x0C0DE26C, 0x0C0F5762, 0x0C0F66E8, 0x0C0F6944,
@@ -322,6 +323,10 @@ def walk_contexts(d, rows):
     # Direct local tail branch at 0x0C0F7144; the quarter-wave table
     # itself is data (verify_xip_pilot_quarter_wave).
     main_roots.append(0x0C0E24F0)
+    pilot_callback = unpack_from("<I", d, 0x0DDB98)[0]
+    if pilot_callback != 0x0C0F5725:
+        raise ValueError("Unexpected ANC-assist pilot callback")
+    main_roots.append(pilot_callback)
     # Upper-RAM audio DSP and wrapper roots from verified call/descriptor edges.
     main_roots += [
         0x2015C088, 0x2015C0E0, 0x2015C104, 0x2015C164, 0x2015C19C, 0x2015C1D4,
@@ -554,7 +559,13 @@ def walk_contexts(d, rows):
     lec_kernels = [unpack_from("<I", d, off)[0] for off in (0x19E4CC, 0x19E36C)]
     if lec_kernels != [0x00202B01, 0x00202D65]:
         raise ValueError("Unexpected LEC kernel")
+    # Verified CP0 selector 4/5/7 entries, not evidence that a specific
+    # stored preset selects these functions (verify_cp0_prelu_quantization).
+    activation = [unpack_from("<I", d, off)[0] for off in (0x02623C, 0x026240, 0x026248)]
+    if activation != [0x00209079, 0x00209029, 0x00208FDD]:
+        raise ValueError("Unexpected CP0 activation selector")
     cp0_roots = [
+        *activation,
         # Signed-16 sigmoid and tanh table wrappers; their shared arithmetic
         # helper is reached by direct branches (verify_cp0_quantized_activation).
         0x00202A7C, 0x00202ACC,
