@@ -62,6 +62,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [LHDC v5 overlap reconstruction](docs/cp8-overlap-reconstruction.md).
 - [LHDC v5 alternate local overlap path](docs/cp8-synthesis-overlap-alternative.md).
 - [LHDC v5 five-way input scaling and rounding](docs/cp8-radix5-input-normalization.md).
+- [LHDC v5 three-way combination and signed shifts](docs/cp8-radix3-combination.md).
 
 </details>
 
@@ -81,6 +82,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [EQ coefficient installation](docs/eq-installation.md).
 - [Equalizer coefficient preparation](docs/eq-coefficients.md): parameter records, band bounds, and generated coefficient blocks.
 - [Audio data near the end of XIP](docs/xip-audio-tail.md).
+- [Dynamic EQ level and gain smoothing](docs/xip-dynamic-eq-gain-update.md).
 - [Spatial PCM processing](docs/spatial-audio.md).
 - [Stereo mixing and lane scales](docs/xip-spatial-lane-transition.md).
 - [Stereo fade and high-rate sample expansion](docs/xip-spatial-transition-control.md).
@@ -167,6 +169,7 @@ The map covers every byte by address. It does not mean every function has been d
 
 - [CP0 FFT construction, packing and scaling](docs/cp0-audio-transform.md).
 - [CP0 voice DSP math](docs/cp0-voice-nominal-math.md).
+- [CP0 four-band RMS and held ratios](docs/cp0-ratio-smoothing.md).
 - [CP0 local PCM reconstruction](docs/cp0-local-audio-math.md).
 - [CP0 voice filter literals](docs/cp0-voice-filter-literals.md).
 - [CP0 voice spectral kernels](docs/cp0-voice-bin-kernels.md).
@@ -179,6 +182,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [Voice workspace and overlapping STFT copies](docs/ram1-voice-work-and-overlap-copy.md).
 - [CP0 PReLU groups and signed quantization](docs/cp0-prelu-quantization.md).
 - [CP0 QCVT scaling and conversion](docs/cp0-qcvt-conversion.md).
+- [CP0 activation calls and return values](docs/cp0-activation-dispatch.md).
 
 </details>
 
@@ -248,6 +252,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 
 - [ANC gain table and local lookup](docs/xip-anc-local-gain-lookup.md).
 - [ANC biquad banks and identity sections](docs/xip-anc-iir-bank-preparation.md).
+- [ANC mode records and presence masks](docs/xip-anc-mode-records.md).
 
 **Sensor data flow and modes**
 
@@ -294,6 +299,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [FIR stage counters and coefficient updates](docs/sensor-fir-stage-config.md).
 - [Sensor event and echo filter workspaces](docs/sensor-event-aec-workspaces.md).
 - [Sensor event FFT plan and generated twiddles](docs/sensor-event-fft-plan.md).
+- [Sensor window power and reference level](docs/sensor-event-window-power.md).
 
 </details>
 
@@ -534,6 +540,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Перекрытие блоков в LHDC v5](docs/cp8-overlap-reconstruction.ru.md).
 - [Вторая локальная ветка перекрытия LHDC v5](docs/cp8-synthesis-overlap-alternative.ru.md).
 - [Масштабирование пяти входов и округление в LHDC v5](docs/cp8-radix5-input-normalization.ru.md).
+- [Объединение трёх групп и знаковые сдвиги в LHDC v5](docs/cp8-radix3-combination.ru.md).
 
 </details>
 
@@ -553,6 +560,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Установка коэффициентов EQ](docs/eq-installation.ru.md).
 - [Подготовка коэффициентов EQ](docs/eq-coefficients.ru.md): структура параметров, лимит полос и блоки коэффициентов.
 - [Данные аудиотракта в конце XIP](docs/xip-audio-tail.ru.md).
+- [Уровень и сглаживание усиления динамического эквалайзера](docs/xip-dynamic-eq-gain-update.ru.md).
 - [Пространственная обработка PCM](docs/spatial-audio.ru.md).
 - [Смешивание и масштабирование стереоканалов](docs/xip-spatial-lane-transition.ru.md).
 - [Плавное смешивание стереосигнала и расширение при высокой частоте](docs/xip-spatial-transition-control.ru.md).
@@ -639,6 +647,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 
 - [БПФ на CP0: настройка, упаковка и масштабирование](docs/cp0-audio-transform.ru.md).
 - [Вычисления голосового DSP на CP0](docs/cp0-voice-nominal-math.ru.md).
+- [Среднеквадратичные значения и отношения в четырёх полосах CP0](docs/cp0-ratio-smoothing.ru.md).
 - [Локальное восстановление PCM на CP0](docs/cp0-local-audio-math.ru.md).
 - [Литералы голосовых фильтров CP0](docs/cp0-voice-filter-literals.ru.md).
 - [Спектральные операции голосового CP0](docs/cp0-voice-bin-kernels.ru.md).
@@ -651,6 +660,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Рабочая память обработки речи и копирование с перекрытием в STFT](docs/ram1-voice-work-and-overlap-copy.ru.md).
 - [Группы PReLU и знаковое квантование на CP0](docs/cp0-prelu-quantization.ru.md).
 - [Масштабирование и преобразование QCVT на CP0](docs/cp0-qcvt-conversion.ru.md).
+- [Вызовы функций активации и возвращаемые значения CP0](docs/cp0-activation-dispatch.ru.md).
 
 </details>
 
@@ -720,6 +730,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 
 - [Таблица усиления ANC и выбор пары значений](docs/xip-anc-local-gain-lookup.ru.md).
 - [Банки БИХ-фильтров ANC и единичные секции](docs/xip-anc-iir-bank-preparation.ru.md).
+- [Записи режимов ANC и маски присутствия](docs/xip-anc-mode-records.ru.md).
 
 **Поток данных и режимы сенсорного ядра**
 
@@ -766,6 +777,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Счётчики этапов FIR и обновление коэффициентов](docs/sensor-fir-stage-config.ru.md).
 - [Рабочая память обработки событий и эхокомпенсации](docs/sensor-event-aec-workspaces.ru.md).
 - [План БПФ для событий и расчёт поворотных множителей](docs/sensor-event-fft-plan.ru.md).
+- [Мощность оконного сигнала и опорный уровень](docs/sensor-event-window-power.ru.md).
 
 </details>
 

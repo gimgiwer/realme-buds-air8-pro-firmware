@@ -4,9 +4,11 @@ English | [Русский](xip-anc-iir-bank-preparation.ru.md) · [Nine initiali
 
 Stock **1.1.0.90** distinguishes the selected bank, a pending copy, a working copy and the padded coefficient array. The mask for updating the pending copy is not the same as the grouping of the later copy into the working bank. This report stops at local memory preparation: neither a prepared bank nor a proposed mode change proves that the filters ran on the earbuds.
 
+See also: [ANC mode records and presence masks](xip-anc-mode-records.md).
+
 ## From selected bank to working prefixes
 
-The observed selector calls use the existing nine-bank table for rate selector value **50,781**. The mode-comparison helper at `0x0c0f8240` copies the old and new records separately, then compares their fields at offsets +0, +4 and +`0x10`. When both indices for a changed field are present (neither is the absent sentinel `0xff`), its checked calls pass the new index with mask **4**, **1** or **10**, in that comparison order (`0x0c0f830c/0x0c0f82e0/0x0c0f82fe`). This describes those changed-field branches, not the behavior of all 14 mode records or all transitions.
+The observed selector calls use the existing nine-bank table for rate selector value **50,781**. The mode-comparison helper at `0x0c0f8240` copies the old and new records separately, then compares their fields in the order +`0x10`, +0, +4. When both indices for a changed field are present (neither is the absent sentinel `0xff`), its checked calls pass the new index with mask **4** for +`0x10`, **1** for +0 and **10** for +4 (`0x0c0f830c/0x0c0f82e0/0x0c0f82fe`). This describes those changed-field branches, not the behavior of all 14 mode records or all transitions.
 
 For an observed staging request, the four bit values **1, 2, 4, 8** select source prefixes at offsets **0, `0x2a8`, `0x550`, `0x7f8`** of the coefficient record. The calls at `0x0c0b0c8a/0x0c0b0dc4/0x0c0b0cba/0x0c0b0cf4` copy exactly **`0x154` bytes** per selected group to the same offsets in the pending bank at `0x200da2dc`.
 

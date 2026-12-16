@@ -4,6 +4,8 @@ English | [Русский](cp0-conv1-operator.ru.md) · [CP operator callbacks](
 
 The compiled CONV1 operator in **1.1.0.90** packs multiple inputs side by side within each row before its shared numeric call. CONV1 (ID `0x0002`) appears in the traced four-entry CP registration. DCNN1_X (ID `0x0003`) appears in the 18-entry register-all list and points to the same constructor; it is absent from that four-entry call. A shared implementation does not prove that either operator ran on a particular device.
 
+See also: [CP0 activation calls and return values](cp0-activation-dispatch.md).
+
 ## Constructor and input agreement
 
 The odd constructor pointer `0x00208b6d` is stored in both existing descriptors, at file `0x207304` and `0x2072f8`. At execution address `0x00208b6e` the constructor reads odd run pointer `0x00208d1d` from unpacked file `0x025d70`, then stores it to instance +`0x44`. Addresses in this page are for **CP slot 0** unless marked as file offsets.

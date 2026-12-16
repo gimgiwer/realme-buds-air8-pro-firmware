@@ -10,19 +10,19 @@ The last main region starts with the NUL-terminated ASCII build record at `0x244
 
 | Physical region | File range | Documented data | Bounded opaque | Thumb candidate | Conflict | Unclassified | Total |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Main XIP before sensor | `0x05bc6c..0x1c8e10` | 91665 | 0 | 506044 | 0 | 897751 | 1495460 |
+| Main XIP before sensor | `0x05bc6c..0x1c8e10` | 91737 | 0 | 507984 | 0 | 895739 | 1495460 |
 | Main RAM2 | `0x00b5a8..0x019b88` | 4888 | 0 | 15784 | 0 | 38176 | 58848 |
-| Main XIP after sensor | `0x1fbf74..0x23e104` | 228647 | 11088 | 0 | 0 | 31001 | 270736 |
+| Main XIP after sensor | `0x1fbf74..0x23e104` | 229128 | 11088 | 0 | 0 | 30520 | 270736 |
 | Main RAM1 | `0x0020b0..0x00b5a8` | 1453 | 308 | 11776 | 0 | 24599 | 38136 |
-| Sensor segment 0 | `0x1c8ea0..0x1e0c80` | 1005 | 0 | 77568 | 0 | 19187 | 97760 |
+| Sensor segment 0 | `0x1c8ea0..0x1e0c80` | 1005 | 0 | 77558 | 0 | 19197 | 97760 |
 | Sensor segment 2 | `0x1e0ca0..0x1e780c` | 15752 | 0 | 0 | 0 | 11748 | 27500 |
 | Main initialized data | `0x23e104..0x2444c8` | 8793 | 6276 | 0 | 0 | 10471 | 25540 |
 | CP data 6 | `0x050f24..0x05a4c8` | 29693 | 0 | 0 | 0 | 8615 | 38308 |
 | Main upper RAM | `0x019b88..0x01d0c8` | 180 | 0 | 10522 | 0 | 2930 | 13632 |
-| Sensor segment 4 | `0x1e780c..0x1fa36c` | 1176 | 0 | 73156 | 0 | 2308 | 76640 |
+| Sensor segment 4 | `0x1e780c..0x1fa36c` | 1180 | 0 | 73076 | 0 | 2384 | 76640 |
 | CP data 8 | `0x05a4cc..0x05bc60` | 3924 | 0 | 0 | 0 | 2112 | 6036 |
 | Sensor segment 5 | `0x1fa36c..0x1fbef8` | 5089 | 0 | 0 | 0 | 1963 | 7052 |
-| CP text 0 | `0x01dca8..0x02b3b8` | 750 | 0 | 52420 | 0 | 1886 | 55056 |
+| CP text 0 | `0x01dca8..0x02b3b8` | 870 | 0 | 52474 | 0 | 1712 | 55056 |
 | CP resident | `0x01d0c8..0x01dc40` | 40 | 0 | 1204 | 0 | 1692 | 2936 |
 | CP text 6 | `0x02d13c..0x039884` | 224 | 0 | 49374 | 0 | 1418 | 51016 |
 | Early main XIP | `0x000010..0x0020b0` | 0 | 0 | 7242 | 0 | 1110 | 8352 |
@@ -54,7 +54,7 @@ The last main region starts with the NUL-terminated ASCII build record at `0x244
 | CP data 9 | `0x05bc60..0x05bc64` | 4 | 0 | 0 | 0 | 0 | 4 |
 | CP data 10 | `0x05bc64..0x05bc68` | 4 | 0 | 0 | 0 | 0 | 4 |
 | CP data 11 | `0x05bc68..0x05bc6c` | 4 | 0 | 0 | 0 | 0 | 4 |
-| Total |  | 398031 | 73736 | 846020 | 0 | 1059521 | 2377308 |
+| Total |  | 398708 | 73736 | 847924 | 0 | 1056940 | 2377308 |
 
 ## Largest individual unclassified ranges
 

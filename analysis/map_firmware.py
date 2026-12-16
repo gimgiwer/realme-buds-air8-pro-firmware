@@ -80,6 +80,8 @@ def walk_contexts(d, rows):
             0x0C09EFC4, 0x0C09EFCE, 0x0C09EFD6, 0x0C09EFDE)},
         ("Main XIP before sensor", 0x0C0A50EE): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0ADC3A): 0x0C1B60C0,
+        **{("Main XIP before sensor", va): 0x0C1B60C0 for va in (
+            0x0C0DEEE2, 0x0C0DEEEA, 0x0C0F9974, 0x0C0F99B6, 0x0C0F9A12)},
         ("Main XIP before sensor", 0x0C0DF49E): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0E1DBA): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0E1E4A): 0x0C1B60C0,
@@ -99,8 +101,9 @@ def walk_contexts(d, rows):
         ("Main XIP before sensor", 0x0C1ABB34): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0F7B92): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0F7C50): 0x0C1B60C0,
+        ("Sensor segment 4", 0x004C8B64): 0x0054280C,
         **{("Sensor segment 0", va): 0x00543298 for va in (
-            0x005491B2, 0x005491BA, 0x005493F6, 0x00549638, 0x00549640,
+            0x00542812, 0x005491B2, 0x005491BA, 0x005493F6, 0x00549638, 0x00549640,
             0x00557730, 0x005577CC, 0x0054AEEE, 0x0054B0E8, 0x0054B1FC)},
     }
     # Proven unconditional CP0 calls to the external terminal path; the
@@ -353,6 +356,11 @@ def walk_contexts(d, rows):
     # Verified normal call state readers and playback EQ.
     main_roots += [0x0C0EAB8C, 0x0C0EAB98, 0x0C0E1A20, 0x0C0E1CF4]
     # Module-1 prompt callback installed by the ordinary audio service.
+    # Dynamic EQ is reached through the RAM2 veneer at 0x002c4850.
+    dynamic_eq = unpack_from("<I", d, 0x0162E4)[0]
+    if dynamic_eq != 0x0C0DE815:
+        raise ValueError("Unexpected dynamic EQ worker")
+    main_roots += [dynamic_eq]
     main_roots += [0x0C0FF8FC]
     # Call-audio plugin callbacks and timing helpers reached via XIP veneers.
     main_roots += [
@@ -568,8 +576,13 @@ def walk_contexts(d, rows):
     qcvt = unpack_from("<I", d, 0x026250)[0]
     if qcvt != 0x00208F0D:
         raise ValueError("Unexpected CP0 QCVT selector")
+    # Three other method pointers, including two short stubs. The
+    # pointer count is not a count of transforms (verify_cp0_activation_dispatch).
+    remaining = [unpack_from("<I", d, off)[0] for off in (0x026244, 0x02624C, 0x026230)]
+    if remaining != [0x00208FAD, 0x00208EED, 0x00208EF1]:
+        raise ValueError("Unexpected CP0 activation tail")
     cp0_roots = [
-        qcvt, *activation,
+        qcvt, *activation, *remaining,
         # Signed-16 sigmoid and tanh table wrappers; their shared arithmetic
         # helper is reached by direct branches (verify_cp0_quantized_activation).
         0x00202A7C, 0x00202ACC,

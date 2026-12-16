@@ -69,10 +69,10 @@ Seeds include reset, visible exception pointers, previously checked audio/DSP an
 
 | Context | Roots | Roots + distinct direct call targets | Instructions visited | Distinct bytes visited |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 288 | 3493 | 202081 | 551368 |
-| Sensor hub | 52 | 517 | 51191 | 150724 |
+| Main MCU | 289 | 3497 | 202695 | 553308 |
+| Sensor hub | 52 | 517 | 51146 | 150634 |
 | CP base | 12 | 13 | 489 | 1204 |
-| CP overlay 0 | 56 | 159 | 17172 | 52420 |
+| CP overlay 0 | 59 | 162 | 17195 | 52474 |
 | CP overlay 1 | 15 | 35 | 1186 | 3048 |
 | CP overlay 4 | 17 | 53 | 1521 | 3912 |
 | CP overlay 6 | 15 | 100 | 16305 | 49374 |
@@ -109,6 +109,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Hearing compensation shelf coefficients](hearing-compensation-shelf-coefficients.md)
 - [EQ coefficient installation](eq-installation.md)
 - [Audio data near the end of XIP](xip-audio-tail.md)
+- [Dynamic EQ level and gain smoothing](xip-dynamic-eq-gain-update.md)
 - [Stereo mixing and lane scales](xip-spatial-lane-transition.md)
 - [Stereo fade and high-rate sample expansion](xip-spatial-transition-control.md)
 - [PCM gain curves and timing](xip-pcm-gain-curves.md)
@@ -200,6 +201,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [FIR interpolation phases and history](xip-assist-fir-interpolation.md)
 - [ANC gain table and local lookup](xip-anc-local-gain-lookup.md)
 - [ANC biquad banks and identity sections](xip-anc-iir-bank-preparation.md)
+- [ANC mode records and presence masks](xip-anc-mode-records.md)
 
 **Touch, wear, battery and case**
 
@@ -297,6 +299,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [FIR stage counters and coefficient updates](sensor-fir-stage-config.md)
 - [Sensor event and echo filter workspaces](sensor-event-aec-workspaces.md)
 - [Sensor event FFT plan and generated twiddles](sensor-event-fft-plan.md)
+- [Sensor window power and reference level](sensor-event-window-power.md)
 
 </details>
 
@@ -332,6 +335,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [LHDC v5 overlap reconstruction](cp8-overlap-reconstruction.md)
 - [LHDC v5 alternate local overlap path](cp8-synthesis-overlap-alternative.md)
 - [LHDC v5 five-way input scaling and rounding](cp8-radix5-input-normalization.md)
+- [LHDC v5 three-way combination and signed shifts](cp8-radix3-combination.md)
 
 **EQ, gain and spatial audio**
 
@@ -349,6 +353,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Resident codec-overlay audio utilities](cp0-audio-utilities.md)
 - [CP0 FFT construction, packing and scaling](cp0-audio-transform.md)
 - [CP0 voice DSP math](cp0-voice-nominal-math.md)
+- [CP0 four-band RMS and held ratios](cp0-ratio-smoothing.md)
 - [CP0 local PCM reconstruction](cp0-local-audio-math.md)
 - [CP0 voice filter literals](cp0-voice-filter-literals.md)
 - [CP0 voice spectral kernels](cp0-voice-bin-kernels.md)
@@ -360,6 +365,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [CP0 signed-16 sigmoid and tanh arithmetic](cp0-quantized-activation.md)
 - [CP0 PReLU groups and signed quantization](cp0-prelu-quantization.md)
 - [CP0 QCVT scaling and conversion](cp0-qcvt-conversion.md)
+- [CP0 activation calls and return values](cp0-activation-dispatch.md)
 
 **Voice DSP: 18 compiled operators**
 

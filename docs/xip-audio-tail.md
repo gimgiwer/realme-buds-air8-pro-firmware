@@ -6,6 +6,8 @@ In **1.1.0.90**, nine default ANC coefficient records are linked in the Main XIP
 
 See also: [ANC biquad banks and identity sections](xip-anc-iir-bank-preparation.md).
 
+See also: [Dynamic EQ level and gain smoothing](xip-dynamic-eq-gain-update.md).
+
 ## Nine ANC IIR defaults
 
 The initialized pointers at file `0x244284..0x2442a8` map to RAM `0x200ce300`. In the image they name nine contiguous `0xaa0`-byte records at file `0x2352c4..0x23b264`. The initialize-and-copy path at `0x0c0f7878..0x0c0f7882` loads pointer zero from this table and copies exactly `0xaa0` bytes to `0x200f6200`. This is a structure-size check, not evidence that every byte in the record is consumed by the ordinary installer.

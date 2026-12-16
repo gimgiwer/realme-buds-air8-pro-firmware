@@ -4,6 +4,8 @@ English | [Русский](cp8-radix5-input-normalization.ru.md) · [Synthesis a
 
 In **1.1.0.90** the ordinary CP8 synthesis call reaches a fixed-point FFT with cases for 120, 240 and 480 complex pairs. Each case begins by gathering five spaced pairs and applying a rounded fixed-point scale to every word. The 240-pair case then uses another rounded extraction for its complex products. These are local transform operations, not a reconstruction of decoder frames or evidence of any negotiated mode.
 
+See also: [LHDC v5 three-way combination and signed shifts](cp8-radix3-combination.md).
+
 ## Gather and scale in all three size cases
 
 The [ordinary synthesis path](cp8-synthesis-rotations.md) enters the transform at `0x00207610 → 0x00203d50 → 0x00201940`. It branches on the complex length R at `0x00201944..0x0020195a`. For a byte p read from the existing [permutation](cp8-data-map.md#channel-lookup-transform-layout-and-numeric-tables), let `M=R/5`. The branch copies the full pairs `input[p+j*M]` for j=0 through 4 into a 40-byte consecutive work group. The spacing below is in **bytes** because each complex pair holds two 32-bit words. The permutation selects p; it does not itself supply five independent indices for that group.
