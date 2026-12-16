@@ -69,7 +69,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 | Контекст | Начальные точки | Начальные точки и уникальные цели прямых вызовов | Инструкции | Уникальные байты |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 297 | 3508 | 203247 | 554792 |
+| Main MCU | 300 | 3514 | 203378 | 555206 |
 | Sensor hub | 55 | 520 | 51142 | 150640 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
@@ -115,6 +115,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Динамический эквалайзер типа 8: все пять коэффициентов](xip-type8-eq-coefficients.ru.md)
 - [Порядок вычисления отсчётов и состояние динамического эквалайзера](upper-ram-deq-output-biquad.ru.md)
 - [Уровни и состояние отдельных полос динамического эквалайзера](upper-ram-deq-band-analysis.ru.md)
+- [Начальные усиления и коэффициенты огибающей динамического эквалайзера](xip-deq-setup-envelope-coefficients.ru.md)
 - [Данные аудиотракта в конце XIP](xip-audio-tail.ru.md)
 - [Уровень и сглаживание усиления динамического эквалайзера](xip-dynamic-eq-gain-update.ru.md)
 - [Смешивание и отключение динамического эквалайзера](ram2-playback-dynamic-eq-blend.ru.md)
@@ -218,6 +219,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 - [Временные условия ёмкостных жестов и выбор кандидата](capsensor-gesture-timing.ru.md)
 - [Определение посадки: обновление опорных значений и скользящие средние](capsensor-wear-working-differences.ru.md)
+- [Определение посадки: медианы короткой и длинной истории](capsensor-wear-median-stability.ru.md)
 - [Определение посадки: две проверки стабильности истории](capsensor-wear-history-stability.ru.md)
 - [Начальные данные ANC и аудиотракта](init-peripherals.ru.md)
 - [Начальные записи периферии](init-peripheral-tail.ru.md)
@@ -322,6 +324,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Получение коэффициентов фильтра из эхокомпенсатора датчика](sensor-aec-tap-extraction.ru.md)
 - [Расположение входов и выходов вещественного БПФ датчика](sensor-real-fft-forward-layout.ru.md)
 - [Вещественное БПФ датчика: пары внутренних отсчётов спектра](sensor-real-fft-interior-pairs.ru.md)
+- [Упорядоченные обмены и перестановка разрядов БПФ датчика](sensor-fft-permutation.ru.md)
 - [Счётчики этапов FIR и обновление коэффициентов](sensor-fir-stage-config.ru.md)
 - [Состояние контроллера КИХ и периодичность диагностики](sensor-fir-controller-snapshot.ru.md)
 - [Рабочая память обработки событий и эхокомпенсации](sensor-event-aec-workspaces.ru.md)
@@ -353,6 +356,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Этап LLAC из 15 пар: остальные восемь выходов и полная сверка](cp6-radix15-mixed-outputs.ru.md)
 - [LLAC: полное преобразование 120 пар и порядок выходов](cp6-r120-joined-transform.ru.md)
 - [Повороты вокруг преобразования 120 пар в LLAC](cp6-r120-rotation-wrapper.ru.md)
+- [Преобразование десяти пар в 110-точечной ветви LLAC](cp6-radix10-butterfly.ru.md)
 - [Потребители числовых таблиц LLAC](cp6-numeric-tables.ru.md)
 - [Состояние и коэффициенты синтеза LLAC](cp6-synthesis-state.ru.md)
 - [Арифметика LLAC после преобразования](cp6-post-transform-math.ru.md)
@@ -379,6 +383,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Попарное объединение в LHDC v5 при длине 120 и 480](cp8-radix2-combination.ru.md)
 - [Объединения по четыре в LHDC v5 при длине 120 и 480](cp8-outer-radix4-merges.ru.md)
 - [LHDC v5: полная сверка трёх размеров преобразования](cp8-joined-transforms.ru.md)
+- [Синтез LHDC v5 и косинусное преобразование IV типа](cp8-real-synthesis-dct.ru.md)
 
 **Эквалайзер, усиление и пространственный звук**
 
@@ -390,6 +395,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Связи формирования луча и шумоподавления на CP0](cp0-voice-route-rows.ru.md)
 - [Вектор фаз формирования луча на CP0](cp0-beamformer-phase-vector.ru.md)
 - [Комплексные веса и выход формирования луча на CP0](cp0-beamformer-complex-output.ru.md)
+- [Замена выходов и дополнение спектра на CP0](cp0-beamformer-output-routing.ru.md)
 - [Передача речевого блока и порядок обработки на CP0](cp0-voice-frame-dispatch.ru.md)
 - [Опорный спектр и выбор остатка на CP0](cp0-cross-spectrum-cancellation.ru.md)
 - [Код модулей слота CP 0](cp0-code.ru.md)

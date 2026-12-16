@@ -4,6 +4,8 @@ English | [Русский](capsensor-wear-working-differences.ru.md) · [Capacit
 
 The normal wear worker in stock **1.1.0.90** builds two different pairs of values: **six-sample primary means minus two reference terms**, and **four-sample means of the raw lane differences**. These paths share software slots but use different arrays and order of operations. This is a static trace of the ordinary branch, not physical channel identity, calibrated readings or device timing.
 
+See also: [Wear detection: short and long medians](capsensor-wear-median-stability.md).
+
 ## Inputs and countdown warm-up
 
 The thread call at `0x0c10b7dc..0x0c10b7e6` passes 7 as both the slot-count argument and the stacked total record count. The quotient at `0x0c10bed2` is therefore 1 for this call. The load at `0x0c10bf1a` supplies **one word at offset 16** of each 36-byte input record, not a seven-sample mean. The working selector list `0x200cd9c8` receives the reordered flash bytes **[5, 1, 4, 0]** at setup `0x0c10bb70`. On the branch where `0x200cd9ac` is clear, the two primary/complement pairs are **(4,5)** and **(0,1)**. The raw differences written at `0x0c10bf84` and `0x0c10bf9a` are primary minus complement.

@@ -4,6 +4,8 @@
 
 The local sensor real FFT uses one stored sin/cos table for both the forward split and inverse merge. The [forward packing](sensor-real-fft-forward-layout.md) and [inverse endpoint path](sensor-aec-tap-extraction.md) move the two real endpoints separately. This page traces the interior math only, including the fused operation order. It is an offline replay of selected register arithmetic, not execution of the full transform or evidence about active playback.
 
+See also: [Sensor FFT ordered swaps and digit reversal](sensor-fft-permutation.md).
+
 ## Which pairs the loops read
 
 For real length N and complex length M=N/2, each traversal reads positions k and M−k of its input work array while producing an output pair at position k. The forward loop starts at `0x00540eb0`; the inverse loop at `0x00540f5a`. The two input pointers advance by +8 and −8 bytes respectively (`0x00540f00/0x00540f04` and `0x00540fa6/0x00540faa`). In both loops the count starts at M−1 and the first coefficient comes from table index 1. The table pointer advances by +8 bytes at `0x00540efc/0x00540fa2`. The forward and inverse load their table pointer from the same size-selected object field `+0x14`.

@@ -4,6 +4,8 @@
 
 Stock 1.1.0.90 dynamic EQ can filter each input channel into separate analysis bands before [computing gain](xip-dynamic-eq-gain-update.md). The analyzer uses a 32-byte section record and computes a mean magnitude for each band. This is not the [20-byte output biquad](upper-ram-deq-output-biquad.md), and the static call path does not show that the feature is active on hardware.
 
+See also: [Dynamic EQ initial gains and envelope coefficients](xip-deq-setup-envelope-coefficients.md).
+
 ## Per-band PCM, distinct from the output cascade
 
 For each selected band, the 24-bit path rereads signed words from the original channel and converts them to binary32 before multiplying by `2^-23` (`0x0c0de894..0x0c0de8b2`). The 16-bit path uses signed halfword loads and multiplies by `2^-15` instead (`0x0c0debe2..0x0c0dec00`). These are representation scales before filtering, not physical gains. Both paths use the configured sample count at `C+8`, the channel stride at `C+0x10`, and the same binary32 scratch array `*(C+0x24c)`. They repeat the input copy for every band rather than analyzing the preceding band's filtered output.

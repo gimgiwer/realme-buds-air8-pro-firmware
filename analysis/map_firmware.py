@@ -538,6 +538,16 @@ def walk_contexts(d, rows):
     # The voice capture callback directly calls this lane projection
     # wrapper at 0x0C1A796A, as checked by verify_xip_input_path_config.
     main_roots.append(0x0C0F627C)
+    # CP8 pre-rotation: widen, narrow, then convert the scaled coefficient.
+    # These direct calls target RAM2, not the current CP overlay.
+    for site, dest in ((0x00207128, 0x002BBA1C), (0x0020713C, 0x002BC090),
+                       (0x0020714C, 0x002BC41C)):
+        off = 0x039888 + site - 0x00200B80
+        call = next(md.disasm(d[off:off+4], site, count=1), None)
+        if (call is None or call.mnemonic != "bl" or call.operands[0].type != ARM_OP_IMM
+                or call.operands[0].imm != dest):
+            raise ValueError(f"Unexpected CP8 conversion call at {site:#x}")
+        main_roots.append(cp_view(dest))
     # Indirect targets verified by verify_sensor_callbacks.py.
     sensor_capture = unpack_from("<5I", d, 0x1E53AC)
     sensor_task8 = unpack_from("<I", d, 0x1E6010)[0]

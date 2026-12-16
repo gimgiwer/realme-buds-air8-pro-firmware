@@ -69,7 +69,7 @@ Seeds include reset, visible exception pointers, previously checked audio/DSP an
 
 | Context | Roots | Roots + distinct direct call targets | Instructions visited | Distinct bytes visited |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 297 | 3508 | 203247 | 554792 |
+| Main MCU | 300 | 3514 | 203378 | 555206 |
 | Sensor hub | 55 | 520 | 51142 | 150640 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
@@ -115,6 +115,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Dynamic EQ type 8: all five coefficients](xip-type8-eq-coefficients.md)
 - [Dynamic EQ sample order and filter state](upper-ram-deq-output-biquad.md)
 - [Dynamic EQ per-band levels and state](upper-ram-deq-band-analysis.md)
+- [Dynamic EQ initial gains and envelope coefficients](xip-deq-setup-envelope-coefficients.md)
 - [Audio data near the end of XIP](xip-audio-tail.md)
 - [Dynamic EQ level and gain smoothing](xip-dynamic-eq-gain-update.md)
 - [Dynamic EQ blend and release](ram2-playback-dynamic-eq-blend.md)
@@ -218,6 +219,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 
 - [Capacitive gesture timing and candidate selection](capsensor-gesture-timing.md)
 - [Wear detection: reference updates and moving averages](capsensor-wear-working-differences.md)
+- [Wear detection: short and long medians](capsensor-wear-median-stability.md)
 - [Wear detection: two history stability tests](capsensor-wear-history-stability.md)
 - [ANC and audio startup data](init-peripherals.md)
 - [Peripheral initializer records](init-peripheral-tail.md)
@@ -322,6 +324,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Recovering filter taps from the sensor echo canceller](sensor-aec-tap-extraction.md)
 - [Sensor real FFT input and output layouts](sensor-real-fft-forward-layout.md)
 - [Sensor real FFT: paired interior bins](sensor-real-fft-interior-pairs.md)
+- [Sensor FFT ordered swaps and digit reversal](sensor-fft-permutation.md)
 - [FIR stage counters and coefficient updates](sensor-fir-stage-config.md)
 - [FIR controller snapshots and diagnostic cadence](sensor-fir-controller-snapshot.md)
 - [Sensor event and echo filter workspaces](sensor-event-aec-workspaces.md)
@@ -353,6 +356,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [LLAC 15-pair stage: last eight outputs and full check](cp6-radix15-mixed-outputs.md)
 - [LLAC: full 120-pair transform and output order](cp6-r120-joined-transform.md)
 - [LLAC rotations around the 120-pair transform](cp6-r120-rotation-wrapper.md)
+- [LLAC ten-pair arithmetic for the 110-pair transform](cp6-radix10-butterfly.md)
 - [LLAC numeric table consumers](cp6-numeric-tables.md)
 - [LLAC synthesis state and scalars](cp6-synthesis-state.md)
 - [LLAC post-transform arithmetic](cp6-post-transform-math.md)
@@ -379,6 +383,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [LHDC v5 two-way merge at lengths 120 and 480](cp8-radix2-combination.md)
 - [LHDC v5 four-way merges at lengths 120 and 480](cp8-outer-radix4-merges.md)
 - [LHDC v5: complete checks for all three transform sizes](cp8-joined-transforms.md)
+- [LHDC v5 synthesis and the type-IV cosine transform](cp8-real-synthesis-dct.md)
 
 **EQ, gain and spatial audio**
 
@@ -390,6 +395,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [CP0 beamformer and noise-suppression routes](cp0-voice-route-rows.md)
 - [CP0 beamformer phase vector](cp0-beamformer-phase-vector.md)
 - [CP0 beamformer complex weights and output](cp0-beamformer-complex-output.md)
+- [CP0 beamformer output replacement and suffixes](cp0-beamformer-output-routing.md)
 - [CP0 voice frame handoff and worker order](cp0-voice-frame-dispatch.md)
 - [CP0 reference spectra and residual selection](cp0-cross-spectrum-cancellation.md)
 - [CP slot 0 module code](cp0-code.md)

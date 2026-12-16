@@ -4,6 +4,8 @@ English | [Русский](cp0-beamformer-complex-output.ru.md) · [Cross-statis
 
 When the stock **1.1.0.90** slot-0 beamformer takes its calculation branch, it uses the result of its per-bin determinant test to construct two complex weights. A second, real denominator then normalizes the weights before combining the two input bins. This describes the local finite calculation, not physical channels, a direction or a measured acoustic response.
 
+See also: [CP0 beamformer output replacement and suffixes](cp0-beamformer-output-routing.md).
+
 ## Operands and the two denominators
 
 The call `0x002057c8` → `0x00205444` passes the first complex input array **X** in r1, second **Y** in r2, and destination in r3. At `0x00205574..0x00205598` the worker reads the corresponding real and imaginary words (`Xr,Xi`, `Yr,Yi`), the phase pair **(a,b)** from context +`0x08`, and four state words `P1,P2,Cr,Ci` from context +`0x04`. Here **b** is the stored imaginary component, already negative sine when produced by the [phase initializer](cp0-beamformer-phase-vector.md); the output stage does not negate it again. The weights use the effective state after the already documented update and optional normalization outside the configured bin interval.

@@ -4,6 +4,8 @@ English | [Русский](cp8-joined-transforms.ru.md) · [Earlier 240-pair rep
 
 The local fixed-point transforms for **120, 240 and 480 complex pairs** in stock 1.1.0.90 now each have a check from the input permutation through the last merge. In all three cases, every real and imaginary component of four synthetic examples comes within five integer units of the corresponding normalized direct Fourier transform. This tests the interpretation of the DSP code, not a decoded stream, bit-perfect playback or the availability of a listening mode.
 
+See also: [LHDC v5 synthesis and the type-IV cosine transform](cp8-real-synthesis-dct.md).
+
 ## Five-pair groups
 
 The 120-pair branch reads 24 base indices at file offset `0x05a6c0`; the 480-pair branch reads 96 at `0x05a708`. In either case let n = R/5. For each stored byte p the gather copies the five complex pairs numbered p, p+n, p+2n, p+3n and p+4n to consecutive slots. Each input pair is read once.
