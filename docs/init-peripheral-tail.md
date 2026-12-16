@@ -6,6 +6,8 @@ In **1.1.0.90** this pass assigns **166 bytes in 16 non-overlapping spans** with
 
 See also: [Audio and peripheral initialization records](init-audio-peripheral-state.md).
 
+See also: [ANC-assist FIR banks and rate selectors](xip-dsp-coefficient-banks.md).
+
 ## Pilot audio and allocation hooks
 
 | File range | RAM start | Evidence |

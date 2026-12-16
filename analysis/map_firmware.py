@@ -77,6 +77,8 @@ def walk_contexts(d, rows):
     in_context_terminal_calls = {
         ("Main XIP before sensor", 0x0C0E1DBA): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C1ABB34): 0x0C1B60C0,
+        ("Main XIP before sensor", 0x0C0F7B92): 0x0C1B60C0,
+        ("Main XIP before sensor", 0x0C0F7C50): 0x0C1B60C0,
         **{("Sensor segment 0", va): 0x00543298 for va in (
             0x005491B2, 0x005491BA, 0x005493F6, 0x00549638, 0x00549640,
             0x00557730, 0x005577CC, 0x0054AEEE, 0x0054B0E8, 0x0054B1FC)},
@@ -320,6 +322,10 @@ def walk_contexts(d, rows):
         0x200B6F94, 0x200B6FBC, 0x200B6FE4, 0x200B7034, 0x200B7288,
         0x200B7294, 0x200B72DC, 0x200B7344,
     ]
+    # RAM2 stereo and CP0 voice veneers; two ANC-assist slot callbacks.
+    # See verify_spatial_audio, verify_xip_voice_buffer_reset and
+    # verify_main_anc_event_consumers for the four Thumb pointers.
+    main_roots += [0x0C0DF690, 0x0C108A14, 0x0C0F7B4C, 0x0C0F7C28]
     # Indirect targets verified by verify_sensor_callbacks.py.
     sensor_capture = unpack_from("<5I", d, 0x1E53AC)
     sensor_task8 = unpack_from("<I", d, 0x1E6010)[0]

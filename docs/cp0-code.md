@@ -6,6 +6,8 @@ This pass on **1.1.0.90** starts from pointers written or consumed by the ordina
 
 See also: [CP slot 0 library boundaries](cp0-tail.md).
 
+See also: [Voice DSP buffer reset](xip-voice-buffer-reset.md).
+
 ## The call plugin's eight entries
 
 The resolver at `0x0c104fe8` loads the vtable at `0x200cce04`, calls its +0x14 entry, and returns descriptor `0x2c21e5d4` on a matching name. That descriptor points back to the same vtable. The main call path uses the returned descriptor, including the +0 initializer at `0x002b2d22..0x002b2d28`.

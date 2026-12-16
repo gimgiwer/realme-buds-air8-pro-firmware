@@ -100,18 +100,7 @@ Tag 3 has three independent checks, in this order:
 - **R+0xc is nonzero (word):** `0x0c0f7334`–`0x0c0f7338`
   reads word R+0x24 and halfword R+0x16 and calls `0x0c0f8174`.
   This establishes arguments passed, not that both affect the result.
-- **R+8 equals 1 (word):** `0x0c0f739a` reads byte R+0x2a
-  (E+0x36). This is an **environmental-noise** status, not wind.
-  On the sensor side, `0x004c91b4` writes the noise-status byte in
-  the lane-relative slot, and `0x004c91c6` sets its flag. On the
-  MCU side, `0x0c0f73a2` forwards the candidate to `0x0c0756e0`;
-  if the current status differs, the path calls the local status
-  setter `0x0c07569c` and state mapper `0x0c074ef0`. That
-  mapper writes to `0x200c8185` and `0x200ce561`: for inputs
-  0–4 the two tables are [7, 7, 7, 5, 1] and [1, 1, 0, 0, 0],
-  respectively; outside that range it writes 5 and 0. This does
-  not identify UI labels or show under what real acoustic conditions
-  the values occur.
+- **R+8 equals 1 (word):** `0x0c0f739a` reads byte R+0x2a (E+0x36). The [`NOISE_STATUS_*` field](sensor-event-state-labels.md) has five scored states, distinct from the separate `ENV_NOISE_STATUS_*` classification and the wind status. The disabled branch writes 5 (`QTY`) without setting this flag. On the sensor side, `0x004c91b4` writes the noise-status byte in the lane-relative slot, and `0x004c91c6` sets its flag. On the MCU side, `0x0c0f73a2` forwards the candidate to `0x0c0756e0`; if the current status differs, the path calls the local status setter `0x0c07569c` and state mapper `0x0c074ef0`. That mapper writes to `0x200c8185` and `0x200ce561`: for inputs 0–4 the two tables are [7, 7, 7, 5, 1] and [1, 1, 0, 0, 0], respectively; outside that range it writes 5 and 0. This does not identify UI labels or show under what real acoustic conditions the values occur.
 
 Reproduce the anchors (reads only):
 

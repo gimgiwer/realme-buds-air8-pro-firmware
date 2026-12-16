@@ -4,6 +4,8 @@ English | [Русский](xip-prompt-playback-fade.ru.md) · [Local prompt samp
 
 The local prompt callback in 1.1.0.90 requests multipliers **0.5** and **1.0** for playback stream 3. These are inputs to a conditional gain-target update. Neither value is an instantaneous PCM multiplier or a measured volume change. The local volume-index selection is a separate step.
 
+See also: [PCM gain curves and timing](xip-pcm-gain-curves.md).
+
 ## Request order
 
 At `0x0c1aab86`, callback `0x0c1aab68` issues `(stream=3, direction=0, gate=0, multiplier=0.5f)` before clearing the output buffer. The same callback can also request 1.0 at `0x0c1aadba`. This happens only when the saved scratch pointer is null and byte `0x2013c57e` is 2. That branch stores 3 in the byte before the second call and returns zero. Thus both requests can occur in one invocation; their difference does not establish a ramp between audible clips.
