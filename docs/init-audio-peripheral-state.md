@@ -15,6 +15,8 @@ Six half-open spans identify **60 bytes** of stored main initialized data in fir
 
 See also: [Wind and KWS callbacks: masks and PCM](xip-wd-kws-local-callbacks.md).
 
+See also: [Eight ANC-assist modules: setup masks and frame rates](assist-registration.md).
+
 ## Both words in the ANC-assist pairs have consumers
 
 The ANC-assist registration sequence at `0x0c0f7d38` reaches all four initializers, with `kws` reached via the call at `0x0c0f6daa`. Each initializer loads the initializer pair and a name, then calls the same two registrars.

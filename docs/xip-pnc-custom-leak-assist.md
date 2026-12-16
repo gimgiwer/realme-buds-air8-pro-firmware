@@ -4,6 +4,8 @@ English | [Русский](xip-pnc-custom-leak-assist.ru.md) · [Registration pa
 
 Firmware **1.1.0.90** registers a `pnc_adapt_anc` selection callback and a result callback that returns zero immediately. The neighboring `custom_leak_detect` result callback is not a stub: it accumulates one local scalar and produces two different outputs, a saved quotient and a first-report indicator. Neither the name PNC nor these outputs identify active noise control, physical leakage or an eartip-fit measurement.
 
+See also: [The FIR leak callback and its configuration flag](xip-fir-anc-leak-assist.md).
+
 ## Which callback slots are actually used
 
 The existing pairs at `0x24224c` and `0x24225c` supply two table pointers for each feature. The first-table selector at `0x0c0f55dc..0x0c0f55f0` calls slot +0 if present for a selected bit, ORs each returned word and retains the low 20 bits. The second-table dispatcher checks slot +`0x10`, then calls slot +`0x1c` only when the checked rate is 16,000 (`0x0c0f64d6..0x0c0f64ec`). Both rate methods return that value; this is a dispatch condition, not live capture. First-table slot +4 is read at `0x0c0f561a`, and second-table slot +`0x0c` at `0x0c0f5654`; both are null for both features and their loops skip them. Other null-looking table words are not classified here.

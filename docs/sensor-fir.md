@@ -6,6 +6,8 @@ English | [Русский](sensor-fir.ru.md) · [DSP entry points](sensor-dsp.md
 
 In **1.1.0.90** the FIR-LMS routine processes **240-sample input frames** but prepares **160 signed filter coefficients** per update. It can replace an older set, roll back to one, or send zeros. Reaching the conversion loop does not guarantee a hardware update: there are separate controller, counter, channel and initialization checks.
 
+See also: [Five input planes and two high-pass sections](xip-fir-assist-front-end.md).
+
 ## Call graph anchors
 
 The table gives one direct `BL` and one reference to a diagnostic name for each entry. Code addresses use the sensor Thumb view. The file column is the entry's offset in the unpacked image. No device code was run.

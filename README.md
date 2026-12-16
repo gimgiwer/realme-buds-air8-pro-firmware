@@ -196,6 +196,12 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Wind and KWS callbacks: masks and PCM](docs/xip-wd-kws-local-callbacks.md).
 - [PNC and custom leak calculations](docs/xip-pnc-custom-leak-assist.md).
 - [Tone peaks and the four howling tests](docs/sensor-tone-peak-classification.md).
+- [Eight ANC-assist modules: setup masks and frame rates](docs/assist-registration.md).
+- [ANC core startup and spectrum](docs/xip-anc-assist-core.md).
+- [Five input planes and two high-pass sections](docs/xip-fir-assist-front-end.md).
+- [The FIR leak callback and its configuration flag](docs/xip-fir-anc-leak-assist.md).
+- [Noise configuration and result fields](docs/xip-noise-assist-setup.md).
+- [Wind module: target and per-step update](docs/xip-wd-guarded-state-step.md).
 
 </details>
 
@@ -595,6 +601,12 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Обработчики ветра и KWS: маски и PCM](docs/xip-wd-kws-local-callbacks.ru.md).
 - [PNC и расчёт утечки в custom_leak_detect](docs/xip-pnc-custom-leak-assist.ru.md).
 - [Тональные пики и четыре условия обнаружения свиста](docs/sensor-tone-peak-classification.ru.md).
+- [Восемь модулей ANC: маски настройки и частоты обработки](docs/assist-registration.ru.md).
+- [Запуск и спектральный анализ основного модуля ANC](docs/xip-anc-assist-core.ru.md).
+- [Пять входных каналов и два звена ФВЧ](docs/xip-fir-assist-front-end.ru.md).
+- [Обработчик утечки FIR и его флаг настройки](docs/xip-fir-anc-leak-assist.ru.md).
+- [Настройка анализа шума и поля результата](docs/xip-noise-assist-setup.ru.md).
+- [Модуль ветра: цель и пошаговое обновление](docs/xip-wd-guarded-state-step.ru.md).
 
 </details>
 

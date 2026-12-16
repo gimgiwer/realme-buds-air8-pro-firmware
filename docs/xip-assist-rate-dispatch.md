@@ -4,6 +4,8 @@ English | [Русский](xip-assist-rate-dispatch.ru.md) · [Local input-path 
 
 Static evidence for stock firmware **1.1.0.90**. Code uses the Main XIP view at **0x0c018000**; the file ranges are half-open offsets in the unpacked image. This is the ordinary local frame handoff, not a finding about live rates, enabled modules or physical inputs.
 
+See also: [ANC core startup and spectrum](xip-anc-assist-core.md).
+
 ## Slot scan and rate selection
 
 The two dispatchers at **0x0c0f640c** (32,000) and **0x0c0f648c** (16,000) use the same local array of **32 one-word slots** at **0x200e70f4** and reload the mask at **0x200e7174** at each slot. They scan in increasing slot order. A set mask bit selects a slot for consideration, not an unconditional callback. For a populated slot, the function pointer at **+0x1c** and then the rate getter at **+0x10** must be present. The getter is called, its **integer return** is compared with exactly **0x7d00** or **0x3e80**, and only a match reaches the frame callback at **+0x1c** with the address of the assembled local descriptor. The instruction groups **0x0c0f6448..0x0c0f6478** and **0x0c0f64c4..0x0c0f64f4** show both sequences.

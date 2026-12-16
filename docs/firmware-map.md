@@ -69,7 +69,7 @@ Seeds include reset, visible exception pointers, previously checked audio/DSP an
 
 | Context | Roots | Roots + distinct direct call targets | Instructions visited | Distinct bytes visited |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 265 | 3438 | 198163 | 539278 |
+| Main MCU | 280 | 3480 | 201263 | 548788 |
 | Sensor hub | 52 | 517 | 51191 | 150724 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 50 | 152 | 16740 | 51036 |
@@ -181,6 +181,12 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [ANC assist: rate checks and input groups](xip-assist-rate-dispatch.md)
 - [Wind and KWS callbacks: masks and PCM](xip-wd-kws-local-callbacks.md)
 - [PNC and custom leak calculations](xip-pnc-custom-leak-assist.md)
+- [Eight ANC-assist modules: setup masks and frame rates](assist-registration.md)
+- [ANC core startup and spectrum](xip-anc-assist-core.md)
+- [Five input planes and two high-pass sections](xip-fir-assist-front-end.md)
+- [The FIR leak callback and its configuration flag](xip-fir-anc-leak-assist.md)
+- [Noise configuration and result fields](xip-noise-assist-setup.md)
+- [Wind module: target and per-step update](xip-wd-guarded-state-step.md)
 
 **Touch, wear, battery and case**
 

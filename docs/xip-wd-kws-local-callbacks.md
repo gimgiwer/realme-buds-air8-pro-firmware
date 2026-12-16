@@ -4,6 +4,8 @@ English | [Русский](xip-wd-kws-local-callbacks.ru.md) · [Registered tabl
 
 In **1.1.0.90** the `wd` and `kws` table pairs have different local behavior. WD changes setup state and can post a local event without converting its PCM input. KWS can convert one local float lane to signed-16 and pass it to an optional callback. Neither registration is evidence that keyword recognition or a particular wind classifier ran in a listening session.
 
+See also: [Wind module: target and per-step update](xip-wd-guarded-state-step.md).
+
 ## Setup and lifecycle slots
 
 The registered pair for WD loads at `0x0c0f7c66` and that for KWS at `0x0c0f7d0a`. The selected first-table callbacks at offset +0 are called at `0x0c0f55e6`; their returned masks are ORed, and the common caller retains the low 20 bits. Both workers get the same checked shared config block via `0x0c0f70e8`. The getter checks size `0x5ec` and its exceptional path calls the known terminal diagnostic at `0x0c0f70fe`.

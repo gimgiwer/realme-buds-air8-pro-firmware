@@ -6,6 +6,8 @@ Two ordinary ANC-assist callbacks look up the local record named `anc` and load 
 
 See also: [PNC and custom leak calculations](xip-pnc-custom-leak-assist.md).
 
+See also: [Noise configuration and result fields](xip-noise-assist-setup.md).
+
 ## Noise threshold and counter
 
 The `noise_adapt_anc` callback at `0x0c0f7b4c` checks the **32-bit word** at result offset +0x84. A zero word skips the test and leaves the count unchanged. With a nonzero word, it reads the binary32 value at +0x88, multiplies by 100.0f, converts to a signed integer toward zero, and compares that integer with 149. The old description omitted the conversion.

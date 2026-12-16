@@ -69,7 +69,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 | Контекст | Начальные точки | Начальные точки и уникальные цели прямых вызовов | Инструкции | Уникальные байты |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 265 | 3438 | 198163 | 539278 |
+| Main MCU | 280 | 3480 | 201263 | 548788 |
 | Sensor hub | 52 | 517 | 51191 | 150724 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 50 | 152 | 16740 | 51036 |
@@ -181,6 +181,12 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Помощники ANC: проверка частоты и группы входов](xip-assist-rate-dispatch.ru.md)
 - [Обработчики ветра и KWS: маски и PCM](xip-wd-kws-local-callbacks.ru.md)
 - [PNC и расчёт утечки в custom_leak_detect](xip-pnc-custom-leak-assist.ru.md)
+- [Восемь модулей ANC: маски настройки и частоты обработки](assist-registration.ru.md)
+- [Запуск и спектральный анализ основного модуля ANC](xip-anc-assist-core.ru.md)
+- [Пять входных каналов и два звена ФВЧ](xip-fir-assist-front-end.ru.md)
+- [Обработчик утечки FIR и его флаг настройки](xip-fir-anc-leak-assist.ru.md)
+- [Настройка анализа шума и поля результата](xip-noise-assist-setup.ru.md)
+- [Модуль ветра: цель и пошаговое обновление](xip-wd-guarded-state-step.ru.md)
 
 **Касания, посадка, заряд и кейс**
 

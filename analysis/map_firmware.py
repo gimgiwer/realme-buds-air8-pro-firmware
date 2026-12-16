@@ -83,6 +83,10 @@ def walk_contexts(d, rows):
         ("Main XIP before sensor", 0x0C0DF49E): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0E1DBA): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0E1E4A): 0x0C1B60C0,
+        **{("Main XIP before sensor", va): 0x0C1B60C0 for va in (
+            0x0C0E24C4, 0x0C0E2674, 0x0C0E33AE, 0x0C0E3548,
+            0x0C0F6FA6, 0x0C0F74C6, 0x0C0F7B04, 0x0C1B4D1A,
+            0x0C1B4D24)},
         ("Main XIP before sensor", 0x0C0F5C2A): 0x0C0F575C,
         **{("Main XIP before sensor", va): 0x0C1B60C0 for va in (
             0x0C0DE26C, 0x0C0F5762, 0x0C0F66E8, 0x0C0F6944,
@@ -360,6 +364,23 @@ def walk_contexts(d, rows):
         raise ValueError("Unexpected ANC-assist input or module callback")
     main_roots += [addr for addr in assist if addr != 0x0C0F7C29]
     main_roots.append(0x0C0F6750)
+    # Remaining four selected-method groups in verify_assist_registration.
+    # Do not seed adjacent words as callbacks. The noise processing target
+    # at 0x0C0F7B4C was already included in the original event study.
+    linked = [unpack_from("<I", d, off)[0] for off in (
+        0x20589C, 0x20587C, 0x205884, 0x20588C, 0x205898,  # anc
+        0x2058C8, 0x2058B8, 0x2058C4,  # fir_lms
+        0x2058F4, 0x2058E4, 0x2058F0,  # fir_anc_open_leak
+        0x205920, 0x205910,  # noise_adapt_anc
+    )]
+    if linked != [
+        0x0C0F6F61, 0x0C0F6E85, 0x0C0F6DED, 0x0C0F6DD5, 0x0C0F6FF1,
+        0x0C0F727D, 0x0C0F7275, 0x0C0F744D,
+        0x0C0F7AE1, 0x0C0F7AD9, 0x0C0F7AF1,
+        0x0C0F7BAD, 0x0C0F7B45,
+    ]:
+        raise ValueError("Unexpected ANC-assist core or FIR entry")
+    main_roots += linked + [0x0C0F7D38, 0x0C0E43D8]
     # Two MEAN_SQUARE entries and four constant-return local audio labels.
     # Only use the descriptor fields confirmed by the corresponding checks.
     audio_refs = [unpack_from("<I", d, off)[0] for off in (
