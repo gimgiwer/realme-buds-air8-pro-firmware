@@ -69,7 +69,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 | Контекст | Начальные точки | Начальные точки и уникальные цели прямых вызовов | Инструкции | Уникальные байты |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 250 | 3411 | 197338 | 537172 |
+| Main MCU | 265 | 3438 | 198163 | 539278 |
 | Sensor hub | 52 | 517 | 51191 | 150724 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 50 | 152 | 16740 | 51036 |
@@ -86,7 +86,257 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 | Подсистема | Подтверждено | Следующий шаг |
 | --- | --- | --- |
 | OTA и загрузка | Границы всех физических областей и проверка блоков | Сравнить с другими версиями при наличии других образов |
-| Основное ядро | Загрузка, 26 мест создания потоков, [EQ](eq-coefficients.ru.md), [кнопочные события](key-dispatch.ru.md) и [HD/HC/ECD](hearing-and-ear-scan.ru.md); [Диспетчеризация событий](runtime-dispatch.ru.md); [Установка коэффициентов EQ](eq-installation.ru.md); [Захват и кодирование речи](voice-audio.ru.md); [Инициализируемые данные MCU](init-data-map.ru.md); [Код и таблицы Main RAM2](ram2-map.ru.md); [Таблицы данных основного XIP](xip-tables.ru.md); [Таблицы частоты и усиления кодека](xip-layout.ru.md); [Начальные данные ANC и аудиотракта](init-peripherals.ru.md); [Таблицы переходов основного XIP](xip-mixed.ru.md); [Таблицы Opus после образа sensor_hub](xip-post-sensor.ru.md); [Дополнительные звуковые записи XIP](xip-label-neighbors.ru.md); [Обработчики периферии в XIP](xip-peripheral-dispatch.ru.md); [Данные периферии в XIP](xip-peripheral-data.ru.md); [Данные аудиотракта в конце XIP](xip-audio-tail.ru.md); [Аудиофункции верхней RAM](upper-ram-audio.ru.md); [Библиотечные функции RAM2](ram2-utilities.ru.md); [Штатные вспомогательные функции RAM1](ram1-utilities.ru.md); [Аудиометки XIP и их вызывающий код](xip-label-dispatch.ru.md); [Литералы периферии в XIP](xip-peripheral-literals.ru.md); [Речевые и тактовые функции RAM1](ram1-audio.ru.md); [Аудио- и калибровочные записи XIP](xip-label-middle.ru.md); [Данные реестров аудиомодулей](init-audio-state.ru.md); [Аудиометки раннего участка XIP](xip-label-earlier.ru.md); [Начальные записи периферии](init-peripheral-tail.ru.md); [Вспомогательные функции в конце RAM2](ram2-tail.ru.md); [Метки таймеров и аудио в XIP](xip-timer-audio-labels.ru.md); [Аудиометки HAL кодека в XIP](xip-codec-hal-labels.ru.md); [Аудиоструктуры конечного участка RAM2](ram2-final-audio.ru.md); [Метки медиапотоков в XIP](xip-media-worker-labels.ru.md); [Начальные записи аудио и периферии](init-audio-peripheral-state.ru.md); [Функции голосового DSP в RAM1](ram1-voice-dsp.ru.md); [Начальные данные интерфейса и аудио](init-ui-audio-defaults.ru.md); [Метки локальных потоков ANC и аудио в XIP](xip-anc-worker-labels.ru.md); [Локальные состояния и функции аудио в XIP](xip-audio-state-islands.ru.md); [Начальное состояние аудио и интерфейса](init-sound-state.ru.md); [Функции голосовой обработки в верхней RAM](upper-ram-voice-init.ru.md); [Метки потоков кодеков в XIP](xip-codec-worker-labels.ru.md); [Начальное состояние ёмкостного датчика](capsensor-state-init.ru.md); [Метки голосового DSP и аудио в XIP](xip-voice-dsp-labels.ru.md); [Локальная аудиообработка в XIP](xip-local-audio-math.ru.md); [Метки запуска аудио](xip-media-init-labels.ru.md); [Записи источников голосовых подсказок](xip-prompt-source-records.ru.md); [Начальные значения аудиорегуляторов](init-local-audio-controls.ru.md); [Обратные вызовы тайминга воспроизведения](xip-playback-clock-logic.ru.md); [Локальный ресемплинг в RAM2](ram2-resample-recurrence.ru.md); [Базовый уровень и состояние ёмкостного датчика](capsensor-baseline-math.ru.md); [Преобразование голосового PCM на MCU](main-voice-pcm-adapter.ru.md); [Выборки и состояния периферии](peripheral-sampling-state.ru.md); [Чтение локального кольца PCM](xip-local-pcm-worker.ru.md); [Вывод PCM для звонков на MCU](main-call-pcm-output.ru.md); [Локальное состояние уровня заряда](battery-level-state.ru.md); [Локальная настройка воспроизведения подсказок](xip-prompt-playback-config.ru.md); [Локальное усиление PCM для звонков](main-call-gain-processing.ru.md); [Локальная обработка отсчётов подсказки](xip-prompt-sample-worker.ru.md); [Локальный переход состояния кейса или ношения](case-and-wear-transition.ru.md); [Готовность звонкового тракта и подготовка PCM](main-call-playback-readiness.ru.md); [Арифметика калибровки ёмкостного датчика](capsensor-calibration-arithmetic.ru.md); [Целевое усиление звуковых подсказок](xip-prompt-playback-fade.ru.md); [Смешивание и масштабирование стереоканалов](xip-spatial-lane-transition.ru.md); [Банки FIR и выбор частоты для ANC assist](xip-dsp-coefficient-banks.ru.md); [Обработчики шума и ветра на MCU](main-anc-event-consumers.ru.md); [Сброс буферов голосового DSP](xip-voice-buffer-reset.ru.md); [Кривые усиления PCM и счётчик шагов](xip-pcm-gain-curves.ru.md); [Коррекция кода калибровки ёмкостного датчика](xip-capsensor-adjustment.ru.md); [Обработка КИХ и история ANC assist](xip-assist-fir-processing.ru.md); [Плавное смешивание стереосигнала и расширение при высокой частоте](xip-spatial-transition-control.ru.md); [Оператор среднего квадрата и его конструктор](xip-mean-square-operator.ru.md); [Фазы интерполяции КИХ и история отсчётов](xip-assist-fir-interpolation.ru.md); [Локальные метки звука и управления](xip-audio-ui-labels.ru.md); [MEAN: усреднение нескольких входных буферов](xip-mean-operator.ru.md); [ADD: масштабирование и знаковый результат](xip-add-operator.ru.md); [CHUNK: разбиение выходных данных](xip-chunk-operator.ru.md); [CONCAT: способы объединения данных](xip-concat-operator.ru.md); [FEATNORM: нормализация по среднеквадратичному значению строки](xip-feature-normalization.ru.md); [DEPTH_CONV1: настройка и передача данных на вычисление](xip-depth-conv1-operator.ru.md); [LAYER_NORM2: статистика по строкам](xip-layer-normalization.ru.md); [FC: размещение входных и выходных данных](xip-fc-operator.ru.md); [LSTM: настройка и локальное состояние](xip-lstm-operator.ru.md); [B_GRU: настройка и локальное состояние](xip-bgru-operator.ru.md); [DSTCN_DSCNN: настройка и проход по кадрам](xip-dstcn-dscnn-operator.ru.md); [TCN: настройка и проход по кадрам](xip-tcn-operator.ru.md); [RAM2: повторение отсчётов перед фильтрацией](ram2-rate-expansion.ru.md); [Блокировки при синхронизации воспроизведения и арифметика ПИД](xip-playback-sync-records.ru.md); [Позиция в кольцевом аудиобуфере по снимку RAM2](ram2-audio-ring-position.ru.md); [Дробный шаг частоты для воспроизведения и записи](xip-codec-fractional-step.ru.md); [Списки голосовых модулей и порядок настроек](voice-module-registry.ru.md); [Усиление и фильтр высоких частот на голосовом входе](xip-input-plugin-process.ru.md); [История и определение звуковой обстановки](xip-voice-scene-analysis.ru.md); [Плавная смена профилей голосового эквалайзера](xip-multi-eq-transitions.ru.md); [Усиление и сглаживание в компрессоре для звонков](xip-call-drc-gain.ru.md); [Буферы и связи между модулями обработки звонков](xip-voice-route-buffers.ru.md); [Преобразование форматов речевых отсчётов](xip-voice-format-conversion.ru.md); [Входные каналы оконного преобразования Фурье](xip-voice-stft-analysis-module.ru.md); [Обратное преобразование и перекрытие речевых блоков](xip-stft-synthesis-lanes.ru.md); [Порядок каналов PCM звонка при передаче в RAM1](ram1-voice-pcm-handoff.ru.md); [Ключи входов и выхода голосового тракта](xip-voice-graph-interface.ru.md); [Порядок вызовов в голосовом тракте и преобразование в PCM](xip-voice-process-order.ru.md); [Размеры рабочих областей голосового тракта](voice-workspace-sizing.ru.md); [Выбор ЦАП и частоты воспроизведения](xip-playback-dac-rate-paths.ru.md); [Проверка смещения ЦАП и усиление при воспроизведении](xip-playback-dc-compensation.ru.md); [Ступени аналогового усиления и цифровая компенсация](xip-analog-input-gain-balance.ru.md); [Синтез и изменение громкости тестового тона](xip-hearing-tone-renderer.ru.md); [Коррекция слухового профиля в эквалайзере воспроизведения](hearing-compensation-playback-eq.ru.md); [Маски входов и порядок каналов захвата](xip-input-path-config.ru.md); [Децибелы, линейное усиление и отключение звука](xip-playback-db-linear-gain.ru.md); [Программное усиление от обработчика до отсчётов PCM](xip-playback-software-gain-route.ru.md); [Спектр и усреднение при сканировании уха](xip-ear-scan-spectrum.ru.md); [Коэффициенты полочных фильтров коррекции слуха](hearing-compensation-shelf-coefficients.ru.md) | Восстановить таблицы регистрации, оставшиеся границы XIP и вызовы драйверов |
-| Sensor hub | Таблица загрузки, входы DSP, ресэмплинг, спектр, история ветра и [граф вызовов DSP](sensor-callbacks.ru.md); [Кадры и результаты сенсорного DSP](sensor-frame-processing.ru.md); [Эхоподавление в sensor_hub](sensor-aec.ru.md); [Передача результатов датчиков на MCU](sensor-results.ru.md); [Таблицы преобразований sensor_hub](sensor-tables.ru.md); [Диспетчеры библиотеки sensor_hub](sensor0-code.ru.md); [Данные сегмента 2 sensor_hub](sensor2-data.ru.md); [Колбэки выполнения sensor_hub](sensor0-runtime.ru.md); [Таблицы ветвления сенсорного DSP](sensor4-modes.ru.md); [Данные сегмента 5 sensor_hub](sensor5-data.ru.md); [Малые записи sensor_hub](sensor-small-records.ru.md); [Таблицы DSP и их потребители в sensor_hub](sensor2-dsp-tables.ru.md); [Вычислительные функции sensor_hub](sensor0-numeric-math.ru.md); [Константы ANC в sensor_hub](sensor4-anc-constants.ru.md); [Арифметика дециматора PCM в sensor_hub](sensor-decimator-math.ru.md); [Границы параметров фильтров sensor_hub](sensor-filter-parameter-bounds.ru.md); [Квантование и состояние FIR в sensor_hub](sensor-fir-quantization.ru.md); [Подготовка сигнала FIR в sensor_hub](sensor-fir-signal-path.ru.md); [Обновление спектрального состояния sensor_hub](sensor-spectral-state-update.ru.md); [Спектральная метрика сходимости sensor_hub](sensor-spectral-metric-readout.ru.md); [Сглаживание метрики ветра в sensor_hub](sensor-wind-metric-smoothing.ru.md); [Таблицы состояний шума, ветра и акустической обратной связи](sensor-event-state-labels.ru.md); [Пороги шума и счётчики переходов](sensor-noise-transitions.ru.md); [Оценка утечки по отношению мощностей](sensor-leak-power-ratio.ru.md); [Детектор ближней речи и условие ANC](sensor-near-speech-metric.ru.md); [Время обработки и счётчики отчёта сенсорного DSP](sensor-dsp-reporting.ru.md); [Выбор типа и усиление биквадратного фильтра датчика](sensor-biquad-design.ru.md) | Остальные структуры данных и неразрешённые косвенные вызовы |
-| CP и кодеки | Пять оверлеев, [очереди и операции](codec-operations.ru.md) четырёх декодеров, [усиление и DRC](audio-gain.ru.md), [буферизация A2DP](a2dp-latency-factor.ru.md); [Синхронизация воспроизведения](playback-clock.ru.md); [Пространственная обработка PCM](spatial-audio.ru.md); [Запуск и остановка A2DP](stream-lifecycle.ru.md); [Передача PCM из декодера](codec-pcm.ru.md); [Диспетчеризация аудио CP](cp-resident-audio.ru.md); [Обработка тихого сигнала](quiet-routing.ru.md); [Таблицы данных кодеков](codec-data-map.ru.md); [Границы данных модели CP](cp-model-map.ru.md); [Код модулей слота CP 0](cp0-code.ru.md); [Библиотечные участки слота CP 0](cp0-tail.ru.md); [Таблицы синтеза LLAC](cp6-coefficients.ru.md); [Данные штатного DSP LHDC v5](cp8-data-map.ru.md); [Границы кода DSP LLAC](cp6-dsp-code.ru.md); [Штатные ядра DSP LHDC v5](cp8-dsp-code.ru.md); [Аудиофункции базового оверлея CP](cp0-audio-utilities.ru.md); [Данные оверлеев SBC и AAC](sbc-aac-data.ru.md); [Литералы и начальные данные аудиотракта CP](cp-resident-data.ru.md); [Потребители числовых таблиц LLAC](cp6-numeric-tables.ru.md); [Данные и операции LHDC v5 с фиксированной точкой](cp8-fixed-point-detail.ru.md); [Штатные аудиофункции SBC и AAC](sbc-aac-kernels.ru.md); [Вычисления голосового DSP на CP0](cp0-voice-nominal-math.ru.md); [Состояние и коэффициенты синтеза LLAC](cp6-synthesis-state.ru.md); [Преобразование выходных данных LHDC v5](cp8-local-audio-math.ru.md); [Локальное восстановление PCM на CP0](cp0-local-audio-math.ru.md); [Литералы голосовых фильтров CP0](cp0-voice-filter-literals.ru.md); [Арифметика LLAC после преобразования](cp6-post-transform-math.ru.md); [Спектральные операции голосового CP0](cp0-voice-bin-kernels.ru.md); [Спектральное масштабирование LLAC](cp6-spectral-scale-reconstruction.ru.md); [Комплексная постфильтрация на CP0](cp0-complex-audio-gain.ru.md); [Перекрытие блоков в LHDC v5](cp8-overlap-reconstruction.ru.md); [Локальная подготовка отсчётов LLAC](cp6-local-sample-staging.ru.md); [Обновление голосовых статистик CP0](cp0-voice-statistic-update.ru.md); [Вторая локальная ветка перекрытия LHDC v5](cp8-synthesis-overlap-alternative.ru.md); [Локальная арифметика анализа голоса на CP0](cp0-voice-analysis-arithmetic.ru.md); [Спектральные средние и восстановление сигнала на CP0](cp0-local-spectral-reduction.ru.md); [Подготовка PCM на выходе AAC](aac-pcm-local-staging.ru.md); [Спектральная статистика CP0 и условие сброса](cp0-spectral-normalization.ru.md); [Общий конструктор CONV1 и DCNN1_X](cp0-conv1-operator.ru.md); [GRU: последовательность обновления вентилей и состояния](cp0-gru-operator.ru.md); [RESHAPE и VMUL в слоте 0](cp0-reshape-vmul.ru.md); [БПФ на CP0: настройка, упаковка и масштабирование](cp0-audio-transform.ru.md); [Интерполяция показательной функции огибающей на CP6](cp6-envelope-exponent-interpolation.ru.md); [Опорный спектр и выбор остатка на CP0](cp0-cross-spectrum-cancellation.ru.md); [Коэффициенты окна синтеза на CP8](cp8-window-coefficient-quantization.ru.md); [Связи формирования луча и шумоподавления на CP0](cp0-voice-route-rows.ru.md); [Передача речевого блока и порядок обработки на CP0](cp0-voice-frame-dispatch.ru.md) | Восстановить таблицы вызовов CP и границы кода в остальных оверлеях |
+| Основное ядро | Загрузка, 26 мест создания потоков, [EQ](eq-coefficients.ru.md), [кнопочные события](key-dispatch.ru.md) и [HD/HC/ECD](hearing-and-ear-scan.ru.md) | Восстановить таблицы регистрации, оставшиеся границы XIP и вызовы драйверов |
+| Sensor hub | Таблица загрузки, входы DSP, ресэмплинг, спектр, история ветра, [коэффициенты FIR](sensor-fir.ru.md) и [граф вызовов DSP](sensor-callbacks.ru.md) | Остальные структуры данных и неразрешённые косвенные вызовы |
+| CP и кодеки | Пять оверлеев, [очереди и операции](codec-operations.ru.md) четырёх декодеров, [усиление и DRC](audio-gain.ru.md), [буферизация A2DP](a2dp-latency-factor.ru.md) | Восстановить таблицы вызовов CP и границы кода в остальных оверлеях |
 | Bluetooth и периферия | [Переключение источников multipoint](multipoint.ru.md), [настройки жестов](gesture-settings.ru.md), [распознавание посадки](capsensor.ru.md), [заряд](battery-reporting.ru.md), [аудиотракт звонков](call-audio.ru.md) и [жесты звонков](call-gestures.ru.md); [Звуковые предупреждения о заряде](power-prompts.ru.md); [Состояния питания платы](board-power.ru.md); [Очередь аудиоподсказок](prompt-queue.ru.md); [Посадка и управление воспроизведением](wear-behavior.ru.md) | Проверять реальное поведение отдельно по трассам или замерам |
+
+### Разбор по ядрам и темам
+
+<details>
+<summary>Основное ядро</summary>
+
+**Воспроизведение, A2DP и оверлеи кодеков**
+
+- [Блокировки при синхронизации воспроизведения и арифметика ПИД](xip-playback-sync-records.ru.md)
+- [Дробный шаг частоты для воспроизведения и записи](xip-codec-fractional-step.ru.md)
+
+**Эквалайзер, усиление и пространственный звук**
+
+- [Установка коэффициентов EQ](eq-installation.ru.md)
+- [Данные аудиотракта в конце XIP](xip-audio-tail.ru.md)
+- [Аудиофункции верхней RAM](upper-ram-audio.ru.md)
+- [Речевые и тактовые функции RAM1](ram1-audio.ru.md)
+- [Данные реестров аудиомодулей](init-audio-state.ru.md)
+- [Аудиоструктуры конечного участка RAM2](ram2-final-audio.ru.md)
+- [Локальные состояния и функции аудио в XIP](xip-audio-state-islands.ru.md)
+- [Начальное состояние аудио и интерфейса](init-sound-state.ru.md)
+- [Локальная аудиообработка в XIP](xip-local-audio-math.ru.md)
+- [Обратные вызовы тайминга воспроизведения](xip-playback-clock-logic.ru.md)
+- [Локальный ресемплинг в RAM2](ram2-resample-recurrence.ru.md)
+- [Чтение локального кольца PCM](xip-local-pcm-worker.ru.md)
+- [Смешивание и масштабирование стереоканалов](xip-spatial-lane-transition.ru.md)
+- [Кривые усиления PCM и счётчик шагов](xip-pcm-gain-curves.ru.md)
+- [Плавное смешивание стереосигнала и расширение при высокой частоте](xip-spatial-transition-control.ru.md)
+- [RAM2: повторение отсчётов перед фильтрацией](ram2-rate-expansion.ru.md)
+- [Позиция в кольцевом аудиобуфере по снимку RAM2](ram2-audio-ring-position.ru.md)
+- [Выбор ЦАП и частоты воспроизведения](xip-playback-dac-rate-paths.ru.md)
+- [Проверка смещения ЦАП и усиление при воспроизведении](xip-playback-dc-compensation.ru.md)
+- [Ступени аналогового усиления и цифровая компенсация](xip-analog-input-gain-balance.ru.md)
+- [Синтез и изменение громкости тестового тона](xip-hearing-tone-renderer.ru.md)
+- [Коррекция слухового профиля в эквалайзере воспроизведения](hearing-compensation-playback-eq.ru.md)
+- [Маски входов и порядок каналов захвата](xip-input-path-config.ru.md)
+- [Децибелы, линейное усиление и отключение звука](xip-playback-db-linear-gain.ru.md)
+- [Программное усиление от обработчика до отсчётов PCM](xip-playback-software-gain-route.ru.md)
+- [Спектр и усреднение при сканировании уха](xip-ear-scan-spectrum.ru.md)
+- [Коэффициенты полочных фильтров коррекции слуха](hearing-compensation-shelf-coefficients.ru.md)
+
+**Звонки, обработка речи и CP0**
+
+- [Списки голосовых модулей и порядок настроек](voice-module-registry.ru.md)
+- [Преобразование голосового PCM на MCU](main-voice-pcm-adapter.ru.md)
+- [Порядок каналов PCM звонка при передаче в RAM1](ram1-voice-pcm-handoff.ru.md)
+- [Ключи входов и выхода голосового тракта](xip-voice-graph-interface.ru.md)
+- [Вывод PCM для звонков на MCU](main-call-pcm-output.ru.md)
+- [Локальное усиление PCM для звонков](main-call-gain-processing.ru.md)
+- [Готовность звонкового тракта и подготовка PCM](main-call-playback-readiness.ru.md)
+- [Буферы и связи между модулями обработки звонков](xip-voice-route-buffers.ru.md)
+- [Порядок вызовов в голосовом тракте и преобразование в PCM](xip-voice-process-order.ru.md)
+- [Размеры рабочих областей голосового тракта](voice-workspace-sizing.ru.md)
+- [Функции голосового DSP в RAM1](ram1-voice-dsp.ru.md)
+- [Усиление и фильтр высоких частот на голосовом входе](xip-input-plugin-process.ru.md)
+- [История и определение звуковой обстановки](xip-voice-scene-analysis.ru.md)
+- [Преобразование форматов речевых отсчётов](xip-voice-format-conversion.ru.md)
+- [Входные каналы оконного преобразования Фурье](xip-voice-stft-analysis-module.ru.md)
+- [Обратное преобразование и перекрытие речевых блоков](xip-stft-synthesis-lanes.ru.md)
+- [Плавная смена профилей голосового эквалайзера](xip-multi-eq-transitions.ru.md)
+- [Усиление и сглаживание в компрессоре для звонков](xip-call-drc-gain.ru.md)
+- [Захват и кодирование речи](voice-audio.ru.md)
+- [Функции голосовой обработки в верхней RAM](upper-ram-voice-init.ru.md)
+- [Сброс буферов голосового DSP](xip-voice-buffer-reset.ru.md)
+
+**Голосовой DSP: 18 операторов в прошивке**
+
+- [Оператор среднего квадрата и его конструктор](xip-mean-square-operator.ru.md)
+- [MEAN: усреднение нескольких входных буферов](xip-mean-operator.ru.md)
+- [ADD: масштабирование и знаковый результат](xip-add-operator.ru.md)
+- [CHUNK: разбиение выходных данных](xip-chunk-operator.ru.md)
+- [CONCAT: способы объединения данных](xip-concat-operator.ru.md)
+- [FEATNORM: нормализация по среднеквадратичному значению строки](xip-feature-normalization.ru.md)
+- [DEPTH_CONV1: настройка и передача данных на вычисление](xip-depth-conv1-operator.ru.md)
+- [LAYER_NORM2: статистика по строкам](xip-layer-normalization.ru.md)
+- [FC: размещение входных и выходных данных](xip-fc-operator.ru.md)
+- [LSTM: настройка и локальное состояние](xip-lstm-operator.ru.md)
+- [B_GRU: настройка и локальное состояние](xip-bgru-operator.ru.md)
+- [DSTCN_DSCNN: настройка и проход по кадрам](xip-dstcn-dscnn-operator.ru.md)
+- [TCN: настройка и проход по кадрам](xip-tcn-operator.ru.md)
+
+**ANC, ветер, утечка и классификация шума**
+
+- [Метки локальных потоков ANC и аудио в XIP](xip-anc-worker-labels.ru.md)
+- [Банки FIR и выбор частоты для ANC assist](xip-dsp-coefficient-banks.ru.md)
+- [Обработчики шума и ветра на MCU](main-anc-event-consumers.ru.md)
+- [Обработка КИХ и история ANC assist](xip-assist-fir-processing.ru.md)
+- [Фазы интерполяции КИХ и история отсчётов](xip-assist-fir-interpolation.ru.md)
+- [Помощники ANC: проверка частоты и группы входов](xip-assist-rate-dispatch.ru.md)
+- [Обработчики ветра и KWS: маски и PCM](xip-wd-kws-local-callbacks.ru.md)
+- [PNC и расчёт утечки в custom_leak_detect](xip-pnc-custom-leak-assist.ru.md)
+
+**Касания, посадка, заряд и кейс**
+
+- [Начальные данные ANC и аудиотракта](init-peripherals.ru.md)
+- [Начальные записи периферии](init-peripheral-tail.ru.md)
+- [Начальные записи аудио и периферии](init-audio-peripheral-state.ru.md)
+- [Начальные данные интерфейса и аудио](init-ui-audio-defaults.ru.md)
+- [Начальное состояние ёмкостного датчика](capsensor-state-init.ru.md)
+- [Начальные значения аудиорегуляторов](init-local-audio-controls.ru.md)
+- [Базовый уровень и состояние ёмкостного датчика](capsensor-baseline-math.ru.md)
+- [Выборки и состояния периферии](peripheral-sampling-state.ru.md)
+- [Локальное состояние уровня заряда](battery-level-state.ru.md)
+- [Локальный переход состояния кейса или ношения](case-and-wear-transition.ru.md)
+- [Арифметика калибровки ёмкостного датчика](capsensor-calibration-arithmetic.ru.md)
+- [Коррекция кода калибровки ёмкостного датчика](xip-capsensor-adjustment.ru.md)
+
+**Голосовые подсказки и управление звуком**
+
+- [Записи источников голосовых подсказок](xip-prompt-source-records.ru.md)
+- [Локальная настройка воспроизведения подсказок](xip-prompt-playback-config.ru.md)
+- [Локальная обработка отсчётов подсказки](xip-prompt-sample-worker.ru.md)
+- [Целевое усиление звуковых подсказок](xip-prompt-playback-fade.ru.md)
+- [Локальные метки звука и управления](xip-audio-ui-labels.ru.md)
+
+**Области памяти и размещение кода**
+
+- [Диспетчеризация событий](runtime-dispatch.ru.md)
+- [Инициализируемые данные MCU](init-data-map.ru.md)
+- [Код и таблицы Main RAM2](ram2-map.ru.md)
+- [Таблицы данных основного XIP](xip-tables.ru.md)
+- [Таблицы частоты и усиления кодека](xip-layout.ru.md)
+- [Таблицы переходов основного XIP](xip-mixed.ru.md)
+- [Таблицы Opus после образа sensor_hub](xip-post-sensor.ru.md)
+- [Обработчики периферии в XIP](xip-peripheral-dispatch.ru.md)
+- [Данные периферии в XIP](xip-peripheral-data.ru.md)
+- [Библиотечные функции RAM2](ram2-utilities.ru.md)
+- [Штатные вспомогательные функции RAM1](ram1-utilities.ru.md)
+- [Литералы периферии в XIP](xip-peripheral-literals.ru.md)
+- [Вспомогательные функции в конце RAM2](ram2-tail.ru.md)
+
+**Диагностические строки и ссылки из кода**
+
+- [Дополнительные звуковые записи XIP](xip-label-neighbors.ru.md)
+- [Аудиометки XIP и их вызывающий код](xip-label-dispatch.ru.md)
+- [Аудио- и калибровочные записи XIP](xip-label-middle.ru.md)
+- [Аудиометки раннего участка XIP](xip-label-earlier.ru.md)
+- [Метки таймеров и аудио в XIP](xip-timer-audio-labels.ru.md)
+- [Аудиометки HAL кодека в XIP](xip-codec-hal-labels.ru.md)
+- [Метки медиапотоков в XIP](xip-media-worker-labels.ru.md)
+- [Метки потоков кодеков в XIP](xip-codec-worker-labels.ru.md)
+- [Метки голосового DSP и аудио в XIP](xip-voice-dsp-labels.ru.md)
+- [Метки запуска аудио](xip-media-init-labels.ru.md)
+
+</details>
+
+<details>
+<summary>Sensor hub</summary>
+
+**Звонки, обработка речи и CP0**
+
+- [Эхоподавление в sensor_hub](sensor-aec.ru.md)
+
+**ANC, ветер, утечка и классификация шума**
+
+- [Кадры и результаты сенсорного DSP](sensor-frame-processing.ru.md)
+- [Передача результатов датчиков на MCU](sensor-results.ru.md)
+- [Таблицы ветвления сенсорного DSP](sensor4-modes.ru.md)
+- [Константы ANC в sensor_hub](sensor4-anc-constants.ru.md)
+- [Сглаживание метрики ветра в sensor_hub](sensor-wind-metric-smoothing.ru.md)
+- [Таблицы состояний шума, ветра и акустической обратной связи](sensor-event-state-labels.ru.md)
+- [Пороги шума и счётчики переходов](sensor-noise-transitions.ru.md)
+- [Оценка утечки по отношению мощностей](sensor-leak-power-ratio.ru.md)
+- [Детектор ближней речи и условие ANC](sensor-near-speech-metric.ru.md)
+- [Тональные пики и четыре условия обнаружения свиста](sensor-tone-peak-classification.ru.md)
+
+**Сигнальный процессор датчиков, КИХ и анализ спектра**
+
+- [Таблицы преобразований sensor_hub](sensor-tables.ru.md)
+- [Диспетчеры библиотеки sensor_hub](sensor0-code.ru.md)
+- [Данные сегмента 2 sensor_hub](sensor2-data.ru.md)
+- [Колбэки выполнения sensor_hub](sensor0-runtime.ru.md)
+- [Данные сегмента 5 sensor_hub](sensor5-data.ru.md)
+- [Малые записи sensor_hub](sensor-small-records.ru.md)
+- [Таблицы DSP и их потребители в sensor_hub](sensor2-dsp-tables.ru.md)
+- [Вычислительные функции sensor_hub](sensor0-numeric-math.ru.md)
+- [Арифметика дециматора PCM в sensor_hub](sensor-decimator-math.ru.md)
+- [Границы параметров фильтров sensor_hub](sensor-filter-parameter-bounds.ru.md)
+- [Квантование и состояние FIR в sensor_hub](sensor-fir-quantization.ru.md)
+- [Подготовка сигнала FIR в sensor_hub](sensor-fir-signal-path.ru.md)
+- [Обновление спектрального состояния sensor_hub](sensor-spectral-state-update.ru.md)
+- [Спектральная метрика сходимости sensor_hub](sensor-spectral-metric-readout.ru.md)
+- [Время обработки и счётчики отчёта сенсорного DSP](sensor-dsp-reporting.ru.md)
+- [Выбор типа и усиление биквадратного фильтра датчика](sensor-biquad-design.ru.md)
+- [Дополнительное усиление в эхокомпенсаторе сенсорного ядра](sensor-aec-optional-gain.ru.md)
+
+</details>
+
+<details>
+<summary>CP и кодеки</summary>
+
+**Воспроизведение, A2DP и оверлеи кодеков**
+
+- [Синхронизация воспроизведения](playback-clock.ru.md)
+- [Запуск и остановка A2DP](stream-lifecycle.ru.md)
+- [Передача PCM из декодера](codec-pcm.ru.md)
+- [Диспетчеризация аудио CP](cp-resident-audio.ru.md)
+- [Таблицы данных кодеков](codec-data-map.ru.md)
+- [Таблицы синтеза LLAC](cp6-coefficients.ru.md)
+- [Данные штатного DSP LHDC v5](cp8-data-map.ru.md)
+- [Границы кода DSP LLAC](cp6-dsp-code.ru.md)
+- [Штатные ядра DSP LHDC v5](cp8-dsp-code.ru.md)
+- [Данные оверлеев SBC и AAC](sbc-aac-data.ru.md)
+- [Литералы и начальные данные аудиотракта CP](cp-resident-data.ru.md)
+- [Потребители числовых таблиц LLAC](cp6-numeric-tables.ru.md)
+- [Данные и операции LHDC v5 с фиксированной точкой](cp8-fixed-point-detail.ru.md)
+- [Штатные аудиофункции SBC и AAC](sbc-aac-kernels.ru.md)
+- [Состояние и коэффициенты синтеза LLAC](cp6-synthesis-state.ru.md)
+- [Преобразование выходных данных LHDC v5](cp8-local-audio-math.ru.md)
+- [Арифметика LLAC после преобразования](cp6-post-transform-math.ru.md)
+- [Спектральное масштабирование LLAC](cp6-spectral-scale-reconstruction.ru.md)
+- [Перекрытие блоков в LHDC v5](cp8-overlap-reconstruction.ru.md)
+- [Локальная подготовка отсчётов LLAC](cp6-local-sample-staging.ru.md)
+- [Вторая локальная ветка перекрытия LHDC v5](cp8-synthesis-overlap-alternative.ru.md)
+- [Подготовка PCM на выходе AAC](aac-pcm-local-staging.ru.md)
+- [Интерполяция показательной функции огибающей на CP6](cp6-envelope-exponent-interpolation.ru.md)
+- [Коэффициенты окна синтеза на CP8](cp8-window-coefficient-quantization.ru.md)
+
+**Эквалайзер, усиление и пространственный звук**
+
+- [Пространственная обработка PCM](spatial-audio.ru.md)
+- [Обработка тихого сигнала](quiet-routing.ru.md)
+
+**Звонки, обработка речи и CP0**
+
+- [Связи формирования луча и шумоподавления на CP0](cp0-voice-route-rows.ru.md)
+- [Передача речевого блока и порядок обработки на CP0](cp0-voice-frame-dispatch.ru.md)
+- [Опорный спектр и выбор остатка на CP0](cp0-cross-spectrum-cancellation.ru.md)
+- [Код модулей слота CP 0](cp0-code.ru.md)
+- [Границы данных модели CP](cp-model-map.ru.md)
+- [Библиотечные участки слота CP 0](cp0-tail.ru.md)
+- [Аудиофункции базового оверлея CP](cp0-audio-utilities.ru.md)
+- [БПФ на CP0: настройка, упаковка и масштабирование](cp0-audio-transform.ru.md)
+- [Вычисления голосового DSP на CP0](cp0-voice-nominal-math.ru.md)
+- [Локальное восстановление PCM на CP0](cp0-local-audio-math.ru.md)
+- [Литералы голосовых фильтров CP0](cp0-voice-filter-literals.ru.md)
+- [Спектральные операции голосового CP0](cp0-voice-bin-kernels.ru.md)
+- [Комплексная постфильтрация на CP0](cp0-complex-audio-gain.ru.md)
+- [Обновление голосовых статистик CP0](cp0-voice-statistic-update.ru.md)
+- [Локальная арифметика анализа голоса на CP0](cp0-voice-analysis-arithmetic.ru.md)
+- [Спектральные средние и восстановление сигнала на CP0](cp0-local-spectral-reduction.ru.md)
+- [Спектральная статистика CP0 и условие сброса](cp0-spectral-normalization.ru.md)
+
+**Голосовой DSP: 18 операторов в прошивке**
+
+- [Общий конструктор CONV1 и DCNN1_X](cp0-conv1-operator.ru.md)
+- [GRU: последовательность обновления вентилей и состояния](cp0-gru-operator.ru.md)
+- [RESHAPE и VMUL в слоте 0](cp0-reshape-vmul.ru.md)
+
+</details>

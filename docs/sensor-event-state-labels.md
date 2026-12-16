@@ -6,6 +6,8 @@ Stock **1.1.0.90** has **five indexed noise states** on the checked path and a s
 
 See also: [Noise thresholds and transition counters](sensor-noise-transitions.md).
 
+See also: [Tone peaks and the four howling tests](sensor-tone-peak-classification.md).
+
 ## Indexed labels
 
 The event dispatcher at `0x004c8cac` loads pointers in four-byte steps. These are the exact stored suffixes, in index order starting at zero.

@@ -69,7 +69,7 @@ Seeds include reset, visible exception pointers, previously checked audio/DSP an
 
 | Context | Roots | Roots + distinct direct call targets | Instructions visited | Distinct bytes visited |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 250 | 3411 | 197338 | 537172 |
+| Main MCU | 265 | 3438 | 198163 | 539278 |
 | Sensor hub | 52 | 517 | 51191 | 150724 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 50 | 152 | 16740 | 51036 |
@@ -86,7 +86,257 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 | Workstream | Verified so far | Next evidence to recover |
 | --- | --- | --- |
 | OTA and load map | All physical byte ranges, chunk checks and sensor segment bounds | Cross-image reuse and overlays across releases, only if another image is available |
-| Main MCU | Boot, 26 named thread creation sites, [EQ](eq-coefficients.md), [key events](key-dispatch.md) and [HD/HC/ECD](hearing-and-ear-scan.md); [Runtime event dispatch](runtime-dispatch.md); [EQ coefficient installation](eq-installation.md); [Voice capture and encoding](voice-audio.md); [MCU initialized data](init-data-map.md); [Main RAM2 code and tables](ram2-map.md); [Main XIP data tables](xip-tables.md); [Codec clock and gain tables](xip-layout.md); [ANC and audio startup data](init-peripherals.md); [Main XIP dispatch evidence](xip-mixed.md); [Opus tables after the sensor image](xip-post-sensor.md); [Additional XIP audio records](xip-label-neighbors.md); [Peripheral dispatch in XIP](xip-peripheral-dispatch.md); [Peripheral data in XIP](xip-peripheral-data.md); [Audio data near the end of XIP](xip-audio-tail.md); [Upper RAM audio helpers](upper-ram-audio.md); [RAM2 library helpers](ram2-utilities.md); [RAM1 nominal utility entries](ram1-utilities.md); [XIP audio labels and callers](xip-label-dispatch.md); [XIP peripheral literals](xip-peripheral-literals.md); [RAM1 voice and timing routines](ram1-audio.md); [XIP calibration and audio records](xip-label-middle.md); [Initialized audio registry data](init-audio-state.md); [Earlier Main XIP audio labels](xip-label-earlier.md); [Peripheral initializer records](init-peripheral-tail.md); [RAM2 tail utility routines](ram2-tail.md); [XIP timer and audio labels](xip-timer-audio-labels.md); [XIP codec HAL audio labels](xip-codec-hal-labels.md); [RAM2 terminal audio structures](ram2-final-audio.md); [XIP media worker labels](xip-media-worker-labels.md); [Audio and peripheral initialization records](init-audio-peripheral-state.md); [RAM1 voice DSP helpers](ram1-voice-dsp.md); [Local UI and audio initializers](init-ui-audio-defaults.md); [XIP local ANC and audio worker labels](xip-anc-worker-labels.md); [Local XIP audio state and callbacks](xip-audio-state-islands.md); [Initial sound and UI state](init-sound-state.md); [Upper-RAM voice processing helpers](upper-ram-voice-init.md); [XIP codec worker labels](xip-codec-worker-labels.md); [Capsensor state initializers](capsensor-state-init.md); [XIP voice DSP and audio labels](xip-voice-dsp-labels.md); [Local XIP audio arithmetic](xip-local-audio-math.md); [Media startup labels](xip-media-init-labels.md); [Voice prompt source records](xip-prompt-source-records.md); [Local audio control initializers](init-local-audio-controls.md); [Local playback timing callbacks](xip-playback-clock-logic.md); [RAM2 local resampling arithmetic](ram2-resample-recurrence.md); [Capsensor baseline and state tracking](capsensor-baseline-math.md); [Main voice PCM adapter](main-voice-pcm-adapter.md); [Peripheral sample and state transitions](peripheral-sampling-state.md); [Local PCM ring reader](xip-local-pcm-worker.md); [Main MCU call PCM output](main-call-pcm-output.md); [Local battery level state](battery-level-state.md); [Local prompt playback configuration](xip-prompt-playback-config.md); [Local call PCM gain processing](main-call-gain-processing.md); [Local prompt sample worker](xip-prompt-sample-worker.md); [Local case or wear state transition](case-and-wear-transition.md); [Call playback readiness and PCM staging](main-call-playback-readiness.md); [Capsensor calibration arithmetic](capsensor-calibration-arithmetic.md); [Local prompt gain targets](xip-prompt-playback-fade.md); [Stereo mixing and lane scales](xip-spatial-lane-transition.md); [ANC-assist FIR banks and rate selectors](xip-dsp-coefficient-banks.md); [MCU noise and wind callbacks](main-anc-event-consumers.md); [Voice DSP buffer reset](xip-voice-buffer-reset.md); [PCM gain curves and timing](xip-pcm-gain-curves.md); [Capsensor calibration code adjustment](xip-capsensor-adjustment.md); [ANC-assist FIR processing and history](xip-assist-fir-processing.md); [Stereo fade and high-rate sample expansion](xip-spatial-transition-control.md); [Mean-square operator and its constructor](xip-mean-square-operator.md); [FIR interpolation phases and history](xip-assist-fir-interpolation.md); [Local audio and control labels](xip-audio-ui-labels.md); [MEAN across input buffers](xip-mean-operator.md); [ADD scaling and signed output](xip-add-operator.md); [CHUNK output layout](xip-chunk-operator.md); [CONCAT memory layouts](xip-concat-operator.md); [FEATNORM and per-row RMS](xip-feature-normalization.md); [DEPTH_CONV1 setup and numeric handoff](xip-depth-conv1-operator.md); [LAYER_NORM2 and row statistics](xip-layer-normalization.md); [FC input and output layout](xip-fc-operator.md); [LSTM setup and local state](xip-lstm-operator.md); [B_GRU setup and local state](xip-bgru-operator.md); [DSTCN_DSCNN setup and frame flow](xip-dstcn-dscnn-operator.md); [TCN setup and frame flow](xip-tcn-operator.md); [RAM2 sample repetition before filtering](ram2-rate-expansion.md); [Playback synchronization guards and PID arithmetic](xip-playback-sync-records.md); [Audio ring position from a RAM2 snapshot](ram2-audio-ring-position.md); [Fractional clock steps for playback and capture](xip-codec-fractional-step.md); [Voice module lists and preset order](voice-module-registry.md); [Voice input gain and high-pass processing](xip-input-plugin-process.md); [Voice scene history and decisions](xip-voice-scene-analysis.md); [Crossfades between voice EQ profiles](xip-multi-eq-transitions.md); [Call compressor gain and smoothing](xip-call-drc-gain.md); [Call DSP buffers and connections](xip-voice-route-buffers.md); [Voice sample format conversion](xip-voice-format-conversion.md); [Voice STFT input lanes](xip-voice-stft-analysis-module.md); [Voice inverse transform and overlap](xip-stft-synthesis-lanes.md); [Call PCM channel order at the RAM1 handoff](ram1-voice-pcm-handoff.md); [Voice graph boundary keys](xip-voice-graph-interface.md); [Voice callback order and final PCM conversion](xip-voice-process-order.md); [Voice workspace requests and layout](voice-workspace-sizing.md); [DAC routing and playback rate keys](xip-playback-dac-rate-paths.md); [DAC offset checks and playback gain](xip-playback-dc-compensation.md); [Analog gain steps and digital compensation](xip-analog-input-gain-balance.md); [Hearing test tone synthesis and fades](xip-hearing-tone-renderer.md); [Hearing compensation in playback EQ](hearing-compensation-playback-eq.md); [Capture path masks and channel order](xip-input-path-config.md); [Decibels, linear gain and mute](xip-playback-db-linear-gain.md); [Software gain from the callback to PCM](xip-playback-software-gain-route.md); [Ear scan spectrum and averaging](xip-ear-scan-spectrum.md); [Hearing compensation shelf coefficients](hearing-compensation-shelf-coefficients.md) | Remaining callback tables, XIP boundaries and driver call graph |
-| Sensor hub | Load directory, DSP anchors, spectrum/wind analysis, [FIR coefficient path](sensor-fir.md) and [DSP callback graph](sensor-callbacks.md); [Sensor DSP frames and results](sensor-frame-processing.md); [Sensor echo cancellation](sensor-aec.md); [Sensor results reaching the MCU](sensor-results.md); [Sensor transform tables](sensor-tables.md); [Sensor library dispatch](sensor0-code.md); [Sensor segment 2 data](sensor2-data.md); [Sensor runtime callbacks](sensor0-runtime.md); [Sensor DSP dispatch tables](sensor4-modes.md); [Sensor segment 5 data](sensor5-data.md); [Small sensor-hub records](sensor-small-records.md); [Sensor hub DSP tables and consumers](sensor2-dsp-tables.md); [Sensor hub numeric helpers](sensor0-numeric-math.md); [Sensor hub ANC constants](sensor4-anc-constants.md); [Sensor PCM decimator arithmetic](sensor-decimator-math.md); [Sensor filter parameter bounds](sensor-filter-parameter-bounds.md); [Sensor FIR quantization and state](sensor-fir-quantization.md); [Sensor FIR signal staging](sensor-fir-signal-path.md); [Sensor spectral state update](sensor-spectral-state-update.md); [Sensor spectral convergence metric](sensor-spectral-metric-readout.md); [Sensor wind metric smoothing](sensor-wind-metric-smoothing.md); [Noise, wind and howling status tables](sensor-event-state-labels.md); [Noise thresholds and transition counters](sensor-noise-transitions.md); [Leakage detection by power ratio](sensor-leak-power-ratio.md); [Near-speech detector and ANC gate](sensor-near-speech-metric.md); [Sensor DSP timing and report counters](sensor-dsp-reporting.md); [Sensor biquad type selection and gain](sensor-biquad-design.md) | Remaining FIFO data structures and indirect targets |
-| CP and codecs | Five slot layouts, four decoder [queue and operation tables](codec-operations.md), [gain/DRC](audio-gain.md) and [A2DP buffering](a2dp-latency-factor.md); [Playback clock correction](playback-clock.md); [Spatial PCM processing](spatial-audio.md); [A2DP stream lifecycle](stream-lifecycle.md); [Decoder PCM handoff](codec-pcm.md); [Resident CP audio dispatch](cp-resident-audio.md); [Quiet PCM consumers](quiet-routing.md); [Codec data tables](codec-data-map.md); [CP model data boundaries](cp-model-map.md); [CP slot 0 module code](cp0-code.md); [CP slot 0 library boundaries](cp0-tail.md); [LLAC synthesis window data](cp6-coefficients.md); [LHDC v5 nominal DSP data](cp8-data-map.md); [LLAC DSP code boundaries](cp6-dsp-code.md); [LHDC v5 nominal DSP kernels](cp8-dsp-code.md); [Resident codec-overlay audio utilities](cp0-audio-utilities.md); [SBC and AAC overlay data](sbc-aac-data.md); [Resident CP audio literals and initialization](cp-resident-data.md); [LLAC numeric table consumers](cp6-numeric-tables.md); [LHDC v5 fixed-point data and operations](cp8-fixed-point-detail.md); [SBC and AAC nominal audio helpers](sbc-aac-kernels.md); [CP0 voice DSP math](cp0-voice-nominal-math.md); [LLAC synthesis state and scalars](cp6-synthesis-state.md); [LHDC v5 local output conversion](cp8-local-audio-math.md); [CP0 local PCM reconstruction](cp0-local-audio-math.md); [CP0 voice filter literals](cp0-voice-filter-literals.md); [LLAC post-transform arithmetic](cp6-post-transform-math.md); [CP0 voice spectral kernels](cp0-voice-bin-kernels.md); [LLAC spectral scaling routines](cp6-spectral-scale-reconstruction.md); [CP0 complex audio post-filter](cp0-complex-audio-gain.md); [LHDC v5 overlap reconstruction](cp8-overlap-reconstruction.md); [LLAC local sample staging](cp6-local-sample-staging.md); [CP0 local voice statistics](cp0-voice-statistic-update.md); [LHDC v5 alternate local overlap path](cp8-synthesis-overlap-alternative.md); [CP0 local voice analysis arithmetic](cp0-voice-analysis-arithmetic.md); [CP0 spectral means and residual restore](cp0-local-spectral-reduction.md); [AAC local PCM staging](aac-pcm-local-staging.md); [CP0 spectral statistics and reset gate](cp0-spectral-normalization.md); [CONV1 and the shared DCNN1_X constructor](cp0-conv1-operator.md); [GRU gate and state sequence](cp0-gru-operator.md); [RESHAPE and VMUL in slot 0](cp0-reshape-vmul.md); [CP0 FFT construction, packing and scaling](cp0-audio-transform.md); [CP6 envelope exponent interpolation](cp6-envelope-exponent-interpolation.md); [CP0 reference spectra and residual selection](cp0-cross-spectrum-cancellation.md); [CP8 synthesis window coefficients](cp8-window-coefficient-quantization.md); [CP0 beamformer and noise-suppression routes](cp0-voice-route-rows.md); [CP0 voice frame handoff and worker order](cp0-voice-frame-dispatch.md) | CP callback graph and actual partition of data versus code in remaining overlays |
+| Main MCU | Boot, 26 named thread creation sites, [EQ](eq-coefficients.md), [key events](key-dispatch.md) and [HD/HC/ECD](hearing-and-ear-scan.md) | Remaining callback tables, XIP boundaries and driver call graph |
+| Sensor hub | Load directory, DSP anchors, spectrum/wind analysis, [FIR coefficient path](sensor-fir.md) and [DSP callback graph](sensor-callbacks.md) | Remaining FIFO data structures and indirect targets |
+| CP and codecs | Five slot layouts, four decoder [queue and operation tables](codec-operations.md), [gain/DRC](audio-gain.md) and [A2DP buffering](a2dp-latency-factor.md) | CP callback graph and actual partition of data versus code in remaining overlays |
 | Bluetooth, UI behavior and hardware | [Multipoint audio focus](multipoint.md), [gesture settings](gesture-settings.md), [capacitive wear](capsensor.md), [battery](battery-reporting.md), [call audio](call-audio.md), and [call gestures](call-gestures.md); [Battery warning sounds](power-prompts.md); [Board power states](board-power.md); [Voice prompt queue](prompt-queue.md); [Wear and media controls](wear-behavior.md) | Live traces for which states and settings activate each branch; no runtime claim from a string alone |
+
+### Reports by processor and topic
+
+<details>
+<summary>Main MCU</summary>
+
+**Playback, A2DP and codec overlays**
+
+- [Playback synchronization guards and PID arithmetic](xip-playback-sync-records.md)
+- [Fractional clock steps for playback and capture](xip-codec-fractional-step.md)
+
+**EQ, gain and spatial audio**
+
+- [EQ coefficient installation](eq-installation.md)
+- [Audio data near the end of XIP](xip-audio-tail.md)
+- [Upper RAM audio helpers](upper-ram-audio.md)
+- [RAM1 voice and timing routines](ram1-audio.md)
+- [Initialized audio registry data](init-audio-state.md)
+- [RAM2 terminal audio structures](ram2-final-audio.md)
+- [Local XIP audio state and callbacks](xip-audio-state-islands.md)
+- [Initial sound and UI state](init-sound-state.md)
+- [Local XIP audio arithmetic](xip-local-audio-math.md)
+- [Local playback timing callbacks](xip-playback-clock-logic.md)
+- [RAM2 local resampling arithmetic](ram2-resample-recurrence.md)
+- [Local PCM ring reader](xip-local-pcm-worker.md)
+- [Stereo mixing and lane scales](xip-spatial-lane-transition.md)
+- [PCM gain curves and timing](xip-pcm-gain-curves.md)
+- [Stereo fade and high-rate sample expansion](xip-spatial-transition-control.md)
+- [RAM2 sample repetition before filtering](ram2-rate-expansion.md)
+- [Audio ring position from a RAM2 snapshot](ram2-audio-ring-position.md)
+- [DAC routing and playback rate keys](xip-playback-dac-rate-paths.md)
+- [DAC offset checks and playback gain](xip-playback-dc-compensation.md)
+- [Analog gain steps and digital compensation](xip-analog-input-gain-balance.md)
+- [Hearing test tone synthesis and fades](xip-hearing-tone-renderer.md)
+- [Hearing compensation in playback EQ](hearing-compensation-playback-eq.md)
+- [Capture path masks and channel order](xip-input-path-config.md)
+- [Decibels, linear gain and mute](xip-playback-db-linear-gain.md)
+- [Software gain from the callback to PCM](xip-playback-software-gain-route.md)
+- [Ear scan spectrum and averaging](xip-ear-scan-spectrum.md)
+- [Hearing compensation shelf coefficients](hearing-compensation-shelf-coefficients.md)
+
+**Call audio, voice processing and CP0**
+
+- [Voice module lists and preset order](voice-module-registry.md)
+- [Main voice PCM adapter](main-voice-pcm-adapter.md)
+- [Call PCM channel order at the RAM1 handoff](ram1-voice-pcm-handoff.md)
+- [Voice graph boundary keys](xip-voice-graph-interface.md)
+- [Main MCU call PCM output](main-call-pcm-output.md)
+- [Local call PCM gain processing](main-call-gain-processing.md)
+- [Call playback readiness and PCM staging](main-call-playback-readiness.md)
+- [Call DSP buffers and connections](xip-voice-route-buffers.md)
+- [Voice callback order and final PCM conversion](xip-voice-process-order.md)
+- [Voice workspace requests and layout](voice-workspace-sizing.md)
+- [RAM1 voice DSP helpers](ram1-voice-dsp.md)
+- [Voice input gain and high-pass processing](xip-input-plugin-process.md)
+- [Voice scene history and decisions](xip-voice-scene-analysis.md)
+- [Voice sample format conversion](xip-voice-format-conversion.md)
+- [Voice STFT input lanes](xip-voice-stft-analysis-module.md)
+- [Voice inverse transform and overlap](xip-stft-synthesis-lanes.md)
+- [Crossfades between voice EQ profiles](xip-multi-eq-transitions.md)
+- [Call compressor gain and smoothing](xip-call-drc-gain.md)
+- [Voice capture and encoding](voice-audio.md)
+- [Upper-RAM voice processing helpers](upper-ram-voice-init.md)
+- [Voice DSP buffer reset](xip-voice-buffer-reset.md)
+
+**Voice DSP: 18 compiled operators**
+
+- [Mean-square operator and its constructor](xip-mean-square-operator.md)
+- [MEAN across input buffers](xip-mean-operator.md)
+- [ADD scaling and signed output](xip-add-operator.md)
+- [CHUNK output layout](xip-chunk-operator.md)
+- [CONCAT memory layouts](xip-concat-operator.md)
+- [FEATNORM and per-row RMS](xip-feature-normalization.md)
+- [DEPTH_CONV1 setup and numeric handoff](xip-depth-conv1-operator.md)
+- [LAYER_NORM2 and row statistics](xip-layer-normalization.md)
+- [FC input and output layout](xip-fc-operator.md)
+- [LSTM setup and local state](xip-lstm-operator.md)
+- [B_GRU setup and local state](xip-bgru-operator.md)
+- [DSTCN_DSCNN setup and frame flow](xip-dstcn-dscnn-operator.md)
+- [TCN setup and frame flow](xip-tcn-operator.md)
+
+**ANC, wind, leakage and noise classification**
+
+- [XIP local ANC and audio worker labels](xip-anc-worker-labels.md)
+- [ANC-assist FIR banks and rate selectors](xip-dsp-coefficient-banks.md)
+- [MCU noise and wind callbacks](main-anc-event-consumers.md)
+- [ANC-assist FIR processing and history](xip-assist-fir-processing.md)
+- [FIR interpolation phases and history](xip-assist-fir-interpolation.md)
+- [ANC assist: rate checks and input groups](xip-assist-rate-dispatch.md)
+- [Wind and KWS callbacks: masks and PCM](xip-wd-kws-local-callbacks.md)
+- [PNC and custom leak calculations](xip-pnc-custom-leak-assist.md)
+
+**Touch, wear, battery and case**
+
+- [ANC and audio startup data](init-peripherals.md)
+- [Peripheral initializer records](init-peripheral-tail.md)
+- [Audio and peripheral initialization records](init-audio-peripheral-state.md)
+- [Local UI and audio initializers](init-ui-audio-defaults.md)
+- [Capsensor state initializers](capsensor-state-init.md)
+- [Local audio control initializers](init-local-audio-controls.md)
+- [Capsensor baseline and state tracking](capsensor-baseline-math.md)
+- [Peripheral sample and state transitions](peripheral-sampling-state.md)
+- [Local battery level state](battery-level-state.md)
+- [Local case or wear state transition](case-and-wear-transition.md)
+- [Capsensor calibration arithmetic](capsensor-calibration-arithmetic.md)
+- [Capsensor calibration code adjustment](xip-capsensor-adjustment.md)
+
+**Voice prompts and local audio controls**
+
+- [Voice prompt source records](xip-prompt-source-records.md)
+- [Local prompt playback configuration](xip-prompt-playback-config.md)
+- [Local prompt sample worker](xip-prompt-sample-worker.md)
+- [Local prompt gain targets](xip-prompt-playback-fade.md)
+- [Local audio and control labels](xip-audio-ui-labels.md)
+
+**Memory regions and code layout**
+
+- [Runtime event dispatch](runtime-dispatch.md)
+- [MCU initialized data](init-data-map.md)
+- [Main RAM2 code and tables](ram2-map.md)
+- [Main XIP data tables](xip-tables.md)
+- [Codec clock and gain tables](xip-layout.md)
+- [Main XIP dispatch evidence](xip-mixed.md)
+- [Opus tables after the sensor image](xip-post-sensor.md)
+- [Peripheral dispatch in XIP](xip-peripheral-dispatch.md)
+- [Peripheral data in XIP](xip-peripheral-data.md)
+- [RAM2 library helpers](ram2-utilities.md)
+- [RAM1 nominal utility entries](ram1-utilities.md)
+- [XIP peripheral literals](xip-peripheral-literals.md)
+- [RAM2 tail utility routines](ram2-tail.md)
+
+**Diagnostic strings and cross-references**
+
+- [Additional XIP audio records](xip-label-neighbors.md)
+- [XIP audio labels and callers](xip-label-dispatch.md)
+- [XIP calibration and audio records](xip-label-middle.md)
+- [Earlier Main XIP audio labels](xip-label-earlier.md)
+- [XIP timer and audio labels](xip-timer-audio-labels.md)
+- [XIP codec HAL audio labels](xip-codec-hal-labels.md)
+- [XIP media worker labels](xip-media-worker-labels.md)
+- [XIP codec worker labels](xip-codec-worker-labels.md)
+- [XIP voice DSP and audio labels](xip-voice-dsp-labels.md)
+- [Media startup labels](xip-media-init-labels.md)
+
+</details>
+
+<details>
+<summary>Sensor hub</summary>
+
+**Call audio, voice processing and CP0**
+
+- [Sensor echo cancellation](sensor-aec.md)
+
+**ANC, wind, leakage and noise classification**
+
+- [Sensor DSP frames and results](sensor-frame-processing.md)
+- [Sensor results reaching the MCU](sensor-results.md)
+- [Sensor DSP dispatch tables](sensor4-modes.md)
+- [Sensor hub ANC constants](sensor4-anc-constants.md)
+- [Sensor wind metric smoothing](sensor-wind-metric-smoothing.md)
+- [Noise, wind and howling status tables](sensor-event-state-labels.md)
+- [Noise thresholds and transition counters](sensor-noise-transitions.md)
+- [Leakage detection by power ratio](sensor-leak-power-ratio.md)
+- [Near-speech detector and ANC gate](sensor-near-speech-metric.md)
+- [Tone peaks and the four howling tests](sensor-tone-peak-classification.md)
+
+**Sensor DSP, FIR and spectrum analysis**
+
+- [Sensor transform tables](sensor-tables.md)
+- [Sensor library dispatch](sensor0-code.md)
+- [Sensor segment 2 data](sensor2-data.md)
+- [Sensor runtime callbacks](sensor0-runtime.md)
+- [Sensor segment 5 data](sensor5-data.md)
+- [Small sensor-hub records](sensor-small-records.md)
+- [Sensor hub DSP tables and consumers](sensor2-dsp-tables.md)
+- [Sensor hub numeric helpers](sensor0-numeric-math.md)
+- [Sensor PCM decimator arithmetic](sensor-decimator-math.md)
+- [Sensor filter parameter bounds](sensor-filter-parameter-bounds.md)
+- [Sensor FIR quantization and state](sensor-fir-quantization.md)
+- [Sensor FIR signal staging](sensor-fir-signal-path.md)
+- [Sensor spectral state update](sensor-spectral-state-update.md)
+- [Sensor spectral convergence metric](sensor-spectral-metric-readout.md)
+- [Sensor DSP timing and report counters](sensor-dsp-reporting.md)
+- [Sensor biquad type selection and gain](sensor-biquad-design.md)
+- [Optional gain in the sensor echo canceller](sensor-aec-optional-gain.md)
+
+</details>
+
+<details>
+<summary>CP and codecs</summary>
+
+**Playback, A2DP and codec overlays**
+
+- [Playback clock correction](playback-clock.md)
+- [A2DP stream lifecycle](stream-lifecycle.md)
+- [Decoder PCM handoff](codec-pcm.md)
+- [Resident CP audio dispatch](cp-resident-audio.md)
+- [Codec data tables](codec-data-map.md)
+- [LLAC synthesis window data](cp6-coefficients.md)
+- [LHDC v5 nominal DSP data](cp8-data-map.md)
+- [LLAC DSP code boundaries](cp6-dsp-code.md)
+- [LHDC v5 nominal DSP kernels](cp8-dsp-code.md)
+- [SBC and AAC overlay data](sbc-aac-data.md)
+- [Resident CP audio literals and initialization](cp-resident-data.md)
+- [LLAC numeric table consumers](cp6-numeric-tables.md)
+- [LHDC v5 fixed-point data and operations](cp8-fixed-point-detail.md)
+- [SBC and AAC nominal audio helpers](sbc-aac-kernels.md)
+- [LLAC synthesis state and scalars](cp6-synthesis-state.md)
+- [LHDC v5 local output conversion](cp8-local-audio-math.md)
+- [LLAC post-transform arithmetic](cp6-post-transform-math.md)
+- [LLAC spectral scaling routines](cp6-spectral-scale-reconstruction.md)
+- [LHDC v5 overlap reconstruction](cp8-overlap-reconstruction.md)
+- [LLAC local sample staging](cp6-local-sample-staging.md)
+- [LHDC v5 alternate local overlap path](cp8-synthesis-overlap-alternative.md)
+- [AAC local PCM staging](aac-pcm-local-staging.md)
+- [CP6 envelope exponent interpolation](cp6-envelope-exponent-interpolation.md)
+- [CP8 synthesis window coefficients](cp8-window-coefficient-quantization.md)
+
+**EQ, gain and spatial audio**
+
+- [Spatial PCM processing](spatial-audio.md)
+- [Quiet PCM consumers](quiet-routing.md)
+
+**Call audio, voice processing and CP0**
+
+- [CP0 beamformer and noise-suppression routes](cp0-voice-route-rows.md)
+- [CP0 voice frame handoff and worker order](cp0-voice-frame-dispatch.md)
+- [CP0 reference spectra and residual selection](cp0-cross-spectrum-cancellation.md)
+- [CP slot 0 module code](cp0-code.md)
+- [CP model data boundaries](cp-model-map.md)
+- [CP slot 0 library boundaries](cp0-tail.md)
+- [Resident codec-overlay audio utilities](cp0-audio-utilities.md)
+- [CP0 FFT construction, packing and scaling](cp0-audio-transform.md)
+- [CP0 voice DSP math](cp0-voice-nominal-math.md)
+- [CP0 local PCM reconstruction](cp0-local-audio-math.md)
+- [CP0 voice filter literals](cp0-voice-filter-literals.md)
+- [CP0 voice spectral kernels](cp0-voice-bin-kernels.md)
+- [CP0 complex audio post-filter](cp0-complex-audio-gain.md)
+- [CP0 local voice statistics](cp0-voice-statistic-update.md)
+- [CP0 local voice analysis arithmetic](cp0-voice-analysis-arithmetic.md)
+- [CP0 spectral means and residual restore](cp0-local-spectral-reduction.md)
+- [CP0 spectral statistics and reset gate](cp0-spectral-normalization.md)
+
+**Voice DSP: 18 compiled operators**
+
+- [CONV1 and the shared DCNN1_X constructor](cp0-conv1-operator.md)
+- [GRU gate and state sequence](cp0-gru-operator.md)
+- [RESHAPE and VMUL in slot 0](cp0-reshape-vmul.md)
+
+</details>

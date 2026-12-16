@@ -192,6 +192,10 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [ANC-assist FIR processing and history](docs/xip-assist-fir-processing.md).
 - [Near-speech detector and ANC gate](docs/sensor-near-speech-metric.md).
 - [FIR interpolation phases and history](docs/xip-assist-fir-interpolation.md).
+- [ANC assist: rate checks and input groups](docs/xip-assist-rate-dispatch.md).
+- [Wind and KWS callbacks: masks and PCM](docs/xip-wd-kws-local-callbacks.md).
+- [PNC and custom leak calculations](docs/xip-pnc-custom-leak-assist.md).
+- [Tone peaks and the four howling tests](docs/sensor-tone-peak-classification.md).
 
 </details>
 
@@ -216,6 +220,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Sensor spectral convergence metric](docs/sensor-spectral-metric-readout.md).
 - [Sensor DSP timing and report counters](docs/sensor-dsp-reporting.md).
 - [Sensor biquad type selection and gain](docs/sensor-biquad-design.md).
+- [Optional gain in the sensor echo canceller](docs/sensor-aec-optional-gain.md).
 
 </details>
 
@@ -586,6 +591,10 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Обработка КИХ и история ANC assist](docs/xip-assist-fir-processing.ru.md).
 - [Детектор ближней речи и условие ANC](docs/sensor-near-speech-metric.ru.md).
 - [Фазы интерполяции КИХ и история отсчётов](docs/xip-assist-fir-interpolation.ru.md).
+- [Помощники ANC: проверка частоты и группы входов](docs/xip-assist-rate-dispatch.ru.md).
+- [Обработчики ветра и KWS: маски и PCM](docs/xip-wd-kws-local-callbacks.ru.md).
+- [PNC и расчёт утечки в custom_leak_detect](docs/xip-pnc-custom-leak-assist.ru.md).
+- [Тональные пики и четыре условия обнаружения свиста](docs/sensor-tone-peak-classification.ru.md).
 
 </details>
 
@@ -610,6 +619,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Спектральная метрика сходимости sensor_hub](docs/sensor-spectral-metric-readout.ru.md).
 - [Время обработки и счётчики отчёта сенсорного DSP](docs/sensor-dsp-reporting.ru.md).
 - [Выбор типа и усиление биквадратного фильтра датчика](docs/sensor-biquad-design.ru.md).
+- [Дополнительное усиление в эхокомпенсаторе сенсорного ядра](docs/sensor-aec-optional-gain.ru.md).
 
 </details>
 

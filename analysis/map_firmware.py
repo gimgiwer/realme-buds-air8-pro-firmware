@@ -83,7 +83,10 @@ def walk_contexts(d, rows):
         ("Main XIP before sensor", 0x0C0DF49E): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0E1DBA): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0E1E4A): 0x0C1B60C0,
-        ("Main XIP before sensor", 0x0C0F6944): 0x0C1B60C0,
+        ("Main XIP before sensor", 0x0C0F5C2A): 0x0C0F575C,
+        **{("Main XIP before sensor", va): 0x0C1B60C0 for va in (
+            0x0C0DE26C, 0x0C0F5762, 0x0C0F66E8, 0x0C0F6944,
+            0x0C0F70FE, 0x0C0F7EF6, 0x0C0F97C8)},
         ("Main XIP before sensor", 0x0C1A57C6): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C1A57D0): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C1ABB34): 0x0C1B60C0,
@@ -336,6 +339,27 @@ def walk_contexts(d, rows):
     # See verify_spatial_audio, verify_xip_voice_buffer_reset and
     # verify_main_anc_event_consumers for the four Thumb pointers.
     main_roots += [0x0C0DF690, 0x0C108A14, 0x0C0F7B4C, 0x0C0F7C28]
+    # ANC assist: registered input callback and the separate voice wrapper.
+    # Use first-table +0, WD +4 in both, and second-table +0x10/+0x1C;
+    # the WD processor was already included above. Registration by itself
+    # does not mean a module is selected for any given block.
+    assist = [unpack_from("<I", d, off)[0] for off in (
+        0x0DDC44,
+        0x20592C, 0x205930, 0x20593C, 0x205948, 0x205954,  # wd
+        0x205978, 0x205968, 0x205974,  # kws
+        0x2059A4, 0x205994, 0x2059A0,  # pnc_adapt_anc
+        0x2059D0, 0x2059C0, 0x2059CC,  # custom_leak_detect
+    )]
+    if assist != [
+        0x0C0F672D,
+        0x0C0F7C05, 0x0C0F7BF5, 0x0C0F7BF9, 0x0C0F7BED, 0x0C0F7C29,
+        0x0C0F7CF9, 0x0C0F7CF1, 0x0C0F7C95,
+        0x0C0F7D71, 0x0C0F7D69, 0x0C0F7D65,
+        0x0C0F7DBD, 0x0C0F7DB5, 0x0C0F7DE1,
+    ]:
+        raise ValueError("Unexpected ANC-assist input or module callback")
+    main_roots += [addr for addr in assist if addr != 0x0C0F7C29]
+    main_roots.append(0x0C0F6750)
     # Two MEAN_SQUARE entries and four constant-return local audio labels.
     # Only use the descriptor fields confirmed by the corresponding checks.
     audio_refs = [unpack_from("<I", d, off)[0] for off in (

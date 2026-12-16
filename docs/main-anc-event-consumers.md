@@ -4,6 +4,8 @@ English | [Русский](main-anc-event-consumers.ru.md) · [Sensor wind detec
 
 Two ordinary ANC-assist callbacks look up the local record named `anc` and load its result pointer from offset +4. The offsets below belong to that MCU result. They do not identify fields of a `sensor_hub` detector object or a device-facing ANC mode.
 
+See also: [PNC and custom leak calculations](xip-pnc-custom-leak-assist.md).
+
 ## Noise threshold and counter
 
 The `noise_adapt_anc` callback at `0x0c0f7b4c` checks the **32-bit word** at result offset +0x84. A zero word skips the test and leaves the count unchanged. With a nonzero word, it reads the binary32 value at +0x88, multiplies by 100.0f, converts to a signed integer toward zero, and compares that integer with 149. The old description omitted the conversion.

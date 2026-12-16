@@ -4,6 +4,8 @@
 
 The stock table has seven path keys, not seven microphones. A full record word, its low-20-bit mask, and the number of set bits in that mask are different values. The linked ANC-assist code uses the mask and count in a local buffer projection; this is static evidence from firmware 1.1.0.90, not observed routing or a physical input map.
 
+See also: [ANC assist: rate checks and input groups](xip-assist-rate-dispatch.md).
+
 ## Initial records and two returns
 
 The initialized data view starts at file `0x23e104` and address `0x200c8180`. Thus table address `0x200ce334` maps to file `0x2442b8`. Each eight-byte record has the key byte at +0, three stored zero bytes at +1 through +3, and one 32-bit word at +4. The zero bytes have no assigned meaning here. These are initial-image values, not a readback of live state.

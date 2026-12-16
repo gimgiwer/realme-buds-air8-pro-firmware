@@ -4,6 +4,8 @@ English | [Русский](sensor-aec.ru.md) · [Capture and CP routing](sensor-
 
 In **1.1.0.90** the sensor-hub FIR-LMS path uses the same acoustic echo cancellation (AEC) core for two jobs. One call cleans a capture lane before event detection and queuing. The other trains two internal models for ANC mode selection. Neither call is the [Elevoc speech-processing route for Bluetooth calls](call-audio.md). All evidence below is static. Lane numbers mean positions in a five-pointer descriptor, not physical microphone or speaker identities.
 
+See also: [Optional gain in the sensor echo canceller](sensor-aec-optional-gain.md).
+
 ## Callers and state allocation
 
 | Role | Entry | File offset | Call site |

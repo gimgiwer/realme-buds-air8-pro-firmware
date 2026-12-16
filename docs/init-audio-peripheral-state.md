@@ -13,6 +13,8 @@ Six half-open spans identify **60 bytes** of stored main initialized data in fir
 | `0x242548..0x242558` | `0x200cc5c4` | Call-plugin stored format fields and channel-map pointer |
 | `0x242560..0x24256c` | `0x200cc5dc` | CP three-word bin-edge record for two magnitude estimates |
 
+See also: [Wind and KWS callbacks: masks and PCM](xip-wd-kws-local-callbacks.md).
+
 ## Both words in the ANC-assist pairs have consumers
 
 The ANC-assist registration sequence at `0x0c0f7d38` reaches all four initializers, with `kws` reached via the call at `0x0c0f6daa`. Each initializer loads the initializer pair and a name, then calls the same two registrars.
