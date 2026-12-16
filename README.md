@@ -30,6 +30,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [A2DP stream lifecycle](docs/stream-lifecycle.md).
 - [PCM: nominal half-buffer period and counter comparison](docs/xip-stream-half-buffer-timing.md).
 - [Playback synchronization guards and PID arithmetic](docs/xip-playback-sync-records.md).
+- [Audio analysis: why 1,000 skips the timer start](docs/xip-audio-analysis-timer.md).
 - [Playback synchronization: history and PID inputs](docs/xip-playback-difference-history.md).
 - [Playback and calls: local interval counters](docs/xip-local-audio-interval-counters.md).
 - [Playback clock differences: two calculations and their uses](docs/xip-playback-clock-differences.md).
@@ -75,6 +76,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [CP6 envelope exponent interpolation](docs/cp6-envelope-exponent-interpolation.md).
 - [LLAC envelope: signed sine coefficients and fused sums](docs/cp6-envelope-trig-basis.md).
 - [LLAC: 16 envelope knots and the inverse cosine transform](docs/cp6-envelope-knot-cosine-composition.md).
+- [LLAC: from envelope knots to linear gain](docs/cp6-envelope-knot-to-linear-gain.md).
 
 **LHDC v5: slot 8**
 
@@ -123,6 +125,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [Hearing test tone synthesis and fades](docs/xip-hearing-tone-renderer.md).
 - [Ear scan spectrum and averaging](docs/xip-ear-scan-spectrum.md).
 - [Ear scan: smoothing and mixed signs](docs/xip-ear-scan-spectrum-smoothing.md).
+- [Ear scan: frequency, gain and Q limits](docs/xip-ear-scan-local-eq-row-limits.md).
 - [Upper RAM: real FFT and mirror arithmetic](docs/upper-ram-real-fft-forward-fold.md).
 - [Hearing compensation in playback EQ](docs/hearing-compensation-playback-eq.md).
 - [Hearing compensation shelf coefficients](docs/hearing-compensation-shelf-coefficients.md).
@@ -153,6 +156,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [Spatial PCM: filtering before the delay lines](docs/xip-spatial-delay-prefilter.md).
 - [Spatial PCM: mixing paired delay lines](docs/xip-spatial-delay-pair-mix.md).
 - [Spatial PCM: which buffers reset on transitions](docs/xip-spatial-transition-clears.md).
+- [Spatial FIR: allocation and lifetime of the buffers](docs/xip-spatial-fir-workspace-lifetime.md).
 - [Stereo mixing and lane scales](docs/xip-spatial-lane-transition.md).
 - [Stereo fade and high-rate sample expansion](docs/xip-spatial-transition-control.md).
 - [Quiet PCM consumers](docs/quiet-routing.md).
@@ -228,6 +232,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [CP0 beamformer: 32 nonzero control weights](docs/cp0-beamformer-control-taper.md).
 - [Voice callback order and final PCM conversion](docs/xip-voice-process-order.md).
 - [CP0 voice frame handoff and worker order](docs/cp0-voice-frame-dispatch.md).
+- [CP0 voice: input tags, frame length and transform size](docs/cp0-voice-init-geometry.md).
 - [CP0 voice modules: objects and callback binding](docs/cp0-voice-module-construction.md).
 - [CP0 postfilter: 16 workspace requests](docs/cp0-postfilter-workspace-layout.md).
 - [Voice workspace requests and layout](docs/voice-workspace-sizing.md).
@@ -440,6 +445,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Sensor spectral state update](docs/sensor-spectral-state-update.md).
 - [Sensor spectral convergence metric](docs/sensor-spectral-metric-readout.md).
 - [Sensor DSP timing and report counters](docs/sensor-dsp-reporting.md).
+- [Sensor FIR: one timing sample per invocation](docs/sensor-fir-stream-profiler.md).
 - [Sensor biquad type selection and gain](docs/sensor-biquad-design.md).
 - [Sensor biquads: band-pass, notch and all-pass responses](docs/sensor-biquad-band-notch-allpass.md).
 - [Sensor biquads: peak and shelf responses](docs/sensor-biquad-peak-and-shelves.md).
@@ -709,6 +715,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Запуск и остановка A2DP](docs/stream-lifecycle.ru.md).
 - [PCM: расчёт периода полубуфера и сравнение со счётчиком](docs/xip-stream-half-buffer-timing.ru.md).
 - [Блокировки при синхронизации воспроизведения и арифметика ПИД](docs/xip-playback-sync-records.ru.md).
+- [Анализ аудио: почему при значении 1 000 таймер не запускается](docs/xip-audio-analysis-timer.ru.md).
 - [Синхронизация воспроизведения: история и входы ПИД](docs/xip-playback-difference-history.ru.md).
 - [Музыка и звонки: локальные счётчики интервалов](docs/xip-local-audio-interval-counters.ru.md).
 - [Две разности отсчётов при синхронизации воспроизведения](docs/xip-playback-clock-differences.ru.md).
@@ -754,6 +761,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Интерполяция показательной функции огибающей на CP6](docs/cp6-envelope-exponent-interpolation.ru.md).
 - [Огибающая LLAC: коэффициенты синуса со знаком и слитные суммы](docs/cp6-envelope-trig-basis.ru.md).
 - [LLAC: 16 узлов огибающей и обратное косинусное преобразование](docs/cp6-envelope-knot-cosine-composition.ru.md).
+- [LLAC: от узлов огибающей к линейному усилению](docs/cp6-envelope-knot-to-linear-gain.ru.md).
 
 **LHDC v5: слот 8**
 
@@ -802,6 +810,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Синтез и изменение громкости тестового тона](docs/xip-hearing-tone-renderer.ru.md).
 - [Спектр и усреднение при сканировании уха](docs/xip-ear-scan-spectrum.ru.md).
 - [Сканирование уха: сглаживание и проверка знаков](docs/xip-ear-scan-spectrum-smoothing.ru.md).
+- [Сканирование уха: границы частоты, усиления и добротности](docs/xip-ear-scan-local-eq-row-limits.ru.md).
 - [Верхняя область ОЗУ: вещественное БПФ и зеркальные пары](docs/upper-ram-real-fft-forward-fold.ru.md).
 - [Коррекция слухового профиля в эквалайзере воспроизведения](docs/hearing-compensation-playback-eq.ru.md).
 - [Коэффициенты полочных фильтров коррекции слуха](docs/hearing-compensation-shelf-coefficients.ru.md).
@@ -832,6 +841,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Пространственный звук: фильтр перед линиями задержки](docs/xip-spatial-delay-prefilter.ru.md).
 - [Пространственный звук: смешивание пар линий задержки](docs/xip-spatial-delay-pair-mix.ru.md).
 - [Пространственный звук: какие буферы очищаются при переключении](docs/xip-spatial-transition-clears.ru.md).
+- [Пространственный КИХ: выделение и освобождение буферов](docs/xip-spatial-fir-workspace-lifetime.ru.md).
 - [Смешивание и масштабирование стереоканалов](docs/xip-spatial-lane-transition.ru.md).
 - [Плавное смешивание стереосигнала и расширение при высокой частоте](docs/xip-spatial-transition-control.ru.md).
 - [Обработка тихого сигнала](docs/quiet-routing.ru.md).
@@ -907,6 +917,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Формирователь луча CP0: 32 ненулевых веса](docs/cp0-beamformer-control-taper.ru.md).
 - [Порядок вызовов в голосовом тракте и преобразование в PCM](docs/xip-voice-process-order.ru.md).
 - [Передача речевого блока и порядок обработки на CP0](docs/cp0-voice-frame-dispatch.ru.md).
+- [Речь на CP0: метки входов, длина кадра и размер преобразования](docs/cp0-voice-init-geometry.ru.md).
 - [Речевые модули CP0: объекты и привязка обработчиков](docs/cp0-voice-module-construction.ru.md).
 - [Постфильтр CP0: 16 запросов рабочей памяти](docs/cp0-postfilter-workspace-layout.ru.md).
 - [Размеры рабочих областей голосового тракта](docs/voice-workspace-sizing.ru.md).
@@ -1119,6 +1130,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Обновление спектрального состояния sensor_hub](docs/sensor-spectral-state-update.ru.md).
 - [Спектральная метрика сходимости sensor_hub](docs/sensor-spectral-metric-readout.ru.md).
 - [Время обработки и счётчики отчёта сенсорного DSP](docs/sensor-dsp-reporting.ru.md).
+- [КИХ датчика: один замер на вызов](docs/sensor-fir-stream-profiler.ru.md).
 - [Выбор типа и усиление биквадратного фильтра датчика](docs/sensor-biquad-design.ru.md).
 - [Биквадратные секции датчика: полосовые, режекторные и всепропускающие фильтры](docs/sensor-biquad-band-notch-allpass.ru.md).
 - [Биквадратные секции датчика: пиковый и полочные фильтры](docs/sensor-biquad-peak-and-shelves.ru.md).

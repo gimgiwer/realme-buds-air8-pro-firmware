@@ -140,6 +140,9 @@ def walk_contexts(d, rows):
         ("Sensor segment 4", 0x004C5EA6): 0x00543298,
         ("Sensor segment 4", 0x004D1E92): 0x00543298,
         ("Sensor segment 4", 0x004C8B64): 0x0054280C,
+        # Exact terminal exits at the end of the sensor FIR stream loop.
+        ("Sensor segment 0", 0x00548BE2): 0x00543298,
+        ("Sensor segment 0", 0x00548BE6): 0x0054280C,
         ("Sensor segment 0", 0x0054A306): 0x0054280C,
         ("Sensor segment 0", 0x0054ACF2): 0x0054280C,
         **{("Sensor segment 0", va): 0x00543298 for va in (
@@ -699,6 +702,11 @@ def walk_contexts(d, rows):
     if spatial_request != 0x0C0DF639:
         raise ValueError("Unexpected spatial transition target")
     main_roots.append(spatial_request)
+    # Audio analysis uses a separate timeout and the RTX timer creator.
+    analysis_timer = [unpack_from("<I", d, off)[0] for off in (0x207BF0, 0x195394)]
+    if analysis_timer != [0x0C125EE1, 0x0C1AD0F5]:
+        raise ValueError("Unexpected audio analysis timer or RTX service")
+    main_roots += analysis_timer
     # Indirect targets verified by verify_sensor_callbacks.py.
     sensor_capture = unpack_from("<5I", d, 0x1E53AC)
     sensor_task8 = unpack_from("<I", d, 0x1E6010)[0]

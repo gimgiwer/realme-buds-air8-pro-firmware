@@ -83,6 +83,8 @@ separate 160-tap [FIR-LMS coefficient bank](sensor-fir.md).
 
 The three open callbacks pass `1000 × frame_len / sample_rate` as the frame duration in milliseconds to `stream_mcps_start` (`0x005492ec`). It has at most five named records, each 40 bytes, at `0x20313298`. At `0x00549380`–`0x005493ac` it truncates the configured reporting duration divided by the frame duration to obtain N, and stores the frame duration in microseconds. The callbacks pass a 3,000 ms reporting parameter; this defines an integer frame count, not a stopwatch reading.
 
+The [separate FIR wrapper](sensor-fir-stream-profiler.md) times the entire invocation once, even when it processes multiple blocks.
+
 The post helper `0x005494e4` updates the minimum, maximum, sum and count. The first report includes N+1 estimates but divides their sum by N, so the reported average can exceed the maximum. See [the timing calculation and counter reset](sensor-dsp-reporting.md). The local literal pools are `[0x1d229c, 0x1d22bc)` for start and `[0x1d24e4, 0x1d2508)` for post. These are static findings about profiling, not measurements of audio latency or achieved MCPS.
 
 Additional entry points for the static walk:

@@ -6,6 +6,8 @@ Static evidence for stock firmware **1.1.0.90**. The report follows the ordinary
 
 See also: [CP0 voice modules: objects and callback binding](cp0-voice-module-construction.md).
 
+See also: [CP0 voice: input tags, frame length and transform size](cp0-voice-init-geometry.md).
+
 ## Main entry and the five PCM input positions
 
 The call plugin's main method at table +8 is `0x00207698`, distinct from its co-process method at +12. The main entry compares the supplied per-frame length to the saved length at +`0x48` of the view returned by `0x00207eb8` (XIP context +`0x4c`) at `0x002076ae..0x002076b4`. On mismatch it returns `0x80000010`. Otherwise it checks the first four near-input pointers, the first far pointer and the first output pointer (and their three list pointers). The null-pointer branch returns `0x80000200`. It copies the four near pointers unchanged to stack positions 0–3, appends the first far pointer at position 4, and passes that vector, the original output list and the length to `0x00207be8` at `0x002076ea`.

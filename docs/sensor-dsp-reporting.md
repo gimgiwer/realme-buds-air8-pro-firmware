@@ -2,7 +2,9 @@
 
 English | [Русский](sensor-dsp-reporting.ru.md) · [Runtime entry points](sensor0-runtime.md#stream-profiler-and-nominal-runtime-roots)
 
-The sensor stream profiler estimates per-frame MCPS from a pre/post timer delta, a clock divisor and a frequency in whole MHz. Its reported “avg” uses a window of **N+1 posts but divides their sum by N**. It is not a direct cycle count, a latency measurement or an ordinary mean of the values that fed the report.
+The sensor stream profiler estimates MCPS once per post from a pre/post timer delta, a clock divisor and a frequency in whole MHz. The divisor in the estimate uses the configured frame duration, even when a single call processes several blocks. Its reported “avg” uses a window of **N+1 posts but divides their sum by N**. It is not a direct cycle count, a latency measurement or an ordinary mean of the values that fed the report.
+
+See also: [Sensor FIR: one timing sample per invocation](sensor-fir-stream-profiler.md).
 
 ## Stream record and cadence
 

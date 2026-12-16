@@ -4,6 +4,8 @@ English | [Русский](cp6-envelope-knot-cosine-composition.ru.md) · [Store
 
 In stock firmware **1.1.0.90**, the floating-point segment immediately before LLAC envelope interpolation composes **16 knots** by adding scaled inverse-cosine terms to 16 already present values. Its 240 signed coefficients, order of accumulation and all 16 stores match the local formula below. This is a symbolic analysis of the arithmetic segment only. The inputs are treated as supplied finite values; their earlier generation and the active device result are outside scope.
 
+See also: [LLAC: from envelope knots to linear gain](cp6-envelope-knot-to-linear-gain.md).
+
 ## Inputs and scale boundaries
 
 At `0x002072c2` the local division supplies U[0] from the then-current s14 and s15, with one binary32 rounding. The term U[14] is the local word at sp+4 read at `0x00207bb4`, not another coefficient and not an extra term. The row input order for U[1] through U[15] is s31, s16, s30 through s20 descending, sp+4, and s18. Those names describe the values at the numerical boundary. In particular, s16 initially holds U[2]; later `0x00207978` puts a separate scalar G in s16 for the output update. No origin or unit is assigned to G.

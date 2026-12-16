@@ -69,8 +69,8 @@ Seeds include reset, visible exception pointers, previously checked audio/DSP an
 
 | Context | Roots | Roots + distinct direct call targets | Instructions visited | Distinct bytes visited |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 337 | 3703 | 210744 | 575290 |
-| Sensor hub | 55 | 520 | 51090 | 150536 |
+| Main MCU | 339 | 3705 | 210813 | 575454 |
+| Sensor hub | 55 | 520 | 51079 | 150514 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
 | CP overlay 1 | 15 | 35 | 1186 | 3048 |
@@ -102,6 +102,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Audio startup: trigger countdown and exact masks](xip-audio-trigger-timer.md)
 - [PCM: nominal half-buffer period and counter comparison](xip-stream-half-buffer-timing.md)
 - [Playback synchronization guards and PID arithmetic](xip-playback-sync-records.md)
+- [Audio analysis: why 1,000 skips the timer start](xip-audio-analysis-timer.md)
 - [Playback synchronization: history and PID inputs](xip-playback-difference-history.md)
 - [Playback and calls: local interval counters](xip-local-audio-interval-counters.md)
 - [Playback clock differences: two calculations and their uses](xip-playback-clock-differences.md)
@@ -115,6 +116,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Hearing test tone synthesis and fades](xip-hearing-tone-renderer.md)
 - [Ear scan spectrum and averaging](xip-ear-scan-spectrum.md)
 - [Ear scan: smoothing and mixed signs](xip-ear-scan-spectrum-smoothing.md)
+- [Ear scan: frequency, gain and Q limits](xip-ear-scan-local-eq-row-limits.md)
 - [Upper RAM: real FFT and mirror arithmetic](upper-ram-real-fft-forward-fold.md)
 - [Hearing compensation in playback EQ](hearing-compensation-playback-eq.md)
 - [Hearing compensation shelf coefficients](hearing-compensation-shelf-coefficients.md)
@@ -140,6 +142,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Spatial PCM: filtering before the delay lines](xip-spatial-delay-prefilter.md)
 - [Spatial PCM: mixing paired delay lines](xip-spatial-delay-pair-mix.md)
 - [Spatial PCM: which buffers reset on transitions](xip-spatial-transition-clears.md)
+- [Spatial FIR: allocation and lifetime of the buffers](xip-spatial-fir-workspace-lifetime.md)
 - [Stereo mixing and lane scales](xip-spatial-lane-transition.md)
 - [Stereo fade and high-rate sample expansion](xip-spatial-transition-control.md)
 - [PCM gain curves and timing](xip-pcm-gain-curves.md)
@@ -386,6 +389,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Sensor spectral state update](sensor-spectral-state-update.md)
 - [Sensor spectral convergence metric](sensor-spectral-metric-readout.md)
 - [Sensor DSP timing and report counters](sensor-dsp-reporting.md)
+- [Sensor FIR: one timing sample per invocation](sensor-fir-stream-profiler.md)
 - [Sensor biquad type selection and gain](sensor-biquad-design.md)
 - [Sensor biquads: band-pass, notch and all-pass responses](sensor-biquad-band-notch-allpass.md)
 - [Sensor biquads: peak and shelf responses](sensor-biquad-peak-and-shelves.md)
@@ -452,6 +456,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [CP6 envelope exponent interpolation](cp6-envelope-exponent-interpolation.md)
 - [LLAC envelope: signed sine coefficients and fused sums](cp6-envelope-trig-basis.md)
 - [LLAC: 16 envelope knots and the inverse cosine transform](cp6-envelope-knot-cosine-composition.md)
+- [LLAC: from envelope knots to linear gain](cp6-envelope-knot-to-linear-gain.md)
 - [LHDC v5 nominal DSP data](cp8-data-map.md)
 - [LHDC v5 nominal DSP kernels](cp8-dsp-code.md)
 - [LHDC v5 twiddle generation and rounding](cp8-generated-twiddles.md)
@@ -496,6 +501,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [CP0 alternate spectrum: power tracking and selection](cp0-beamformer-alternate-selection.md)
 - [CP0 beamformer: 32 nonzero control weights](cp0-beamformer-control-taper.md)
 - [CP0 voice frame handoff and worker order](cp0-voice-frame-dispatch.md)
+- [CP0 voice: input tags, frame length and transform size](cp0-voice-init-geometry.md)
 - [CP0 voice modules: objects and callback binding](cp0-voice-module-construction.md)
 - [CP0 postfilter: 16 workspace requests](cp0-postfilter-workspace-layout.md)
 - [CP0 reference spectra and residual selection](cp0-cross-spectrum-cancellation.md)

@@ -4,6 +4,8 @@ English | [Русский](xip-spatial-transition-clears.ru.md) · [Request and 
 
 The local spatial PCM worker in **1.1.0.90** has distinct pending-on, pending-off and fade state. Reaching the tenth pending-on visit clears particular arrays; it does not run a general reset of all delay and FIR state. The visits are worker invocations, not a millisecond timer.
 
+See also: [Spatial FIR: allocation and lifetime of the buffers](xip-spatial-fir-workspace-lifetime.md).
+
 ## Request versus activation
 
 In Main RAM2, the checked request call `0x002c43ea` reaches veneer `0x002c45a0`, whose word load at `0x002c45a2` supplies the odd XIP entry `0x0c0df639`. It restores the original first argument before transferring control at `0x002c45a8`. The request routine at `0x0c0df638` exits unchanged if the requested word equals the active word C+0xa0. For example, an off request when active is still zero does **not** by itself clear an already armed pending-on flag.

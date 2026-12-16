@@ -69,8 +69,8 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 | Контекст | Начальные точки | Начальные точки и уникальные цели прямых вызовов | Инструкции | Уникальные байты |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 337 | 3703 | 210744 | 575290 |
-| Sensor hub | 55 | 520 | 51090 | 150536 |
+| Main MCU | 339 | 3705 | 210813 | 575454 |
+| Sensor hub | 55 | 520 | 51079 | 150514 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
 | CP overlay 1 | 15 | 35 | 1186 | 3048 |
@@ -102,6 +102,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Запуск аудио: таймер и точные маски готовности](xip-audio-trigger-timer.ru.md)
 - [PCM: расчёт периода полубуфера и сравнение со счётчиком](xip-stream-half-buffer-timing.ru.md)
 - [Блокировки при синхронизации воспроизведения и арифметика ПИД](xip-playback-sync-records.ru.md)
+- [Анализ аудио: почему при значении 1 000 таймер не запускается](xip-audio-analysis-timer.ru.md)
 - [Синхронизация воспроизведения: история и входы ПИД](xip-playback-difference-history.ru.md)
 - [Музыка и звонки: локальные счётчики интервалов](xip-local-audio-interval-counters.ru.md)
 - [Две разности отсчётов при синхронизации воспроизведения](xip-playback-clock-differences.ru.md)
@@ -115,6 +116,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Синтез и изменение громкости тестового тона](xip-hearing-tone-renderer.ru.md)
 - [Спектр и усреднение при сканировании уха](xip-ear-scan-spectrum.ru.md)
 - [Сканирование уха: сглаживание и проверка знаков](xip-ear-scan-spectrum-smoothing.ru.md)
+- [Сканирование уха: границы частоты, усиления и добротности](xip-ear-scan-local-eq-row-limits.ru.md)
 - [Верхняя область ОЗУ: вещественное БПФ и зеркальные пары](upper-ram-real-fft-forward-fold.ru.md)
 - [Коррекция слухового профиля в эквалайзере воспроизведения](hearing-compensation-playback-eq.ru.md)
 - [Коэффициенты полочных фильтров коррекции слуха](hearing-compensation-shelf-coefficients.ru.md)
@@ -140,6 +142,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Пространственный звук: фильтр перед линиями задержки](xip-spatial-delay-prefilter.ru.md)
 - [Пространственный звук: смешивание пар линий задержки](xip-spatial-delay-pair-mix.ru.md)
 - [Пространственный звук: какие буферы очищаются при переключении](xip-spatial-transition-clears.ru.md)
+- [Пространственный КИХ: выделение и освобождение буферов](xip-spatial-fir-workspace-lifetime.ru.md)
 - [Смешивание и масштабирование стереоканалов](xip-spatial-lane-transition.ru.md)
 - [Плавное смешивание стереосигнала и расширение при высокой частоте](xip-spatial-transition-control.ru.md)
 - [Кривые усиления PCM и счётчик шагов](xip-pcm-gain-curves.ru.md)
@@ -386,6 +389,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Обновление спектрального состояния sensor_hub](sensor-spectral-state-update.ru.md)
 - [Спектральная метрика сходимости sensor_hub](sensor-spectral-metric-readout.ru.md)
 - [Время обработки и счётчики отчёта сенсорного DSP](sensor-dsp-reporting.ru.md)
+- [КИХ датчика: один замер на вызов](sensor-fir-stream-profiler.ru.md)
 - [Выбор типа и усиление биквадратного фильтра датчика](sensor-biquad-design.ru.md)
 - [Биквадратные секции датчика: полосовые, режекторные и всепропускающие фильтры](sensor-biquad-band-notch-allpass.ru.md)
 - [Биквадратные секции датчика: пиковый и полочные фильтры](sensor-biquad-peak-and-shelves.ru.md)
@@ -452,6 +456,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Интерполяция показательной функции огибающей на CP6](cp6-envelope-exponent-interpolation.ru.md)
 - [Огибающая LLAC: коэффициенты синуса со знаком и слитные суммы](cp6-envelope-trig-basis.ru.md)
 - [LLAC: 16 узлов огибающей и обратное косинусное преобразование](cp6-envelope-knot-cosine-composition.ru.md)
+- [LLAC: от узлов огибающей к линейному усилению](cp6-envelope-knot-to-linear-gain.ru.md)
 - [Данные штатного DSP LHDC v5](cp8-data-map.ru.md)
 - [Штатные ядра DSP LHDC v5](cp8-dsp-code.ru.md)
 - [Расчёт и округление поворотных множителей LHDC v5](cp8-generated-twiddles.ru.md)
@@ -496,6 +501,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Сглаживание мощности и выбор альтернативного спектра на CP0](cp0-beamformer-alternate-selection.ru.md)
 - [Формирователь луча CP0: 32 ненулевых веса](cp0-beamformer-control-taper.ru.md)
 - [Передача речевого блока и порядок обработки на CP0](cp0-voice-frame-dispatch.ru.md)
+- [Речь на CP0: метки входов, длина кадра и размер преобразования](cp0-voice-init-geometry.ru.md)
 - [Речевые модули CP0: объекты и привязка обработчиков](cp0-voice-module-construction.ru.md)
 - [Постфильтр CP0: 16 запросов рабочей памяти](cp0-postfilter-workspace-layout.ru.md)
 - [Опорный спектр и выбор остатка на CP0](cp0-cross-spectrum-cancellation.ru.md)

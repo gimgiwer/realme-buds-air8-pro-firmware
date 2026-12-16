@@ -4,6 +4,8 @@ English | [Русский](xip-ear-scan-spectrum-smoothing.ru.md) · [Earlier sp
 
 After the earlier spectrum stage, the accepted local scan path in stock **1.1.0.90** forms a 129-word reference-minus-measurement spectrum, smooths it into a separate buffer, and checks for both signs in a configured inclusive bin range. This covers the arithmetic after entry into that path, not how the entry is enabled, later ranking, communication between devices or any physical or clinical result.
 
+See also: [Ear scan: frequency, gain and Q limits](xip-ear-scan-local-eq-row-limits.md).
+
 ## Reference, differences and endpoint replacement
 
 The call at `0x0c092468` loads its second input from the local reference buffer. The initializer at `0x0c092f90` copies the 516-byte embedded reference first to stack scratch and then into that reference buffer, and the caller’s first input comes from its earlier averaged spectrum. The loop at `0x0c093f02..0x0c093f14` subtracts **measurement from reference**, with one binary32 subtraction for each of the 129 words.
