@@ -4,6 +4,8 @@ English | [Русский](cp8-data-map.ru.md) · [CP audio](cp-audio.md) · [By
 
 In **1.1.0.90**, CP slot 8 has code at unpacked offsets `0x039888..0x042168` and initialized data at `0x05a4cc..0x05bc60`. This pass documents **3,846 bytes in 28 disjoint spans**. It follows ordinary playback consumers. File ranges are half-open; code addresses use the `0x0020…` instruction view, and the slot's data load base is `0x20010300`.
 
+See also: [LHDC v5 nominal DSP kernels](cp8-dsp-code.md).
+
 ## Channel lookup, transform layout and numeric tables
 
 | File span | Shape | What reads it |

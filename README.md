@@ -67,6 +67,12 @@ OTA image for firmware `1.1.0.90`, reported by the repository author as captured
 - [LHDC v5 nominal DSP data](docs/cp8-data-map.md).
 - [Initialized audio registry data](docs/init-audio-state.md).
 - [Sensor DSP dispatch tables](docs/sensor4-modes.md).
+- [Earlier Main XIP audio labels](docs/xip-label-earlier.md).
+- [LLAC DSP code boundaries](docs/cp6-dsp-code.md).
+- [Sensor segment 5 data](docs/sensor5-data.md).
+- [Peripheral initializer records](docs/init-peripheral-tail.md).
+- [LHDC v5 nominal DSP kernels](docs/cp8-dsp-code.md).
+- [RAM2 tail utility routines](docs/ram2-tail.md).
 
 ## File metadata
 
@@ -231,6 +237,12 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Данные штатного DSP LHDC v5](docs/cp8-data-map.ru.md).
 - [Данные реестров аудиомодулей](docs/init-audio-state.ru.md).
 - [Таблицы ветвления сенсорного DSP](docs/sensor4-modes.ru.md).
+- [Аудиометки раннего участка XIP](docs/xip-label-earlier.ru.md).
+- [Границы кода DSP LLAC](docs/cp6-dsp-code.ru.md).
+- [Данные сегмента 5 sensor_hub](docs/sensor5-data.ru.md).
+- [Начальные записи периферии](docs/init-peripheral-tail.ru.md).
+- [Штатные ядра DSP LHDC v5](docs/cp8-dsp-code.ru.md).
+- [Вспомогательные функции в конце RAM2](docs/ram2-tail.ru.md).
 
 OTA: **1 454 206 байт**, 19 потоков LZMA1. После распаковки: **2 377 308 байт**. Идентификатор изделия `0x066C12`, контрольная сумма контейнера `0x4E9CC64B`. [Хеши и пример распаковки](#file-metadata). [Статическая проверка](#reproduce-the-static-checks) читает файл и не запускает прошивку.
 

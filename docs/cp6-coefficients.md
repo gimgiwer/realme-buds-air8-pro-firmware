@@ -12,6 +12,8 @@ The [slot-6 decoder](cp-audio.md) in firmware **1.1.0.90** uses two stored coeff
 
 All file spans are half-open. Slot-6 text uses the `0x00200b80` instruction alias and initialized data uses RAM base `0x20010300`.
 
+See also: [LLAC DSP code boundaries](cp6-dsp-code.md).
+
 ## Selecting the coefficient source
 
 - At `0x0020848c..0x0020849e`, the selector computes `rate_class + 6 × r2` and stores a pointer at context +0x48. The preceding `cmp r2, #0; bne` at `0x00208474..0x00208476` takes all nonzero values on another branch before the lookup; hence this evidence establishes **one six-word row**, not two. Its only nonzero word is slot 4, pointing to RAM `0x20017ca0`.

@@ -10,23 +10,23 @@ The last main region starts with the NUL-terminated ASCII build record at `0x244
 
 | Physical region | File range | Documented data | Bounded opaque | Thumb candidate | Conflict | Unclassified | Total |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Main XIP before sensor | `0x05bc6c..0x1c8e10` | 84781 | 0 | 461296 | 0 | 949383 | 1495460 |
-| Main RAM2 | `0x00b5a8..0x019b88` | 532 | 0 | 14216 | 0 | 44100 | 58848 |
+| Main XIP before sensor | `0x05bc6c..0x1c8e10` | 85099 | 0 | 461296 | 0 | 949065 | 1495460 |
+| Main RAM2 | `0x00b5a8..0x019b88` | 3256 | 0 | 14844 | 0 | 40748 | 58848 |
 | Main XIP after sensor | `0x1fbf74..0x23e104` | 223422 | 11088 | 0 | 0 | 36226 | 270736 |
 | Main RAM1 | `0x0020b0..0x00b5a8` | 643 | 0 | 11592 | 0 | 25901 | 38136 |
 | Sensor segment 0 | `0x1c8ea0..0x1e0c80` | 364 | 0 | 77290 | 0 | 20106 | 97760 |
 | Sensor segment 2 | `0x1e0ca0..0x1e780c` | 14118 | 0 | 0 | 0 | 13382 | 27500 |
 | CP text 0 | `0x01dca8..0x02b3b8` | 296 | 0 | 41812 | 0 | 12948 | 55056 |
-| Main initialized data | `0x23e104..0x2444c8` | 7994 | 6592 | 0 | 0 | 10954 | 25540 |
+| Main initialized data | `0x23e104..0x2444c8` | 8160 | 6592 | 0 | 0 | 10788 | 25540 |
 | CP data 6 | `0x050f24..0x05a4c8` | 29693 | 0 | 0 | 0 | 8615 | 38308 |
-| Sensor segment 5 | `0x1fa36c..0x1fbef8` | 258 | 0 | 0 | 0 | 6794 | 7052 |
 | Sensor segment 4 | `0x1e780c..0x1fa36c` | 244 | 0 | 72320 | 0 | 4076 | 76640 |
 | Main upper RAM | `0x019b88..0x01d0c8` | 88 | 0 | 9856 | 0 | 3688 | 13632 |
+| Sensor segment 5 | `0x1fa36c..0x1fbef8` | 4568 | 0 | 0 | 0 | 2484 | 7052 |
 | CP data 8 | `0x05a4cc..0x05bc60` | 3924 | 0 | 0 | 0 | 2112 | 6036 |
 | CP resident | `0x01d0c8..0x01dc40` | 0 | 0 | 988 | 0 | 1948 | 2936 |
-| CP text 6 | `0x02d13c..0x039884` | 0 | 0 | 49430 | 0 | 1586 | 51016 |
+| CP text 6 | `0x02d13c..0x039884` | 192 | 0 | 49390 | 0 | 1434 | 51016 |
 | Early main XIP | `0x000010..0x0020b0` | 0 | 0 | 7242 | 0 | 1110 | 8352 |
-| CP text 8 | `0x039888..0x042168` | 0 | 0 | 34006 | 0 | 1034 | 35040 |
+| CP text 8 | `0x039888..0x042168` | 204 | 0 | 33982 | 0 | 854 | 35040 |
 | CP data 4 | `0x050c78..0x050f20` | 78 | 0 | 0 | 0 | 602 | 680 |
 | CP data 1 | `0x0509f8..0x050c70` | 78 | 0 | 0 | 0 | 554 | 632 |
 | CP text 4 | `0x02c098..0x02d138` | 0 | 0 | 3862 | 0 | 394 | 4256 |
@@ -54,7 +54,7 @@ The last main region starts with the NUL-terminated ASCII build record at `0x244
 | CP data 9 | `0x05bc60..0x05bc64` | 4 | 0 | 0 | 0 | 0 | 4 |
 | CP data 10 | `0x05bc64..0x05bc68` | 4 | 0 | 0 | 0 | 0 | 4 |
 | CP data 11 | `0x05bc68..0x05bc6c` | 4 | 0 | 0 | 0 | 0 | 4 |
-| Total |  | 370169 | 73744 | 787004 | 0 | 1146391 | 2377308 |
+| Total |  | 378083 | 73744 | 787568 | 0 | 1137913 | 2377308 |
 
 ## Largest individual unclassified ranges
 
@@ -66,9 +66,9 @@ The last main region starts with the NUL-terminated ASCII build record at `0x244
 | Main XIP before sensor | `0x156d4c..0x15a528` | 14300 |
 | Main XIP before sensor | `0x0ff98e..0x102fd0` | 13890 |
 | Main XIP before sensor | `0x142422..0x1459cc` | 13738 |
-| Main XIP before sensor | `0x19e64a..0x1a1bc0` | 13686 |
 | Main XIP before sensor | `0x0f0300..0x0f2de4` | 10980 |
 | Main XIP before sensor | `0x17560e..0x177fe0` | 10706 |
+| Main XIP before sensor | `0x19f091..0x1a18d0` | 10303 |
 | Main XIP before sensor | `0x10eb24..0x111148` | 9764 |
 | Main XIP before sensor | `0x1a6393..0x1a85f8` | 8805 |
 | Main RAM2 | `0x0179fc..0x019b88` | 8588 |

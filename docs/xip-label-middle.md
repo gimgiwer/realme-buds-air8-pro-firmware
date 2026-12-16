@@ -10,6 +10,8 @@ This pass types **145 bytes and seven strings** in the unpacked **1.1.0.90** ima
 | `0x1a2994..0x1a29a5` | 17 | `capsensor_thread`, named in the thread descriptor at `0x207444`. |
 | `0x1a3fac..0x1a400c` | 96 | In storage order: `ai_thread`, `APP_AI_VOICE_MIC_TIMEOUT`, `ai_voice`, `APP_AI_REV_QUEUE_RESET_TIMEOUT`, `voice_share`. |
 
+See also: [Earlier Main XIP audio labels](xip-label-earlier.md).
+
 ## Two distinct timers
 
 - **Named microphone timeout.** The timer descriptor at file `0x208c70` names `APP_AI_VOICE_MIC_TIMEOUT`; its Thumb entry is `0x0c1369e1`. The timer is created via `0x0c136b46` and the handle is saved at `0x2010a930`. In the `ai_thread` type-2 branch, the old timer is stopped at `0x0c136a9c` and restarted at `0x0c136aa8` with argument **15,000** when the selected record's byte +`0x32` equals 1 or byte +7 is nonzero. Expiry checks that the current selection is 0 or 1, then at `0x0c136a14` passes internal event `0x17` to `0x0c136794`. The dispatcher can call a matching handler indirectly. The timer callback itself does not directly stop a capture stream; the name and argument do not prove that the microphone always shuts off after that interval.

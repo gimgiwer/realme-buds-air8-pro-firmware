@@ -6,6 +6,8 @@ For the call at `0x0054a05a` in **1.1.0.90**, the event path takes **240 samples
 
 The addresses below refer to the sensor Thumb instruction view or resident data. File offsets refer to the unpacked image. Names in the first table occur in diagnostic strings. Descriptions of other helpers and field names are interpretations of code, not recovered source symbols.
 
+See also: [Sensor segment 5 data](sensor5-data.md).
+
 ## Two additional named entries
 
 | Name | Entry | File offset | Direct call | Diagnostic reference |

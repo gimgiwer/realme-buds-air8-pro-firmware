@@ -14,6 +14,8 @@ Five exact data spans cover **4,940 of 5,024 bytes** in `0x242590..0x243930` of 
 
 The previously identified 32-byte ECNS vtable is not counted again. This pass leaves 52 other bytes of the interval without a new annotation; this includes the zero word immediately before the weight base.
 
+See also: [Peripheral initializer records](init-peripheral-tail.md).
+
 ## One weight stream, two directions
 
 The 257-bin path sets its run count to 40 at `0x002067bc..0x002067c4`. Its run table at file `0x050130` supplies **40** `(first_bin, count)` pairs. Each interval ends at or before bin index 257 (exclusive); the counts sum to **509**, not 257. The intervals overlap, so the 509 weights are organized by run, not by unique bin. The sampled coefficients are all strictly positive and no greater than 1.

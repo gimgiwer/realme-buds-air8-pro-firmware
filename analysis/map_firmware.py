@@ -132,6 +132,10 @@ def walk_contexts(d, rows):
             p = off+va-base
             if MAIN_LITERAL_POOL[0] <= p < MAIN_LITERAL_POOL[1]:
                 continue
+            # CP8's synthesizer reads this entire pool as literals;
+            # only the known numerical operands receive semantic annotations.
+            if name == "CP text 8" and 0x040090 <= p < 0x0400A8:
+                continue
             i = next(md.disasm(d[p:p+min(4,end-va)],va,count=1),None)
             if i is None:
                 continue
@@ -163,7 +167,8 @@ def walk_contexts(d, rows):
             if ((name == "CP text 0" and va - 0x1FE00000 in cp0_terminal_calls)
                     or (name == "Main RAM1" and va in ram1_terminal_calls)
                     or (name == "Main RAM2" and va in (
-                        0x200C2D68, 0x200C2DFC, 0x200C2E06, 0x200C2E10, 0x200C36D2, 0x200C36DC))
+                        0x200C2D68, 0x200C2DFC, 0x200C2E06, 0x200C2E10, 0x200C36D2, 0x200C36DC,
+                        0x200C3D5A, 0x200C3DA0, 0x200C3DB2, 0x200C3DF8, 0x200C4526, 0x200C452E))
                     or (name == "Main upper RAM" and va == 0x2015C0D8)):
                 if (m != "bl" or it or i.operands[0].type != ARM_OP_IMM
                         or i.operands[0].imm != 0x200B4A48):
@@ -175,6 +180,13 @@ def walk_contexts(d, rows):
                     raise ValueError(f"Unexpected scoped terminal call at {va:#x}")
                 called.add(target)
                 q.append((target, 0))
+                continue
+            # CP6 overlay assertion calls reach RAM2's non-returning abort
+            # path. Limit this exception to the two verified call sites.
+            if name == "CP text 6" and va in (0x200064C0, 0x20008178):
+                if (m != "bl" or it or i.operands[0].type != ARM_OP_IMM
+                        or i.operands[0].imm != 0x200BC7F0):
+                    raise ValueError(f"Unexpected terminal CP6 DSP call at {va:#x}")
                 continue
             if m in ("bl","blx"):
                 if m == "bl" and i.operands and i.operands[-1].type == ARM_OP_IMM:
@@ -271,6 +283,8 @@ def walk_contexts(d, rows):
         0x200C2D50, 0x200C2E48, 0x200C3000, 0x200C32B8, 0x200C367C,
         0x200C36EC, 0x200C37B4,
     ]
+    # Tail audio allocator and processing entries with XIP / upper-RAM witnesses.
+    main_roots += [0x200C3D08, 0x200C3D14, 0x200C3D6C, 0x200C438C]
     # Module-1 prompt callback installed by the ordinary audio service.
     main_roots += [0x0C0FF8FC]
     # Call-audio plugin callbacks and timing helpers reached via XIP veneers.

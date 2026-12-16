@@ -4,6 +4,8 @@ English | [Русский](ram2-utilities.ru.md) · [Firmware map](firmware-map.
 
 Verified entries and data within unpacked file range `0x012dee..0x015790` of firmware **1.1.0.90**. Main RAM2 starts at file `0x00b5a8`. Its instruction alias starts at `0x002b9b20`; the static walker uses the load view starting at `0x200b9b20`. Add `0x1fe00000` to an instruction-side address to obtain the corresponding load-view address. File intervals are half-open. No target code was executed.
 
+See also: [RAM2 tail utility routines](ram2-tail.md).
+
 ## Half-window descriptor selector
 
 The call at `0x0c0e45da` goes through XIP veneer `0x0c1b6450` to `0x002c2d50`. Its error diagnostics reference the name `get_conj_win_half`. The following results were recovered from explicit size compares and return blocks. Each successful branch writes a flag through the third argument and returns a RAM pointer in the first register.
