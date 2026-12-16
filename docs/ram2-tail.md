@@ -21,7 +21,7 @@ The selector described in [RAM2 utilities](ram2-utilities.md) returns seven poss
 | 512 / 240 | `0x0166b8..0x0168ba`, 257 | Leading zeros through index 32; ramp then maximum plateau. |
 | 512 / 256 | `0x0169c0..0x016bc2`, 257 | Monotonic profile with distinct, smaller initial values (0, 1, 7, 17). |
 
-For the four ramp-labelled rows, quantized quarter-sine envelopes reproduce every stored halfword. This is a match to the stored values, not proof of the original source generator. The two remaining curves were checked for length, endpoints and monotonicity, but are not given a formula here. The seventh selector pointer, for transform 256/frame 160 at file `0x0165b4`, is not reached by the checked initializer, so its possible array is not annotated in this pass.
+For the four ramp-labelled rows, quantized quarter-sine envelopes reproduce every stored halfword. This is a match to the stored values, not proof of the original source generator. The two remaining curves were checked for length, endpoints and monotonicity, but are not given a formula here. The checked initializer never requests transform 256/frame 160. The [mirrored half-window comparison](ram2-mirrored-half-window-bank.md) identifies 129 words at the seventh pointer (file `0x0165b4`) independently of any Main caller.
 
 ## IIR ratio selection and four coefficient records
 

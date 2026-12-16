@@ -4,6 +4,8 @@ English | [Русский](xip-call-codec-workspaces.ru.md) · [Call paths](call
 
 In stock 1.1.0.90, five direct mSBC setup requests total **10,295 bytes**. The first CVSD request is **240 bytes**. Both paths also construct a shared type of PCM concealment object. These are byte requests from the named functions, not peak memory use. They exclude allocator overhead, the surrounding audio streams and any nested work not listed here.
 
+See also: [Call PCM: paired 8 kHz sample-rate converters](xip-call-plc-resampler-pair.md).
+
 ## Selection and lifetime
 
 Selector 2 loads the mSBC row at file `0x2060b0`; selector 1 loads the CVSD row at `0x2060c4`. Each row contains four Thumb pointers. The init call at `0x0c0fffda` uses row offset 0; the close call at `0x0c100128` uses +4. The selected row is stored at `0x200fe300` before init and cleared **after** close. These four method entries, not the nearby bytes or the encode and decode routines, are the new roots.

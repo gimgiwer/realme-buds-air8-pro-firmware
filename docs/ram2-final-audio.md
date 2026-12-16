@@ -34,7 +34,7 @@ Both checked reduction calls put index **2** on the stack, which selects initial
 
 ## Boundary checks
 
-A second window initializer calls the existing half-window selector at `0x0c1b4b4e` and reads signed halfwords at `0x0c1b4b78`. It accepts frames of **60, 64, 120 or 128** samples before that call. Like the initializer in [RAM2 tail](ram2-tail.md), it does not supply frame **160**, so the seventh pointer at file `0x0165b4` remains unannotated as a consumed array.
+A second window initializer calls the existing half-window selector at `0x0c1b4b4e` and reads signed halfwords at `0x0c1b4b78`. It accepts frames of **60, 64, 120 or 128** samples before that call. Like the initializer in [RAM2 tail](ram2-tail.md), it does not supply frame **160**. The [matching sensor array](ram2-mirrored-half-window-bank.md) establishes the extent of the seventh table at file `0x0165b4`, not its use by this initializer.
 
 The verifier records **10 disjoint data spans / 1,444 bytes** and one veneer-proven XIP entry. It does not interpret the remaining zero-filled tail or unrelated bytes. The calls show that the code is linked and identify the ordinary EQ path, but do not show that realistic EQ angles enter the large-argument reducer, that a preset is active, or how the earbuds behave in a listening session.
 

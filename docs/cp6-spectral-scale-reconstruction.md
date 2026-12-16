@@ -6,6 +6,8 @@ The nominal call at `0x00200f4e` reaches `0x00206c04`. The earlier report identi
 
 See also: [LLAC local sample staging](cp6-local-sample-staging.md).
 
+See also: [RAM2: base-ten power arithmetic in CP6 and CP0](ram2-base10-power-core.md).
+
 ## Checked C-like reconstruction
 
 The names are descriptive, not recovered symbols. At entry, `r0` is the buffer, `r1` its count, and `r2` and `r3` are the two scalar arguments. `f32` denotes binary32 operations, `s32_bits` reinterprets a 32-bit pattern, and `asr32` is an arithmetic shift. The helper call below denotes the firmware operation, not a promise of bit-exact results from a host's `powf`.

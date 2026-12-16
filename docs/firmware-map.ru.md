@@ -69,8 +69,8 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 | Контекст | Начальные точки | Начальные точки и уникальные цели прямых вызовов | Инструкции | Уникальные байты |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 323 | 3649 | 208747 | 569788 |
-| Sensor hub | 55 | 520 | 51142 | 150640 |
+| Main MCU | 324 | 3652 | 209271 | 571542 |
+| Sensor hub | 55 | 520 | 51135 | 150626 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
 | CP overlay 1 | 15 | 35 | 1186 | 3048 |
@@ -103,6 +103,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Синхронизация воспроизведения: история и входы ПИД](xip-playback-difference-history.ru.md)
 - [Две разности отсчётов при синхронизации воспроизведения](xip-playback-clock-differences.ru.md)
 - [Дробный шаг частоты для воспроизведения и записи](xip-codec-fractional-step.ru.md)
+- [RAM2: расчёт степени десяти в CP6 и CP0](ram2-base10-power-core.ru.md)
 
 **Эквалайзер, усиление и пространственный звук**
 
@@ -158,6 +159,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 **Звонки, обработка речи и CP0**
 
 - [Рабочая память mSBC и CVSD: выделение и освобождение](xip-call-codec-workspaces.ru.md)
+- [PCM звонков: два преобразователя частоты для 8 кГц](xip-call-plc-resampler-pair.ru.md)
 - [Списки голосовых модулей и порядок настроек](voice-module-registry.ru.md)
 - [Преобразование голосового PCM на MCU](main-voice-pcm-adapter.ru.md)
 - [Порядок каналов PCM звонка при передаче в RAM1](ram1-voice-pcm-handoff.ru.md)
@@ -229,6 +231,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Затухание ANC и сброс позиции во всех банках](xip-anc-fade-and-slot-reset.ru.md)
 - [Очередь ANC: пять внутренних ветвей обработки](xip-anc-mailbox-dispatch.ru.md)
 - [ANC: когда выполняются обе плавные фазы?](xip-anc-mode-transition-matrix.ru.md)
+- [Захват ANC: локальная настройка и обработчик результата](xip-anc-local-capture-setup.ru.md)
 
 **Касания, посадка, заряд и кейс**
 
@@ -291,6 +294,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Штатные вспомогательные функции RAM1](ram1-utilities.ru.md)
 - [Литералы периферии в XIP](xip-peripheral-literals.ru.md)
 - [Вспомогательные функции в конце RAM2](ram2-tail.ru.md)
+- [RAM2 и датчик: семь совпадающих половинных окон](ram2-mirrored-half-window-bank.ru.md)
 
 **Диагностические строки и ссылки из кода**
 
@@ -367,6 +371,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Счётчики этапов FIR и обновление коэффициентов](sensor-fir-stage-config.ru.md)
 - [Состояние контроллера КИХ и периодичность диагностики](sensor-fir-controller-snapshot.ru.md)
 - [Рабочая память обработки событий и эхокомпенсации](sensor-event-aec-workspaces.ru.md)
+- [Эхоподавление датчика: масштабы входа и округление выхода](sensor-aec-capture-numeric-contract.ru.md)
 - [План БПФ для событий и расчёт поворотных множителей](sensor-event-fft-plan.ru.md)
 - [Мощность оконного сигнала и опорный уровень](sensor-event-window-power.ru.md)
 - [Энергия перекрывающихся окон по фазам шага](sensor-window-overlap-energy.ru.md)
@@ -434,6 +439,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Подготовка преобразования LHDC v5: множители и длины](cp8-transform-factor-cursors.ru.md)
 - [Синтез LHDC v5 и косинусное преобразование IV типа](cp8-real-synthesis-dct.ru.md)
 - [Обратное преобразование и перекрытие двух блоков LHDC v5](cp8-imdct-overlap.ru.md)
+- [LHDC v5: квантованный выход и исходная история перекрытия](cp8-quantized-overlap-replay.ru.md)
 
 **Эквалайзер, усиление и пространственный звук**
 

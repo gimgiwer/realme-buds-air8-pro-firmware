@@ -4,6 +4,8 @@ English | [Русский](xip-anc-mode-transition-matrix.ru.md) · [Worker disp
 
 For the 156 ordered changes between **different nonzero** row indices, stock 1.1.0.90 selects a down/up sequence in **56** and the incremental path in **100**. The deciding test is not the row's stored class or the number of enabled components. For instance, rows 6 and 7 share a class and presence mask, yet 6→8 is incremental and 7→8 uses both ramps.
 
+See also: [ANC capture: local setup and result handler](xip-anc-local-capture-setup.md).
+
 ## Conditions and matrix
 
 The model follows `0x0c0f8468` with valid row indices, the saved state byte at `0x200f6d41` equal to zero for current row 0 or one for a nonzero row, ordinary returns and no concurrent row changes. The current row byte at `0x200f6d42` is separate. Equality returns before the row-class reads. The helper at `0x0c0f843c` tests the saved byte for exactly one; `0x0c0f8450` instead uses the current row to obtain the presence mask.

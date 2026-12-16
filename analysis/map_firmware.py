@@ -75,6 +75,7 @@ def walk_contexts(d, rows):
     # Specific terminal paths reached through independently checked veneers.
     # Do not assume that arbitrary assertion-looking calls fail to return.
     in_context_terminal_calls = {
+        ("Main XIP before sensor", 0x0C1B4806): 0x0C1B60C0,
         # Exact terminal calls reached after resolving app_anc's TBB.
         # Literal pools must not be reached by linear fall-through.
         **{("Main XIP before sensor", va): 0x0C1B60C0 for va in (
@@ -120,6 +121,7 @@ def walk_contexts(d, rows):
         ("Main XIP before sensor", 0x0C0F7C50): 0x0C1B60C0,
         ("Sensor segment 4", 0x004D1E92): 0x00543298,
         ("Sensor segment 4", 0x004C8B64): 0x0054280C,
+        ("Sensor segment 0", 0x0054A306): 0x0054280C,
         ("Sensor segment 0", 0x0054ACF2): 0x0054280C,
         **{("Sensor segment 0", va): 0x00543298 for va in (
             0x00542812, 0x005491B2, 0x005491BA, 0x005493F6, 0x00549638, 0x00549640,
@@ -137,6 +139,8 @@ def walk_contexts(d, rows):
     }
     # Bounds are from the referenced reports/checkers, never guessed by a scan.
     relative_tables = {
+        # Main resampler: eight checked ordinary mode selectors.
+        ("Main XIP before sensor", 0x0C1B46CE): (0x19C6D2, 8, 1),
         # The local app_anc thread tests unsigned index <= 4.
         ("Main XIP before sensor", 0x0C0F876C): (0x0E0770, 5, 1),
         # Gesture state: unsigned index at most 42, then 43 halfword displacements.
@@ -626,6 +630,10 @@ def walk_contexts(d, rows):
     # The voice capture callback directly calls this lane projection
     # wrapper at 0x0C1A796A, as checked by verify_xip_input_path_config.
     main_roots.append(0x0C0F627C)
+    # CP0 and CP6 use a shared RAM2 numeric wrapper. Follow its checked
+    # call into the power core, not arbitrary adjacent helper addresses.
+    require_bl(0x002BA0FA, 0x002BA22C, 0x00BB82)
+    main_roots.append(cp_view(0x002BA22C))
     # CP8 pre-rotation: widen, narrow, then convert the scaled coefficient.
     # These direct calls target RAM2, not the current CP overlay.
     for site, dest in ((0x00207128, 0x002BBA1C), (0x0020713C, 0x002BC090),

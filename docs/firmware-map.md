@@ -69,8 +69,8 @@ Seeds include reset, visible exception pointers, previously checked audio/DSP an
 
 | Context | Roots | Roots + distinct direct call targets | Instructions visited | Distinct bytes visited |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 323 | 3649 | 208747 | 569788 |
-| Sensor hub | 55 | 520 | 51142 | 150640 |
+| Main MCU | 324 | 3652 | 209271 | 571542 |
+| Sensor hub | 55 | 520 | 51135 | 150626 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
 | CP overlay 1 | 15 | 35 | 1186 | 3048 |
@@ -103,6 +103,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Playback synchronization: history and PID inputs](xip-playback-difference-history.md)
 - [Playback clock differences: two calculations and their uses](xip-playback-clock-differences.md)
 - [Fractional clock steps for playback and capture](xip-codec-fractional-step.md)
+- [RAM2: base-ten power arithmetic in CP6 and CP0](ram2-base10-power-core.md)
 
 **EQ, gain and spatial audio**
 
@@ -158,6 +159,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 **Call audio, voice processing and CP0**
 
 - [mSBC and CVSD workspaces: setup and cleanup](xip-call-codec-workspaces.md)
+- [Call PCM: paired 8 kHz sample-rate converters](xip-call-plc-resampler-pair.md)
 - [Voice module lists and preset order](voice-module-registry.md)
 - [Main voice PCM adapter](main-voice-pcm-adapter.md)
 - [Call PCM channel order at the RAM1 handoff](ram1-voice-pcm-handoff.md)
@@ -229,6 +231,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [ANC fade-out and whole-slot changes](xip-anc-fade-and-slot-reset.md)
 - [ANC mailbox: five internal dispatch cases](xip-anc-mailbox-dispatch.md)
 - [ANC: which row changes use both ramps?](xip-anc-mode-transition-matrix.md)
+- [ANC capture: local setup and result handler](xip-anc-local-capture-setup.md)
 
 **Touch, wear, battery and case**
 
@@ -291,6 +294,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [RAM1 nominal utility entries](ram1-utilities.md)
 - [XIP peripheral literals](xip-peripheral-literals.md)
 - [RAM2 tail utility routines](ram2-tail.md)
+- [RAM2 and sensor: seven matching half-windows](ram2-mirrored-half-window-bank.md)
 
 **Diagnostic strings and cross-references**
 
@@ -367,6 +371,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [FIR stage counters and coefficient updates](sensor-fir-stage-config.md)
 - [FIR controller snapshots and diagnostic cadence](sensor-fir-controller-snapshot.md)
 - [Sensor event and echo filter workspaces](sensor-event-aec-workspaces.md)
+- [Sensor echo cancellation: input scales and output rounding](sensor-aec-capture-numeric-contract.md)
 - [Sensor event FFT plan and generated twiddles](sensor-event-fft-plan.md)
 - [Sensor window power and reference level](sensor-event-window-power.md)
 - [Sensor window energy by hop phase](sensor-window-overlap-energy.md)
@@ -434,6 +439,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [LHDC v5 transform setup: stored factors and lengths](cp8-transform-factor-cursors.md)
 - [LHDC v5 synthesis and the type-IV cosine transform](cp8-real-synthesis-dct.md)
 - [LHDC v5 two-block inverse transform and overlap](cp8-imdct-overlap.md)
+- [LHDC v5: quantized output and raw overlap history](cp8-quantized-overlap-replay.md)
 
 **EQ, gain and spatial audio**
 

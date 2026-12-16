@@ -63,6 +63,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [LLAC synthesis state and scalars](docs/cp6-synthesis-state.md).
 - [LLAC post-transform arithmetic](docs/cp6-post-transform-math.md).
 - [LLAC spectral scaling routines](docs/cp6-spectral-scale-reconstruction.md).
+- [RAM2: base-ten power arithmetic in CP6 and CP0](docs/ram2-base10-power-core.md).
 - [LLAC local sample staging](docs/cp6-local-sample-staging.md).
 - [CP6 envelope exponent interpolation](docs/cp6-envelope-exponent-interpolation.md).
 
@@ -97,6 +98,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [LHDC v5 transform setup: stored factors and lengths](docs/cp8-transform-factor-cursors.md).
 - [LHDC v5 synthesis and the type-IV cosine transform](docs/cp8-real-synthesis-dct.md).
 - [LHDC v5 two-block inverse transform and overlap](docs/cp8-imdct-overlap.md).
+- [LHDC v5: quantized output and raw overlap history](docs/cp8-quantized-overlap-replay.md).
 
 </details>
 
@@ -180,6 +182,7 @@ The map covers every byte by address. It does not mean every function has been d
 
 - [Call audio](docs/call-audio.md).
 - [mSBC and CVSD workspaces: setup and cleanup](docs/xip-call-codec-workspaces.md).
+- [Call PCM: paired 8 kHz sample-rate converters](docs/xip-call-plc-resampler-pair.md).
 - [Voice module lists and preset order](docs/voice-module-registry.md).
 - [Main voice PCM adapter](docs/main-voice-pcm-adapter.md).
 - [Call PCM channel order at the RAM1 handoff](docs/ram1-voice-pcm-handoff.md).
@@ -338,6 +341,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [ANC fade-out and whole-slot changes](docs/xip-anc-fade-and-slot-reset.md).
 - [ANC mailbox: five internal dispatch cases](docs/xip-anc-mailbox-dispatch.md).
 - [ANC: which row changes use both ramps?](docs/xip-anc-mode-transition-matrix.md).
+- [ANC capture: local setup and result handler](docs/xip-anc-local-capture-setup.md).
 
 **Sensor data flow and modes**
 
@@ -413,6 +417,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 **Workspaces, transforms and windows**
 
 - [Sensor event and echo filter workspaces](docs/sensor-event-aec-workspaces.md).
+- [Sensor echo cancellation: input scales and output rounding](docs/sensor-aec-capture-numeric-contract.md).
 - [Sensor event FFT plan and generated twiddles](docs/sensor-event-fft-plan.md).
 - [Sensor window power and reference level](docs/sensor-event-window-power.md).
 - [Sensor window energy by hop phase](docs/sensor-window-overlap-energy.md).
@@ -508,6 +513,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [RAM1 nominal utility entries](docs/ram1-utilities.md).
 - [XIP peripheral literals](docs/xip-peripheral-literals.md).
 - [RAM2 tail utility routines](docs/ram2-tail.md).
+- [RAM2 and sensor: seven matching half-windows](docs/ram2-mirrored-half-window-bank.md).
 
 </details>
 
@@ -688,6 +694,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Состояние и коэффициенты синтеза LLAC](docs/cp6-synthesis-state.ru.md).
 - [Арифметика LLAC после преобразования](docs/cp6-post-transform-math.ru.md).
 - [Спектральное масштабирование LLAC](docs/cp6-spectral-scale-reconstruction.ru.md).
+- [RAM2: расчёт степени десяти в CP6 и CP0](docs/ram2-base10-power-core.ru.md).
 - [Локальная подготовка отсчётов LLAC](docs/cp6-local-sample-staging.ru.md).
 - [Интерполяция показательной функции огибающей на CP6](docs/cp6-envelope-exponent-interpolation.ru.md).
 
@@ -722,6 +729,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Подготовка преобразования LHDC v5: множители и длины](docs/cp8-transform-factor-cursors.ru.md).
 - [Синтез LHDC v5 и косинусное преобразование IV типа](docs/cp8-real-synthesis-dct.ru.md).
 - [Обратное преобразование и перекрытие двух блоков LHDC v5](docs/cp8-imdct-overlap.ru.md).
+- [LHDC v5: квантованный выход и исходная история перекрытия](docs/cp8-quantized-overlap-replay.ru.md).
 
 </details>
 
@@ -805,6 +813,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 
 - [Аудиотракт звонков](docs/call-audio.ru.md).
 - [Рабочая память mSBC и CVSD: выделение и освобождение](docs/xip-call-codec-workspaces.ru.md).
+- [PCM звонков: два преобразователя частоты для 8 кГц](docs/xip-call-plc-resampler-pair.ru.md).
 - [Списки голосовых модулей и порядок настроек](docs/voice-module-registry.ru.md).
 - [Преобразование голосового PCM на MCU](docs/main-voice-pcm-adapter.ru.md).
 - [Порядок каналов PCM звонка при передаче в RAM1](docs/ram1-voice-pcm-handoff.ru.md).
@@ -963,6 +972,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Затухание ANC и сброс позиции во всех банках](docs/xip-anc-fade-and-slot-reset.ru.md).
 - [Очередь ANC: пять внутренних ветвей обработки](docs/xip-anc-mailbox-dispatch.ru.md).
 - [ANC: когда выполняются обе плавные фазы?](docs/xip-anc-mode-transition-matrix.ru.md).
+- [Захват ANC: локальная настройка и обработчик результата](docs/xip-anc-local-capture-setup.ru.md).
 
 **Поток данных и режимы сенсорного ядра**
 
@@ -1038,6 +1048,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 **Рабочие буферы, преобразования и окна**
 
 - [Рабочая память обработки событий и эхокомпенсации](docs/sensor-event-aec-workspaces.ru.md).
+- [Эхоподавление датчика: масштабы входа и округление выхода](docs/sensor-aec-capture-numeric-contract.ru.md).
 - [План БПФ для событий и расчёт поворотных множителей](docs/sensor-event-fft-plan.ru.md).
 - [Мощность оконного сигнала и опорный уровень](docs/sensor-event-window-power.ru.md).
 - [Энергия перекрывающихся окон по фазам шага](docs/sensor-window-overlap-energy.ru.md).
@@ -1133,6 +1144,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Штатные вспомогательные функции RAM1](docs/ram1-utilities.ru.md).
 - [Литералы периферии в XIP](docs/xip-peripheral-literals.ru.md).
 - [Вспомогательные функции в конце RAM2](docs/ram2-tail.ru.md).
+- [RAM2 и датчик: семь совпадающих половинных окон](docs/ram2-mirrored-half-window-bank.ru.md).
 
 </details>
 

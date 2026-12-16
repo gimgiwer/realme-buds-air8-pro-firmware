@@ -4,6 +4,8 @@ English | [Русский](cp8-imdct-overlap.ru.md) · [Real transform](cp8-real
 
 The ordinary local path in slot 8 carries a slice of the **previous transform**, not a copy of the previous output. On the synthetic two-block test below, dropping that slice changes only the beginning of block B. Its maximum disagreement with a direct inverse transform then exceeds four million internal integer units at each of the three sizes. This test ends at the synthesis output, before final PCM formatting.
 
+See also: [LHDC v5: quantized output and raw overlap history](cp8-quantized-overlap-replay.md).
+
 ## From the real transform to the overlap
 
 For P signed input words, R = P/2 complex pairs go through the two rotations and the normalized complex transform. The post-rotation accounts for R. Let U denote the resulting P-word approximation to the unnormalized type-IV cosine transform. The expansion at the [synthesis worker](cp8-synthesis-rotations.md) produces 2P words. For the inputs here, all negations fit.
