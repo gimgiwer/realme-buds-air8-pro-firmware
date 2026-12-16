@@ -4,6 +4,8 @@ English | [Русский](eq-installation.ru.md) · [Coefficient preparation](e
 
 In **1.1.0.90** ordinary playback setup opens the hardware EQ path. Its update function applies the first accepted coefficient set, then holds off subsequent updates in a **single replaceable staging slot**. The update timer installs the last staged set, not every intermediate preset.
 
+See also: [Hearing compensation in playback EQ](hearing-compensation-playback-eq.md).
+
 ## Choosing the parameter pair
 
 The builder at `0x0c1a82c0` takes two output buffers and a selector. It clears both **652-byte** parameter blocks. A selector in 0–3 directly indexes two four-pointer tables. A selector above 3 takes the fallback at `0x0c1a839a`: index 3 when `0x0c084830` returns true, or index 0 otherwise. That predicate compares another helper's return value with 2. A true result also redirects both pointer tables at `0x0c1a82fc..0x0c1a8304`.

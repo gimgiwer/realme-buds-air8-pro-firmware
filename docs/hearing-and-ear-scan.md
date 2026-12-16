@@ -4,6 +4,8 @@ English | [Русский](hearing-and-ear-scan.ru.md) · [Firmware analysis](fi
 
 In **1.1.0.90** three paths use different dimensions. The hearing test (HD) generates **six tones**. Hearing compensation (HC) converts **six responses to five EQ values** per group. The ear-canal scan (ECD) can produce **six parameter triples per side**. The scan has a dedicated audio stream and peer messages. This is not evidence that the same procedure runs in the background for eartip fit, seal or leakage detection.
 
+See also: [Hearing test tone synthesis and fades](xip-hearing-tone-renderer.md).
+
 ## Corrected entry points
 
 All addresses below use the main MCU Thumb view for code and the data view for constants. File offsets refer to the unpacked image. Each routine has a direct caller and loads both a version string and a log format naming the algorithm. These labels support the association, not a reconstruction of the original function signatures.
@@ -39,7 +41,7 @@ For mapped inputs `x0..x5`, the five indices are `x0, x1, x2, floor((x3+x4)/2), 
 
 For unequal inputs the final class follows the largest of the first output, mean of the three middle outputs, and last output, in that order. Ties favor the earlier group. The equal-input branch at `0x0c093ac8` instead writes **[1.5, 0, 0, 0, 2]** and class 2. That class is a shared halfword, not a pair of separately retained results.
 
-The caller copies 80 bytes from `0x2c1d8520` (file `0x1c0520`) into `0x200c83a4`. Its five 16-byte records contain frequencies **600, 1200, 2400, 4800, 8000 Hz** and types 0, 1, 1, 1, 2. At `0x0c08ad1e..0x0c08ad34`, a side-dependent branch chooses between the two five-float outputs and writes each selected value at record offset `+4`. The EQ centers are not the test-tone list.
+The caller copies 80 bytes from `0x2c1d8520` (file `0x1c0520`) into `0x200c83a4`. Its five 16-byte records contain frequencies **600, 1200, 2400, 4800, 8000 Hz** and types 0, 1, 1, 1, 2. At `0x0c08ad1e..0x0c08ad34`, a side-dependent branch chooses between the two five-float outputs and writes each selected value at record offset `+4`. The tone frequencies differ from the EQ centers. The [playback compensation path](hearing-compensation-playback-eq.md) shows when the five live rows can be added to the primary EQ parameters.
 
 ## ECD: two measurement windows and a reference curve
 

@@ -12,6 +12,8 @@ This note classifies **509 bytes** in the unpacked **1.1.0.90** main XIP image. 
 | `0x1c1b54..0x1c1b5c` | 8 | Eight signed analog input gain steps. |
 | `0x1c1b5c..0x1c1b61` | 5 | Five nominal analog input gain defaults. |
 
+See also: [Analog gain steps and digital compensation](xip-analog-input-gain-balance.md).
+
 ## Rate tables and their asymmetry
 
 - **Capture:** `hal_codec_setup_stream` loads the capture table at `0x0c09e50c` and uses exact equality with the first word of each row. The step at `0x0c09e550` is 12 bytes and the limit at `0x0c09e55c` is 16. The hit path at `0x0c09e75e` reconstructs the row as `base + 12 × index`.

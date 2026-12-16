@@ -76,6 +76,11 @@ The map covers every byte by address. It does not mean every function has been d
 - [Stereo fade and high-rate sample expansion](docs/xip-spatial-transition-control.md).
 - [RAM2 sample repetition before filtering](docs/ram2-rate-expansion.md).
 - [Audio ring position from a RAM2 snapshot](docs/ram2-audio-ring-position.md).
+- [DAC routing and playback rate keys](docs/xip-playback-dac-rate-paths.md).
+- [DAC offset checks and playback gain](docs/xip-playback-dc-compensation.md).
+- [Analog gain steps and digital compensation](docs/xip-analog-input-gain-balance.md).
+- [Hearing test tone synthesis and fades](docs/xip-hearing-tone-renderer.md).
+- [Hearing compensation in playback EQ](docs/hearing-compensation-playback-eq.md).
 
 </details>
 
@@ -460,6 +465,11 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Плавное смешивание стереосигнала и расширение при высокой частоте](docs/xip-spatial-transition-control.ru.md).
 - [RAM2: повторение отсчётов перед фильтрацией](docs/ram2-rate-expansion.ru.md).
 - [Позиция в кольцевом аудиобуфере по снимку RAM2](docs/ram2-audio-ring-position.ru.md).
+- [Выбор ЦАП и частоты воспроизведения](docs/xip-playback-dac-rate-paths.ru.md).
+- [Проверка смещения ЦАП и усиление при воспроизведении](docs/xip-playback-dc-compensation.ru.md).
+- [Ступени аналогового усиления и цифровая компенсация](docs/xip-analog-input-gain-balance.ru.md).
+- [Синтез и изменение громкости тестового тона](docs/xip-hearing-tone-renderer.ru.md).
+- [Коррекция слухового профиля в эквалайзере воспроизведения](docs/hearing-compensation-playback-eq.ru.md).
 
 </details>
 

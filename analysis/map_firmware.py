@@ -75,6 +75,10 @@ def walk_contexts(d, rows):
     # Specific terminal paths reached through independently checked veneers.
     # Do not assume that arbitrary assertion-looking calls fail to return.
     in_context_terminal_calls = {
+        **{("Main XIP before sensor", va): 0x0C1B60C0 for va in (
+            0x0C09EF9C, 0x0C09EFA4, 0x0C09EFAC, 0x0C09EFBA,
+            0x0C09EFC4, 0x0C09EFCE, 0x0C09EFD6, 0x0C09EFDE)},
+        ("Main XIP before sensor", 0x0C0A50EE): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0DF49E): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0E1DBA): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0E1E4A): 0x0C1B60C0,
@@ -246,7 +250,7 @@ def walk_contexts(d, rows):
                   "Main XIP before sensor","Main XIP after sensor"]
     main = {name:by_name[name][3] for name in main_names}
     main_roots = [0x0C018010,0x0C018014,0x0C094920,0x0C098908,0x0C0B301C,
-                  0x0C0B34F4,0x0C0F640C,0x0C14C2A0,0x0C09ED54,
+                  0x0C0B34F4,0x0C0F640C,0x0C14C2A0,0x0C09ECD8,
                   0x0C0DF258,0x0C0B3FB4,0x0C10B724,0x0C07DD0C,0x0C07F584,
                   0x0C1382E8,0x0C1A5AE5,0x200B2E60]
     # The source of the first 16 vector words is a boot literal.
@@ -422,6 +426,12 @@ def walk_contexts(d, rows):
     if frame_adapters != [0x0C1079ED, 0x0C107EFD]:
         raise ValueError("Unexpected voice frame adapter")
     main_roots += [0x0C1001A0, *frame_adapters]
+    # Stored playback callbacks: the hearing-test tone renderer and
+    # the ordinary EQ update handler, not evidence of live activation.
+    hearing = [unpack_from("<I", d, off)[0] for off in (0x07B2B4, 0x0695A4)]
+    if hearing != [0x0C0930B1, 0x0C07FFE5]:
+        raise ValueError("Unexpected hearing or EQ update callback")
+    main_roots += hearing
     # Indirect targets verified by verify_sensor_callbacks.py.
     sensor_capture = unpack_from("<5I", d, 0x1E53AC)
     sensor_task8 = unpack_from("<I", d, 0x1E6010)[0]

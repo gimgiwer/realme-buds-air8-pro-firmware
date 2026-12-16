@@ -19,6 +19,8 @@ The **1.1.0.90** unpacked image contains 16 independently referenced diagnostic 
 | `0x19e994..0x19e9c3` | 47 | `codec2_int_stream_close`, `codec2_int_stream_open` |
 | `0x19ea14..0x19ea29` | 21 | `hw_codec_iir_get_cfg` |
 
+See also: [DAC routing and playback rate keys](xip-playback-dac-rate-paths.md).
+
 ## Input path and channel volume
 
 **One input-path name, two different return values.** The routines at `0x0c09749c` and `0x0c0974e8` both scan seven 8-byte rows at `0x200ce334`, matching the first byte exactly. On a hit, the first returns the full word at row offset +4. The second isolates the low 20 bits and counts the set bits at `0x0c09750e..0x0c09751c`. Both failure branches load the same `hal_codec_get_input_path_cfg` string at `0x0c0974b6` and `0x0c097502`. The ANC-assist caller passes selector 8 to both at `0x0c0f6868` and `0x0c0f687e`, and masks the first result down to 20 bits itself. A count of configured positions is not a physical microphone count.
