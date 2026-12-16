@@ -4,6 +4,8 @@
 
 Static analysis of the unpacked **1.1.0.90** image. Addresses below are even Thumb execution addresses unless marked as unpacked file offsets. File ranges are half-open. None of the observed branches has been exercised on an earbud. Reproduce the checks with `python3 analysis/verify_sensor4_modes.py path/to/unpacked.bin` (Capstone).
 
+See also: [Sensor hub ANC constants](sensor4-anc-constants.md).
+
 ## Secondary ANC frame geometry
 
 The [FIR-LMS](sensor-fir.md) initializer at `0x004c3bdc..0x004c3bec` creates a secondary processor with **32,000 samples/s and a 160-sample block**, calls `0x004c6c2c`, and saves the returned context at FIR context `+0x60`. These 160 samples are not a count of the FIR-LMS coefficient taps.

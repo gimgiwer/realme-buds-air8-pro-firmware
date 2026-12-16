@@ -12,6 +12,8 @@ Five exact spans identify **11 bytes** of stored main initialized data in firmwa
 | `0x23e2b8..0x23e2b9` | `0x200c8334` | Call-audio interval bucket, initially 255 (unset). |
 | `0x23e2c0..0x23e2c3` | `0x200c833c` | Three gesture state bytes, initially 1, 1, 1. |
 
+See also: [Initial sound and UI state](init-sound-state.md).
+
 ## Battery change history is not the gauge
 
 The history routine at `0x0c08909c` obtains the mapped battery level through `0x0c07b9a8`, which reads the stored gauge and tail-calls the reporting conversion at `0x0c076084`. The current value therefore uses the reporting scale, not a raw ADC or NTC sample. An unchanged value returns without updating the fields. If the previous-level byte equals 255, the first-update branch at `0x0c089172..0x0c08917c` writes the current level into both bytes and writes the current time into the 32-bit field without taking a delta from the stored 255. The word value 255 is not a timeout.

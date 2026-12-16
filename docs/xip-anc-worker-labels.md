@@ -14,6 +14,8 @@ This pass types **841 bytes and 24 strings** in the unpacked **1.1.0.90** image.
 | `0x1a2928..0x1a296c` | 68 | Two VMUL run diagnostics for input type; excludes the separately mapped singleton diagnostic. |
 | `0x1a298c..0x1a2991` | 5 | `VMUL` display name, separate from the following thread name. |
 
+See also: [XIP codec worker labels](xip-codec-worker-labels.md).
+
 ## Registry names are not dispatch keys
 
 The stock CP initialization entry at `0x00207638` supplies **four** record pointers, in the order CONV1, RESHAPE, GRU, VMUL. The MCU registry copies 12-byte records at `0x0c108c16..0x0c108c20`. Its capacity of 32 records is a separate bound, not a count of the operators registered by this call.

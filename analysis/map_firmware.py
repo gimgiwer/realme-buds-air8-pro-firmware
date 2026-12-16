@@ -57,8 +57,15 @@ def inventory(d):
 
 def walk_contexts(d, rows):
     """Yield context name, census counts and visited byte sets by region."""
-    from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB, CS_MODE_MCLASS
-    from capstone import CS_GRP_JUMP, CS_GRP_RET, CS_GRP_INT
+    from capstone import (
+        CS_ARCH_ARM,
+        CS_GRP_INT,
+        CS_GRP_JUMP,
+        CS_GRP_RET,
+        CS_MODE_MCLASS,
+        CS_MODE_THUMB,
+        Cs,
+    )
     from capstone.arm_const import ARM_OP_IMM, ARM_REG_PC
 
     md = Cs(CS_ARCH_ARM, CS_MODE_THUMB | CS_MODE_MCLASS)
@@ -114,6 +121,7 @@ def walk_contexts(d, rows):
         ("Main XIP before sensor", 0x0C199F5A): (0x181F5E, 81, 2),
         ("Main XIP before sensor", 0x0C19B7C8): (0x1837CC, 7, 1),
         ("CP text 0", 0x2000844E): (0x02557A, 4, 2),
+        ("CP text 0", 0x200090CE): (0x0261FA, 10, 1),
     }
 
     def walk(layout, roots):
@@ -214,9 +222,9 @@ def walk_contexts(d, rows):
                     q.append((nxt,n_it))
                 continue
             if m in ("cbz","cbnz") or i.group(CS_GRP_JUMP):
-                if m in ("cbz","cbnz") or m.startswith("b") and m not in ("bx","bxns","blxns"):
-                    if i.operands and i.operands[-1].type == ARM_OP_IMM:
-                        q.append((i.operands[-1].imm & ~1,0))
+                if ((m in ("cbz", "cbnz") or m.startswith("b") and m not in ("bx", "bxns", "blxns"))
+                        and i.operands and i.operands[-1].type == ARM_OP_IMM):
+                    q.append((i.operands[-1].imm & ~1, 0))
                 if it or m in ("cbz","cbnz") or (m.startswith("b") and m not in ("b","bx","bxns","blxns","bkpt")):
                     q.append((nxt,n_it))
                 continue
@@ -294,6 +302,10 @@ def walk_contexts(d, rows):
     main_roots += [0x200C3D08, 0x200C3D14, 0x200C3D6C, 0x200C438C]
     # Verified double-precision reduction target of the RAM2 veneer.
     main_roots += [0x0C1B32A8]
+    # Normal upper-RAM mSBC and Opus roots from audio veneers.
+    main_roots += [0x2015E7CC, 0x2015E7E4, 0x2015EB04, 0x2015EB6C, 0x2015EC0C,
+                   0x2015ECEC, 0x2015ED30, 0x2015EBB4, 0x2015EBD8, 0x2015EBE8,
+                   0x2015EBFC]
     # Verified normal call state readers and playback EQ.
     main_roots += [0x0C0EAB8C, 0x0C0EAB98, 0x0C0E1A20, 0x0C0E1CF4]
     # Module-1 prompt callback installed by the ordinary audio service.
@@ -329,7 +341,7 @@ def walk_contexts(d, rows):
                   0x004C656C,0x004C600C,0x004C662C,0x004C05D8,0x004C0E78,
                   0x004C0F84,0x004C0D7C,0x00549188,*sensor_capture,sensor_task8,
                   0x00548954,0x00556D50,*sensor_call_tx,*sensor_call_rx,*sensor_audio_rx,
-                  sensor_rx_thread,sensor_tx_thread,0x0054F9DC,0x0054F5BC,0x00546E10]),
+                  sensor_rx_thread,sensor_tx_thread,0x0054F9DC,0x0054F5BC,0x00546E10,0x004D27F8]),
                 ("CP base",{"CP resident":0x20000000},
                  [0x20000000,0x20000850,0x200008C0,0x20000900,0x20000958,
                   0x20000994,0x200009A0,0x200009FC,

@@ -4,6 +4,8 @@ English | [Русский](upper-ram-audio.ru.md) · [Firmware map](firmware-map
 
 Firmware **1.1.0.90** runs a set of float audio kernels from upper SRAM. The code at file `0x019b88` has load address `0x2015c000` and instruction alias `0x0035c000`; addresses in the following tables use the instruction alias. XIP addresses are prefixed `0x0c`; the FFT tables use the flash-data view. These are static code and data relationships, not a count of active audio features.
 
+See also: [Upper-RAM voice processing helpers](upper-ram-voice-init.md).
+
 ## Real FFT entry points and output layout
 
 | Role | Upper-SRAM entry | XIP veneer | Example caller |

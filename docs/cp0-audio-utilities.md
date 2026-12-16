@@ -4,6 +4,8 @@ English | [Русский](cp0-audio-utilities.ru.md) · [Other slot-0 audio cod
 
 In firmware **1.1.0.90**, three audio math helpers in CP text slot 0 are called through ordinary MCU veneers. The signed-16 and binary32 RMS paths converge on the same MCU result slot. A separate complex-pair RMS helper already reachable in the existing walk shares their square-root primitive. This is static code evidence, not a measured level or gain change.
 
+See also: [CP0 voice DSP math](cp0-voice-nominal-math.md).
+
 ## Three grounded entries
 
 | Role | CP instruction entry | XIP veneer | Example MCU call |

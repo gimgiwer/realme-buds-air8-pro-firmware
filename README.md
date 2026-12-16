@@ -91,6 +91,12 @@ OTA image for firmware `1.1.0.90`, reported by the repository author as captured
 - [Sensor hub numeric helpers](docs/sensor0-numeric-math.md).
 - [SBC and AAC nominal audio helpers](docs/sbc-aac-kernels.md).
 - [Local XIP audio state and callbacks](docs/xip-audio-state-islands.md).
+- [CP0 voice DSP math](docs/cp0-voice-nominal-math.md).
+- [LLAC synthesis state and scalars](docs/cp6-synthesis-state.md).
+- [Initial sound and UI state](docs/init-sound-state.md).
+- [Sensor hub ANC constants](docs/sensor4-anc-constants.md).
+- [Upper-RAM voice processing helpers](docs/upper-ram-voice-init.md).
+- [XIP codec worker labels](docs/xip-codec-worker-labels.md).
 
 ## File metadata
 
@@ -279,6 +285,12 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Вычислительные функции sensor_hub](docs/sensor0-numeric-math.ru.md).
 - [Штатные аудиофункции SBC и AAC](docs/sbc-aac-kernels.ru.md).
 - [Локальные состояния и функции аудио в XIP](docs/xip-audio-state-islands.ru.md).
+- [Вычисления голосового DSP на CP0](docs/cp0-voice-nominal-math.ru.md).
+- [Состояние и коэффициенты синтеза LLAC](docs/cp6-synthesis-state.ru.md).
+- [Начальное состояние аудио и интерфейса](docs/init-sound-state.ru.md).
+- [Константы ANC в sensor_hub](docs/sensor4-anc-constants.ru.md).
+- [Функции голосовой обработки в верхней RAM](docs/upper-ram-voice-init.ru.md).
+- [Метки потоков кодеков в XIP](docs/xip-codec-worker-labels.ru.md).
 
 OTA: **1 454 206 байт**, 19 потоков LZMA1. После распаковки: **2 377 308 байт**. Идентификатор изделия `0x066C12`, контрольная сумма контейнера `0x4E9CC64B`. [Хеши и пример распаковки](#file-metadata). [Статическая проверка](#reproduce-the-static-checks) читает файл и не запускает прошивку.
 

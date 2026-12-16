@@ -4,6 +4,8 @@ English | [Русский](cp6-numeric-tables.ru.md) · [Stored coefficient wind
 
 In firmware **1.1.0.90**, the LLAC MDCT path uses two different sources of coefficients. Its synthesis windows are [read from the image](cp6-coefficients.md). Its **pre- and post-rotation tables are generated during setup**. The second finding identifies one stored scalar, not another stored window or a new range in CP data 6.
 
+See also: [LLAC synthesis state and scalars](cp6-synthesis-state.md).
+
 ## Setup writes the two arrays
 
 The calls from `0x00208426` and `0x0020844e` pass the transform length N and the per-channel object at `+0xf70` into `0x00208258`. That routine checks that N is even, stores N at offset zero, then obtains the two buffer addresses from slots 13 and 14 of the work-pointer array via `0x00208728`. The object keeps these addresses at `+4` and `+8`.
