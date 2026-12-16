@@ -12,6 +12,8 @@ See also: [Sensor DSP dispatch tables](sensor4-modes.md).
 
 See also: [Sensor hub numeric helpers](sensor0-numeric-math.md).
 
+See also: [Sensor PCM: three stream wrappers and sample counts](sensor-stream-pcm-contract.md).
+
 ## Audio callbacks resolved by user ID
 
 The capture dispatcher `0x00549188` uses its bounded table at

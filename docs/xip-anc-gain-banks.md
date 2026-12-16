@@ -10,6 +10,8 @@ For stock 1.1.0.90, a mode's presence mask controls **which pair slots receive a
 | 1 | `0x07` | 3 | 1536 | 3 | 1539 |
 | 2–13 | `0x06` | 2 | 1024 | 2 | 1026 |
 
+See also: [ANC fade-out and whole-slot changes](xip-anc-fade-and-slot-reset.md).
+
 ## What changes during the ramp
 
 The first loop sends eight one-bit masks to `0x0c0f8d08`, **independent of the supplied mask**. For each slot it writes a pair of ones to all five banks at `0x200f7554`, with 64 bytes between banks and eight between slots. A separate setup call at `0x0c0f8c4a` invokes `0x0c0f8cec` to fill eight final pairs at `0x200f7694` with ones. The ramp itself does not reset those final pairs.

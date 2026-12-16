@@ -69,7 +69,7 @@ Seeds include reset, visible exception pointers, previously checked audio/DSP an
 
 | Context | Roots | Roots + distinct direct call targets | Instructions visited | Distinct bytes visited |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 322 | 3585 | 206158 | 562510 |
+| Main MCU | 322 | 3585 | 206145 | 562484 |
 | Sensor hub | 55 | 520 | 51142 | 150640 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
@@ -98,6 +98,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 
 **Playback, A2DP and codec overlays**
 
+- [PCM: nominal half-buffer period and counter comparison](xip-stream-half-buffer-timing.md)
 - [Playback synchronization guards and PID arithmetic](xip-playback-sync-records.md)
 - [Playback synchronization: history and PID inputs](xip-playback-difference-history.md)
 - [Playback clock differences: two calculations and their uses](xip-playback-clock-differences.md)
@@ -222,6 +223,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [ANC biquad banks and identity sections](xip-anc-iir-bank-preparation.md)
 - [ANC mode records and presence masks](xip-anc-mode-records.md)
 - [ANC gain banks and a 512-step ramp](xip-anc-gain-banks.md)
+- [ANC fade-out and whole-slot changes](xip-anc-fade-and-slot-reset.md)
 
 **Touch, wear, battery and case**
 
@@ -241,6 +243,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Local audio control initializers](init-local-audio-controls.md)
 - [Capsensor baseline and state tracking](capsensor-baseline-math.md)
 - [Peripheral sample and state transitions](peripheral-sampling-state.md)
+- [NTC histories: raw samples and temperature classification](xip-ntc-sample-window.md)
 - [Local battery level state](battery-level-state.md)
 - [Battery level: accumulator and integer steps](xip-battery-gauge-accumulator.md)
 - [Battery samples: five-slot average and coarse level](xip-battery-sample-window.md)
@@ -326,6 +329,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Sensor library dispatch](sensor0-code.md)
 - [Sensor segment 2 data](sensor2-data.md)
 - [Sensor runtime callbacks](sensor0-runtime.md)
+- [Sensor PCM: three stream wrappers and sample counts](sensor-stream-pcm-contract.md)
 - [Sensor segment 5 data](sensor5-data.md)
 - [Small sensor-hub records](sensor-small-records.md)
 - [Sensor hub DSP tables and consumers](sensor2-dsp-tables.md)
@@ -400,6 +404,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [LHDC v5 nominal DSP kernels](cp8-dsp-code.md)
 - [LHDC v5 twiddle generation and rounding](cp8-generated-twiddles.md)
 - [LHDC v5 fixed-point data and operations](cp8-fixed-point-detail.md)
+- [LHDC v5: conditioned exponential gain](cp8-conditioned-exponential-gain.md)
 - [LHDC v5 local output conversion](cp8-local-audio-math.md)
 - [LHDC v5 spectral gap filling](cp8-spectral-zero-run-fill.md)
 - [CP8 synthesis window coefficients](cp8-window-coefficient-quantization.md)
@@ -445,6 +450,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [CP0 FFT construction, packing and scaling](cp0-audio-transform.md)
 - [CP0 voice DSP math](cp0-voice-nominal-math.md)
 - [CP0 four-band RMS and held ratios](cp0-ratio-smoothing.md)
+- [CP0 voice setup: conversion of gain and power factors](cp0-voice-setup-scalar-maps.md)
 - [CP0 gain interpolation across bins](cp0-band-gain-interpolation.md)
 - [CP0 local PCM reconstruction](cp0-local-audio-math.md)
 - [CP0 voice filter literals](cp0-voice-filter-literals.md)

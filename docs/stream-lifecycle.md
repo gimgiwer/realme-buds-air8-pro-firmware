@@ -4,6 +4,8 @@
 
 In **1.1.0.90**, delaying playback selection, checking whether a stream has restarted, and starting the local audio output are separate operations. The two timers below are conditional. Neither value measures A2DP audio latency.
 
+See also: [PCM: nominal half-buffer period and counter comparison](xip-stream-half-buffer-timing.md).
+
 ## Two timers per device record
 
 The getter at `0x0c14e750` returns one of three records at `0x2011e054 + 0x170 × slot`. The timer factory takes the record as callback argument. File offsets point into the **unpacked** image; callback addresses have the Thumb bit cleared.

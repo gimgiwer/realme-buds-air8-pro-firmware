@@ -69,7 +69,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 | Контекст | Начальные точки | Начальные точки и уникальные цели прямых вызовов | Инструкции | Уникальные байты |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 322 | 3585 | 206158 | 562510 |
+| Main MCU | 322 | 3585 | 206145 | 562484 |
 | Sensor hub | 55 | 520 | 51142 | 150640 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
@@ -98,6 +98,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 **Воспроизведение, A2DP и оверлеи кодеков**
 
+- [PCM: расчёт периода полубуфера и сравнение со счётчиком](xip-stream-half-buffer-timing.ru.md)
 - [Блокировки при синхронизации воспроизведения и арифметика ПИД](xip-playback-sync-records.ru.md)
 - [Синхронизация воспроизведения: история и входы ПИД](xip-playback-difference-history.ru.md)
 - [Две разности отсчётов при синхронизации воспроизведения](xip-playback-clock-differences.ru.md)
@@ -222,6 +223,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Банки БИХ-фильтров ANC и единичные секции](xip-anc-iir-bank-preparation.ru.md)
 - [Записи режимов ANC и маски присутствия](xip-anc-mode-records.ru.md)
 - [Банки усиления ANC и нарастание за 512 шагов](xip-anc-gain-banks.ru.md)
+- [Затухание ANC и сброс позиции во всех банках](xip-anc-fade-and-slot-reset.ru.md)
 
 **Касания, посадка, заряд и кейс**
 
@@ -241,6 +243,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Начальные значения аудиорегуляторов](init-local-audio-controls.ru.md)
 - [Базовый уровень и состояние ёмкостного датчика](capsensor-baseline-math.ru.md)
 - [Выборки и состояния периферии](peripheral-sampling-state.ru.md)
+- [История NTC: исходные отсчёты и классификация температуры](xip-ntc-sample-window.ru.md)
 - [Локальное состояние уровня заряда](battery-level-state.ru.md)
 - [Уровень заряда: накопитель и целочисленные шаги](xip-battery-gauge-accumulator.ru.md)
 - [Отсчёты батареи: среднее по пяти значениям и грубая оценка заряда](xip-battery-sample-window.ru.md)
@@ -326,6 +329,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Диспетчеры библиотеки sensor_hub](sensor0-code.ru.md)
 - [Данные сегмента 2 sensor_hub](sensor2-data.ru.md)
 - [Колбэки выполнения sensor_hub](sensor0-runtime.ru.md)
+- [PCM датчика: три потока и подсчёт отсчётов](sensor-stream-pcm-contract.ru.md)
 - [Данные сегмента 5 sensor_hub](sensor5-data.ru.md)
 - [Малые записи sensor_hub](sensor-small-records.ru.md)
 - [Таблицы DSP и их потребители в sensor_hub](sensor2-dsp-tables.ru.md)
@@ -400,6 +404,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Штатные ядра DSP LHDC v5](cp8-dsp-code.ru.md)
 - [Расчёт и округление поворотных множителей LHDC v5](cp8-generated-twiddles.ru.md)
 - [Данные и операции LHDC v5 с фиксированной точкой](cp8-fixed-point-detail.ru.md)
+- [LHDC v5: подготовка показателя и расчёт усиления](cp8-conditioned-exponential-gain.ru.md)
 - [Преобразование выходных данных LHDC v5](cp8-local-audio-math.ru.md)
 - [Заполнение пропусков в спектре LHDC v5](cp8-spectral-zero-run-fill.ru.md)
 - [Коэффициенты окна синтеза на CP8](cp8-window-coefficient-quantization.ru.md)
@@ -445,6 +450,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [БПФ на CP0: настройка, упаковка и масштабирование](cp0-audio-transform.ru.md)
 - [Вычисления голосового DSP на CP0](cp0-voice-nominal-math.ru.md)
 - [Среднеквадратичные значения и отношения в четырёх полосах CP0](cp0-ratio-smoothing.ru.md)
+- [Настройка речи на CP0: пересчёт коэффициентов усиления и мощности](cp0-voice-setup-scalar-maps.ru.md)
 - [Интерполяция усиления по частотным отсчётам CP0](cp0-band-gain-interpolation.ru.md)
 - [Локальное восстановление PCM на CP0](cp0-local-audio-math.ru.md)
 - [Литералы голосовых фильтров CP0](cp0-voice-filter-literals.ru.md)

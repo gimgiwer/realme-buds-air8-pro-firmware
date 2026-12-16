@@ -26,6 +26,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [A2DP buffering](docs/a2dp-latency-factor.md).
 - [Playback clock correction](docs/playback-clock.md).
 - [A2DP stream lifecycle](docs/stream-lifecycle.md).
+- [PCM: nominal half-buffer period and counter comparison](docs/xip-stream-half-buffer-timing.md).
 - [Playback synchronization guards and PID arithmetic](docs/xip-playback-sync-records.md).
 - [Playback synchronization: history and PID inputs](docs/xip-playback-difference-history.md).
 - [Playback clock differences: two calculations and their uses](docs/xip-playback-clock-differences.md).
@@ -71,6 +72,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [LHDC v5 nominal DSP kernels](docs/cp8-dsp-code.md).
 - [LHDC v5 twiddle generation and rounding](docs/cp8-generated-twiddles.md).
 - [LHDC v5 fixed-point data and operations](docs/cp8-fixed-point-detail.md).
+- [LHDC v5: conditioned exponential gain](docs/cp8-conditioned-exponential-gain.md).
 - [LHDC v5 local output conversion](docs/cp8-local-audio-math.md).
 - [LHDC v5 spectral gap filling](docs/cp8-spectral-zero-run-fill.md).
 - [CP8 synthesis window coefficients](docs/cp8-window-coefficient-quantization.md).
@@ -225,6 +227,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [CP0 FFT construction, packing and scaling](docs/cp0-audio-transform.md).
 - [CP0 voice DSP math](docs/cp0-voice-nominal-math.md).
 - [CP0 four-band RMS and held ratios](docs/cp0-ratio-smoothing.md).
+- [CP0 voice setup: conversion of gain and power factors](docs/cp0-voice-setup-scalar-maps.md).
 - [CP0 gain interpolation across bins](docs/cp0-band-gain-interpolation.md).
 - [CP0 local PCM reconstruction](docs/cp0-local-audio-math.md).
 - [CP0 voice filter literals](docs/cp0-voice-filter-literals.md).
@@ -325,6 +328,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [ANC biquad banks and identity sections](docs/xip-anc-iir-bank-preparation.md).
 - [ANC mode records and presence masks](docs/xip-anc-mode-records.md).
 - [ANC gain banks and a 512-step ramp](docs/xip-anc-gain-banks.md).
+- [ANC fade-out and whole-slot changes](docs/xip-anc-fade-and-slot-reset.md).
 
 **Sensor data flow and modes**
 
@@ -359,6 +363,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Sensor library dispatch](docs/sensor0-code.md).
 - [Sensor segment 2 data](docs/sensor2-data.md).
 - [Sensor runtime callbacks](docs/sensor0-runtime.md).
+- [Sensor PCM: three stream wrappers and sample counts](docs/sensor-stream-pcm-contract.md).
 - [Sensor segment 5 data](docs/sensor5-data.md).
 - [Small sensor-hub records](docs/sensor-small-records.md).
 - [Sensor hub DSP tables and consumers](docs/sensor2-dsp-tables.md).
@@ -439,6 +444,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 
 - [Capsensor baseline and state tracking](docs/capsensor-baseline-math.md).
 - [Peripheral sample and state transitions](docs/peripheral-sampling-state.md).
+- [NTC histories: raw samples and temperature classification](docs/xip-ntc-sample-window.md).
 - [Local battery level state](docs/battery-level-state.md).
 - [Battery level: accumulator and integer steps](docs/xip-battery-gauge-accumulator.md).
 - [Battery samples: five-slot average and coarse level](docs/xip-battery-sample-window.md).
@@ -633,6 +639,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Буферизация A2DP](docs/a2dp-latency-factor.ru.md).
 - [Синхронизация воспроизведения](docs/playback-clock.ru.md).
 - [Запуск и остановка A2DP](docs/stream-lifecycle.ru.md).
+- [PCM: расчёт периода полубуфера и сравнение со счётчиком](docs/xip-stream-half-buffer-timing.ru.md).
 - [Блокировки при синхронизации воспроизведения и арифметика ПИД](docs/xip-playback-sync-records.ru.md).
 - [Синхронизация воспроизведения: история и входы ПИД](docs/xip-playback-difference-history.ru.md).
 - [Две разности отсчётов при синхронизации воспроизведения](docs/xip-playback-clock-differences.ru.md).
@@ -678,6 +685,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Штатные ядра DSP LHDC v5](docs/cp8-dsp-code.ru.md).
 - [Расчёт и округление поворотных множителей LHDC v5](docs/cp8-generated-twiddles.ru.md).
 - [Данные и операции LHDC v5 с фиксированной точкой](docs/cp8-fixed-point-detail.ru.md).
+- [LHDC v5: подготовка показателя и расчёт усиления](docs/cp8-conditioned-exponential-gain.ru.md).
 - [Преобразование выходных данных LHDC v5](docs/cp8-local-audio-math.ru.md).
 - [Заполнение пропусков в спектре LHDC v5](docs/cp8-spectral-zero-run-fill.ru.md).
 - [Коэффициенты окна синтеза на CP8](docs/cp8-window-coefficient-quantization.ru.md).
@@ -832,6 +840,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [БПФ на CP0: настройка, упаковка и масштабирование](docs/cp0-audio-transform.ru.md).
 - [Вычисления голосового DSP на CP0](docs/cp0-voice-nominal-math.ru.md).
 - [Среднеквадратичные значения и отношения в четырёх полосах CP0](docs/cp0-ratio-smoothing.ru.md).
+- [Настройка речи на CP0: пересчёт коэффициентов усиления и мощности](docs/cp0-voice-setup-scalar-maps.ru.md).
 - [Интерполяция усиления по частотным отсчётам CP0](docs/cp0-band-gain-interpolation.ru.md).
 - [Локальное восстановление PCM на CP0](docs/cp0-local-audio-math.ru.md).
 - [Литералы голосовых фильтров CP0](docs/cp0-voice-filter-literals.ru.md).
@@ -932,6 +941,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Банки БИХ-фильтров ANC и единичные секции](docs/xip-anc-iir-bank-preparation.ru.md).
 - [Записи режимов ANC и маски присутствия](docs/xip-anc-mode-records.ru.md).
 - [Банки усиления ANC и нарастание за 512 шагов](docs/xip-anc-gain-banks.ru.md).
+- [Затухание ANC и сброс позиции во всех банках](docs/xip-anc-fade-and-slot-reset.ru.md).
 
 **Поток данных и режимы сенсорного ядра**
 
@@ -966,6 +976,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Диспетчеры библиотеки sensor_hub](docs/sensor0-code.ru.md).
 - [Данные сегмента 2 sensor_hub](docs/sensor2-data.ru.md).
 - [Колбэки выполнения sensor_hub](docs/sensor0-runtime.ru.md).
+- [PCM датчика: три потока и подсчёт отсчётов](docs/sensor-stream-pcm-contract.ru.md).
 - [Данные сегмента 5 sensor_hub](docs/sensor5-data.ru.md).
 - [Малые записи sensor_hub](docs/sensor-small-records.ru.md).
 - [Таблицы DSP и их потребители в sensor_hub](docs/sensor2-dsp-tables.ru.md).
@@ -1046,6 +1057,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 
 - [Базовый уровень и состояние ёмкостного датчика](docs/capsensor-baseline-math.ru.md).
 - [Выборки и состояния периферии](docs/peripheral-sampling-state.ru.md).
+- [История NTC: исходные отсчёты и классификация температуры](docs/xip-ntc-sample-window.ru.md).
 - [Локальное состояние уровня заряда](docs/battery-level-state.ru.md).
 - [Уровень заряда: накопитель и целочисленные шаги](docs/xip-battery-gauge-accumulator.ru.md).
 - [Отсчёты батареи: среднее по пяти значениям и грубая оценка заряда](docs/xip-battery-sample-window.ru.md).

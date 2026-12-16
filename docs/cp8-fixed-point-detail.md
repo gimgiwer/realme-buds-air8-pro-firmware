@@ -6,6 +6,8 @@ In firmware **1.1.0.90**, the slot-8 spectral path smooths and clips a signed **
 
 See also: [LHDC v5 local output conversion](cp8-local-audio-math.md).
 
+See also: [LHDC v5: conditioned exponential gain](cp8-conditioned-exponential-gain.md).
+
 ## Smoothing group parameters before spectral scaling
 
 The call at `0x00204ce0` enters the worker at `0x002044f8` with an output pointer obtained from decoder context `+0x9a0`. The worker starts an accumulator at zero and constructs a signed step sequence using the [previously identified table](cp8-data-map.md) at `0x05a768`. The signed product and shift at `0x0020458c..0x00204596` make a common adjustment from the negated sum and a Q31-style context multiplier. It adds that adjustment to the noninitial entries at `0x0020459c..0x002045a6`. Call `0x002045b0` passes the resulting array to `0x0020922c`.

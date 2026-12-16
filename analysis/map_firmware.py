@@ -77,7 +77,7 @@ def walk_contexts(d, rows):
     in_context_terminal_calls = {
         # Exact terminal calls in the local ANC gain-bank routines.
         **{("Main XIP before sensor", va): 0x0C1B60C0 for va in (
-            0x0C0F8D8E, 0x0C0F8E42, 0x0C0F9032)},
+            0x0C0F8D8E, 0x0C0F8E42, 0x0C0F8EF8, 0x0C0F8FAA, 0x0C0F9032)},
         # Both ANC startup calls use the same terminal veneer. The
         # adjacent pools contain thread descriptor literals, not code.
         **{("Main XIP before sensor", va): 0x0C1B60C0 for va in (

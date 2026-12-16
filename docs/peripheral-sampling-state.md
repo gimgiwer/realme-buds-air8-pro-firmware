@@ -6,6 +6,8 @@ The local policy at `0x0c075f2c` consumes the **cached numeric NTC class**, not 
 
 See also: [Local battery level state](battery-level-state.md).
 
+See also: [NTC histories: raw samples and temperature classification](xip-ntc-sample-window.md).
+
 ## Data and dispatch
 
 - The image stores `[4, 1, 2]` at file `0x23e118..0x23e11b`: last class `0x200c8194`, enable byte `0x200c8195`, profile byte `0x200c8196`. These are initial bytes, not readbacks. The battery gauge chooses one increment table when the profile equals 1, and its other table otherwise, at `0x0c0766a8..0x0c0766b6`. Thus the stored 2 is not a third gauge table.
