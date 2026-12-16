@@ -4,6 +4,8 @@ English | [Русский](sensor-tonly-nearest-reference.ru.md) · [Local featu
 
 The local chooser labeled Tonly in stock **1.1.0.90** compares a calibrated binary32 feature with four stored reference values. The boundaries are not exactly the decimal midpoints suggested by the printed values. The four results below are **internal candidate numbers before any later override or handoff**, not user-selectable modes or evidence of an actual change on the earbuds.
 
+See also: [Tonly score: complex division and logarithmic averaging](sensor-tonly-ratio-aggregation.md).
+
 ## Calibrate, subtract, then choose
 
 The routine at `0x00549e84` loads the previously described feature at `0x00549e90` through the getter `0x004c6624`. Its calibration input is the binary32 field at `B+0x2c`, where the local literal gives `B=0x20306a18`. The finite positive calibration route multiplies by the literal 1/512, calls the [log-like function](sensor-base10-approximations.md) at `0x00549ea4`, multiplies by 20 and then subtracts the result from the uncalibrated feature at `0x00549ec0`. These are separate binary32 operations. Here `R` denotes one round-to-nearest-even binary32 round:

@@ -101,6 +101,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [PCM: nominal half-buffer period and counter comparison](xip-stream-half-buffer-timing.md)
 - [Playback synchronization guards and PID arithmetic](xip-playback-sync-records.md)
 - [Playback synchronization: history and PID inputs](xip-playback-difference-history.md)
+- [Playback and calls: local interval counters](xip-local-audio-interval-counters.md)
 - [Playback clock differences: two calculations and their uses](xip-playback-clock-differences.md)
 - [Fractional clock steps for playback and capture](xip-codec-fractional-step.md)
 - [RAM2: base-ten power arithmetic in CP6 and CP0](ram2-base10-power-core.md)
@@ -173,6 +174,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Voice callback order and final PCM conversion](xip-voice-process-order.md)
 - [Voice workspace requests and layout](voice-workspace-sizing.md)
 - [RAM1 voice DSP helpers](ram1-voice-dsp.md)
+- [Beamformer: five stock parameters and their consumers](cp0-beamformer-stock-parameters.md)
 - [Voice input gain and high-pass processing](xip-input-plugin-process.md)
 - [Voice scene history and decisions](xip-voice-scene-analysis.md)
 - [Voice sample format conversion](xip-voice-format-conversion.md)
@@ -183,6 +185,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Voice capture and encoding](voice-audio.md)
 - [Upper-RAM voice processing helpers](upper-ram-voice-init.md)
 - [Voice DSP buffer reset](xip-voice-buffer-reset.md)
+- [CP0 postfilter: stock gain inputs and band centers](cp0-postfilter-stock-gain-maps.md)
 - [Voice workspace and overlapping STFT copies](ram1-voice-work-and-overlap-copy.md)
 
 **Voice DSP: 18 compiled operators**
@@ -339,6 +342,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 **Sensor DSP, FIR and spectrum analysis**
 
 - [Tonly score: exact boundaries between four references](sensor-tonly-nearest-reference.md)
+- [Tonly score: complex division and logarithmic averaging](sensor-tonly-ratio-aggregation.md)
 - [Sensor transform tables](sensor-tables.md)
 - [Sensor library dispatch](sensor0-code.md)
 - [Sensor segment 2 data](sensor2-data.md)
@@ -419,6 +423,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [LLAC spectral scaling routines](cp6-spectral-scale-reconstruction.md)
 - [LLAC local sample staging](cp6-local-sample-staging.md)
 - [CP6 envelope exponent interpolation](cp6-envelope-exponent-interpolation.md)
+- [LLAC envelope: signed sine coefficients and fused sums](cp6-envelope-trig-basis.md)
 - [LHDC v5 nominal DSP data](cp8-data-map.md)
 - [LHDC v5 nominal DSP kernels](cp8-dsp-code.md)
 - [LHDC v5 twiddle generation and rounding](cp8-generated-twiddles.md)
@@ -470,6 +475,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [CP slot 0 library boundaries](cp0-tail.md)
 - [Resident codec-overlay audio utilities](cp0-audio-utilities.md)
 - [CP0 FFT construction, packing and scaling](cp0-audio-transform.md)
+- [CP0 real FFT: mirrored bins and endpoints](cp0-real-fft-mirror-fold.md)
 - [CP0 voice DSP math](cp0-voice-nominal-math.md)
 - [CP0 four-band RMS and held ratios](cp0-ratio-smoothing.md)
 - [CP0 voice setup: conversion of gain and power factors](cp0-voice-setup-scalar-maps.md)

@@ -6,6 +6,8 @@ Static evidence for stock firmware **1.1.0.90**. Code addresses use the slot-0 e
 
 See also: [Voice inverse transform and overlap](xip-stft-synthesis-lanes.md).
 
+See also: [CP0 real FFT: mirrored bins and endpoints](cp0-real-fft-mirror-fold.md).
+
 ## Entry and size dispatch
 
 The Vocplus STFT constructor calls the Main XIP FFT factory at `0x0c1084fc` → `0x0c1083e0`. The factory allows format `0x0403` or `0x0804` and calls `0x0c108408` → `0x0c1b62a0`. The veneer loads odd pointer `0x00204119` at `0x0c1b62a2` and branches through it at `0x0c1b62a8`. The factory installs the forward, inverse and reset callbacks at `0x0c10840c..0x0c10841a` and stores the non-null CP0 state at offset 0. The Main XIP adapters `0x0c108434`, `0x0c108448` and `0x0c10845c` pass the state and branch through the respective slots at offsets 4, 8 and 12.

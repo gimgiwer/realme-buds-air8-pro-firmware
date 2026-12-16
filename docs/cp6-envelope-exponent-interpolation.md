@@ -4,6 +4,8 @@ English | [Русский](cp6-envelope-exponent-interpolation.ru.md) · [Envelo
 
 In firmware **1.1.0.90**, the worker reached at `0x00200f9c → 0x00207ef0` folds pairs **before** converting the envelope to linear multipliers. Both signs use the same two power-of-two tables, but the negative branch's interpolation weight is computed with one fused operation and is not necessarily the positive branch's weight. This is static local numerical behavior, not an observed playback gain or codec mode.
 
+See also: [LLAC envelope: signed sine coefficients and fused sums](cp6-envelope-trig-basis.md).
+
 ## Fold before conversion
 
 After the [16-to-64 interpolation](cp6-post-transform-math.md#from-16-knots-to-64-envelope-values), `0x00207fc8..0x00207fd6` selects the fold for the checked counts P=33–63; P=64 takes the no-fold branch. With K=64−P, `0x00207fea..0x00208002` averages K pairs with a binary32 sum followed by multiplication by ½. The copy at `0x00208048` replaces the prefix with the pair means; `0x00208022..0x0020803e` has already moved the untouched suffix left from index 2K to K. The exponent loop at `0x002080a0` reads from this resulting array and overwrites exactly P entries. These are envelope entries, not PCM frames.

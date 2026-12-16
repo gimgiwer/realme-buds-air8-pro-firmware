@@ -22,8 +22,8 @@ After successful initialization, the wrapper reads a count and table pointer fro
 |---|---|---|---|
 | `0x020000` | LEC | `0x00a120..0x00a138`, 24 B | Constructor diagnostic names `lec`; setter `0x0c106924` checks size and reads the fields. |
 | `0x010c00` | Scene processing | `0x00a3b8..0x00a3cc`, 20 B | Setter `0x0c1075d8` enforces 20 B and copies that size. |
-| `0x031100` | CP beamformer | `0x00a08c..0x00a0f0`, 100 B | Matches the CP `bf_3mic_vpu` callback table; payload interior left opaque. |
-| `0x042200` | CP noise suppression | `0x00a3cc..0x00a49c`, 208 B | Matches the CP `ns_3mic_vpu` callback table; payload interior left opaque. |
+| `0x031100` | CP beamformer | `0x00a08c..0x00a0f0`, 100 B | Matches the CP `bf_3mic_vpu` callback table. The [five directly consumed words](cp0-beamformer-stock-parameters.md) account for 20 B; 80 B remain opaque. |
+| `0x042200` | CP noise suppression | `0x00a3cc..0x00a49c`, 208 B | Matches the CP `ns_3mic_vpu` callback table. The [postfilter gain and band inputs](cp0-postfilter-stock-gain-maps.md) account for 76 B; 132 B remain opaque. |
 | `0x010b00` | Multi-EQ | `0x00a138..0x00a370`, 568 B | Setter `0x0c107154` accepts this extent; only the header and consumed profile prefixes are typed below. |
 | `0x010800` | DRC | `0x00a0f0..0x00a120`, 48 B | Setter `0x0c105108` checks 48 B. See the [previously decoded DRC values](audio-gain.md). |
 
@@ -44,7 +44,7 @@ For the ordinary process helper `0x0c106db8`, selector **0** uses D, **1** uses 
 
 ## Reproduce
 
-The checker lists 15 disjoint RAM1 spans: **788 bytes** of documented data and **308 bytes** of bounded opaque CP configuration held in RAM1. It also checks two veneer-backed RAM1 roots. Unused multi-EQ row slots are not included. Capstone checks disassembly only.
+The checker lists 30 disjoint RAM1 spans: **884 bytes** of documented data and **212 bytes** of bounded opaque CP configuration held in RAM1. It also checks two veneer-backed RAM1 roots. Unused multi-EQ row slots are not included. Capstone checks disassembly only.
 
 ```sh
 python3 analysis/verify_ram1_voice_dsp.py unpacked.bin

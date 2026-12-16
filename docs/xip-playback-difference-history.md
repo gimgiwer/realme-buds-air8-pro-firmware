@@ -6,6 +6,8 @@ The local clock controller uses **three different quantities**. The mean of the 
 
 See also: [Playback clock differences: two calculations and their uses](xip-playback-clock-differences.md).
 
+See also: [Playback and calls: local interval counters](xip-local-audio-interval-counters.md).
+
 ## One observation, two running statistics
 
 The call at `0x0c126296` enters `0x0c126b58`. The update branch requires bit 1 of the word at sync state S=`0x20105558` plus `0x90`. The getters at `0x0c125564`, `0x0c12556c` and `0x0c125574` return D=`0x201051b8`, A=`0x20105160` and B=`0x2010518c`. The worker clears the status word and sets byte S+0x89. Below, d is the signed word at D+0x14, assumed stable during this local step. The reconstruction covers ordinary counts and sums that fit, not every branch of the surrounding synchronization state.

@@ -101,6 +101,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [PCM: расчёт периода полубуфера и сравнение со счётчиком](xip-stream-half-buffer-timing.ru.md)
 - [Блокировки при синхронизации воспроизведения и арифметика ПИД](xip-playback-sync-records.ru.md)
 - [Синхронизация воспроизведения: история и входы ПИД](xip-playback-difference-history.ru.md)
+- [Музыка и звонки: локальные счётчики интервалов](xip-local-audio-interval-counters.ru.md)
 - [Две разности отсчётов при синхронизации воспроизведения](xip-playback-clock-differences.ru.md)
 - [Дробный шаг частоты для воспроизведения и записи](xip-codec-fractional-step.ru.md)
 - [RAM2: расчёт степени десяти в CP6 и CP0](ram2-base10-power-core.ru.md)
@@ -173,6 +174,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Порядок вызовов в голосовом тракте и преобразование в PCM](xip-voice-process-order.ru.md)
 - [Размеры рабочих областей голосового тракта](voice-workspace-sizing.ru.md)
 - [Функции голосового DSP в RAM1](ram1-voice-dsp.ru.md)
+- [Формирование луча: пять штатных параметров и их применение](cp0-beamformer-stock-parameters.ru.md)
 - [Усиление и фильтр высоких частот на голосовом входе](xip-input-plugin-process.ru.md)
 - [История и определение звуковой обстановки](xip-voice-scene-analysis.ru.md)
 - [Преобразование форматов речевых отсчётов](xip-voice-format-conversion.ru.md)
@@ -183,6 +185,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Захват и кодирование речи](voice-audio.ru.md)
 - [Функции голосовой обработки в верхней RAM](upper-ram-voice-init.ru.md)
 - [Сброс буферов голосового DSP](xip-voice-buffer-reset.ru.md)
+- [Постфильтр CP0: штатные входы усиления и центры полос](cp0-postfilter-stock-gain-maps.ru.md)
 - [Рабочая память обработки речи и копирование с перекрытием в STFT](ram1-voice-work-and-overlap-copy.ru.md)
 
 **Голосовой DSP: 18 операторов в прошивке**
@@ -339,6 +342,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 **Сигнальный процессор датчиков, КИХ и анализ спектра**
 
 - [Оценка Tonly: точные границы между четырьмя эталонами](sensor-tonly-nearest-reference.ru.md)
+- [Оценка Tonly: комплексное деление и усреднение логарифмов](sensor-tonly-ratio-aggregation.ru.md)
 - [Таблицы преобразований sensor_hub](sensor-tables.ru.md)
 - [Диспетчеры библиотеки sensor_hub](sensor0-code.ru.md)
 - [Данные сегмента 2 sensor_hub](sensor2-data.ru.md)
@@ -419,6 +423,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Спектральное масштабирование LLAC](cp6-spectral-scale-reconstruction.ru.md)
 - [Локальная подготовка отсчётов LLAC](cp6-local-sample-staging.ru.md)
 - [Интерполяция показательной функции огибающей на CP6](cp6-envelope-exponent-interpolation.ru.md)
+- [Огибающая LLAC: коэффициенты синуса со знаком и слитные суммы](cp6-envelope-trig-basis.ru.md)
 - [Данные штатного DSP LHDC v5](cp8-data-map.ru.md)
 - [Штатные ядра DSP LHDC v5](cp8-dsp-code.ru.md)
 - [Расчёт и округление поворотных множителей LHDC v5](cp8-generated-twiddles.ru.md)
@@ -470,6 +475,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Библиотечные участки слота CP 0](cp0-tail.ru.md)
 - [Аудиофункции базового оверлея CP](cp0-audio-utilities.ru.md)
 - [БПФ на CP0: настройка, упаковка и масштабирование](cp0-audio-transform.ru.md)
+- [Вещественное БПФ на CP0: зеркальные пары и крайние частоты](cp0-real-fft-mirror-fold.ru.md)
 - [Вычисления голосового DSP на CP0](cp0-voice-nominal-math.ru.md)
 - [Среднеквадратичные значения и отношения в четырёх полосах CP0](cp0-ratio-smoothing.ru.md)
 - [Настройка речи на CP0: пересчёт коэффициентов усиления и мощности](cp0-voice-setup-scalar-maps.ru.md)

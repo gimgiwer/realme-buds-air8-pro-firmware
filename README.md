@@ -29,6 +29,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [PCM: nominal half-buffer period and counter comparison](docs/xip-stream-half-buffer-timing.md).
 - [Playback synchronization guards and PID arithmetic](docs/xip-playback-sync-records.md).
 - [Playback synchronization: history and PID inputs](docs/xip-playback-difference-history.md).
+- [Playback and calls: local interval counters](docs/xip-local-audio-interval-counters.md).
 - [Playback clock differences: two calculations and their uses](docs/xip-playback-clock-differences.md).
 - [Fractional clock steps for playback and capture](docs/xip-codec-fractional-step.md).
 
@@ -67,6 +68,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [RAM2: base-ten power arithmetic in CP6 and CP0](docs/ram2-base10-power-core.md).
 - [LLAC local sample staging](docs/cp6-local-sample-staging.md).
 - [CP6 envelope exponent interpolation](docs/cp6-envelope-exponent-interpolation.md).
+- [LLAC envelope: signed sine coefficients and fused sums](docs/cp6-envelope-trig-basis.md).
 
 **LHDC v5: slot 8**
 
@@ -209,6 +211,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [CP0 postfilter: 16 workspace requests](docs/cp0-postfilter-workspace-layout.md).
 - [Voice workspace requests and layout](docs/voice-workspace-sizing.md).
 - [RAM1 voice DSP helpers](docs/ram1-voice-dsp.md).
+- [Beamformer: five stock parameters and their consumers](docs/cp0-beamformer-stock-parameters.md).
 
 **Voice signal processing**
 
@@ -236,10 +239,12 @@ The map covers every byte by address. It does not mean every function has been d
 **Local DSP arithmetic**
 
 - [CP0 FFT construction, packing and scaling](docs/cp0-audio-transform.md).
+- [CP0 real FFT: mirrored bins and endpoints](docs/cp0-real-fft-mirror-fold.md).
 - [CP0 voice DSP math](docs/cp0-voice-nominal-math.md).
 - [CP0 four-band RMS and held ratios](docs/cp0-ratio-smoothing.md).
 - [CP0 voice setup: conversion of gain and power factors](docs/cp0-voice-setup-scalar-maps.md).
 - [CP0 postfilter: reference magnitudes and band inputs](docs/cp0-postfilter-reference-band-input.md).
+- [CP0 postfilter: stock gain inputs and band centers](docs/cp0-postfilter-stock-gain-maps.md).
 - [CP0 postfilter: reusing the reference buffer for power](docs/cp0-postfilter-fused-power-workspace.md).
 - [CP0 gain interpolation across bins](docs/cp0-band-gain-interpolation.md).
 - [CP0 local PCM reconstruction](docs/cp0-local-audio-math.md).
@@ -375,6 +380,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Adaptive FIR updates](docs/sensor-fir.md).
 - [Sensor DSP callbacks](docs/sensor-callbacks.md).
 - [Tonly score: exact boundaries between four references](docs/sensor-tonly-nearest-reference.md).
+- [Tonly score: complex division and logarithmic averaging](docs/sensor-tonly-ratio-aggregation.md).
 - [Sensor transform tables](docs/sensor-tables.md).
 - [Sensor library dispatch](docs/sensor0-code.md).
 - [Sensor segment 2 data](docs/sensor2-data.md).
@@ -666,6 +672,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [PCM: расчёт периода полубуфера и сравнение со счётчиком](docs/xip-stream-half-buffer-timing.ru.md).
 - [Блокировки при синхронизации воспроизведения и арифметика ПИД](docs/xip-playback-sync-records.ru.md).
 - [Синхронизация воспроизведения: история и входы ПИД](docs/xip-playback-difference-history.ru.md).
+- [Музыка и звонки: локальные счётчики интервалов](docs/xip-local-audio-interval-counters.ru.md).
 - [Две разности отсчётов при синхронизации воспроизведения](docs/xip-playback-clock-differences.ru.md).
 - [Дробный шаг частоты для воспроизведения и записи](docs/xip-codec-fractional-step.ru.md).
 
@@ -704,6 +711,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [RAM2: расчёт степени десяти в CP6 и CP0](docs/ram2-base10-power-core.ru.md).
 - [Локальная подготовка отсчётов LLAC](docs/cp6-local-sample-staging.ru.md).
 - [Интерполяция показательной функции огибающей на CP6](docs/cp6-envelope-exponent-interpolation.ru.md).
+- [Огибающая LLAC: коэффициенты синуса со знаком и слитные суммы](docs/cp6-envelope-trig-basis.ru.md).
 
 **LHDC v5: слот 8**
 
@@ -846,6 +854,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Постфильтр CP0: 16 запросов рабочей памяти](docs/cp0-postfilter-workspace-layout.ru.md).
 - [Размеры рабочих областей голосового тракта](docs/voice-workspace-sizing.ru.md).
 - [Функции голосового DSP в RAM1](docs/ram1-voice-dsp.ru.md).
+- [Формирование луча: пять штатных параметров и их применение](docs/cp0-beamformer-stock-parameters.ru.md).
 
 **Обработка речевого сигнала**
 
@@ -873,10 +882,12 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 **Арифметика DSP**
 
 - [БПФ на CP0: настройка, упаковка и масштабирование](docs/cp0-audio-transform.ru.md).
+- [Вещественное БПФ на CP0: зеркальные пары и крайние частоты](docs/cp0-real-fft-mirror-fold.ru.md).
 - [Вычисления голосового DSP на CP0](docs/cp0-voice-nominal-math.ru.md).
 - [Среднеквадратичные значения и отношения в четырёх полосах CP0](docs/cp0-ratio-smoothing.ru.md).
 - [Настройка речи на CP0: пересчёт коэффициентов усиления и мощности](docs/cp0-voice-setup-scalar-maps.ru.md).
 - [Постфильтр CP0: модули опорного спектра и входы полос](docs/cp0-postfilter-reference-band-input.ru.md).
+- [Постфильтр CP0: штатные входы усиления и центры полос](docs/cp0-postfilter-stock-gain-maps.ru.md).
 - [Постфильтр CP0: повторное использование буфера для расчёта мощности](docs/cp0-postfilter-fused-power-workspace.ru.md).
 - [Интерполяция усиления по частотным отсчётам CP0](docs/cp0-band-gain-interpolation.ru.md).
 - [Локальное восстановление PCM на CP0](docs/cp0-local-audio-math.ru.md).
@@ -1012,6 +1023,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Адаптивные коэффициенты FIR](docs/sensor-fir.ru.md).
 - [Обработчики сенсорного DSP](docs/sensor-callbacks.ru.md).
 - [Оценка Tonly: точные границы между четырьмя эталонами](docs/sensor-tonly-nearest-reference.ru.md).
+- [Оценка Tonly: комплексное деление и усреднение логарифмов](docs/sensor-tonly-ratio-aggregation.ru.md).
 - [Таблицы преобразований sensor_hub](docs/sensor-tables.ru.md).
 - [Диспетчеры библиотеки sensor_hub](docs/sensor0-code.ru.md).
 - [Данные сегмента 2 sensor_hub](docs/sensor2-data.ru.md).

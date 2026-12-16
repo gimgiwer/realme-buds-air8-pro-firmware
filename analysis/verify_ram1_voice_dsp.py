@@ -2,19 +2,20 @@
 """Verify normal voice PCM format and bounded ECNS presets in Main RAM1."""
 import argparse
 from hashlib import sha256
+from itertools import pairwise
 from pathlib import Path
 from struct import unpack_from
 
-from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB, CS_MODE_MCLASS
+from byte_index import ANNOTATIONS, OPAQUE_ANNOTATIONS
+from capstone import CS_ARCH_ARM, CS_MODE_MCLASS, CS_MODE_THUMB, Cs
 from capstone.arm_const import ARM_OP_MEM, ARM_REG_PC
-
 from map_firmware import DIGEST, inventory
 
 XIP, FIRST, LAST, LOAD, ISA = 0x0C018000, 0x0020B0, 0x00B5A8, 0x200B0200, 0x002B0200
 INIT, INIT_LOAD = 0x23E104, 0x200C8180
 ROOTS = (0x200B3010, 0x200B3014)
 FORMAT = b"elevoc audio format initial ok!\n<pcm_fmt =0x%2x, sample_rate = %d, frame_len_ms =%d, near_chan = %d, far_chan = %d, out_chan = %d>\n"
-# Sized config descriptors; the beamformer/NS payload internals are not typed.
+# Sized descriptors. Only the directly consumed CP parameter fields are typed.
 ROWS = (
     (0x020000, 0x00A120, 0x018, 0x206E90, 0x2C21ECB4, 0x0C106925),
     (0x010C00, 0x00A3B8, 0x014, 0x206E48, 0x2C21ECCC, 0x0C1075D9),
@@ -34,14 +35,26 @@ PROFILES = (
                 (0,3,4000,2.0),(0,-6,5500,4.0),(2,-8,5800,1.2))),
 )
 OPAQUE = {
-    "ram1-voice-dsp-beamformer-param-payload",
-    "ram1-voice-dsp-noise-suppression-param-payload",
+    "ram1-voice-dsp-beamformer-param-residue-a",
+    "ram1-voice-dsp-beamformer-param-residue-b",
+    "ram1-voice-dsp-beamformer-param-residue-c",
+    "ram1-voice-dsp-beamformer-param-residue-d",
+    "ram1-voice-dsp-noise-suppression-param-residue-a",
+    "ram1-voice-dsp-noise-suppression-param-residue-b",
+    "ram1-voice-dsp-noise-suppression-param-residue-c",
 }
 DATA = tuple(sorted((
     (0x004CBC, 0x004CC4, "ram1-voice-dsp-frame-division-and-log-literals"),
     (0x00983C, 0x009840, "ram1-voice-dsp-plugin-resolver-veneer-literal"),
     (0x009B50, 0x009B50+len(FORMAT)+1, "ram1-voice-dsp-pcm-format-message"),
-    (0x00A08C, 0x00A0F0, "ram1-voice-dsp-beamformer-param-payload"),
+    (0x00A08C, 0x00A090, "ram1-beamformer-stock-enable-word"),
+    (0x00A090, 0x00A09C, "ram1-voice-dsp-beamformer-param-residue-a"),
+    (0x00A09C, 0x00A0A0, "ram1-beamformer-stock-threshold-level"),
+    (0x00A0A0, 0x00A0B0, "ram1-voice-dsp-beamformer-param-residue-b"),
+    (0x00A0B0, 0x00A0B4, "ram1-beamformer-stock-spectral-retention"),
+    (0x00A0B4, 0x00A0E0, "ram1-voice-dsp-beamformer-param-residue-c"),
+    (0x00A0E0, 0x00A0E8, "ram1-beamformer-stock-phase-scale-angle"),
+    (0x00A0E8, 0x00A0F0, "ram1-voice-dsp-beamformer-param-residue-d"),
     (0x00A0F0, 0x00A120, "ram1-voice-dsp-drc-params"),
     (0x00A120, 0x00A138, "ram1-voice-dsp-lec-params"),
     (0x00A138, 0x00A140, "ram1-voice-dsp-multi-eq-enable-mix-pair"),
@@ -49,7 +62,15 @@ DATA = tuple(sorted((
       for i,(p,rows) in enumerate(PROFILES)),
     (0x00A370, 0x00A3B8, "ram1-voice-dsp-six-parameter-dispatch-rows"),
     (0x00A3B8, 0x00A3CC, "ram1-voice-dsp-scene-params"),
-    (0x00A3CC, 0x00A49C, "ram1-voice-dsp-noise-suppression-param-payload"),
+    (0x00A3CC, 0x00A430, "ram1-voice-dsp-noise-suppression-param-residue-a"),
+    (0x00A430, 0x00A434, "ram1-cp0-postfilter-stock-local-gate"),
+    (0x00A434, 0x00A444, "ram1-cp0-postfilter-stock-setup-gain-vector"),
+    (0x00A444, 0x00A44C, "ram1-voice-dsp-noise-suppression-param-residue-b"),
+    (0x00A44C, 0x00A45C, "ram1-cp0-postfilter-stock-cap-inputs"),
+    (0x00A45C, 0x00A46C, "ram1-cp0-postfilter-stock-numerator-inputs"),
+    (0x00A46C, 0x00A478, "ram1-cp0-postfilter-stock-band-centers"),
+    (0x00A478, 0x00A484, "ram1-cp0-postfilter-stock-band-widths"),
+    (0x00A484, 0x00A49C, "ram1-voice-dsp-noise-suppression-param-residue-c"),
     (0x00A4DC, 0x00A4E4, "ram1-voice-dsp-parameter-table-header"),
 )))
 
@@ -105,7 +126,18 @@ def verify(image):
     equal(next(row for row in inventory(image) if row[2] == "Main RAM1"),
           (FIRST, LAST, "Main RAM1", LOAD), "RAM1 mapping")
     equal(all(FIRST<=a<b<=LAST for a,b,_ in DATA), True, "RAM1 span bounds")
-    equal(all(prev[1]<=nxt[0] for prev,nxt in zip(DATA, DATA[1:])), True, "disjoint spans")
+    equal(all(prev[1]<=nxt[0] for prev,nxt in pairwise(DATA)), True, "disjoint spans")
+
+    # Both original CP preset intervals are still complete and counted once.
+    for left, right, known in ((0x00A08C, 0x00A0F0, 20), (0x00A3CC, 0x00A49C, 76)):
+        part = [(a,b,n) for a,b,n in DATA if left<=a<b<=right]
+        equal((part[0][0],part[-1][1]), (left,right), "preset boundaries")
+        equal(sum(b-a for a,b,_ in part), right-left, "no preset gaps")
+        equal(sum(b-a for a,b,n in part if n not in OPAQUE), known, "typed fields")
+        equal([(a,b,n) for a,b,n,_ in ANNOTATIONS if a<right and b>left],
+              part, "byte-index partition")
+        for _,_,name in part:
+            equal(name in OPAQUE_ANNOTATIONS, name in OPAQUE, "preset evidence class")
 
     # PCM descriptor resolution and population, through named ordinary voice init.
     for a,b in ((0x0C1A97E4,0x0C0FFE88),(0x0C1A95F0,0x0C0FFE88),
@@ -162,7 +194,7 @@ def verify(image):
         equal(const(vp+8)[0],callback,"ordinary parameter setter slot")
 
     # A LEC record, scene record, and known DRC record are all directly sized
-    # by setters; the two CP payload interiors remain opaque.
+    # by setters. The two CP parameter spans are partitioned above.
     instruction(0x0C106924,"cmp","r2, #0x18")
     instruction(0x0C106932,"vldr","s15, [r1, #0xc]")
     instruction(0x0C106976,"vldr","s2, [r4, #0x10]")
