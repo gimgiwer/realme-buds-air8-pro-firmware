@@ -4,6 +4,8 @@ English | [Русский](xip-prompt-stream-lifecycle.ru.md) · [Local playback
 
 Stock **1.1.0.90** uses stream 3, direction 0, on the checked local prompt path. The path has separate saved request and start-marker bytes. On certain stop branches it sends a timing value of **7 or 50** and a zero target to an auxiliary gain handle before the ordinary stop and close calls. Neither value measures how long the firmware waits or what can be heard.
 
+See also: [PCM fade completion: three qualifying passes](xip-aux-pcm-fade-completion.md).
+
 ## Local transition order
 
 The function at `0x0c1abbd6` compares the previously saved byte at `0x2013c56c` with the requested state. If they match, `0x0c1abbe4` goes directly to the return, bypassing the following transition work. On a change, the routine saves the caller's separate byte to `0x2013c56d` and also to the previously documented startup-counter location. A zero requested state takes the stop branch.

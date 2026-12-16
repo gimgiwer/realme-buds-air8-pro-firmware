@@ -4,6 +4,8 @@ English | [Русский](sensor-biquad-design.ru.md) · [Bounded design dispat
 
 The sensor low-pass and high-pass branches are reachable through a preset initializer, not just entries in a compile-time jump table. The ordinary initializer preserves the preset's type when the input frequency is below half the sample rate. It then installs the two feedback coefficients with their signs reversed because the runtime recurrence adds its stored feedback terms.
 
+See also: [Sensor biquads: band-pass, notch and all-pass responses](sensor-biquad-band-notch-allpass.md).
+
 ## Which type reaches the design
 
 The shared initializer `0x0054aaac` reads each preset row's low type byte at `0x0054ac3c`. Type 1 takes the already traced raw-coefficient route at `0x0054abd8`. For a generated section, `0x0054ac44..0x0054ac72` tests twice the supplied binary32 frequency against the sample rate and converts the below-half-rate value to an integer frequency. The branch at `0x0054ac74` goes **directly** to the call at `0x0054acba`: type stays in r3 because this edge skips `movs r3, #0` at `0x0054acb8`. The latter instruction belongs to a different edge and was previously mistaken for an unconditional choice at the call.

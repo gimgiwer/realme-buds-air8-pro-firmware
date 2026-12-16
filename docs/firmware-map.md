@@ -69,7 +69,7 @@ Seeds include reset, visible exception pointers, previously checked audio/DSP an
 
 | Context | Roots | Roots + distinct direct call targets | Instructions visited | Distinct bytes visited |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 321 | 3583 | 206073 | 562252 |
+| Main MCU | 322 | 3585 | 206158 | 562510 |
 | Sensor hub | 55 | 520 | 51142 | 150640 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
@@ -221,6 +221,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [ANC gain table and local lookup](xip-anc-local-gain-lookup.md)
 - [ANC biquad banks and identity sections](xip-anc-iir-bank-preparation.md)
 - [ANC mode records and presence masks](xip-anc-mode-records.md)
+- [ANC gain banks and a 512-step ramp](xip-anc-gain-banks.md)
 
 **Touch, wear, battery and case**
 
@@ -243,6 +244,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Local battery level state](battery-level-state.md)
 - [Battery level: accumulator and integer steps](xip-battery-gauge-accumulator.md)
 - [Battery samples: five-slot average and coarse level](xip-battery-sample-window.md)
+- [Battery sampling: one timer and two requested periods](xip-battery-sample-cadence.md)
 - [Local case or wear state transition](case-and-wear-transition.md)
 - [Shared application timer queue](xip-app-timer-queue.md)
 - [Capsensor calibration arithmetic](capsensor-calibration-arithmetic.md)
@@ -255,6 +257,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Local prompt playback configuration](xip-prompt-playback-config.md)
 - [Prompt playback rate from a saved 12-byte record](xip-prompt-rate-config.md)
 - [Prompt stream: start, fade and stop](xip-prompt-stream-lifecycle.md)
+- [PCM fade completion: three qualifying passes](xip-aux-pcm-fade-completion.md)
 - [Local prompt sample worker](xip-prompt-sample-worker.md)
 - [Local prompt gain targets](xip-prompt-playback-fade.md)
 - [Local audio and control labels](xip-audio-ui-labels.md)
@@ -339,6 +342,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Sensor spectral convergence metric](sensor-spectral-metric-readout.md)
 - [Sensor DSP timing and report counters](sensor-dsp-reporting.md)
 - [Sensor biquad type selection and gain](sensor-biquad-design.md)
+- [Sensor biquads: band-pass, notch and all-pass responses](sensor-biquad-band-notch-allpass.md)
 - [Optional gain in the sensor echo canceller](sensor-aec-optional-gain.md)
 - [Recovering filter taps from the sensor echo canceller](sensor-aec-tap-extraction.md)
 - [Echo cancellation: weights for filter partitions](sensor-aec-partition-weights.md)
@@ -370,6 +374,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Resident CP audio literals and initialization](cp-resident-data.md)
 - [SBC and AAC overlay data](sbc-aac-data.md)
 - [SBC and AAC nominal audio helpers](sbc-aac-kernels.md)
+- [SBC PCM work record and output prefix](sbc-pcm-work-record.md)
 - [AAC local PCM staging](aac-pcm-local-staging.md)
 - [AAC PCM: two views of the output byte count](aac-pcm-info-bridge.md)
 - [LLAC synthesis window data](cp6-coefficients.md)
@@ -430,6 +435,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [CP0 beamformer: 32 nonzero control weights](cp0-beamformer-control-taper.md)
 - [CP0 voice frame handoff and worker order](cp0-voice-frame-dispatch.md)
 - [CP0 voice modules: objects and callback binding](cp0-voice-module-construction.md)
+- [CP0 postfilter: 16 workspace requests](cp0-postfilter-workspace-layout.md)
 - [CP0 reference spectra and residual selection](cp0-cross-spectrum-cancellation.md)
 - [CP slot 0 module code](cp0-code.md)
 - [CP0 layer scheduling and history moves](cp0-layer-run-state.md)

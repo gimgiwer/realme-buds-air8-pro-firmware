@@ -4,6 +4,8 @@
 
 Stock 1.1.0.90 has 14 internal ANC mode rows. Each row is seven little-endian 32-bit words. The copy, presence-mask reader, coefficient-index callers and class reader expose different parts of the same row. The count does not establish 14 user-selectable modes.
 
+See also: [ANC gain banks and a 512-step ramp](xip-anc-gain-banks.md).
+
 ## Stored rows and presence mask
 
 The row-copy helper at `0x0c0f9988` admits unsigned indices 0 through 13. It loads the base `0x2c21dafc`, forms a 28-byte stride as (8i − i) × 4, then copies four words followed by three at `0x0c0f999c..0x0c0f99a8`. The independent census at `0x0c0f9938` also advances by 28 bytes. It counts zero words, using the inline 255 for row 0's first word and reading the other stored words. The ordinary stock census finishes at row 13. This is separate from the presence mask: a zero coefficient index is not absent.

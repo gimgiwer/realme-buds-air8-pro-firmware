@@ -69,7 +69,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 | Контекст | Начальные точки | Начальные точки и уникальные цели прямых вызовов | Инструкции | Уникальные байты |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 321 | 3583 | 206073 | 562252 |
+| Main MCU | 322 | 3585 | 206158 | 562510 |
 | Sensor hub | 55 | 520 | 51142 | 150640 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
@@ -221,6 +221,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Таблица усиления ANC и выбор пары значений](xip-anc-local-gain-lookup.ru.md)
 - [Банки БИХ-фильтров ANC и единичные секции](xip-anc-iir-bank-preparation.ru.md)
 - [Записи режимов ANC и маски присутствия](xip-anc-mode-records.ru.md)
+- [Банки усиления ANC и нарастание за 512 шагов](xip-anc-gain-banks.ru.md)
 
 **Касания, посадка, заряд и кейс**
 
@@ -243,6 +244,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Локальное состояние уровня заряда](battery-level-state.ru.md)
 - [Уровень заряда: накопитель и целочисленные шаги](xip-battery-gauge-accumulator.ru.md)
 - [Отсчёты батареи: среднее по пяти значениям и грубая оценка заряда](xip-battery-sample-window.ru.md)
+- [Опрос батареи: один таймер и два запрашиваемых периода](xip-battery-sample-cadence.ru.md)
 - [Локальный переход состояния кейса или ношения](case-and-wear-transition.ru.md)
 - [Общая очередь таймеров приложения](xip-app-timer-queue.ru.md)
 - [Арифметика калибровки ёмкостного датчика](capsensor-calibration-arithmetic.ru.md)
@@ -255,6 +257,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Локальная настройка воспроизведения подсказок](xip-prompt-playback-config.ru.md)
 - [Частота воспроизведения подсказки из 12-байтовой записи](xip-prompt-rate-config.ru.md)
 - [Поток подсказок: запуск, затухание и остановка](xip-prompt-stream-lifecycle.ru.md)
+- [Завершение затухания PCM: три подходящих прохода](xip-aux-pcm-fade-completion.ru.md)
 - [Локальная обработка отсчётов подсказки](xip-prompt-sample-worker.ru.md)
 - [Целевое усиление звуковых подсказок](xip-prompt-playback-fade.ru.md)
 - [Локальные метки звука и управления](xip-audio-ui-labels.ru.md)
@@ -339,6 +342,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Спектральная метрика сходимости sensor_hub](sensor-spectral-metric-readout.ru.md)
 - [Время обработки и счётчики отчёта сенсорного DSP](sensor-dsp-reporting.ru.md)
 - [Выбор типа и усиление биквадратного фильтра датчика](sensor-biquad-design.ru.md)
+- [Биквадратные секции датчика: полосовые, режекторные и всепропускающие фильтры](sensor-biquad-band-notch-allpass.ru.md)
 - [Дополнительное усиление в эхокомпенсаторе сенсорного ядра](sensor-aec-optional-gain.ru.md)
 - [Получение коэффициентов фильтра из эхокомпенсатора датчика](sensor-aec-tap-extraction.ru.md)
 - [Эхокомпенсация: веса секций фильтра](sensor-aec-partition-weights.ru.md)
@@ -370,6 +374,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Литералы и начальные данные аудиотракта CP](cp-resident-data.ru.md)
 - [Данные оверлеев SBC и AAC](sbc-aac-data.ru.md)
 - [Штатные аудиофункции SBC и AAC](sbc-aac-kernels.ru.md)
+- [Рабочая запись PCM и заголовок выхода SBC](sbc-pcm-work-record.ru.md)
 - [Подготовка PCM на выходе AAC](aac-pcm-local-staging.ru.md)
 - [Выход AAC: два способа подсчёта байтов PCM](aac-pcm-info-bridge.ru.md)
 - [Таблицы синтеза LLAC](cp6-coefficients.ru.md)
@@ -430,6 +435,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Формирователь луча CP0: 32 ненулевых веса](cp0-beamformer-control-taper.ru.md)
 - [Передача речевого блока и порядок обработки на CP0](cp0-voice-frame-dispatch.ru.md)
 - [Речевые модули CP0: объекты и привязка обработчиков](cp0-voice-module-construction.ru.md)
+- [Постфильтр CP0: 16 запросов рабочей памяти](cp0-postfilter-workspace-layout.ru.md)
 - [Опорный спектр и выбор остатка на CP0](cp0-cross-spectrum-cancellation.ru.md)
 - [Код модулей слота CP 0](cp0-code.ru.md)
 - [Порядок запуска слоёв CP0 и перенос истории](cp0-layer-run-state.ru.md)

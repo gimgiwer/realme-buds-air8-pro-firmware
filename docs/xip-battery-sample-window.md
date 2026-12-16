@@ -4,6 +4,8 @@ English | [Русский](xip-battery-sample-window.ru.md) · [Battery reportin
 
 Stock **1.1.0.90** has a five-word battery driver history before the separate gauge calculation. The first five accepted samples from a zero count update the working values directly. On later accepted samples, the callback first writes the new sample into the ring, then takes a mean for its local event test. There is no measured voltage accuracy, elapsed sampling time, or phone display behavior in this trace.
 
+See also: [Battery sampling: one timer and two requested periods](xip-battery-sample-cadence.md).
+
 ## The five slots and the 16-bit count
 
 The request wrapper loads odd callback `0x0c0fc295` at `0x0c0fc52a` from file `0x0e4530`. The input of the callback at `0x0c0fc294` is the supplied reading in `r1`. Its initial check excludes the sentinel `0xffff`, then scales by five and tests for a value above 2,800 (`0x0c0fc298..0x0c0fc2a4`). The two rejected cases skip ring and count writes and go to the separate local code-6 branch. This does not assign that branch an electrical or user-interface meaning.

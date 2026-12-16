@@ -39,6 +39,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [Resident CP audio literals and initialization](docs/cp-resident-data.md).
 - [SBC and AAC overlay data](docs/sbc-aac-data.md).
 - [SBC and AAC nominal audio helpers](docs/sbc-aac-kernels.md).
+- [SBC PCM work record and output prefix](docs/sbc-pcm-work-record.md).
 - [AAC local PCM staging](docs/aac-pcm-local-staging.md).
 - [AAC PCM: two views of the output byte count](docs/aac-pcm-info-bridge.md).
 
@@ -192,6 +193,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [Voice callback order and final PCM conversion](docs/xip-voice-process-order.md).
 - [CP0 voice frame handoff and worker order](docs/cp0-voice-frame-dispatch.md).
 - [CP0 voice modules: objects and callback binding](docs/cp0-voice-module-construction.md).
+- [CP0 postfilter: 16 workspace requests](docs/cp0-postfilter-workspace-layout.md).
 - [Voice workspace requests and layout](docs/voice-workspace-sizing.md).
 - [RAM1 voice DSP helpers](docs/ram1-voice-dsp.md).
 
@@ -322,6 +324,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [ANC gain table and local lookup](docs/xip-anc-local-gain-lookup.md).
 - [ANC biquad banks and identity sections](docs/xip-anc-iir-bank-preparation.md).
 - [ANC mode records and presence masks](docs/xip-anc-mode-records.md).
+- [ANC gain banks and a 512-step ramp](docs/xip-anc-gain-banks.md).
 
 **Sensor data flow and modes**
 
@@ -378,6 +381,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Sensor spectral convergence metric](docs/sensor-spectral-metric-readout.md).
 - [Sensor DSP timing and report counters](docs/sensor-dsp-reporting.md).
 - [Sensor biquad type selection and gain](docs/sensor-biquad-design.md).
+- [Sensor biquads: band-pass, notch and all-pass responses](docs/sensor-biquad-band-notch-allpass.md).
 - [Optional gain in the sensor echo canceller](docs/sensor-aec-optional-gain.md).
 - [Recovering filter taps from the sensor echo canceller](docs/sensor-aec-tap-extraction.md).
 - [Echo cancellation: weights for filter partitions](docs/sensor-aec-partition-weights.md).
@@ -438,6 +442,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Local battery level state](docs/battery-level-state.md).
 - [Battery level: accumulator and integer steps](docs/xip-battery-gauge-accumulator.md).
 - [Battery samples: five-slot average and coarse level](docs/xip-battery-sample-window.md).
+- [Battery sampling: one timer and two requested periods](docs/xip-battery-sample-cadence.md).
 - [Local case or wear state transition](docs/case-and-wear-transition.md).
 - [Shared application timer queue](docs/xip-app-timer-queue.md).
 - [Capsensor calibration arithmetic](docs/capsensor-calibration-arithmetic.md).
@@ -456,6 +461,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Local prompt playback configuration](docs/xip-prompt-playback-config.md).
 - [Prompt playback rate from a saved 12-byte record](docs/xip-prompt-rate-config.md).
 - [Prompt stream: start, fade and stop](docs/xip-prompt-stream-lifecycle.md).
+- [PCM fade completion: three qualifying passes](docs/xip-aux-pcm-fade-completion.md).
 - [Local prompt sample worker](docs/xip-prompt-sample-worker.md).
 - [Local prompt gain targets](docs/xip-prompt-playback-fade.md).
 - [Local audio and control labels](docs/xip-audio-ui-labels.md).
@@ -640,6 +646,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Литералы и начальные данные аудиотракта CP](docs/cp-resident-data.ru.md).
 - [Данные оверлеев SBC и AAC](docs/sbc-aac-data.ru.md).
 - [Штатные аудиофункции SBC и AAC](docs/sbc-aac-kernels.ru.md).
+- [Рабочая запись PCM и заголовок выхода SBC](docs/sbc-pcm-work-record.ru.md).
 - [Подготовка PCM на выходе AAC](docs/aac-pcm-local-staging.ru.md).
 - [Выход AAC: два способа подсчёта байтов PCM](docs/aac-pcm-info-bridge.ru.md).
 
@@ -793,6 +800,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Порядок вызовов в голосовом тракте и преобразование в PCM](docs/xip-voice-process-order.ru.md).
 - [Передача речевого блока и порядок обработки на CP0](docs/cp0-voice-frame-dispatch.ru.md).
 - [Речевые модули CP0: объекты и привязка обработчиков](docs/cp0-voice-module-construction.ru.md).
+- [Постфильтр CP0: 16 запросов рабочей памяти](docs/cp0-postfilter-workspace-layout.ru.md).
 - [Размеры рабочих областей голосового тракта](docs/voice-workspace-sizing.ru.md).
 - [Функции голосового DSP в RAM1](docs/ram1-voice-dsp.ru.md).
 
@@ -923,6 +931,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Таблица усиления ANC и выбор пары значений](docs/xip-anc-local-gain-lookup.ru.md).
 - [Банки БИХ-фильтров ANC и единичные секции](docs/xip-anc-iir-bank-preparation.ru.md).
 - [Записи режимов ANC и маски присутствия](docs/xip-anc-mode-records.ru.md).
+- [Банки усиления ANC и нарастание за 512 шагов](docs/xip-anc-gain-banks.ru.md).
 
 **Поток данных и режимы сенсорного ядра**
 
@@ -979,6 +988,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Спектральная метрика сходимости sensor_hub](docs/sensor-spectral-metric-readout.ru.md).
 - [Время обработки и счётчики отчёта сенсорного DSP](docs/sensor-dsp-reporting.ru.md).
 - [Выбор типа и усиление биквадратного фильтра датчика](docs/sensor-biquad-design.ru.md).
+- [Биквадратные секции датчика: полосовые, режекторные и всепропускающие фильтры](docs/sensor-biquad-band-notch-allpass.ru.md).
 - [Дополнительное усиление в эхокомпенсаторе сенсорного ядра](docs/sensor-aec-optional-gain.ru.md).
 - [Получение коэффициентов фильтра из эхокомпенсатора датчика](docs/sensor-aec-tap-extraction.ru.md).
 - [Эхокомпенсация: веса секций фильтра](docs/sensor-aec-partition-weights.ru.md).
@@ -1039,6 +1049,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Локальное состояние уровня заряда](docs/battery-level-state.ru.md).
 - [Уровень заряда: накопитель и целочисленные шаги](docs/xip-battery-gauge-accumulator.ru.md).
 - [Отсчёты батареи: среднее по пяти значениям и грубая оценка заряда](docs/xip-battery-sample-window.ru.md).
+- [Опрос батареи: один таймер и два запрашиваемых периода](docs/xip-battery-sample-cadence.ru.md).
 - [Локальный переход состояния кейса или ношения](docs/case-and-wear-transition.ru.md).
 - [Общая очередь таймеров приложения](docs/xip-app-timer-queue.ru.md).
 - [Арифметика калибровки ёмкостного датчика](docs/capsensor-calibration-arithmetic.ru.md).
@@ -1057,6 +1068,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Локальная настройка воспроизведения подсказок](docs/xip-prompt-playback-config.ru.md).
 - [Частота воспроизведения подсказки из 12-байтовой записи](docs/xip-prompt-rate-config.ru.md).
 - [Поток подсказок: запуск, затухание и остановка](docs/xip-prompt-stream-lifecycle.ru.md).
+- [Завершение затухания PCM: три подходящих прохода](docs/xip-aux-pcm-fade-completion.ru.md).
 - [Локальная обработка отсчётов подсказки](docs/xip-prompt-sample-worker.ru.md).
 - [Целевое усиление звуковых подсказок](docs/xip-prompt-playback-fade.ru.md).
 - [Локальные метки звука и управления](docs/xip-audio-ui-labels.ru.md).

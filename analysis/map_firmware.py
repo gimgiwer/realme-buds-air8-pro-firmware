@@ -75,6 +75,9 @@ def walk_contexts(d, rows):
     # Specific terminal paths reached through independently checked veneers.
     # Do not assume that arbitrary assertion-looking calls fail to return.
     in_context_terminal_calls = {
+        # Exact terminal calls in the local ANC gain-bank routines.
+        **{("Main XIP before sensor", va): 0x0C1B60C0 for va in (
+            0x0C0F8D8E, 0x0C0F8E42, 0x0C0F9032)},
         # Both ANC startup calls use the same terminal veneer. The
         # adjacent pools contain thread descriptor literals, not code.
         **{("Main XIP before sensor", va): 0x0C1B60C0 for va in (
@@ -586,6 +589,12 @@ def walk_contexts(d, rows):
     if sample_callback != 0x0C0FC295:
         raise ValueError("Unexpected battery sample callback")
     main_roots.append(sample_callback)
+    # Two local call pairs pass a mode-presence result directly to
+    # a gain ramp. See verify_xip_anc_gain_banks for the multiplier order.
+    for site in (0x0C0F84F2, 0x0C0F8670):
+        require_bl(site, 0x0C0F99C8, site - 0x0C018000)
+        require_bl(site + 4, 0x0C0F9810, site + 4 - 0x0C018000)
+    main_roots.append(0x0C0F9810)
     # RTX thread startup, deferred timer expiry and queue construction.
     # See verify_rtx_timer_callback_queue for the three exact references.
     require_bl(0x0C1ADC7A, 0x0C1AEDDC, 0x195C7A)

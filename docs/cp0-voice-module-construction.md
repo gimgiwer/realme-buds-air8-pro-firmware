@@ -4,6 +4,8 @@ English | [Русский](cp0-voice-module-construction.ru.md) · [Existing cal
 
 Stock **1.1.0.90** slot 0 constructs separate beamformer and noise-suppression objects. This pass links their local arena records, callback pointers and ordinary successful allocation requests. It does not interpret configuration contents, touch the opaque model, or claim a measured memory budget or active voice route.
 
+See also: [CP0 postfilter: 16 workspace requests](cp0-postfilter-workspace-layout.md).
+
 ## Local arena record and the no-op final call
 
 Both constructors call CP veneer `0x0020e1c0`, whose Thumb word **`0x0c106b81`** resolves to `0x0c106b80`. This helper populates a caller-supplied **28-byte arena record**. At offsets `+0,+4` it writes the supplied name/tag pointer and a parent pointer; at `+8,+0xc` it copies the same source bookkeeping word twice. It writes the parent's bookkeeping word at `+0x10`, clears `+0x14` and copies the source `+0x18` word to `+0x18`. The tag is only a pointer into already classified strings; it is not a callback. Neither helper inspection nor the checker needs those string contents.

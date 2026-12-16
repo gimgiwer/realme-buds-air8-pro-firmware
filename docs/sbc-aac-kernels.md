@@ -6,6 +6,8 @@ Firmware **1.1.0.90** contains three **local** PCM widening loops in the SBC and
 
 See also: [AAC local PCM staging](aac-pcm-local-staging.md).
 
+See also: [SBC PCM work record and output prefix](sbc-pcm-work-record.md).
+
 ## PCM before the output slot is published
 
 These branches check the configured output-width byte at context +5 and stream-width byte at +0x2d. The widening branches below require **both** to equal 24. That is a code condition, not evidence that the stock SBC or AAC configuration takes it. The [common setup](codec-pcm.md) normally replaces the stream-width byte from the SBC or AAC record with 16.
