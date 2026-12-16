@@ -116,6 +116,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Порядок вычисления отсчётов и состояние динамического эквалайзера](upper-ram-deq-output-biquad.ru.md)
 - [Уровни и состояние отдельных полос динамического эквалайзера](upper-ram-deq-band-analysis.ru.md)
 - [Начальные усиления и коэффициенты огибающей динамического эквалайзера](xip-deq-setup-envelope-coefficients.ru.md)
+- [Динамический эквалайзер: от синтетического входа до фильтрации](deq-synthetic-numeric-chain.ru.md)
 - [Данные аудиотракта в конце XIP](xip-audio-tail.ru.md)
 - [Уровень и сглаживание усиления динамического эквалайзера](xip-dynamic-eq-gain-update.ru.md)
 - [Смешивание и отключение динамического эквалайзера](ram2-playback-dynamic-eq-blend.ru.md)
@@ -220,6 +221,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Временные условия ёмкостных жестов и выбор кандидата](capsensor-gesture-timing.ru.md)
 - [Определение посадки: обновление опорных значений и скользящие средние](capsensor-wear-working-differences.ru.md)
 - [Определение посадки: медианы короткой и длинной истории](capsensor-wear-median-stability.ru.md)
+- [Кандидаты состояния посадки и отдельные счётчики подтверждения](capsensor-wear-persistence.ru.md)
 - [Определение посадки: две проверки стабильности истории](capsensor-wear-history-stability.ru.md)
 - [Начальные данные ANC и аудиотракта](init-peripherals.ru.md)
 - [Начальные записи периферии](init-peripheral-tail.ru.md)
@@ -325,6 +327,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Расположение входов и выходов вещественного БПФ датчика](sensor-real-fft-forward-layout.ru.md)
 - [Вещественное БПФ датчика: пары внутренних отсчётов спектра](sensor-real-fft-interior-pairs.ru.md)
 - [Упорядоченные обмены и перестановка разрядов БПФ датчика](sensor-fft-permutation.ru.md)
+- [Комплексное БПФ датчика: первый этап и 64-точечное ядро](sensor-complex-fft-radix-entry.ru.md)
 - [Счётчики этапов FIR и обновление коэффициентов](sensor-fir-stage-config.ru.md)
 - [Состояние контроллера КИХ и периодичность диагностики](sensor-fir-controller-snapshot.ru.md)
 - [Рабочая память обработки событий и эхокомпенсации](sensor-event-aec-workspaces.ru.md)
@@ -357,6 +360,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [LLAC: полное преобразование 120 пар и порядок выходов](cp6-r120-joined-transform.ru.md)
 - [Повороты вокруг преобразования 120 пар в LLAC](cp6-r120-rotation-wrapper.ru.md)
 - [Преобразование десяти пар в 110-точечной ветви LLAC](cp6-radix10-butterfly.ru.md)
+- [Суммирование одиннадцати пар в ветви LLAC](cp6-radix11-butterfly.ru.md)
 - [Потребители числовых таблиц LLAC](cp6-numeric-tables.ru.md)
 - [Состояние и коэффициенты синтеза LLAC](cp6-synthesis-state.ru.md)
 - [Арифметика LLAC после преобразования](cp6-post-transform-math.ru.md)
@@ -384,6 +388,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Объединения по четыре в LHDC v5 при длине 120 и 480](cp8-outer-radix4-merges.ru.md)
 - [LHDC v5: полная сверка трёх размеров преобразования](cp8-joined-transforms.ru.md)
 - [Синтез LHDC v5 и косинусное преобразование IV типа](cp8-real-synthesis-dct.ru.md)
+- [Обратное преобразование и перекрытие двух блоков LHDC v5](cp8-imdct-overlap.ru.md)
 
 **Эквалайзер, усиление и пространственный звук**
 
@@ -396,6 +401,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Вектор фаз формирования луча на CP0](cp0-beamformer-phase-vector.ru.md)
 - [Комплексные веса и выход формирования луча на CP0](cp0-beamformer-complex-output.ru.md)
 - [Замена выходов и дополнение спектра на CP0](cp0-beamformer-output-routing.ru.md)
+- [Сглаживание мощности и выбор альтернативного спектра на CP0](cp0-beamformer-alternate-selection.ru.md)
 - [Передача речевого блока и порядок обработки на CP0](cp0-voice-frame-dispatch.ru.md)
 - [Опорный спектр и выбор остатка на CP0](cp0-cross-spectrum-cancellation.ru.md)
 - [Код модулей слота CP 0](cp0-code.ru.md)

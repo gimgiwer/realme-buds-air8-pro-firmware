@@ -4,6 +4,8 @@
 
 The three stored Sensor Hub permutation tables in stock 1.1.0.90 encode **ordered swaps of complete complex positions**. Replaying all swaps gives mixed-radix digit reversal. The 128- and 256-position maps are not their own inverses. This describes the local reorder step of the real FFT's complex kernel, not the contents of the incoming PCM or a measurement.
 
+See also: [Sensor complex FFT: the first split and the 64-point worker](sensor-complex-fft-radix-entry.md).
+
 ## How the code uses each halfword
 
 The [real FFT initializers](sensor-real-fft-forward-layout.md) set the complex length M to half the real length N and install the permutation pointer and halfword count from the selected [descriptor](sensor-tables.md). The compiled callers for N=128, 256 and 512 use M=64, 128 and 256 respectively. The observed AEC wrapper selects N=512; the separately traced 256-point event transform has a different plan.

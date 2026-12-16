@@ -4,6 +4,8 @@
 
 Stock 1.1.0.90 initializes two header-derived scales and a pair of frame smoothing coefficients per band. These values feed different paths: the scales act on the [analysis level and output input](upper-ram-deq-band-analysis.md), while a frame coefficient multiplies the old value in the [gain update](xip-dynamic-eq-gain-update.md). The formulas are local binary32 setup, not measurements of audible gain or timing.
 
+See also: [Dynamic EQ from a synthetic input to the filtered samples](deq-synthetic-numeric-chain.md).
+
 ## Header scales are not the two smoothing coefficients
 
 The initializer at `0x0c0de378` takes header floats `H+8` and `H+0xc`, separately multiplies each by `f(0x3d4ccccd)`, then calls veneer `0x0c1b5f50` at `0x0c0de39e` and `0x0c0de3ae`. The upper-RAM helper `0x0035edf8` first multiplies each input by `f(0x40549a78)`; it then uses the rational/bit-pattern exponential proxy below, with the same five rational constants and lower clamp as this setup's band path. No call to the ordinary natural exponential is made for these two header scales.

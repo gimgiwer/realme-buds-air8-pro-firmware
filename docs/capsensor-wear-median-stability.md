@@ -4,6 +4,8 @@ English | [Русский](capsensor-wear-median-stability.ru.md) · [Working di
 
 The normal wear worker in **1.1.0.90** can sort five recent short means per lane, feed those medians into two longer histories, then calculate a **21-position median** and a separate **21-position mean absolute deviation**. The deviation uses the arithmetic **mean**, not the median, as its reference. One local baseline update uses this deviation as a strict gate. These are digital filters and stored values, not physical channels, calibrated measurements or reported wear events.
 
+See also: [Wear candidates and their separate persistence counters](capsensor-wear-persistence.md).
+
 ## From short means to the two 21-word histories
 
 The short means from the [preceding worker](capsensor-wear-working-differences.md) enter the five-word arrays at `0x2010298c` and `0x201029a0`. The shifting stores at `0x0c10c14a..0x0c10c17a` prepend the current value and retain four older values. For the recomputing route studied here, the code checks the shifted oldest entry of the first five-word array at `0x0c10c180` and takes the sort path when it is nonzero. This is a gate on that word, not a proof of how many visits always precede the calculation.

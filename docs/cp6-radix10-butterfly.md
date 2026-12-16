@@ -4,6 +4,8 @@ English | [Русский](cp6-radix10-butterfly.ru.md) · [Mixed-radix layout](
 
 The stock **1.1.0.90** CP6 synthesis path for length **220** uses a ten-point complex butterfly after its 11-point stage and transpose. Eleven calls at `0x0020482e..0x0020487e` enter `0x00202c08` on consecutive 80-byte groups. Each call reads and replaces ten complex binary32 pairs. This report reconstructs those ten local outputs, not the preceding 11-point arithmetic or the complete 110-pair transform.
 
+See also: [LLAC eleven-pair arithmetic and accumulation order](cp6-radix11-butterfly.md).
+
 ## Pair grouping, centers and skews
 
 The kernel pairs (0,5), (1,9), (2,8), (3,7) and (4,6). The sums and differences appear at `0x00202c54..0x00202ca0` and `0x00202cb4/0x00202cb8`. The two contributions to the skew are grouped differently for odd and even output families: one uses B[1]+B[4] with B[2]+B[3], the other B[1]−B[4] with B[2]−B[3]. Keeping only the subtraction would give correct results for some sparse inputs but not general mixed inputs.

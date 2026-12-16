@@ -4,6 +4,8 @@ English | [Русский](cp0-beamformer-output-routing.ru.md) · [Stock route 
 
 The stock **1.1.0.90** slot-0 beamformer callback does not always return the array written by its 160-bin complex worker unchanged. It can extend that result with a suffix from the first input, or overwrite the entire output with a separate result. The following is the local static route for initialized buffers, not a physical channel assignment or a claim that either branch ran on a device.
 
+See also: [CP0 alternate spectrum: power tracking and selection](cp0-beamformer-alternate-selection.md).
+
 ## Six bound slots
 
 At `0x00205730..0x00205762` the callback reads payload pointers at descriptor +`0x08` from six bound slots in order. Let the input arrays be **X**, **Y**, **Z** and the outputs be **O0**, **O1**, **O2**. The labels only name positions. In the [stock CP route table](cp0-voice-route-rows.md) the six keys below all have domain 1 and format `0x0804`. A complex bin is an eight-byte pair.

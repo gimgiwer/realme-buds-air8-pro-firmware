@@ -4,6 +4,8 @@ English | [Русский](cp8-real-synthesis-dct.ru.md) · [Input and output ro
 
 For stock 1.1.0.90 CP8, the pre-rotation, complex transform and post-rotation together implement the structure of an **unnormalized type-IV discrete cosine transform**. The intermediate has P real words for P = 240, 480 or 960. The fixed-point result is not identical to an exact DCT-IV. This comparison stops before expansion, windowing and overlap, and does not establish a codec mode or a lossless path.
 
+See also: [LHDC v5 two-block inverse transform and overlap](cp8-imdct-overlap.md).
+
 ## Generating two different rotation tables
 
 Write R = P/2 for the complex transform length. For each k from 0 to R−1 the constructor at `0x00207040` produces one pre-rotation pair at state +`0x18` and one post-rotation pair at +`0x1c`. Both store cosine followed by sine. The first uses k+¼, the second k. The word at file `0x04009c` is binary32 −π rounded to `0xc0490fdb`; `0x0400a0` holds 2³¹, word `0x4f000000`.
