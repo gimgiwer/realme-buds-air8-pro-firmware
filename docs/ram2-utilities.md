@@ -6,6 +6,8 @@ Verified entries and data within unpacked file range `0x012dee..0x015790` of fir
 
 See also: [RAM2 tail utility routines](ram2-tail.md).
 
+See also: [Audio ring position from a RAM2 snapshot](ram2-audio-ring-position.md).
+
 ## Half-window descriptor selector
 
 The call at `0x0c0e45da` goes through XIP veneer `0x0c1b6450` to `0x002c2d50`. Its error diagnostics reference the name `get_conj_win_half`. The following results were recovered from explicit size compares and return blocks. Each successful branch writes a flag through the third argument and returns a RAM pointer in the first register.

@@ -6,6 +6,8 @@ The **1.1.0.90** image adjusts a playback rate ratio around a reference just bel
 
 See also: [Playback synchronization guards and PID arithmetic](xip-playback-sync-records.md).
 
+See also: [Fractional clock steps for playback and capture](xip-codec-fractional-step.md).
+
 ## Initial ratios and PID state
 
 The initialization call at `0x0c120276` reaches `0x0c1267a0`. It writes the following single-precision values to the sync state at `0x20105558` (addresses below use execution aliases unless labeled otherwise):

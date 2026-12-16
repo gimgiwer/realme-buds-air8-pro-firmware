@@ -78,6 +78,8 @@ def walk_contexts(d, rows):
         ("Main XIP before sensor", 0x0C0DF49E): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0E1DBA): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0E1E4A): 0x0C1B60C0,
+        ("Main XIP before sensor", 0x0C1A57C6): 0x0C1B60C0,
+        ("Main XIP before sensor", 0x0C1A57D0): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C1ABB34): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0F7B92): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0F7C50): 0x0C1B60C0,
@@ -372,6 +374,14 @@ def walk_contexts(d, rows):
     # Two local clock initializers and the incremental PID helper have
     # specific direct calls checked by verify_xip_playback_sync_records.
     main_roots += [0x0C125AE0, 0x0C1267A0, 0x0C10174C]
+    # LEC registration and the installed method table. The process
+    # callback uses two CP0 veneers checked by verify_cp0_cross_spectrum_cancellation.
+    lec = unpack_from("<3I", d, 0x206CB4)
+    if unpack_from("<2I", d, 0x206E90) != (0x2C21ECB4, 0x20000):
+        raise ValueError("Unexpected LEC registration")
+    if lec != (0x0C106A79, 0x0C106995, 0x0C106925):
+        raise ValueError("Unexpected LEC method table")
+    main_roots += lec
     # Indirect targets verified by verify_sensor_callbacks.py.
     sensor_capture = unpack_from("<5I", d, 0x1E53AC)
     sensor_task8 = unpack_from("<I", d, 0x1E6010)[0]
@@ -422,7 +432,11 @@ def walk_contexts(d, rows):
     fft_methods = [unpack_from("<I", d, off)[0] for off in (0x19E2AC, 0x0F0428, 0x0F042C, 0x0F0430)]
     if fft_methods != [0x00204119, 0x00204231, 0x002042CD, 0x0020438D]:
         raise ValueError("Unexpected real FFT method pointer")
+    lec_kernels = [unpack_from("<I", d, off)[0] for off in (0x19E4CC, 0x19E36C)]
+    if lec_kernels != [0x00202B01, 0x00202D65]:
+        raise ValueError("Unexpected LEC kernel")
     cp0_roots = [
+        *lec_kernels,
         *fft_methods,
         *numeric, *temporal_kernels,
         # Nominal MCU veneers into CP0 sample headroom and RMS.

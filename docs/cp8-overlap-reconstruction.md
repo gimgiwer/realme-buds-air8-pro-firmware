@@ -6,6 +6,8 @@ The ordinary synthesis call at `0x002058d6` passes 1 as its third argument. This
 
 See also: [LHDC v5 alternate local overlap path](cp8-synthesis-overlap-alternative.md).
 
+See also: [CP8 synthesis window coefficients](cp8-window-coefficient-quantization.md).
+
 ## Inputs and exact slices
 
 These are local state fields. P is the output word count at `+8`, W is the overlap length at `+4`, and L is the starting scratch index at `+0x10`. For the positive setup lengths, `P = floor(N/2)` and `L = floor(N/4) − floor(W/2)` from the constructor at `0x00207040`. The reconstruction covers the ordinary `0 < W ≤ P` branch with separate working arrays, not the disabled-window path.

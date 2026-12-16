@@ -46,6 +46,8 @@ The map covers every byte by address. It does not mean every function has been d
 - [AAC local PCM staging](docs/aac-pcm-local-staging.md).
 - [CP6 envelope exponent interpolation](docs/cp6-envelope-exponent-interpolation.md).
 - [Playback synchronization guards and PID arithmetic](docs/xip-playback-sync-records.md).
+- [CP8 synthesis window coefficients](docs/cp8-window-coefficient-quantization.md).
+- [Fractional clock steps for playback and capture](docs/xip-codec-fractional-step.md).
 
 </details>
 
@@ -73,6 +75,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [PCM gain curves and timing](docs/xip-pcm-gain-curves.md).
 - [Stereo fade and high-rate sample expansion](docs/xip-spatial-transition-control.md).
 - [RAM2 sample repetition before filtering](docs/ram2-rate-expansion.md).
+- [Audio ring position from a RAM2 snapshot](docs/ram2-audio-ring-position.md).
 
 </details>
 
@@ -103,6 +106,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [Voice DSP buffer reset](docs/xip-voice-buffer-reset.md).
 - [CP0 spectral statistics and reset gate](docs/cp0-spectral-normalization.md).
 - [CP0 FFT construction, packing and scaling](docs/cp0-audio-transform.md).
+- [CP0 reference spectra and residual selection](docs/cp0-cross-spectrum-cancellation.md).
 
 </details>
 
@@ -172,6 +176,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Sensor spectral state update](docs/sensor-spectral-state-update.md).
 - [Sensor spectral convergence metric](docs/sensor-spectral-metric-readout.md).
 - [Sensor DSP timing and report counters](docs/sensor-dsp-reporting.md).
+- [Sensor biquad type selection and gain](docs/sensor-biquad-design.md).
 
 </details>
 
@@ -395,6 +400,8 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Подготовка PCM на выходе AAC](docs/aac-pcm-local-staging.ru.md).
 - [Интерполяция показательной функции огибающей на CP6](docs/cp6-envelope-exponent-interpolation.ru.md).
 - [Блокировки при синхронизации воспроизведения и арифметика ПИД](docs/xip-playback-sync-records.ru.md).
+- [Коэффициенты окна синтеза на CP8](docs/cp8-window-coefficient-quantization.ru.md).
+- [Дробный шаг частоты для воспроизведения и записи](docs/xip-codec-fractional-step.ru.md).
 
 </details>
 
@@ -422,6 +429,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Кривые усиления PCM и счётчик шагов](docs/xip-pcm-gain-curves.ru.md).
 - [Плавное смешивание стереосигнала и расширение при высокой частоте](docs/xip-spatial-transition-control.ru.md).
 - [RAM2: повторение отсчётов перед фильтрацией](docs/ram2-rate-expansion.ru.md).
+- [Позиция в кольцевом аудиобуфере по снимку RAM2](docs/ram2-audio-ring-position.ru.md).
 
 </details>
 
@@ -452,6 +460,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Сброс буферов голосового DSP](docs/xip-voice-buffer-reset.ru.md).
 - [Спектральная статистика CP0 и условие сброса](docs/cp0-spectral-normalization.ru.md).
 - [БПФ на CP0: настройка, упаковка и масштабирование](docs/cp0-audio-transform.ru.md).
+- [Опорный спектр и выбор остатка на CP0](docs/cp0-cross-spectrum-cancellation.ru.md).
 
 </details>
 
@@ -521,6 +530,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Обновление спектрального состояния sensor_hub](docs/sensor-spectral-state-update.ru.md).
 - [Спектральная метрика сходимости sensor_hub](docs/sensor-spectral-metric-readout.ru.md).
 - [Время обработки и счётчики отчёта сенсорного DSP](docs/sensor-dsp-reporting.ru.md).
+- [Выбор типа и усиление биквадратного фильтра датчика](docs/sensor-biquad-design.ru.md).
 
 </details>
 

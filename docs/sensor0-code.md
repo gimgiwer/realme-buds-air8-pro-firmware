@@ -39,12 +39,7 @@ only the recorded entries seed the instruction walk.
 | `0x0054a1e8` (`TBB`) | input − 2 ≤ 8 | `[0x1d308c, 0x1d3095)`, 9 × u8 | Existing FIR-LMS configuration dispatcher; several selectors share a branch, so this is not nine distinct handlers |
 | `0x0054b3d2` (`TBH`) | input − 2 ≤ 8 | `[0x1d4276, 0x1d4288)`, 9 × u16 | Coefficient builder `0x0054b3bc`, called from `0x004c6a08` and `0x0054acba`; first target `0x0054b3e8`, last `0x0054b8a4` |
 
-For the third row the base is `0x0054b3d6`, not a rounded-down
-word boundary. Its first halfword is 9; the jump by 18 bytes lands
-directly after the table. The other caller at `0x0054acba` explicitly
-passes selector 0, which takes the default branch `0x0054b460`.
-The table's existence does not prove that this caller enters one of its
-case branches.
+For the third row the base is `0x0054b3d6`, not a rounded-down word boundary. Its first halfword is 9; the jump by 18 bytes lands directly after the table. The initializer loads the preset type at `0x0054ac3c`. For preset types 2 and 3 with a finite frequency strictly below half the sample rate, the branch at `0x0054ac74` preserves that type and goes directly to the call at `0x0054acba`. A separate branch executes `movs r3, #0` at `0x0054acb8` before the same call and selects the default at `0x0054b460`. See [the biquad setup trace](sensor-biquad-design.md).
 
 With only the two new roots and three typed jump tables, the audit
 walker on commit `3941140` added **11,008 candidate instruction bytes**
