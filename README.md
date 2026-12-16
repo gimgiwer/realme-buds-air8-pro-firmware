@@ -28,6 +28,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [A2DP stream lifecycle](docs/stream-lifecycle.md).
 - [Playback synchronization guards and PID arithmetic](docs/xip-playback-sync-records.md).
 - [Playback synchronization: history and PID inputs](docs/xip-playback-difference-history.md).
+- [Playback clock differences: two calculations and their uses](docs/xip-playback-clock-differences.md).
 - [Fractional clock steps for playback and capture](docs/xip-codec-fractional-step.md).
 
 **Shared audio path, SBC and AAC**
@@ -53,6 +54,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [LLAC ten-pair arithmetic for the 110-pair transform](docs/cp6-radix10-butterfly.md).
 - [LLAC eleven-pair arithmetic and accumulation order](docs/cp6-radix11-butterfly.md).
 - [LLAC 110-point transform and output order](docs/cp6-r110-joined-transform.md).
+- [LLAC rotations and orthonormal type-IV cosine transform](docs/cp6-generated-rotation-replay.md).
 - [LLAC numeric table consumers](docs/cp6-numeric-tables.md).
 - [LLAC synthesis state and scalars](docs/cp6-synthesis-state.md).
 - [LLAC post-transform arithmetic](docs/cp6-post-transform-math.md).
@@ -143,6 +145,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [Local playback timing callbacks](docs/xip-playback-clock-logic.md).
 - [RAM2 local resampling arithmetic](docs/ram2-resample-recurrence.md).
 - [Local PCM ring reader](docs/xip-local-pcm-worker.md).
+- [Local PCM ring: write, wrap and reset](docs/upper-ram-voice-pcm-ring-append.md).
 - [RAM2 sample repetition before filtering](docs/ram2-rate-expansion.md).
 - [Audio ring position from a RAM2 snapshot](docs/ram2-audio-ring-position.md).
 - [Local XIP audio arithmetic](docs/xip-local-audio-math.md).
@@ -218,6 +221,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [CP0 local PCM reconstruction](docs/cp0-local-audio-math.md).
 - [CP0 voice filter literals](docs/cp0-voice-filter-literals.md).
 - [CP0 voice spectral kernels](docs/cp0-voice-bin-kernels.md).
+- [CP0 voice fusion: two history ratios and one phase control](docs/cp0-voice-fusion-history-control.md).
 - [CP0 complex audio post-filter](docs/cp0-complex-audio-gain.md).
 - [CP0 scalar output and optional complex phase](docs/cp0-complex-phase-restoration.md).
 - [CP0 logarithmic magnitudes and source order](docs/cp0-voice-log-magnitude.md).
@@ -371,6 +375,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Sensor FFT ordered swaps and digit reversal](docs/sensor-fft-permutation.md).
 - [Sensor complex FFT: the first split and the 64-point worker](docs/sensor-complex-fft-radix-entry.md).
 - [Sensor radix-8 arithmetic and fused products](docs/sensor-complex-fft-radix8-butterfly.md).
+- [Sensor complex FFT: complete transform checks](docs/sensor-complex-fft-composition.md).
 - [FIR stage counters and coefficient updates](docs/sensor-fir-stage-config.md).
 - [FIR controller snapshots and diagnostic cadence](docs/sensor-fir-controller-snapshot.md).
 
@@ -396,6 +401,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Wear detection: short and long medians](docs/capsensor-wear-median-stability.md).
 - [Wear candidates and their separate persistence counters](docs/capsensor-wear-persistence.md).
 - [Wear thresholds, retry and callback delivery](docs/capsensor-wear-threshold-handoff.md).
+- [Capacitive snapshot: sorted fields and readiness](docs/capsensor-sample-snapshot.md).
 - [Wear detection: two history stability tests](docs/capsensor-wear-history-stability.md).
 - [Key dispatch](docs/key-dispatch.md).
 - [Battery reporting](docs/battery-reporting.md).
@@ -605,6 +611,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Запуск и остановка A2DP](docs/stream-lifecycle.ru.md).
 - [Блокировки при синхронизации воспроизведения и арифметика ПИД](docs/xip-playback-sync-records.ru.md).
 - [Синхронизация воспроизведения: история и входы ПИД](docs/xip-playback-difference-history.ru.md).
+- [Две разности отсчётов при синхронизации воспроизведения](docs/xip-playback-clock-differences.ru.md).
 - [Дробный шаг частоты для воспроизведения и записи](docs/xip-codec-fractional-step.ru.md).
 
 **Общий звуковой тракт, SBC и AAC**
@@ -630,6 +637,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Преобразование десяти пар в 110-точечной ветви LLAC](docs/cp6-radix10-butterfly.ru.md).
 - [Суммирование одиннадцати пар в ветви LLAC](docs/cp6-radix11-butterfly.ru.md).
 - [110-точечное преобразование LLAC и порядок выходов](docs/cp6-r110-joined-transform.ru.md).
+- [Повороты LLAC и ортонормированное косинусное преобразование IV типа](docs/cp6-generated-rotation-replay.ru.md).
 - [Потребители числовых таблиц LLAC](docs/cp6-numeric-tables.ru.md).
 - [Состояние и коэффициенты синтеза LLAC](docs/cp6-synthesis-state.ru.md).
 - [Арифметика LLAC после преобразования](docs/cp6-post-transform-math.ru.md).
@@ -720,6 +728,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Обратные вызовы тайминга воспроизведения](docs/xip-playback-clock-logic.ru.md).
 - [Локальный ресемплинг в RAM2](docs/ram2-resample-recurrence.ru.md).
 - [Чтение локального кольца PCM](docs/xip-local-pcm-worker.ru.md).
+- [Локальный буфер PCM: запись, переход через конец и сброс](docs/upper-ram-voice-pcm-ring-append.ru.md).
 - [RAM2: повторение отсчётов перед фильтрацией](docs/ram2-rate-expansion.ru.md).
 - [Позиция в кольцевом аудиобуфере по снимку RAM2](docs/ram2-audio-ring-position.ru.md).
 - [Локальная аудиообработка в XIP](docs/xip-local-audio-math.ru.md).
@@ -795,6 +804,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Локальное восстановление PCM на CP0](docs/cp0-local-audio-math.ru.md).
 - [Литералы голосовых фильтров CP0](docs/cp0-voice-filter-literals.ru.md).
 - [Спектральные операции голосового CP0](docs/cp0-voice-bin-kernels.ru.md).
+- [Объединение голоса на CP0: два отношения и управление фазой](docs/cp0-voice-fusion-history-control.ru.md).
 - [Комплексная постфильтрация на CP0](docs/cp0-complex-audio-gain.ru.md).
 - [Скалярный выход и необязательное восстановление фазы на CP0](docs/cp0-complex-phase-restoration.ru.md).
 - [Логарифмы модулей и порядок источников CP0](docs/cp0-voice-log-magnitude.ru.md).
@@ -948,6 +958,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Упорядоченные обмены и перестановка разрядов БПФ датчика](docs/sensor-fft-permutation.ru.md).
 - [Комплексное БПФ датчика: первый этап и 64-точечное ядро](docs/sensor-complex-fft-radix-entry.ru.md).
 - [БПФ датчика: ядро по основанию 8 и операции с одним округлением](docs/sensor-complex-fft-radix8-butterfly.ru.md).
+- [Комплексное БПФ датчика: проверка преобразования целиком](docs/sensor-complex-fft-composition.ru.md).
 - [Счётчики этапов FIR и обновление коэффициентов](docs/sensor-fir-stage-config.ru.md).
 - [Состояние контроллера КИХ и периодичность диагностики](docs/sensor-fir-controller-snapshot.ru.md).
 
@@ -973,6 +984,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Определение посадки: медианы короткой и длинной истории](docs/capsensor-wear-median-stability.ru.md).
 - [Кандидаты состояния посадки и отдельные счётчики подтверждения](docs/capsensor-wear-persistence.ru.md).
 - [Пороги посадки, повторный опрос и вызов обработчика](docs/capsensor-wear-threshold-handoff.ru.md).
+- [Ёмкостный датчик: сортировка полей и готовность данных](docs/capsensor-sample-snapshot.ru.md).
 - [Определение посадки: две проверки стабильности истории](docs/capsensor-wear-history-stability.ru.md).
 - [Маршрутизация кнопочных событий](docs/key-dispatch.ru.md).
 - [Передача заряда](docs/battery-reporting.ru.md).

@@ -69,7 +69,7 @@ Seeds include reset, visible exception pointers, previously checked audio/DSP an
 
 | Context | Roots | Roots + distinct direct call targets | Instructions visited | Distinct bytes visited |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 304 | 3543 | 204484 | 558300 |
+| Main MCU | 308 | 3556 | 204876 | 559276 |
 | Sensor hub | 55 | 520 | 51142 | 150640 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
@@ -100,6 +100,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 
 - [Playback synchronization guards and PID arithmetic](xip-playback-sync-records.md)
 - [Playback synchronization: history and PID inputs](xip-playback-difference-history.md)
+- [Playback clock differences: two calculations and their uses](xip-playback-clock-differences.md)
 - [Fractional clock steps for playback and capture](xip-codec-fractional-step.md)
 
 **EQ, gain and spatial audio**
@@ -138,6 +139,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Local playback timing callbacks](xip-playback-clock-logic.md)
 - [RAM2 local resampling arithmetic](ram2-resample-recurrence.md)
 - [Local PCM ring reader](xip-local-pcm-worker.md)
+- [Local PCM ring: write, wrap and reset](upper-ram-voice-pcm-ring-append.md)
 - [RAM2 sample repetition before filtering](ram2-rate-expansion.md)
 - [Audio ring position from a RAM2 snapshot](ram2-audio-ring-position.md)
 - [Local XIP audio arithmetic](xip-local-audio-math.md)
@@ -225,6 +227,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Wear detection: short and long medians](capsensor-wear-median-stability.md)
 - [Wear candidates and their separate persistence counters](capsensor-wear-persistence.md)
 - [Wear thresholds, retry and callback delivery](capsensor-wear-threshold-handoff.md)
+- [Capacitive snapshot: sorted fields and readiness](capsensor-sample-snapshot.md)
 - [Wear detection: two history stability tests](capsensor-wear-history-stability.md)
 - [ANC and audio startup data](init-peripherals.md)
 - [Peripheral initializer records](init-peripheral-tail.md)
@@ -332,6 +335,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Sensor FFT ordered swaps and digit reversal](sensor-fft-permutation.md)
 - [Sensor complex FFT: the first split and the 64-point worker](sensor-complex-fft-radix-entry.md)
 - [Sensor radix-8 arithmetic and fused products](sensor-complex-fft-radix8-butterfly.md)
+- [Sensor complex FFT: complete transform checks](sensor-complex-fft-composition.md)
 - [FIR stage counters and coefficient updates](sensor-fir-stage-config.md)
 - [FIR controller snapshots and diagnostic cadence](sensor-fir-controller-snapshot.md)
 - [Sensor event and echo filter workspaces](sensor-event-aec-workspaces.md)
@@ -366,6 +370,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [LLAC ten-pair arithmetic for the 110-pair transform](cp6-radix10-butterfly.md)
 - [LLAC eleven-pair arithmetic and accumulation order](cp6-radix11-butterfly.md)
 - [LLAC 110-point transform and output order](cp6-r110-joined-transform.md)
+- [LLAC rotations and orthonormal type-IV cosine transform](cp6-generated-rotation-replay.md)
 - [LLAC numeric table consumers](cp6-numeric-tables.md)
 - [LLAC synthesis state and scalars](cp6-synthesis-state.md)
 - [LLAC post-transform arithmetic](cp6-post-transform-math.md)
@@ -422,6 +427,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [CP0 local PCM reconstruction](cp0-local-audio-math.md)
 - [CP0 voice filter literals](cp0-voice-filter-literals.md)
 - [CP0 voice spectral kernels](cp0-voice-bin-kernels.md)
+- [CP0 voice fusion: two history ratios and one phase control](cp0-voice-fusion-history-control.md)
 - [CP0 complex audio post-filter](cp0-complex-audio-gain.md)
 - [CP0 scalar output and optional complex phase](cp0-complex-phase-restoration.md)
 - [CP0 logarithmic magnitudes and source order](cp0-voice-log-magnitude.md)

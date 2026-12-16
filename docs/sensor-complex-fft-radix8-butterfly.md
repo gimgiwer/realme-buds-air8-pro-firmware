@@ -4,6 +4,8 @@ English | [Русский](sensor-complex-fft-radix8-butterfly.ru.md) · [Radix 
 
 The shared radix-8 worker in stock **1.1.0.90** uses a fixed binary32 square-root constant and fused additions and subtractions. This reconstruction preserves the operation order of all eight outputs of its **zero-phase group** and of one representative output on the rotated path. It describes the local butterfly, not a bit-exact port of the whole transform or evidence about actual microphone samples.
 
+See also: [Sensor complex FFT: complete transform checks](sensor-complex-fft-composition.md).
+
 ## Group positions and precision
 
 Write the eight inputs as pairs `x[p] = (r[p], i[p])`, where lanes `p=0..7` are read at the stride described in the [radix entry report](sensor-complex-fft-radix-entry.md). Result `y[p]` is written in the corresponding lane, before the separate complex FFT permutation. A zero-phase group means **table-row index zero**, not zero-valued input or output. On that path there is no final sine/cosine multiplication, but the butterfly itself still multiplies by the literal `t = 0x3f3504f3` loaded at `0x00540176`.

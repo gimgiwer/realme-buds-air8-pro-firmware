@@ -4,6 +4,8 @@ English | [Русский](capsensor-wear-threshold-handoff.ru.md) · [Capacitiv
 
 The normal wear worker in **1.1.0.90** has a paired high test and **separate** paired low test. The tests select internal branches; a different layer copies the candidate and suppresses repeated wear callbacks. This is a static trace of a selected path, not physical channel identification or evidence that a phone received an event.
 
+See also: [Capacitive snapshot: sorted fields and readiness](capsensor-sample-snapshot.md).
+
 ## Which lane values are compared
 
 The configuration pointer loaded at `0x0c10bebc` selects `0x2c21f4f0`. Its first four threshold words were [already typed](capsensor-state-init.md). On the ordinary entry to the decision block `0x0c10c4e4`, define **A** as the signed working value at frame offset `+0x2c` and **B** as the signed working value in `fp`. In the preceding normal [working-difference path](capsensor-wear-working-differences.md), these are the two adjusted results for software slot pairs (4,5) and (0,1), respectively, not a comparison of raw electrodes.

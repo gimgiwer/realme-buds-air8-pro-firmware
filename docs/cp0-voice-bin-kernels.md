@@ -6,6 +6,8 @@ The ordinary `ns_3mic_vpu` callback calls the local worker at `0x00206278` from 
 
 See also: [CP0 complex audio post-filter](cp0-complex-audio-gain.md).
 
+See also: [CP0 voice fusion: two history ratios and one phase control](cp0-voice-fusion-history-control.md).
+
 ## Inputs and result
 
 The call at `0x0020738c` passes the **alternate** spectrum in r2, the **base** spectrum from the module's +0x13c pointer in r3, and the destination from +0x140 as stack argument nine. The first spectrum, passed in r1, is used by the earlier statistics, not by the output-phase selection below. Each pair is two float32 values, real then imaginary (eight bytes). The worker context stores the pair count at +0; the constructor allocates two arrays of **8 × count** bytes and stores their pointers at +0x44 and +0x48 (`0x002061f4..0x00206216`).

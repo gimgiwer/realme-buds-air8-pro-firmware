@@ -4,6 +4,8 @@ English | [Русский](cp6-r110-joined-transform.ru.md) · [Mixed-radix gath
 
 The stock **1.1.0.90** CP6 synthesis path for length **220** uses a 110-complex-pair transform. Its [eleven-point](cp6-radix11-butterfly.md) and [ten-point](cp6-radix10-butterfly.md) stages are separated by a transpose, then followed by a dedicated output scatter. With the verified scatter the result is in natural frequency order and matches an unnormalized forward DFT on the four checked finite host inputs. The calculation stops at the transform scratch before the surrounding post-rotation and overlap.
 
+See also: [LLAC rotations and orthonormal type-IV cosine transform](cp6-generated-rotation-replay.md).
+
 ## Exact output order
 
 After the last ten-pair call at `0x0020487e`, n = 0–10 selects a contiguous ten-pair group and m = 0–9 selects a position within it. The straight-line copy reads from r5 and writes to r4. It maps source **10n+m** to output **(11m+10n) mod 110**, leaving the real and imaginary words unchanged. The move instructions are at `[0x00204882,0x00204ee2)`. The branch at `0x00204ee2` rejoins the common post-rotation at `0x00203a96`.

@@ -536,16 +536,28 @@ def walk_contexts(d, rows):
     # The ear-scan callback calls this spectral reducer at 0x0C0924FC
     # and 0x0C092510, checked by verify_xip_ear_scan_spectrum.
     main_roots.append(0x0C093E3C)
-    # Playback sync: difference-history update and the holdoff
-    # setter, getter and decrement. See verify_xip_playback_difference_history.
-    for site, dest in ((0x0C126296, 0x0C126B58), (0x0C1037C8, 0x0C1276C8),
-                       (0x0C1012DC, 0x0C1276F4), (0x0C1261EE, 0x0C127700)):
-        off = site - 0x0C018000
+    def require_bl(site, dest, off):
         call = next(md.disasm(d[off:off+4], site, count=1), None)
         if (call is None or call.mnemonic != "bl" or call.operands[0].type != ARM_OP_IMM
                 or call.operands[0].imm != dest):
-            raise ValueError(f"Unexpected playback sync call at {site:#x}")
+            raise ValueError(f"Unexpected audio call at {site:#x}")
+
+    # History update, three holdoff helpers and the clock-difference pair.
+    # See verify_xip_playback_difference_history and verify_xip_playback_clock_differences.
+    for site, dest in ((0x0C126296, 0x0C126B58), (0x0C1037C8, 0x0C1276C8),
+                       (0x0C1012DC, 0x0C1276F4), (0x0C1261EE, 0x0C127700),
+                       (0x0C1263FE, 0x0C125F20)):
+        require_bl(site, dest, site - 0x0C018000)
         main_roots.append(dest)
+    # Three upper-RAM implementations behind the local PCM ring veneers.
+    # Their instruction sequences are checked in verify_upper_ram_voice_pcm_ring_append.
+    for site, veneer, dest in ((0x0C1381BC, 0x0C1B6320, 0x0035E39D),
+                               (0x0C1379E8, 0x0C1B5D60, 0x0035E4D5),
+                               (0x0C137FFA, 0x0C1B5950, 0x0035E67D)):
+        require_bl(site, veneer, site - 0x0C018000)
+        if unpack_from("<I", d, veneer - 0x0C018000 + 12)[0] != dest:
+            raise ValueError(f"Unexpected voice ring veneer at {veneer:#x}")
+        main_roots.append(cp_view(dest))
     # The voice capture callback directly calls this lane projection
     # wrapper at 0x0C1A796A, as checked by verify_xip_input_path_config.
     main_roots.append(0x0C0F627C)
@@ -553,11 +565,7 @@ def walk_contexts(d, rows):
     # These direct calls target RAM2, not the current CP overlay.
     for site, dest in ((0x00207128, 0x002BBA1C), (0x0020713C, 0x002BC090),
                        (0x0020714C, 0x002BC41C)):
-        off = 0x039888 + site - 0x00200B80
-        call = next(md.disasm(d[off:off+4], site, count=1), None)
-        if (call is None or call.mnemonic != "bl" or call.operands[0].type != ARM_OP_IMM
-                or call.operands[0].imm != dest):
-            raise ValueError(f"Unexpected CP8 conversion call at {site:#x}")
+        require_bl(site, dest, 0x039888 + site - 0x00200B80)
         main_roots.append(cp_view(dest))
     # Indirect targets verified by verify_sensor_callbacks.py.
     sensor_capture = unpack_from("<5I", d, 0x1E53AC)

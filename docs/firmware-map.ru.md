@@ -69,7 +69,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 | Контекст | Начальные точки | Начальные точки и уникальные цели прямых вызовов | Инструкции | Уникальные байты |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 304 | 3543 | 204484 | 558300 |
+| Main MCU | 308 | 3556 | 204876 | 559276 |
 | Sensor hub | 55 | 520 | 51142 | 150640 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
@@ -100,6 +100,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 - [Блокировки при синхронизации воспроизведения и арифметика ПИД](xip-playback-sync-records.ru.md)
 - [Синхронизация воспроизведения: история и входы ПИД](xip-playback-difference-history.ru.md)
+- [Две разности отсчётов при синхронизации воспроизведения](xip-playback-clock-differences.ru.md)
 - [Дробный шаг частоты для воспроизведения и записи](xip-codec-fractional-step.ru.md)
 
 **Эквалайзер, усиление и пространственный звук**
@@ -138,6 +139,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Обратные вызовы тайминга воспроизведения](xip-playback-clock-logic.ru.md)
 - [Локальный ресемплинг в RAM2](ram2-resample-recurrence.ru.md)
 - [Чтение локального кольца PCM](xip-local-pcm-worker.ru.md)
+- [Локальный буфер PCM: запись, переход через конец и сброс](upper-ram-voice-pcm-ring-append.ru.md)
 - [RAM2: повторение отсчётов перед фильтрацией](ram2-rate-expansion.ru.md)
 - [Позиция в кольцевом аудиобуфере по снимку RAM2](ram2-audio-ring-position.ru.md)
 - [Локальная аудиообработка в XIP](xip-local-audio-math.ru.md)
@@ -225,6 +227,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Определение посадки: медианы короткой и длинной истории](capsensor-wear-median-stability.ru.md)
 - [Кандидаты состояния посадки и отдельные счётчики подтверждения](capsensor-wear-persistence.ru.md)
 - [Пороги посадки, повторный опрос и вызов обработчика](capsensor-wear-threshold-handoff.ru.md)
+- [Ёмкостный датчик: сортировка полей и готовность данных](capsensor-sample-snapshot.ru.md)
 - [Определение посадки: две проверки стабильности истории](capsensor-wear-history-stability.ru.md)
 - [Начальные данные ANC и аудиотракта](init-peripherals.ru.md)
 - [Начальные записи периферии](init-peripheral-tail.ru.md)
@@ -332,6 +335,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Упорядоченные обмены и перестановка разрядов БПФ датчика](sensor-fft-permutation.ru.md)
 - [Комплексное БПФ датчика: первый этап и 64-точечное ядро](sensor-complex-fft-radix-entry.ru.md)
 - [БПФ датчика: ядро по основанию 8 и операции с одним округлением](sensor-complex-fft-radix8-butterfly.ru.md)
+- [Комплексное БПФ датчика: проверка преобразования целиком](sensor-complex-fft-composition.ru.md)
 - [Счётчики этапов FIR и обновление коэффициентов](sensor-fir-stage-config.ru.md)
 - [Состояние контроллера КИХ и периодичность диагностики](sensor-fir-controller-snapshot.ru.md)
 - [Рабочая память обработки событий и эхокомпенсации](sensor-event-aec-workspaces.ru.md)
@@ -366,6 +370,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Преобразование десяти пар в 110-точечной ветви LLAC](cp6-radix10-butterfly.ru.md)
 - [Суммирование одиннадцати пар в ветви LLAC](cp6-radix11-butterfly.ru.md)
 - [110-точечное преобразование LLAC и порядок выходов](cp6-r110-joined-transform.ru.md)
+- [Повороты LLAC и ортонормированное косинусное преобразование IV типа](cp6-generated-rotation-replay.ru.md)
 - [Потребители числовых таблиц LLAC](cp6-numeric-tables.ru.md)
 - [Состояние и коэффициенты синтеза LLAC](cp6-synthesis-state.ru.md)
 - [Арифметика LLAC после преобразования](cp6-post-transform-math.ru.md)
@@ -422,6 +427,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Локальное восстановление PCM на CP0](cp0-local-audio-math.ru.md)
 - [Литералы голосовых фильтров CP0](cp0-voice-filter-literals.ru.md)
 - [Спектральные операции голосового CP0](cp0-voice-bin-kernels.ru.md)
+- [Объединение голоса на CP0: два отношения и управление фазой](cp0-voice-fusion-history-control.ru.md)
 - [Комплексная постфильтрация на CP0](cp0-complex-audio-gain.ru.md)
 - [Скалярный выход и необязательное восстановление фазы на CP0](cp0-complex-phase-restoration.ru.md)
 - [Логарифмы модулей и порядок источников CP0](cp0-voice-log-magnitude.ru.md)
