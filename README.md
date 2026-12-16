@@ -98,8 +98,19 @@ The map covers every byte by address. It does not mean every function has been d
 - [CP0 spectral means and residual restore](docs/cp0-local-spectral-reduction.md).
 - [Call playback readiness and PCM staging](docs/main-call-playback-readiness.md).
 - [Voice DSP buffer reset](docs/xip-voice-buffer-reset.md).
-- [Mean-square operator and its constructor](docs/xip-mean-square-operator.md).
 - [CP0 spectral statistics and reset gate](docs/cp0-spectral-normalization.md).
+
+</details>
+
+<details>
+<summary>Voice DSP: 18 compiled operators</summary>
+
+The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to their IDs and constructors. The separately traced CP registration list has just four entries: CONV1, RESHAPE, GRU and VMUL. Compiled code alone does not establish which operators run on the earbuds.
+
+- [CONV1 and the shared DCNN1_X constructor](docs/cp0-conv1-operator.md).
+- [GRU gate and state sequence](docs/cp0-gru-operator.md).
+- [RESHAPE and VMUL in slot 0](docs/cp0-reshape-vmul.md).
+- [Mean-square operator and its constructor](docs/xip-mean-square-operator.md).
 - [MEAN across input buffers](docs/xip-mean-operator.md).
 - [ADD scaling and signed output](docs/xip-add-operator.md).
 - [CHUNK output layout](docs/xip-chunk-operator.md).
@@ -110,6 +121,8 @@ The map covers every byte by address. It does not mean every function has been d
 - [FC input and output layout](docs/xip-fc-operator.md).
 - [LSTM setup and local state](docs/xip-lstm-operator.md).
 - [B_GRU setup and local state](docs/xip-bgru-operator.md).
+- [DSTCN_DSCNN setup and frame flow](docs/xip-dstcn-dscnn-operator.md).
+- [TCN setup and frame flow](docs/xip-tcn-operator.md).
 
 </details>
 
@@ -429,8 +442,19 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Спектральные средние и восстановление сигнала на CP0](docs/cp0-local-spectral-reduction.ru.md).
 - [Готовность звонкового тракта и подготовка PCM](docs/main-call-playback-readiness.ru.md).
 - [Сброс буферов голосового DSP](docs/xip-voice-buffer-reset.ru.md).
-- [Оператор среднего квадрата и его конструктор](docs/xip-mean-square-operator.ru.md).
 - [Спектральная статистика CP0 и условие сброса](docs/cp0-spectral-normalization.ru.md).
+
+</details>
+
+<details>
+<summary>Голосовой DSP: 18 операторов в прошивке</summary>
+
+[Таблица операторов](docs/init-audio-state.ru.md#указатель-операторов) связывает 18 имён с идентификаторами и конструкторами. В отдельно проверенном списке регистрации CP только четыре записи: CONV1, RESHAPE, GRU и VMUL. Наличие оператора в прошивке не доказывает, что наушники его вызывают.
+
+- [Общий конструктор CONV1 и DCNN1_X](docs/cp0-conv1-operator.ru.md).
+- [GRU: последовательность обновления вентилей и состояния](docs/cp0-gru-operator.ru.md).
+- [RESHAPE и VMUL в слоте 0](docs/cp0-reshape-vmul.ru.md).
+- [Оператор среднего квадрата и его конструктор](docs/xip-mean-square-operator.ru.md).
 - [MEAN: усреднение нескольких входных буферов](docs/xip-mean-operator.ru.md).
 - [ADD: масштабирование и знаковый результат](docs/xip-add-operator.ru.md).
 - [CHUNK: разбиение выходных данных](docs/xip-chunk-operator.ru.md).
@@ -441,6 +465,8 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [FC: размещение входных и выходных данных](docs/xip-fc-operator.ru.md).
 - [LSTM: настройка и локальное состояние](docs/xip-lstm-operator.ru.md).
 - [B_GRU: настройка и локальное состояние](docs/xip-bgru-operator.ru.md).
+- [DSTCN_DSCNN: настройка и проход по кадрам](docs/xip-dstcn-dscnn-operator.ru.md).
+- [TCN: настройка и проход по кадрам](docs/xip-tcn-operator.ru.md).
 
 </details>
 

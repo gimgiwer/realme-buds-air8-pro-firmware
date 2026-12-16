@@ -31,10 +31,10 @@ The main Elevoc init calls `0x00207638` at `0x002b2c7a`. It passes four descript
 
 | Registry label | ID | Constructor | Instance run callback |
 | --- | --- | --- | --- |
-| CONV1 | `0x0002` | `0x00208b6c` | `0x00208d1c` |
-| RESHAPE | `0x0105` | `0x0020912c` | `0x00209138` |
-| GRU | `0x000d` | `0x00209248` | `0x002092c0` |
-| VMUL | `0x010a` | `0x00209684` | `0x00209460` |
+| [CONV1](cp0-conv1-operator.md) | `0x0002` | `0x00208b6c` | `0x00208d1c` |
+| [RESHAPE](cp0-reshape-vmul.md) | `0x0105` | `0x0020912c` | `0x00209138` |
+| [GRU](cp0-gru-operator.md) | `0x000d` | `0x00209248` | `0x002092c0` |
+| [VMUL](cp0-reshape-vmul.md) | `0x010a` | `0x00209684` | `0x00209460` |
 
 The adjacent init entry `0x00207644` registers the model provider `0x002075b8` through `0x0020e180`. The provider pointer is stored at `0x20101964`; the ordinary model lookup veneer at `0x0020e1f0` reaches a call through it at `0x0c108b18`. This verifies the link to the package lookup without inspecting any tensors.
 

@@ -50,24 +50,24 @@
 
 | Индекс | Имя | ID | Дескриптор | Конструктор | Смещение имени | CP |
 | ---: | --- | --- | --- | --- | --- | ---: |
-| 0 | [`CONV1`](cp0-code.ru.md) | `0x0002` | `0x207300` | `0x00208b6d` | `0x1a2678` | 0 |
-| 1 | `DCNN1_X` | `0x0003` | `0x2072f4` | `0x00208b6d` | `0x1a2670` | – |
+| 0 | [`CONV1`](cp0-conv1-operator.ru.md) | `0x0002` | `0x207300` | `0x00208b6d` | `0x1a2678` | 0 |
+| 1 | [`DCNN1_X`](cp0-conv1-operator.ru.md) | `0x0003` | `0x2072f4` | `0x00208b6d` | `0x1a2670` | – |
 | 2 | [`DEPTH_CONV1`](xip-depth-conv1-operator.ru.md) | `0x0201` | `0x207320` | `0x0c1099f5` | `0x1a2680` | – |
-| 3 | `TCN` | `0x0004` | `0x207420` | `0x0c10abf9` | `0x1a2924` | – |
-| 4 | [`GRU`](cp0-code.ru.md) | `0x000d` | `0x20737c` | `0x00209249` | `0x1a2794` | 2 |
+| 3 | [`TCN`](xip-tcn-operator.ru.md) | `0x0004` | `0x207420` | `0x0c10abf9` | `0x1a2924` | – |
+| 4 | [`GRU`](cp0-gru-operator.ru.md) | `0x000d` | `0x20737c` | `0x00209249` | `0x1a2794` | 2 |
 | 5 | [`B_GRU`](xip-bgru-operator.ru.md) | `0x000e` | `0x20727c` | `0x0c109009` | `0x1a233c` | – |
 | 6 | [`LSTM`](xip-lstm-operator.ru.md) | `0x0005` | `0x2073b8` | `0x0c10a695` | `0x1a284c` | – |
 | 7 | [`FC`](xip-fc-operator.ru.md) | `0x0006` | `0x207358` | `0x0c109e9d` | `0x1a2704` | – |
 | 8 | [`ADD`](xip-add-operator.ru.md) | `0x000f` | `0x207260` | `0x0c108fbd` | `0x1a2310` | – |
-| 9 | [`VMUL`](cp0-code.ru.md) | `0x010a` | `0x207438` | `0x00209685` | `0x1a298c` | 3 |
+| 9 | [`VMUL`](cp0-reshape-vmul.ru.md) | `0x010a` | `0x207438` | `0x00209685` | `0x1a298c` | 3 |
 | 10 | [`MEAN`](xip-mean-operator.ru.md) | `0x0008` | `0x2073e0` | `0x0c10a9f1` | `0x1a2878` | – |
 | 11 | [`MEAN_SQUARE`](xip-mean-square-operator.ru.md) | `0x0202` | `0x2073ec` | `0x0c10ab89` | `0x1a28ac` | – |
 | 12 | [`CHUNK`](xip-chunk-operator.ru.md) | `0x0102` | `0x207288` | `0x0c109649` | `0x1a239c` | – |
-| 13 | [`RESHAPE`](cp0-code.ru.md) | `0x0105` | `0x207408` | `0x0020912d` | `0x1a28e8` | 1 |
+| 13 | [`RESHAPE`](cp0-reshape-vmul.ru.md) | `0x0105` | `0x207408` | `0x0020912d` | `0x1a28e8` | 1 |
 | 14 | [`CONCAT`](xip-concat-operator.ru.md) | `0x000a` | `0x2072c4` | `0x0c109909` | `0x1a24f8` | – |
 | 15 | [`LAYER_NORM2`](xip-layer-normalization.ru.md) | `0x0013` | `0x20739c` | `0x0c10a501` | `0x1a27e4` | – |
 | 16 | [`FEATNORM`](xip-feature-normalization.ru.md) | `0x0200` | `0x207364` | `0x0c10a47d` | `0x1a2750` | – |
-| 17 | `DSTCN_DSCNN` | `0x0203` | `0x207340` | `0x0c109bdd` | `0x1a26dc` | – |
+| 17 | [`DSTCN_DSCNN`](xip-dstcn-dscnn-operator.ru.md) | `0x0203` | `0x207340` | `0x0c109bdd` | `0x1a26dc` | – |
 
 ### Указатели на ядра рекуррентных вычислений
 

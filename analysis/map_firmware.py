@@ -358,6 +358,11 @@ def walk_contexts(d, rows):
     ]:
         raise ValueError("Unexpected voice DSP constructor or run pointer")
     main_roots += extra_operators
+    # Remaining TCN and DSTCN_DSCNN constructor/run pairs.
+    temporal = [unpack_from("<I", d, off)[0] for off in (0x207424, 0x0F2C48, 0x207344, 0x0F1C54)]
+    if temporal != [0x0C10ABF9, 0x0C10AC59, 0x0C109BDD, 0x0C109C69]:
+        raise ValueError("Unexpected temporal operator callback")
+    main_roots += temporal
     # Indirect targets verified by verify_sensor_callbacks.py.
     sensor_capture = unpack_from("<5I", d, 0x1E53AC)
     sensor_task8 = unpack_from("<I", d, 0x1E6010)[0]
@@ -399,8 +404,12 @@ def walk_contexts(d, rows):
     numeric = [unpack_from("<I", d, off)[0] for off in (0x19D3AC, 0x19D5BC)]
     if numeric != [0x00201D05, 0x00202225]:
         raise ValueError("Unexpected slot-0 numeric veneer")
+    # TCN dispatcher and two local kernels reached by DSTCN_DSCNN.
+    temporal_kernels = [unpack_from("<I", d, off)[0] for off in (0x19D5CC, 0x19E17C, 0x19DCFC)]
+    if temporal_kernels != [0x00201AED, 0x002020D1, 0x00202915]:
+        raise ValueError("Unexpected temporal operator kernel")
     cp0_roots = [
-        *numeric,
+        *numeric, *temporal_kernels,
         # Nominal MCU veneers into CP0 sample headroom and RMS.
         0x00207F38, 0x00207FE4, 0x00208088,
         0x00200B84, 0x00205670, 0x00207698, 0x002056F0, 0x00205730,
