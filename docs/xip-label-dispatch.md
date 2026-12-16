@@ -6,6 +6,8 @@ In **1.1.0.90**, the fixed sound resolver and the separate catalogue path use th
 
 See also: [XIP calibration and audio records](xip-label-middle.md).
 
+See also: [XIP timer and audio labels](xip-timer-audio-labels.md).
+
 ## Three different indices
 
 | Index | Bounded instruction and type | PC base | Unpacked file range |

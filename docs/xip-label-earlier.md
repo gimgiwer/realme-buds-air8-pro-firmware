@@ -17,6 +17,8 @@ This pass types **318 bytes** of the **1.1.0.90** unpacked image. Fourteen NUL-t
 | `0x1a19a8..0x1a19b1` | 9 | Name `QC_AMING` on a separate low-battery sound repeat timer. |
 | `0x1a1aac..0x1a1ac9` | 29 | Two thread names: `app_thread` and `app_audio_thread`. |
 
+See also: [XIP codec HAL audio labels](xip-codec-hal-labels.md).
+
 ## Same bytes, two uses in ANC
 
 The thread descriptor at file `0x205a50` points to the full `app_anc` name at `0x1a18e0`. The module registrar instead loads the pointer at `0x0c0f719e` and passes it at `0x0c0f71ac`: this pointer targets **four bytes later**, at `0x1a18e4`, spelling `anc`. The registrar saves it in the runtime table at `0x200e7204`.

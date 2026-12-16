@@ -4,6 +4,8 @@ English | [Русский](cp0-tail.ru.md)
 
 In firmware **1.1.0.90**, call-frame resizing, CVSD shims and the shared PCM loss-concealment path have entries in CP text slot 0. The evidence below covers unpacked file offsets `[0x026806, 0x02b1d8)`, corresponding to CP instruction addresses `[0x002096de, 0x0020e0b0)`. These are static call paths, not observations of calls or audio on a device.
 
+See also: [Resident codec-overlay audio utilities](cp0-audio-utilities.md).
+
 ## Entrypoints behind XIP veneers
 
 The MCU calls the XIP veneers in the middle column. Each saves `r0`, loads an odd CP target from the word at veneer +12, transfers it to `ip`, restores `r0` and branches with `bx ip`. The table lists even instruction addresses, without the Thumb bit. The last column gives one verified `bl` or tail branch per root.

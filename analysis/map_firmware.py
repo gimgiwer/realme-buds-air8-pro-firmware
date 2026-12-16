@@ -285,6 +285,8 @@ def walk_contexts(d, rows):
     ]
     # Tail audio allocator and processing entries with XIP / upper-RAM witnesses.
     main_roots += [0x200C3D08, 0x200C3D14, 0x200C3D6C, 0x200C438C]
+    # Verified double-precision reduction target of the RAM2 veneer.
+    main_roots += [0x0C1B32A8]
     # Module-1 prompt callback installed by the ordinary audio service.
     main_roots += [0x0C0FF8FC]
     # Call-audio plugin callbacks and timing helpers reached via XIP veneers.
@@ -328,6 +330,8 @@ def walk_contexts(d, rows):
     tables = {1:(0x50C28,0x002011F8),4:(0x50ED8,0x00201284),
               6:(0x59C2C,0x00208C6C),8:(0x5A674,0x00200B88)}
     cp0_roots = [
+        # Nominal MCU veneers into CP0 sample headroom and RMS.
+        0x00207F38, 0x00207FE4, 0x00208088,
         0x00200B84, 0x00205670, 0x00207698, 0x002056F0, 0x00205730,
         0x002070C4, 0x002071C4, 0x0020722C, 0x002075B8, 0x00207638,
         0x00207644, 0x0020771C, 0x00207668, 0x00207694, 0x00207690,

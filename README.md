@@ -73,6 +73,12 @@ OTA image for firmware `1.1.0.90`, reported by the repository author as captured
 - [Peripheral initializer records](docs/init-peripheral-tail.md).
 - [LHDC v5 nominal DSP kernels](docs/cp8-dsp-code.md).
 - [RAM2 tail utility routines](docs/ram2-tail.md).
+- [Small sensor-hub records](docs/sensor-small-records.md).
+- [Resident codec-overlay audio utilities](docs/cp0-audio-utilities.md).
+- [XIP timer and audio labels](docs/xip-timer-audio-labels.md).
+- [XIP codec HAL audio labels](docs/xip-codec-hal-labels.md).
+- [RAM2 terminal audio structures](docs/ram2-final-audio.md).
+- [SBC and AAC overlay data](docs/sbc-aac-data.md).
 
 ## File metadata
 
@@ -243,6 +249,12 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Начальные записи периферии](docs/init-peripheral-tail.ru.md).
 - [Штатные ядра DSP LHDC v5](docs/cp8-dsp-code.ru.md).
 - [Вспомогательные функции в конце RAM2](docs/ram2-tail.ru.md).
+- [Малые записи sensor_hub](docs/sensor-small-records.ru.md).
+- [Аудиофункции базового оверлея CP](docs/cp0-audio-utilities.ru.md).
+- [Метки таймеров и аудио в XIP](docs/xip-timer-audio-labels.ru.md).
+- [Аудиометки HAL кодека в XIP](docs/xip-codec-hal-labels.ru.md).
+- [Аудиоструктуры конечного участка RAM2](docs/ram2-final-audio.ru.md).
+- [Данные оверлеев SBC и AAC](docs/sbc-aac-data.ru.md).
 
 OTA: **1 454 206 байт**, 19 потоков LZMA1. После распаковки: **2 377 308 байт**. Идентификатор изделия `0x066C12`, контрольная сумма контейнера `0x4E9CC64B`. [Хеши и пример распаковки](#file-metadata). [Статическая проверка](#reproduce-the-static-checks) читает файл и не запускает прошивку.
 

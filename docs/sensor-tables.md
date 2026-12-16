@@ -12,6 +12,8 @@ See also: [Sensor library dispatch](sensor0-code.md).
 
 See also: [Sensor segment 2 data](sensor2-data.md).
 
+See also: [Small sensor-hub records](sensor-small-records.md).
+
 ## FFT descriptors, permutation, and coefficients
 
 The real-FFT initializer at `0x00541094` selects sizes 128, 256, and 512.

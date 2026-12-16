@@ -6,6 +6,8 @@ In **1.1.0.90** the MCU keeps a linked list of encoded frames **before** the CP 
 
 See also: [Codec data tables](codec-data-map.md).
 
+See also: [SBC and AAC overlay data](sbc-aac-data.md).
+
 ## Reading the 14 operations
 
 Indices are zero-based. Operation *n* is the Thumb word at descriptor offset `0x28 + 4n`, or at `0x50 + 4n` relative to the main context `0x201002d8`. These are **behavioral labels**, not reconstructed source symbols. Addresses are instruction aliases. The [descriptor checker](../analysis/verify_cp_audio.py) prints all 56 targets.

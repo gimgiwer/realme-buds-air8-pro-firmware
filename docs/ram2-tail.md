@@ -4,6 +4,8 @@ English | [Русский](ram2-tail.ru.md) · [Firmware map](firmware-map.md) �
 
 Verified islands within unpacked file range `0x015790..0x019b88` of firmware **1.1.0.90**. In the Main RAM2 instruction view, physical file offset `0x00b5a8` corresponds to `0x002b9b20`; in the load view used by the static walker it corresponds to `0x200b9b20`. Add `0x1fe00000` to an instruction-side address to obtain the corresponding load-view address. File intervals are half-open. No target code was executed.
 
+See also: [RAM2 terminal audio structures](ram2-final-audio.md).
+
 ## Six consumed half-window arrays
 
 The selector described in [RAM2 utilities](ram2-utilities.md) returns seven possible table pointers. The checked transform initializer at `0x0c0e4480` actually uses six frame/transform pairs, calls the selector through `0x0c0e45da`, and converts the signed halfwords to float. At `0x0c0e45fe..0x0c0e463a` its loop starts at table index 0 and includes index **N/2** for transform size **N**. The next zero halfword in the file is outside the consumed array and is not included in the annotations.
