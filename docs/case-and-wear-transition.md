@@ -4,6 +4,8 @@ English | [Русский](case-and-wear-transition.ru.md) · [Case debounce](pe
 
 In 1.1.0.90 a debounced case-related event can change the **mode of the wear classifier**, not just the application case state. The two values are stored separately and do not use the same numbering. This is a static path through the earbud firmware; high and low below describe the software sample levels, not the physical position of the lid or whether the bud is worn.
 
+See also: [Capsensor calibration arithmetic](capsensor-calibration-arithmetic.md).
+
 ## From the local case handler to the wear worker
 
 | Ordinary branch | Effect on application case state | Immediate and delayed wear mode |

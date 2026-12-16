@@ -133,6 +133,12 @@ OTA image for firmware `1.1.0.90`, reported by the repository author as captured
 - [Local call PCM gain processing](docs/main-call-gain-processing.md).
 - [Local prompt sample worker](docs/xip-prompt-sample-worker.md).
 - [Local case or wear state transition](docs/case-and-wear-transition.md).
+- [CP0 spectral means and residual restore](docs/cp0-local-spectral-reduction.md).
+- [AAC local PCM staging](docs/aac-pcm-local-staging.md).
+- [Sensor wind metric smoothing](docs/sensor-wind-metric-smoothing.md).
+- [Call playback readiness and PCM staging](docs/main-call-playback-readiness.md).
+- [Capsensor calibration arithmetic](docs/capsensor-calibration-arithmetic.md).
+- [Local prompt gain targets](docs/xip-prompt-playback-fade.md).
 
 ## File metadata
 
@@ -363,6 +369,12 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Локальное усиление PCM для звонков](docs/main-call-gain-processing.ru.md).
 - [Локальная обработка отсчётов подсказки](docs/xip-prompt-sample-worker.ru.md).
 - [Локальный переход состояния кейса или ношения](docs/case-and-wear-transition.ru.md).
+- [Спектральные средние и восстановление сигнала на CP0](docs/cp0-local-spectral-reduction.ru.md).
+- [Подготовка PCM на выходе AAC](docs/aac-pcm-local-staging.ru.md).
+- [Сглаживание метрики ветра в sensor_hub](docs/sensor-wind-metric-smoothing.ru.md).
+- [Готовность звонкового тракта и подготовка PCM](docs/main-call-playback-readiness.ru.md).
+- [Арифметика калибровки ёмкостного датчика](docs/capsensor-calibration-arithmetic.ru.md).
+- [Целевое усиление звуковых подсказок](docs/xip-prompt-playback-fade.ru.md).
 
 OTA: **1 454 206 байт**, 19 потоков LZMA1. После распаковки: **2 377 308 байт**. Идентификатор изделия `0x066C12`, контрольная сумма контейнера `0x4E9CC64B`. [Хеши и пример распаковки](#file-metadata). [Статическая проверка](#reproduce-the-static-checks) читает файл и не запускает прошивку.
 

@@ -93,6 +93,7 @@ def walk_contexts(d, rows):
     }
     # Bounds are from the referenced reports/checkers, never guessed by a scan.
     relative_tables = {
+        ("Main XIP before sensor", 0x0C0E09BA): (0x0C89BE, 5, 1),
         ("Main XIP before sensor", 0x0C0E13E4): (0x0C93E8, 9, 2),
         ("Sensor segment 4", 0x4C071C): (0x1E7F2C, 8, 1),
         ("Sensor segment 4", 0x4C18E6): (0x1E90F6, 5, 1),

@@ -8,6 +8,8 @@ The addresses below refer to the sensor Thumb instruction view or resident data.
 
 See also: [Sensor segment 5 data](sensor5-data.md).
 
+See also: [Sensor wind metric smoothing](sensor-wind-metric-smoothing.md).
+
 ## Two additional named entries
 
 | Name | Entry | File offset | Direct call | Diagnostic reference |

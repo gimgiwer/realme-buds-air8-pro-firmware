@@ -4,6 +4,8 @@ English | [Русский](cp0-voice-analysis-arithmetic.ru.md) · [Beamformer c
 
 In firmware **1.1.0.90**, the ordinary `bf_3mic_vpu` callback calls its local ANF worker at `0x00204b2c` from `0x002057a2`. One processing branch builds a per-bin complex coefficient and a separate real score, then subtracts a predicted complex contribution. These are local spectral operations, not a reconstruction of physical microphone channels or an observed response.
 
+See also: [CP0 spectral means and residual restore](cp0-local-spectral-reduction.md).
+
 ## Row layout and two different normalizations
 
 At `0x00204d78..0x00204d84` the caller passes the two spectra to the statistic updater with its operands ordered **reference R first, target T second**. The update has four binary32 fields in each 16-byte row: power of R, power of T, real cross term and imaginary cross term. The observation used for its cross term has the sign of `R × conj(T)`, not `T × conj(R)`. Here “reference” and “target” are names for this caller's operands.

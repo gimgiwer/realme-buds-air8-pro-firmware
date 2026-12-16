@@ -28,6 +28,8 @@ uint32_t finish_full_prompt(uint8_t *out, const uint8_t *scratch,
 }
 ```
 
+See also: [Local prompt gain targets](xip-prompt-playback-fade.md).
+
 ## Bounds and branch effects
 
 - **One normal half-buffer.** Setup sets DMA size to 2,048 bytes and installs the Thumb callback `0x0c1aab69`. AudioFlinger copies the size into its stream state, halves it at `0x0c1a59ae`, and calls the stored callback at `0x0c1a59b6` with **1,024 bytes** on the checked playback route. The prompt callback requests half of that size from its decoder and tests for a full result. The ordinary expansion starts at index 255, reads signed halfwords from byte offsets 510 down to 0, and writes words from offsets 1,020 down to 0. It reads no more than 512 compact bytes and writes exactly 1,024 output bytes on that branch. Backward traversal keeps the wider stores from overwriting unread lower halfwords.

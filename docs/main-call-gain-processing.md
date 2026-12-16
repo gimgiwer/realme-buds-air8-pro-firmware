@@ -4,6 +4,8 @@ English | [Русский](main-call-gain-processing.ru.md) · [Playback EQ pres
 
 The direct call-playback equalizer in **1.1.0.90** turns the preset's dB value into a binary32 multiplier **before** its biquads. The checked presets produce approximately **0.08912563** and **0.22386265**. These are local input scalars, not user volume steps, complete EQ gains, or measured output levels.
 
+See also: [Call playback readiness and PCM staging](main-call-playback-readiness.md).
+
 ## From the preset to the stored scalar
 
 The constructor at `0x0c100392..0x0c1003fe` chooses between the two known header offsets. At `0x0c0e1a34..0x0c0e1a4a` the initializer reads the binary32 dB field at preset offset `+0x04`, multiplies by the literal `0x3d4ccccd` (binary32 0.05), and calls the upper-SRAM arithmetic helper `0x0035edf8` through `0x0c1b5f50`. Its binary32 result is stored at EQ state offset `+0x14`.

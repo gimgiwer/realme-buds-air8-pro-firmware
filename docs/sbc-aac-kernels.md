@@ -4,6 +4,8 @@ English | [Русский](sbc-aac-kernels.ru.md) · [Overlay data and backend s
 
 Firmware **1.1.0.90** contains three **local** PCM widening loops in the SBC and AAC-LC CP overlays. These are separate from the [MCU-side widening loop](codec-pcm.md). Two AAC arena callbacks also have proven indirect callers in the local wrapper. This pass does not inspect the decoder bodies beyond the ROM boundary.
 
+See also: [AAC local PCM staging](aac-pcm-local-staging.md).
+
 ## PCM before the output slot is published
 
 These branches check the configured output-width byte at context +5 and stream-width byte at +0x2d. The widening branches below require **both** to equal 24. That is a code condition, not evidence that the stock SBC or AAC configuration takes it. The [common setup](codec-pcm.md) normally replaces the stream-width byte from the SBC or AAC record with 16.
