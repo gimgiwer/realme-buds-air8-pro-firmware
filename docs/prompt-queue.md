@@ -4,6 +4,8 @@ English | [Русский](prompt-queue.ru.md) · [Embedded audio](prompt-assets
 
 In **1.1.0.90** a sound ID, a queue request type and a thread signal are three separate values. Identical queued requests are normally coalesced, but sound IDs **0x45 and 0x46** are exceptions. A debug name is not proof of an audible prompt. Addresses are Thumb XIP addresses unless stated otherwise.
 
+See also: [Playback timing flag and prompt protection timer](xip-playback-timer-records.md).
+
 ## Which requests survive
 
 The call at `0x0c0ffac6` reaches setup `0x0c1ac104`. It creates a pool from the first two words of `0x2c24c954` (8 blocks of 12 bytes), initializes a linked list and starts `app_prompt_handler` at `0x0c1ac1c0`. The pool handle is at `0x2013c580`, the list handle at `0x2013c4f8`. Eight is the configured pool size, not a measured queue depth. Each request is copied as three words.

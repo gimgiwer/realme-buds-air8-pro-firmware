@@ -8,6 +8,8 @@ See also: [EQ coefficient installation](eq-installation.md).
 
 See also: [Playback EQ reference and header offset](xip-playback-eq-reference-preset.md).
 
+See also: [Equalizer sine and cosine kernels](xip-f32-eq-trig-kernels.md).
+
 ## How records get combined
 
 - At `0x0c1a39c0` a dispatch helper calls `0x0c1a38c0`, which copies **`0x28c` bytes** (652) from the supplied configuration. This is exactly `12 + 40 × 16`; the copy length does not imply all 40 positions are occupied. The first 12 bytes are two floats and a signed count, read at offsets 0, 4 and 8. The 16-byte entries begin at `+0x0c`.

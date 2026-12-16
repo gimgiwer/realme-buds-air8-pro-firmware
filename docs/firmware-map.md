@@ -69,7 +69,7 @@ Seeds include reset, visible exception pointers, previously checked audio/DSP an
 
 | Context | Roots | Roots + distinct direct call targets | Instructions visited | Distinct bytes visited |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 292 | 3503 | 202817 | 553666 |
+| Main MCU | 295 | 3506 | 202853 | 553754 |
 | Sensor hub | 53 | 518 | 51104 | 150550 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
@@ -110,6 +110,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [EQ coefficient installation](eq-installation.md)
 - [Six-band EQ overlay and gain caps](xip-playback-six-band-overlay.md)
 - [Playback EQ reference and header offset](xip-playback-eq-reference-preset.md)
+- [Equalizer sine and cosine kernels](xip-f32-eq-trig-kernels.md)
 - [Audio data near the end of XIP](xip-audio-tail.md)
 - [Dynamic EQ level and gain smoothing](xip-dynamic-eq-gain-update.md)
 - [Dynamic EQ blend and release](ram2-playback-dynamic-eq-blend.md)
@@ -226,6 +227,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 
 **Voice prompts and local audio controls**
 
+- [Playback timing flag and prompt protection timer](xip-playback-timer-records.md)
 - [Voice prompt source records](xip-prompt-source-records.md)
 - [Local prompt playback configuration](xip-prompt-playback-config.md)
 - [Local prompt sample worker](xip-prompt-sample-worker.md)
@@ -313,6 +315,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Sensor event and echo filter workspaces](sensor-event-aec-workspaces.md)
 - [Sensor event FFT plan and generated twiddles](sensor-event-fft-plan.md)
 - [Sensor window power and reference level](sensor-event-window-power.md)
+- [Sensor window energy by hop phase](sensor-window-overlap-energy.md)
 
 </details>
 
@@ -333,6 +336,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [LLAC synthesis window data](cp6-coefficients.md)
 - [LLAC DSP code boundaries](cp6-dsp-code.md)
 - [LLAC eight-pair transform and rounding](cp6-radix8-butterfly.md)
+- [LLAC 15-pair stage: outputs 0, 5 and 10](cp6-radix15-third-harmonics.md)
 - [LLAC numeric table consumers](cp6-numeric-tables.md)
 - [LLAC synthesis state and scalars](cp6-synthesis-state.md)
 - [LLAC post-transform arithmetic](cp6-post-transform-math.md)
@@ -354,6 +358,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [LHDC v5 three-way combination and signed shifts](cp8-radix3-combination.md)
 - [LHDC v5 final radix-4 stages](cp8-radix4-final-combination.md)
 - [LHDC v5 comparison with a direct 240-point transform](cp8-r240-numeric-check.md)
+- [LHDC v5 transform with reconstructed coefficients](cp8-r240-twiddle-replay.md)
 
 **EQ, gain and spatial audio**
 
@@ -382,6 +387,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [CP0 scalar output and optional complex phase](cp0-complex-phase-restoration.md)
 - [CP0 logarithmic magnitudes and source order](cp0-voice-log-magnitude.md)
 - [CP0 local voice statistics](cp0-voice-statistic-update.md)
+- [CP0 adaptation of two level estimates](cp0-anf-dual-level-adaptation.md)
 - [CP0 local voice analysis arithmetic](cp0-voice-analysis-arithmetic.md)
 - [CP0 spectral means and residual restore](cp0-local-spectral-reduction.md)
 - [CP0 spectral statistics and reset gate](cp0-spectral-normalization.md)

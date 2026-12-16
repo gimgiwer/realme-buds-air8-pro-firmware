@@ -4,6 +4,8 @@ English | [Русский](cp8-r240-numeric-check.ru.md) · [Synthesis context](
 
 Do the recovered permutations, signs and stage scales fit together? With the stock 1.1.0.90 gather order, **all 240 outputs** of each of four synthetic inputs agree with a normalized forward discrete Fourier transform to within five integer units per component in this host calculation. Replacing only the gather order with the identity order raises the largest discrepancy for the mixed input from about 5 to **169,351**. This tests the interpretation of the arithmetic, not the output of the earbuds.
 
+See also: [LHDC v5 transform with reconstructed coefficients](cp8-r240-twiddle-replay.md).
+
 ## What is joined
 
 1. The 48 bytes at `[0x05a6d8,0x05a708)` give the base indices p. In order they are i + 4j + 16k, with i and j from 0 to 3 and k from 0 to 2 changing fastest. Each p gathers p + 48m for m from 0 to 4. Every input occurs once.

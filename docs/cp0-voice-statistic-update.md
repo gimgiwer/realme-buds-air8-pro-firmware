@@ -8,6 +8,8 @@ See also: [CP0 local voice analysis arithmetic](cp0-voice-analysis-arithmetic.md
 
 See also: [CP0 reference spectra and residual selection](cp0-cross-spectrum-cancellation.md).
 
+See also: [CP0 adaptation of two level estimates](cp0-anf-dual-level-adaptation.md).
+
 ## Two records for each complex bin
 
 The callback passes two complex spectra in r1/r2, the scalar mask from module +0x124 in r3, and an output pointer from module +0x13c as the fifth argument. The worker's context has the count at +0, pointers to statistic arrays A and B at +4 and +8, and a parameter-block pointer at +0xc. Each input complex pair is eight bytes; each statistic row is four binary32 values (**16 bytes**). In both arrays the slots are ordered **power of X, power of Y, real cross term, imaginary cross term**, where the cross term is `X × conj(Y)`.

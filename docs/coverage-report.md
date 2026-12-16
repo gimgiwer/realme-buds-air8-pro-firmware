@@ -10,9 +10,9 @@ The last main region starts with the NUL-terminated ASCII build record at `0x244
 
 | Physical region | File range | Documented data | Bounded opaque | Thumb candidate | Conflict | Unclassified | Total |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Main XIP before sensor | `0x05bc6c..0x1c8e10` | 92118 | 0 | 508196 | 0 | 895146 | 1495460 |
+| Main XIP before sensor | `0x05bc6c..0x1c8e10` | 92254 | 0 | 508284 | 0 | 894922 | 1495460 |
 | Main RAM2 | `0x00b5a8..0x019b88` | 5012 | 0 | 15930 | 0 | 37906 | 58848 |
-| Main XIP after sensor | `0x1fbf74..0x23e104` | 230276 | 11088 | 0 | 0 | 29372 | 270736 |
+| Main XIP after sensor | `0x1fbf74..0x23e104` | 230296 | 11088 | 0 | 0 | 29352 | 270736 |
 | Main RAM1 | `0x0020b0..0x00b5a8` | 1453 | 308 | 11776 | 0 | 24599 | 38136 |
 | Sensor segment 0 | `0x1c8ea0..0x1e0c80` | 1009 | 0 | 77496 | 0 | 19255 | 97760 |
 | Sensor segment 2 | `0x1e0ca0..0x1e780c` | 15922 | 0 | 0 | 0 | 11578 | 27500 |
@@ -23,7 +23,7 @@ The last main region starts with the NUL-terminated ASCII build record at `0x244
 | CP data 8 | `0x05a4cc..0x05bc60` | 3924 | 0 | 0 | 0 | 2112 | 6036 |
 | Sensor segment 5 | `0x1fa36c..0x1fbef8` | 5325 | 0 | 0 | 0 | 1727 | 7052 |
 | CP resident | `0x01d0c8..0x01dc40` | 40 | 0 | 1204 | 0 | 1692 | 2936 |
-| CP text 0 | `0x01dca8..0x02b3b8` | 978 | 0 | 52474 | 0 | 1604 | 55056 |
+| CP text 0 | `0x01dca8..0x02b3b8` | 998 | 0 | 52474 | 0 | 1584 | 55056 |
 | CP text 6 | `0x02d13c..0x039884` | 224 | 0 | 49374 | 0 | 1418 | 51016 |
 | Early main XIP | `0x000010..0x0020b0` | 0 | 0 | 7242 | 0 | 1110 | 8352 |
 | CP text 8 | `0x039888..0x042168` | 280 | 0 | 33970 | 0 | 790 | 35040 |
@@ -54,7 +54,7 @@ The last main region starts with the NUL-terminated ASCII build record at `0x244
 | CP data 9 | `0x05bc60..0x05bc64` | 4 | 0 | 0 | 0 | 0 | 4 |
 | CP data 10 | `0x05bc64..0x05bc68` | 4 | 0 | 0 | 0 | 0 | 4 |
 | CP data 11 | `0x05bc68..0x05bc6c` | 4 | 0 | 0 | 0 | 0 | 4 |
-| Total |  | 400912 | 73736 | 848198 | 0 | 1054462 | 2377308 |
+| Total |  | 401088 | 73736 | 848286 | 0 | 1054198 | 2377308 |
 
 ## Largest individual unclassified ranges
 

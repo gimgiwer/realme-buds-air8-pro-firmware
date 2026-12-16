@@ -358,7 +358,6 @@ def walk_contexts(d, rows):
                    0x0C1086EC, 0x0C108770, 0x0C1089A8, 0x0C1089D0]
     # Verified normal call state readers and playback EQ.
     main_roots += [0x0C0EAB8C, 0x0C0EAB98, 0x0C0E1A20, 0x0C0E1CF4]
-    # Module-1 prompt callback installed by the ordinary audio service.
     # Dynamic EQ is reached through the RAM2 veneer at 0x002c4850.
     dynamic_eq = unpack_from("<I", d, 0x0162E4)[0]
     if dynamic_eq != 0x0C0DE815:
@@ -368,6 +367,12 @@ def walk_contexts(d, rows):
     if dynamic_eq_target != 0x0C0DEF05:
         raise ValueError("Unexpected dynamic EQ target setter")
     main_roots += [dynamic_eq, dynamic_eq_target]
+    # Playback timer and prompt protector records; the getter is called at 0x0c104af8.
+    local_timers = [unpack_from("<I", d, off)[0] for off in (0x20BD30, 0x23499C)]
+    if local_timers != [0x0C1A785D, 0x0C1AAB0D]:
+        raise ValueError("Unexpected local playback timer callbacks")
+    main_roots += [*local_timers, 0x0C1A9D48]
+    # Module-1 prompt callback installed by the ordinary audio service.
     main_roots += [0x0C0FF8FC]
     # Call-audio plugin callbacks and timing helpers reached via XIP veneers.
     main_roots += [

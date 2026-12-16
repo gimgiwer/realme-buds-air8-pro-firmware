@@ -69,7 +69,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 | Контекст | Начальные точки | Начальные точки и уникальные цели прямых вызовов | Инструкции | Уникальные байты |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 292 | 3503 | 202817 | 553666 |
+| Main MCU | 295 | 3506 | 202853 | 553754 |
 | Sensor hub | 53 | 518 | 51104 | 150550 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
@@ -110,6 +110,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Установка коэффициентов EQ](eq-installation.ru.md)
 - [Добавление шести полос эквалайзера и пределы усиления](xip-playback-six-band-overlay.ru.md)
 - [Опорный профиль эквалайзера и поправка усиления](xip-playback-eq-reference-preset.ru.md)
+- [Вычисление синуса и косинуса для эквалайзера](xip-f32-eq-trig-kernels.ru.md)
 - [Данные аудиотракта в конце XIP](xip-audio-tail.ru.md)
 - [Уровень и сглаживание усиления динамического эквалайзера](xip-dynamic-eq-gain-update.ru.md)
 - [Смешивание и отключение динамического эквалайзера](ram2-playback-dynamic-eq-blend.ru.md)
@@ -226,6 +227,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 **Голосовые подсказки и управление звуком**
 
+- [Флаг времени воспроизведения и защитный таймер подсказок](xip-playback-timer-records.ru.md)
 - [Записи источников голосовых подсказок](xip-prompt-source-records.ru.md)
 - [Локальная настройка воспроизведения подсказок](xip-prompt-playback-config.ru.md)
 - [Локальная обработка отсчётов подсказки](xip-prompt-sample-worker.ru.md)
@@ -313,6 +315,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Рабочая память обработки событий и эхокомпенсации](sensor-event-aec-workspaces.ru.md)
 - [План БПФ для событий и расчёт поворотных множителей](sensor-event-fft-plan.ru.md)
 - [Мощность оконного сигнала и опорный уровень](sensor-event-window-power.ru.md)
+- [Энергия перекрывающихся окон по фазам шага](sensor-window-overlap-energy.ru.md)
 
 </details>
 
@@ -333,6 +336,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Таблицы синтеза LLAC](cp6-coefficients.ru.md)
 - [Границы кода DSP LLAC](cp6-dsp-code.ru.md)
 - [Преобразование восьми пар и округление в LLAC](cp6-radix8-butterfly.ru.md)
+- [Этап LLAC из 15 пар: выходы 0, 5 и 10](cp6-radix15-third-harmonics.ru.md)
 - [Потребители числовых таблиц LLAC](cp6-numeric-tables.ru.md)
 - [Состояние и коэффициенты синтеза LLAC](cp6-synthesis-state.ru.md)
 - [Арифметика LLAC после преобразования](cp6-post-transform-math.ru.md)
@@ -354,6 +358,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Объединение трёх групп и знаковые сдвиги в LHDC v5](cp8-radix3-combination.ru.md)
 - [Последние этапы БПФ по основанию 4 в LHDC v5](cp8-radix4-final-combination.ru.md)
 - [Сверка LHDC v5 с прямым 240-точечным преобразованием](cp8-r240-numeric-check.ru.md)
+- [Преобразование LHDC v5 с восстановленными коэффициентами](cp8-r240-twiddle-replay.ru.md)
 
 **Эквалайзер, усиление и пространственный звук**
 
@@ -382,6 +387,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Скалярный выход и необязательное восстановление фазы на CP0](cp0-complex-phase-restoration.ru.md)
 - [Логарифмы модулей и порядок источников CP0](cp0-voice-log-magnitude.ru.md)
 - [Обновление голосовых статистик CP0](cp0-voice-statistic-update.ru.md)
+- [Адаптация двух оценок уровня на CP0](cp0-anf-dual-level-adaptation.ru.md)
 - [Локальная арифметика анализа голоса на CP0](cp0-voice-analysis-arithmetic.ru.md)
 - [Спектральные средние и восстановление сигнала на CP0](cp0-local-spectral-reduction.ru.md)
 - [Спектральная статистика CP0 и условие сброса](cp0-spectral-normalization.ru.md)

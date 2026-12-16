@@ -4,6 +4,8 @@ English | [Русский](cp6-radix8-butterfly.ru.md) · [Mixed-radix layout](c
 
 Stock **1.1.0.90** CP6 uses a binary32 eight-point complex butterfly in the 240-sample synthesis branch. The kernel writes the eight pairs back in place. Its signs match a **forward**, unnormalized eight-point DFT, but its results follow separately rounded sums and fused final operations rather than exact DFT arithmetic. This is one local stage, not the complete 120-pair transform or measured playback.
 
+See also: [LLAC 15-pair stage: outputs 0, 5 and 10](cp6-radix15-third-harmonics.md).
+
 ## Call, reads and stores
 
 After the [15-by-8 gather](cp6-dsp-code.md#exact-gather-and-transpose), the fifteen calls from `0x002055ec` through `0x0020565c` enter `0x002032d8` on consecutive 64-byte groups. The kernel reads two binary32 words per pair from offsets 0 through `0x3c` before the first output store. Its last instruction is `bx lr` at `0x0020344c`. The output is stored at the natural eight pair offsets even though the float stores are interleaved. The subsequent transpose starts at `0x00205660`.

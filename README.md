@@ -44,6 +44,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [LLAC synthesis window data](docs/cp6-coefficients.md).
 - [LLAC DSP code boundaries](docs/cp6-dsp-code.md).
 - [LLAC eight-pair transform and rounding](docs/cp6-radix8-butterfly.md).
+- [LLAC 15-pair stage: outputs 0, 5 and 10](docs/cp6-radix15-third-harmonics.md).
 - [LLAC numeric table consumers](docs/cp6-numeric-tables.md).
 - [LLAC synthesis state and scalars](docs/cp6-synthesis-state.md).
 - [LLAC post-transform arithmetic](docs/cp6-post-transform-math.md).
@@ -68,6 +69,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [LHDC v5 three-way combination and signed shifts](docs/cp8-radix3-combination.md).
 - [LHDC v5 final radix-4 stages](docs/cp8-radix4-final-combination.md).
 - [LHDC v5 comparison with a direct 240-point transform](docs/cp8-r240-numeric-check.md).
+- [LHDC v5 transform with reconstructed coefficients](docs/cp8-r240-twiddle-replay.md).
 
 </details>
 
@@ -88,6 +90,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [Six-band EQ overlay and gain caps](docs/xip-playback-six-band-overlay.md).
 - [Playback EQ reference and header offset](docs/xip-playback-eq-reference-preset.md).
 - [Equalizer coefficient preparation](docs/eq-coefficients.md): parameter records, band bounds, and generated coefficient blocks.
+- [Equalizer sine and cosine kernels](docs/xip-f32-eq-trig-kernels.md).
 - [Audio data near the end of XIP](docs/xip-audio-tail.md).
 - [Dynamic EQ level and gain smoothing](docs/xip-dynamic-eq-gain-update.md).
 - [Dynamic EQ blend and release](docs/ram2-playback-dynamic-eq-blend.md).
@@ -191,6 +194,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [CP0 scalar output and optional complex phase](docs/cp0-complex-phase-restoration.md).
 - [CP0 logarithmic magnitudes and source order](docs/cp0-voice-log-magnitude.md).
 - [CP0 local voice statistics](docs/cp0-voice-statistic-update.md).
+- [CP0 adaptation of two level estimates](docs/cp0-anf-dual-level-adaptation.md).
 - [CP0 local voice analysis arithmetic](docs/cp0-voice-analysis-arithmetic.md).
 - [CP0 spectral means and residual restore](docs/cp0-local-spectral-reduction.md).
 - [CP0 spectral statistics and reset gate](docs/cp0-spectral-normalization.md).
@@ -320,6 +324,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Sensor event and echo filter workspaces](docs/sensor-event-aec-workspaces.md).
 - [Sensor event FFT plan and generated twiddles](docs/sensor-event-fft-plan.md).
 - [Sensor window power and reference level](docs/sensor-event-window-power.md).
+- [Sensor window energy by hop phase](docs/sensor-window-overlap-energy.md).
 
 </details>
 
@@ -356,6 +361,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 
 - [Embedded prompt audio](docs/prompt-assets.md): SBC banks and the verified resource catalogue.
 - [Voice prompt queue](docs/prompt-queue.md).
+- [Playback timing flag and prompt protection timer](docs/xip-playback-timer-records.md).
 - [Voice prompt source records](docs/xip-prompt-source-records.md).
 - [Local prompt playback configuration](docs/xip-prompt-playback-config.md).
 - [Local prompt sample worker](docs/xip-prompt-sample-worker.md).
@@ -545,6 +551,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Таблицы синтеза LLAC](docs/cp6-coefficients.ru.md).
 - [Границы кода DSP LLAC](docs/cp6-dsp-code.ru.md).
 - [Преобразование восьми пар и округление в LLAC](docs/cp6-radix8-butterfly.ru.md).
+- [Этап LLAC из 15 пар: выходы 0, 5 и 10](docs/cp6-radix15-third-harmonics.ru.md).
 - [Потребители числовых таблиц LLAC](docs/cp6-numeric-tables.ru.md).
 - [Состояние и коэффициенты синтеза LLAC](docs/cp6-synthesis-state.ru.md).
 - [Арифметика LLAC после преобразования](docs/cp6-post-transform-math.ru.md).
@@ -569,6 +576,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Объединение трёх групп и знаковые сдвиги в LHDC v5](docs/cp8-radix3-combination.ru.md).
 - [Последние этапы БПФ по основанию 4 в LHDC v5](docs/cp8-radix4-final-combination.ru.md).
 - [Сверка LHDC v5 с прямым 240-точечным преобразованием](docs/cp8-r240-numeric-check.ru.md).
+- [Преобразование LHDC v5 с восстановленными коэффициентами](docs/cp8-r240-twiddle-replay.ru.md).
 
 </details>
 
@@ -589,6 +597,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Добавление шести полос эквалайзера и пределы усиления](docs/xip-playback-six-band-overlay.ru.md).
 - [Опорный профиль эквалайзера и поправка усиления](docs/xip-playback-eq-reference-preset.ru.md).
 - [Подготовка коэффициентов EQ](docs/eq-coefficients.ru.md): структура параметров, лимит полос и блоки коэффициентов.
+- [Вычисление синуса и косинуса для эквалайзера](docs/xip-f32-eq-trig-kernels.ru.md).
 - [Данные аудиотракта в конце XIP](docs/xip-audio-tail.ru.md).
 - [Уровень и сглаживание усиления динамического эквалайзера](docs/xip-dynamic-eq-gain-update.ru.md).
 - [Смешивание и отключение динамического эквалайзера](docs/ram2-playback-dynamic-eq-blend.ru.md).
@@ -692,6 +701,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Скалярный выход и необязательное восстановление фазы на CP0](docs/cp0-complex-phase-restoration.ru.md).
 - [Логарифмы модулей и порядок источников CP0](docs/cp0-voice-log-magnitude.ru.md).
 - [Обновление голосовых статистик CP0](docs/cp0-voice-statistic-update.ru.md).
+- [Адаптация двух оценок уровня на CP0](docs/cp0-anf-dual-level-adaptation.ru.md).
 - [Локальная арифметика анализа голоса на CP0](docs/cp0-voice-analysis-arithmetic.ru.md).
 - [Спектральные средние и восстановление сигнала на CP0](docs/cp0-local-spectral-reduction.ru.md).
 - [Спектральная статистика CP0 и условие сброса](docs/cp0-spectral-normalization.ru.md).
@@ -821,6 +831,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Рабочая память обработки событий и эхокомпенсации](docs/sensor-event-aec-workspaces.ru.md).
 - [План БПФ для событий и расчёт поворотных множителей](docs/sensor-event-fft-plan.ru.md).
 - [Мощность оконного сигнала и опорный уровень](docs/sensor-event-window-power.ru.md).
+- [Энергия перекрывающихся окон по фазам шага](docs/sensor-window-overlap-energy.ru.md).
 
 </details>
 
@@ -857,6 +868,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 
 - [Встроенные аудиоподсказки](docs/prompt-assets.ru.md): банки SBC и проверенный каталог ресурсов.
 - [Очередь аудиоподсказок](docs/prompt-queue.ru.md).
+- [Флаг времени воспроизведения и защитный таймер подсказок](docs/xip-playback-timer-records.ru.md).
 - [Записи источников голосовых подсказок](docs/xip-prompt-source-records.ru.md).
 - [Локальная настройка воспроизведения подсказок](docs/xip-prompt-playback-config.ru.md).
 - [Локальная обработка отсчётов подсказки](docs/xip-prompt-sample-worker.ru.md).

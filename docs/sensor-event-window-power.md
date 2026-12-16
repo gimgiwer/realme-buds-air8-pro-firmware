@@ -4,6 +4,8 @@
 
 Static trace of the stock 1.1.0.90 sensor event path. This follows the stored window into the environment detector's denominator and separates that normalization from the packed-power calculation. Numerical results below are host calculations, not measured acoustics or firmware execution.
 
+See also: [Sensor window energy by hop phase](sensor-window-overlap-energy.md).
+
 ## Window coefficients and RMS
 
 The constructor puts 120 at event object `E+0x18` and 256 at `E+0x40` (`0x004c8810`, `0x004c881e..0x004c882c`). The call at `0x004c8916` passes those values to `0x004d1d2c`. The branch at `0x004d1d80..0x004d1d8a` takes the (256,120) case, returning the [129 stored signed Q15 values](sensor5-data.md) at `0x202e1044` (file `0x1fb270`) and writing a shift of zero at `0x004d1e1a`.
