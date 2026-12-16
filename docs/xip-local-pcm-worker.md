@@ -40,6 +40,8 @@ void advance_after_encode(LocalVoiceRecord *v, uint32_t input_pcm_bytes) {
 }
 ```
 
+See also: [Software gain from the callback to PCM](xip-playback-software-gain-route.md).
+
 ## Which numbers are used
 
 - **Write cursor and availability.** The helper `0x0c13792c` reads the write cursor via `0x0c1b5900` → `0x0035e448`, which returns ring word +`0x04`. The real capture append from `0x0c1379e8` reaches the RAM2 producer that updates the same word. The Thumb compare and conditional arithmetic at `0x0c137948..0x0c137954` compute the unsigned byte distance to that write cursor. The getter and this helper both call the acquire/release wrappers with the handle stored at `0x2010f184`; no lock timing was measured.

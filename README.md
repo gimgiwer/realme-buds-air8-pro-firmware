@@ -81,6 +81,11 @@ The map covers every byte by address. It does not mean every function has been d
 - [Analog gain steps and digital compensation](docs/xip-analog-input-gain-balance.md).
 - [Hearing test tone synthesis and fades](docs/xip-hearing-tone-renderer.md).
 - [Hearing compensation in playback EQ](docs/hearing-compensation-playback-eq.md).
+- [Capture path masks and channel order](docs/xip-input-path-config.md).
+- [Decibels, linear gain and mute](docs/xip-playback-db-linear-gain.md).
+- [Software gain from the callback to PCM](docs/xip-playback-software-gain-route.md).
+- [Ear scan spectrum and averaging](docs/xip-ear-scan-spectrum.md).
+- [Hearing compensation shelf coefficients](docs/hearing-compensation-shelf-coefficients.md).
 
 </details>
 
@@ -470,6 +475,11 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Ступени аналогового усиления и цифровая компенсация](docs/xip-analog-input-gain-balance.ru.md).
 - [Синтез и изменение громкости тестового тона](docs/xip-hearing-tone-renderer.ru.md).
 - [Коррекция слухового профиля в эквалайзере воспроизведения](docs/hearing-compensation-playback-eq.ru.md).
+- [Маски входов и порядок каналов захвата](docs/xip-input-path-config.ru.md).
+- [Децибелы, линейное усиление и отключение звука](docs/xip-playback-db-linear-gain.ru.md).
+- [Программное усиление от обработчика до отсчётов PCM](docs/xip-playback-software-gain-route.ru.md).
+- [Спектр и усреднение при сканировании уха](docs/xip-ear-scan-spectrum.ru.md).
+- [Коэффициенты полочных фильтров коррекции слуха](docs/hearing-compensation-shelf-coefficients.ru.md).
 
 </details>
 

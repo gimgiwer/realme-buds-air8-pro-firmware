@@ -8,6 +8,8 @@ See also: [Call compressor gain and smoothing](xip-call-drc-gain.md).
 
 See also: [DAC offset checks and playback gain](xip-playback-dc-compensation.md).
 
+See also: [Decibels, linear gain and mute](xip-playback-db-linear-gain.md).
+
 ## Three 18-entry volume tables
 
 The following are signed bytes in order, at **unpacked** file offsets. Values act as dB steps on the conversion path below. The list positions are internal indices, not phone volume percentages.

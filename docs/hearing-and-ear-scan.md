@@ -6,6 +6,8 @@ In **1.1.0.90** three paths use different dimensions. The hearing test (HD) gene
 
 See also: [Hearing test tone synthesis and fades](xip-hearing-tone-renderer.md).
 
+See also: [Ear scan spectrum and averaging](xip-ear-scan-spectrum.md).
+
 ## Corrected entry points
 
 All addresses below use the main MCU Thumb view for code and the data view for constants. File offsets refer to the unpacked image. Each routine has a direct caller and loads both a version string and a log format naming the algorithm. These labels support the association, not a reconstruction of the original function signatures.

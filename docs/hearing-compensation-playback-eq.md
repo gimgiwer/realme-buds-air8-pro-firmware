@@ -4,6 +4,8 @@ English | [Русский](hearing-compensation-playback-eq.ru.md) · [Hearing-t
 
 Static evidence for stock firmware **1.1.0.90**. Spans are half-open offsets in the unpacked image. Main XIP instructions and flash data use the `0x0c018000` and `0x2c018000` views, respectively. This describes a conditional local playback EQ path, not a measured frequency response, physical channel assignment, or a claim that any listener received compensation.
 
+See also: [Hearing compensation shelf coefficients](hearing-compensation-shelf-coefficients.md).
+
 ## Flash template and selected live gains
 
 After the two calls to HC 2.6.5 at `0x0c08ad02` and `0x0c08ad0c`, the caller copies **80 bytes** from the flash template at `0x2c1d8520` to the live records at `0x200c83a4`. For each of five rows, it reads the side selector using `0x0c07f78c`: zero chooses the first computed gain group and nonzero chooses the second. It writes one binary32 gain at row **+0x04**, leaving type, frequency and Q alone. The code at `0x0c08ad28..0x0c08ad34` advances the row by **16 bytes** while advancing the gain pointer by one float. The side selector comes from `0x200d21d6`; this alone does not label the physical left and right earbuds.

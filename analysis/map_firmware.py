@@ -79,9 +79,11 @@ def walk_contexts(d, rows):
             0x0C09EF9C, 0x0C09EFA4, 0x0C09EFAC, 0x0C09EFBA,
             0x0C09EFC4, 0x0C09EFCE, 0x0C09EFD6, 0x0C09EFDE)},
         ("Main XIP before sensor", 0x0C0A50EE): 0x0C1B60C0,
+        ("Main XIP before sensor", 0x0C0ADC3A): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0DF49E): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0E1DBA): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0E1E4A): 0x0C1B60C0,
+        ("Main XIP before sensor", 0x0C0F6944): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C1A57C6): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C1A57D0): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C1ABB34): 0x0C1B60C0,
@@ -432,6 +434,12 @@ def walk_contexts(d, rows):
     if hearing != [0x0C0930B1, 0x0C07FFE5]:
         raise ValueError("Unexpected hearing or EQ update callback")
     main_roots += hearing
+    # The ear-scan callback calls this spectral reducer at 0x0C0924FC
+    # and 0x0C092510, checked by verify_xip_ear_scan_spectrum.
+    main_roots.append(0x0C093E3C)
+    # The voice capture callback directly calls this lane projection
+    # wrapper at 0x0C1A796A, as checked by verify_xip_input_path_config.
+    main_roots.append(0x0C0F627C)
     # Indirect targets verified by verify_sensor_callbacks.py.
     sensor_capture = unpack_from("<5I", d, 0x1E53AC)
     sensor_task8 = unpack_from("<I", d, 0x1E6010)[0]
