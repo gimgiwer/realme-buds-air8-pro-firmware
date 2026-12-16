@@ -8,6 +8,8 @@ See also: [CP model data boundaries](cp-model-map.md).
 
 See also: [RAM1 nominal utility entries](ram1-utilities.md).
 
+See also: [Resident CP audio literals and initialization](cp-resident-data.md).
+
 ## How the host asks for work
 
 The four codec overlays call the same resident helpers. Addresses in this table are **slot-relative execution aliases**: select the slot first.

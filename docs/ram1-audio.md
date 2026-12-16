@@ -4,6 +4,8 @@ English | [Русский](ram1-audio.ru.md) · [Firmware map](firmware-map.md) 
 
 Verified data and entry points within unpacked file range `0x0048b8..0x00b5a8` of firmware **1.1.0.90**. The first Main RAM1 byte is at file `0x0020b0`; its instruction and load views start at `0x002b0200` and `0x200b0200`. Add `0x1fe00000` to an instruction-side address to obtain the static walker's load-view address. File spans are half-open. The firmware was not executed.
 
+See also: [RAM1 voice DSP helpers](ram1-voice-dsp.md).
+
 ## Elevoc voice lifecycle
 
 | Ordinary XIP call → veneer → RAM1 instruction-side entry | Observed behavior |

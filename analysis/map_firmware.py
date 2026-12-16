@@ -182,8 +182,8 @@ def walk_contexts(d, rows):
                 q.append((target, 0))
                 continue
             # CP6 overlay assertion calls reach RAM2's non-returning abort
-            # path. Limit this exception to the two verified call sites.
-            if name == "CP text 6" and va in (0x200064C0, 0x20008178):
+            # path. Limit this exception to the verified call sites.
+            if name == "CP text 6" and va in (0x200064C0, 0x20008178, 0x2000832C):
                 if (m != "bl" or it or i.operands[0].type != ARM_OP_IMM
                         or i.operands[0].imm != 0x200BC7F0):
                     raise ValueError(f"Unexpected terminal CP6 DSP call at {va:#x}")
@@ -271,6 +271,8 @@ def walk_contexts(d, rows):
         0x200B028C, 0x200B0298, 0x200B084C, 0x200B08A8, 0x200B095C,
         0x200B0E88, 0x200B28A0, 0x200B2960, 0x200B2A08,
     ]
+    # Verified voice scene PCM buffer shims.
+    main_roots += [0x200B3010, 0x200B3014]
     # Upper-RAM audio DSP and wrapper roots from verified call/descriptor edges.
     main_roots += [
         0x2015C088, 0x2015C0E0, 0x2015C104, 0x2015C164, 0x2015C19C, 0x2015C1D4,
@@ -325,7 +327,9 @@ def walk_contexts(d, rows):
                  [0x20000000,0x20000850,0x200008C0,0x20000900,0x20000958,
                   0x20000994,0x200009A0,0x200009FC,
                   # Verified receive/completion/dispatch entries (exec alias 0x0020...).
-                  0x200005F0,0x20000630,0x20000754])]
+                  0x200005F0,0x20000630,0x20000754,
+                  # Audio profiling callback from the verified CP0 job record.
+                  0x20000A4C])]
 
     tables = {1:(0x50C28,0x002011F8),4:(0x50ED8,0x00201284),
               6:(0x59C2C,0x00208C6C),8:(0x5A674,0x00200B88)}

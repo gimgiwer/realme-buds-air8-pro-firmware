@@ -12,6 +12,8 @@ This pass types **822 bytes in five ranges** in the unpacked **1.1.0.90** image.
 | `0x1a79e4..0x1a7a77` | 147 | Dynamic EQ and spatial PCM diagnostics. |
 | `0x1a7aa4..0x1a7b1f` | 123 | Three CP slot-0 frame-reblocking formats. |
 
+See also: [XIP media worker labels](xip-media-worker-labels.md).
+
 ## One shared timer pool, one debounce handle
 
 - **Timer pool.** The main initialization call at `0x0c094944` reaches `0x0c094c90`. Fourteen links with a **20-byte stride** starting at `0x200d831c` connect **15 records**. The store at `0x0c094cb8` terminates the last record's next pointer. The free-list head at base +`0x12c` starts at the first record; active and fired heads at +`0x130` and +`0x134` start null. These are shared driver records, not 15 key timers.

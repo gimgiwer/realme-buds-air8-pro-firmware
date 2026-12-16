@@ -8,6 +8,8 @@ segment 2. File ranges are half-open. Segment 2 maps
 `0x1e0ca0` to sensor VA `0x20300140`. See [FFT and diagnostic
 tables](sensor-tables.md) for the adjacent known data.
 
+See also: [Sensor hub DSP tables and consumers](sensor2-dsp-tables.md).
+
 ## Bridge RTOS objects
 
 During ordinary bridge initialization, the path at `0x0054607c`

@@ -79,6 +79,12 @@ OTA image for firmware `1.1.0.90`, reported by the repository author as captured
 - [XIP codec HAL audio labels](docs/xip-codec-hal-labels.md).
 - [RAM2 terminal audio structures](docs/ram2-final-audio.md).
 - [SBC and AAC overlay data](docs/sbc-aac-data.md).
+- [Resident CP audio literals and initialization](docs/cp-resident-data.md).
+- [XIP media worker labels](docs/xip-media-worker-labels.md).
+- [LLAC numeric table consumers](docs/cp6-numeric-tables.md).
+- [Sensor hub DSP tables and consumers](docs/sensor2-dsp-tables.md).
+- [Audio and peripheral initialization records](docs/init-audio-peripheral-state.md).
+- [RAM1 voice DSP helpers](docs/ram1-voice-dsp.md).
 
 ## File metadata
 
@@ -255,6 +261,12 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Аудиометки HAL кодека в XIP](docs/xip-codec-hal-labels.ru.md).
 - [Аудиоструктуры конечного участка RAM2](docs/ram2-final-audio.ru.md).
 - [Данные оверлеев SBC и AAC](docs/sbc-aac-data.ru.md).
+- [Литералы и начальные данные аудиотракта CP](docs/cp-resident-data.ru.md).
+- [Метки медиапотоков в XIP](docs/xip-media-worker-labels.ru.md).
+- [Потребители числовых таблиц LLAC](docs/cp6-numeric-tables.ru.md).
+- [Таблицы DSP и их потребители в sensor_hub](docs/sensor2-dsp-tables.ru.md).
+- [Начальные записи аудио и периферии](docs/init-audio-peripheral-state.ru.md).
+- [Функции голосового DSP в RAM1](docs/ram1-voice-dsp.ru.md).
 
 OTA: **1 454 206 байт**, 19 потоков LZMA1. После распаковки: **2 377 308 байт**. Идентификатор изделия `0x066C12`, контрольная сумма контейнера `0x4E9CC64B`. [Хеши и пример распаковки](#file-metadata). [Статическая проверка](#reproduce-the-static-checks) читает файл и не запускает прошивку.
 

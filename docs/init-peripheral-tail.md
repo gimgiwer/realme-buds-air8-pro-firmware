@@ -4,6 +4,8 @@
 
 In **1.1.0.90** this pass assigns **166 bytes in 16 non-overlapping spans** within `0x2403f0..0x240818` and `0x243908..0x243a7c`. These are stored main MCU initializers, not post-boot readbacks. All file ranges refer to the unpacked image and are half-open. Convert a main initializer by `file = 0x23e104 + (RAM − 0x200c8180)`. This does not extend the preceding spatial coefficient slice or assign a role to unrelated control tables.
 
+See also: [Audio and peripheral initialization records](init-audio-peripheral-state.md).
+
 ## Pilot audio and allocation hooks
 
 | File range | RAM start | Evidence |
