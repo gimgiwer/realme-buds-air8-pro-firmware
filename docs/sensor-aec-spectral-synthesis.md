@@ -4,6 +4,8 @@ English | [Русский](sensor-aec-spectral-synthesis.ru.md) · [Shared AEC c
 
 The local echo canceller's synthesis call builds a packed prediction spectrum from reference and weight buffers immediately before inverse transformation. Its rounding order is not the same as computing a complex product and then adding both components to an accumulator. This report uses only ordinary local buffers and synthetic finite inputs. It does not inspect a model payload or measure echo cancellation.
 
+See also: [Sensor echo cancellation: when the weights change](sensor-aec-weight-update-order.md).
+
 ## Which buffers reach synthesis
 
 The processing core saves the partition count P from A+0x14 and real-transform length N from A+0x18 at `0x0054d12e..0x0054d144`. At `0x0054dbe2` it retrieves the spectral output scratch from A+0xa0; the pointer was saved from the paired load at `0x0054d14e`. In the observed P=1 path, `0x0054dcbc..0x0054dcca` copies 4N bytes from the current reference spectrum at A+0x34 to its one-partition bank at A+0x3c. The weight bank at A+0x40 has already been updated by the preceding helper.

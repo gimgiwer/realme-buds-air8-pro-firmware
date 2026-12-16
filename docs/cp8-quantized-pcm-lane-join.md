@@ -6,6 +6,8 @@ The ordinary CP8 path in stock **1.1.0.90** writes quantized 32-bit sample words
 
 See also: [LHDC v5: separate lane histories for overlap](cp8-overlap-lane-history.md).
 
+See also: [LHDC v5: preparation of the PCM staging buffer](cp8-pcm-staging-prefill.md).
+
 ## A shared sample count and the two plane addresses
 
 The utility passes its workspace pointer from context +`0x28` at `0x002062da` to the count getter (`0x002062dc` → `0x00205ea4`). That getter loads workspace slot 5 at `0x00205eb0` and reads its +`0x24` word at `0x00205eb6`. The caller saves the result in utility context +`0x30` at `0x0020630a`. Call this count P.

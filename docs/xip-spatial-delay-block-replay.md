@@ -4,6 +4,8 @@ English | [Русский](xip-spatial-delay-block-replay.ru.md) · [Delay rings
 
 This combines the already checked parts of the local worker at `0x0c0e03e0` in stock **1.1.0.90**. It covers the normal finite path for one set of scratch buffers, from the two input arrays and prior working mix to the updated mix and retained state. It is not a replay of the preceding FIR, the whole playback chain, or an acoustic test.
 
+See also: [Spatial PCM: scratch capacity and lane order](xip-spatial-delay-scratch-lifetime.md).
+
 ## Appends and prefixes are different inputs
 
 The caller at `0x0c0df8a6` passes the first-set input and work pointers. Within `0x0c0e040c..0x0c0e0442` the three scratch buffers receive A, A and B after their respective retained prefixes of **115, 215 and 215 words**. The prefilter loop at `0x0c0e0480` replaces only the third buffer's appended B; the loop at `0x0c0e04c6` subtracts that filtered append from the working mix D with one fused operation and the local scale.

@@ -113,6 +113,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [LHDC v5: output representation and lane order](docs/cp8-pcm-output-layout.md).
 - [LHDC v5: following quantized words into PCM lanes](docs/cp8-quantized-pcm-lane-join.md).
 - [LHDC v5: separate lane histories for overlap](docs/cp8-overlap-lane-history.md).
+- [LHDC v5: preparation of the PCM staging buffer](docs/cp8-pcm-staging-prefill.md).
 
 </details>
 
@@ -128,6 +129,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [Ear scan: smoothing and mixed signs](docs/xip-ear-scan-spectrum-smoothing.md).
 - [Ear scan: frequency, gain and Q limits](docs/xip-ear-scan-local-eq-row-limits.md).
 - [Ear scan: sorting and tied rows](docs/xip-ear-scan-local-row-ordering.md).
+- [Ear scan: which runs become candidates](docs/xip-ear-scan-local-run-candidates.md).
 - [Upper RAM: real FFT and mirror arithmetic](docs/upper-ram-real-fft-forward-fold.md).
 - [Hearing compensation in playback EQ](docs/hearing-compensation-playback-eq.md).
 - [Hearing compensation shelf coefficients](docs/hearing-compensation-shelf-coefficients.md).
@@ -160,6 +162,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [Spatial PCM: which buffers reset on transitions](docs/xip-spatial-transition-clears.md).
 - [Spatial FIR: allocation and lifetime of the buffers](docs/xip-spatial-fir-workspace-lifetime.md).
 - [Spatial PCM: two blocks through the delay stage](docs/xip-spatial-delay-block-replay.md).
+- [Spatial PCM: scratch capacity and lane order](docs/xip-spatial-delay-scratch-lifetime.md).
 - [Stereo mixing and lane scales](docs/xip-spatial-lane-transition.md).
 - [Stereo fade and high-rate sample expansion](docs/xip-spatial-transition-control.md).
 - [Quiet PCM consumers](docs/quiet-routing.md).
@@ -246,6 +249,7 @@ The map covers every byte by address. It does not mean every function has been d
 
 - [Voice input gain and high-pass processing](docs/xip-input-plugin-process.md).
 - [Voice scene history and decisions](docs/xip-voice-scene-analysis.md).
+- [Voice: two uses of the same block exponent](docs/cp0-voice-block-exponent-join.md).
 - [Voice sample format conversion](docs/xip-voice-format-conversion.md).
 - [Voice STFT input lanes](docs/xip-voice-stft-analysis-module.md).
 - [CP0 reference spectra and residual selection](docs/cp0-cross-spectrum-cancellation.md).
@@ -256,6 +260,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [Call compressor gain and smoothing](docs/xip-call-drc-gain.md).
 - [Sensor echo cancellation](docs/sensor-aec.md).
 - [Sensor echo cancellation: spectral prediction](docs/sensor-aec-spectral-synthesis.md).
+- [Sensor echo cancellation: when the weights change](docs/sensor-aec-weight-update-order.md).
 - [Voice capture and encoding](docs/voice-audio.md).
 
 **CP0 code and data**
@@ -503,6 +508,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Call gestures](docs/call-gestures.md).
 - [Battery warning sounds](docs/power-prompts.md).
 - [Board power states](docs/board-power.md).
+- [Case input: sampling and event suppression](docs/xip-case-sample-latch-join.md).
 - [Wear and media controls](docs/wear-behavior.md).
 - [Wear controls: three separate time intervals](docs/xip-wear-media-timing.md).
 
@@ -804,6 +810,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [LHDC v5: представление выходных данных и порядок каналов](docs/cp8-pcm-output-layout.ru.md).
 - [LHDC v5: от квантованных слов к каналам PCM](docs/cp8-quantized-pcm-lane-join.ru.md).
 - [LHDC v5: раздельная история перекрытия каналов](docs/cp8-overlap-lane-history.ru.md).
+- [LHDC v5: подготовка промежуточного буфера PCM](docs/cp8-pcm-staging-prefill.ru.md).
 
 </details>
 
@@ -819,6 +826,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Сканирование уха: сглаживание и проверка знаков](docs/xip-ear-scan-spectrum-smoothing.ru.md).
 - [Сканирование уха: границы частоты, усиления и добротности](docs/xip-ear-scan-local-eq-row-limits.ru.md).
 - [Сканирование уха: сортировка и совпадения](docs/xip-ear-scan-local-row-ordering.ru.md).
+- [Сканирование уха: отбор участков для коррекции](docs/xip-ear-scan-local-run-candidates.ru.md).
 - [Верхняя область ОЗУ: вещественное БПФ и зеркальные пары](docs/upper-ram-real-fft-forward-fold.ru.md).
 - [Коррекция слухового профиля в эквалайзере воспроизведения](docs/hearing-compensation-playback-eq.ru.md).
 - [Коэффициенты полочных фильтров коррекции слуха](docs/hearing-compensation-shelf-coefficients.ru.md).
@@ -851,6 +859,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Пространственный звук: какие буферы очищаются при переключении](docs/xip-spatial-transition-clears.ru.md).
 - [Пространственный КИХ: выделение и освобождение буферов](docs/xip-spatial-fir-workspace-lifetime.ru.md).
 - [Пространственный звук: два блока через линии задержки](docs/xip-spatial-delay-block-replay.ru.md).
+- [Пространственный звук: ёмкость буферов и порядок каналов](docs/xip-spatial-delay-scratch-lifetime.ru.md).
 - [Смешивание и масштабирование стереоканалов](docs/xip-spatial-lane-transition.ru.md).
 - [Плавное смешивание стереосигнала и расширение при высокой частоте](docs/xip-spatial-transition-control.ru.md).
 - [Обработка тихого сигнала](docs/quiet-routing.ru.md).
@@ -937,6 +946,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 
 - [Усиление и фильтр высоких частот на голосовом входе](docs/xip-input-plugin-process.ru.md).
 - [История и определение звуковой обстановки](docs/xip-voice-scene-analysis.ru.md).
+- [Речь: два применения одного показателя степени блока](docs/cp0-voice-block-exponent-join.ru.md).
 - [Преобразование форматов речевых отсчётов](docs/xip-voice-format-conversion.ru.md).
 - [Входные каналы оконного преобразования Фурье](docs/xip-voice-stft-analysis-module.ru.md).
 - [Опорный спектр и выбор остатка на CP0](docs/cp0-cross-spectrum-cancellation.ru.md).
@@ -947,6 +957,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Усиление и сглаживание в компрессоре для звонков](docs/xip-call-drc-gain.ru.md).
 - [Эхоподавление в sensor_hub](docs/sensor-aec.ru.md).
 - [Эхоподавление на датчике: спектральный прогноз](docs/sensor-aec-spectral-synthesis.ru.md).
+- [Эхоподавление на датчике: порядок обновления коэффициентов](docs/sensor-aec-weight-update-order.ru.md).
 - [Захват и кодирование речи](docs/voice-audio.ru.md).
 
 **Код и данные CP0**
@@ -1194,6 +1205,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Жесты звонков](docs/call-gestures.ru.md).
 - [Звуковые предупреждения о заряде](docs/power-prompts.ru.md).
 - [Состояния питания платы](docs/board-power.ru.md).
+- [Вход кейса: опрос и подавление повторных событий](docs/xip-case-sample-latch-join.ru.md).
 - [Посадка и управление воспроизведением](docs/wear-behavior.ru.md).
 - [Управление по датчику ношения: три разных интервала](docs/xip-wear-media-timing.ru.md).
 

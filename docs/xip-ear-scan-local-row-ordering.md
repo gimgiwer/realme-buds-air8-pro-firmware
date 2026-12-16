@@ -4,6 +4,8 @@ English | [Русский](xip-ear-scan-local-row-ordering.ru.md) · [Earlier sm
 
 When the ordinary local ear-scan branch in stock **1.1.0.90** has more than six candidates, it ranks their finite magnitudes, materializes six rows, then orders those rows by bin. Both sorting helpers recover indices by scanning a copy of the input after sorting the values. **An equal value keeps the last matching original index**, so this is not a stable permutation of candidate records and can retain the same record more than once. This covers selected local numerical rows only, not their earlier generation or any measured output.
 
+See also: [Ear scan: which runs become candidates](xip-ear-scan-local-run-candidates.md).
+
 ## First ordering: magnitude and the selected six rows
 
 The count comparison at `0x0c094488` takes the ranked path only above six. At `0x0c0944a0..0x0c0944ae` the worker stores absolute binary32 magnitudes in a separate scratch array. Its call at `0x0c0944d8` reaches `0x0c093bbc`, whose first loop copies the original magnitude words elsewhere. It then sorts the working values descending, swapping neighbors only when the earlier one is strictly smaller (`0x0c093bfc..0x0c093c22`).

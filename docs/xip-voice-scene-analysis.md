@@ -4,6 +4,8 @@ English | [Русский](xip-voice-scene-analysis.ru.md) · [Voice DSP presets
 
 Static evidence for stock firmware **1.1.0.90**. This voice-scene callback reports an internal classification and a scalar to its caller. The analysis does not identify physical scene categories, user modes, or how often either state is used. It did not execute the firmware.
 
+See also: [Voice: two uses of the same block exponent](cp0-voice-block-exponent-join.md).
+
 ## Module and two previous RMS values
 
 The two-word descriptor prefix at file `0x206e48` contains the table pointer `0x2c21eccc` and module ID `0x010c00`. Its already documented method words at file `0x206ccc` are `0x0c1071f9` (constructor), `0x0c107229` (process) and `0x0c1075d9` (setter). At `0x0c107208..0x0c10721e` the constructor allocates 608 bytes of instance state and a separate 20-byte parameter record, installing the table and parent pointer. The setter accepts exactly 20 bytes, copies them, clears the visit counter at instance +12 and zeros the working fields at offsets 20–35 and 80–607. It does not merely store a pointer or reset every state field. The stock parameter record already documented at `0x00a3b8` is **(1, 66, 800.0, 132, 8.0)**; the fields below refer to its layout, not assumed live values.

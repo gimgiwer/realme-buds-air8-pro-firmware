@@ -4,6 +4,8 @@ English | [Русский](board-power.ru.md) · [Battery reporting](battery-rep
 
 The earbud firmware has an **idle shutdown counter of 120 qualifying observations**, not an unconditional two-hour sleep timer. The qualification tests, timer and eventual shutdown request are distinct. This is static analysis of an earbud image, with no case firmware, runtime timing or power measurement.
 
+See also: [Case input: sampling and event suppression](xip-case-sample-latch-join.md).
+
 ## Counting and rearming
 
 Startup calls `0x0c078618` at `0x0c0fd61e` after the gauge initializer. The routine uses a word at `0x200ce6f4`. Its conditions are evaluated in this order:

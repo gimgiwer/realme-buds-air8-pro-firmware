@@ -717,6 +717,15 @@ def walk_contexts(d, rows):
                        (0x0C14B75E, 0x0C081D64), (0x0C080736, 0x0C081E7C)):
         require_bl(site, dest, site - 0x0C018000)
         main_roots.append(dest)
+    # Four distinct case callbacks; the GPIO setup is called directly.
+    case_entries = [unpack_from("<I", d, off)[0] for off in (0x067738, 0x1C0324, 0x068F3C, 0x069560)]
+    if case_entries != [0x0C07F539, 0x0C07F585, 0x0C07FE41, 0x0C080141]:
+        raise ValueError("Unexpected case input callbacks")
+    require_bl(0x0C13F4EC, 0x0C07F6E4, 0x1274EC)
+    main_roots += [*case_entries, 0x0C07F6E4]
+    # The CP0 scene RMS calculation calls a RAM2 integer conversion.
+    require_bl(0x00208028, 0x002BC2D0, 0x025150)
+    main_roots.append(cp_view(0x002BC2D0))
     # Indirect targets verified by verify_sensor_callbacks.py.
     sensor_capture = unpack_from("<5I", d, 0x1E53AC)
     sensor_task8 = unpack_from("<I", d, 0x1E6010)[0]
