@@ -69,7 +69,7 @@ Seeds include reset, visible exception pointers, previously checked audio/DSP an
 
 | Context | Roots | Roots + distinct direct call targets | Instructions visited | Distinct bytes visited |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 300 | 3514 | 203378 | 555206 |
+| Main MCU | 304 | 3543 | 204484 | 558300 |
 | Sensor hub | 55 | 520 | 51142 | 150640 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
@@ -99,6 +99,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 **Playback, A2DP and codec overlays**
 
 - [Playback synchronization guards and PID arithmetic](xip-playback-sync-records.md)
+- [Playback synchronization: history and PID inputs](xip-playback-difference-history.md)
 - [Fractional clock steps for playback and capture](xip-codec-fractional-step.md)
 
 **EQ, gain and spatial audio**
@@ -117,6 +118,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Dynamic EQ per-band levels and state](upper-ram-deq-band-analysis.md)
 - [Dynamic EQ initial gains and envelope coefficients](xip-deq-setup-envelope-coefficients.md)
 - [Dynamic EQ from a synthetic input to the filtered samples](deq-synthetic-numeric-chain.md)
+- [Dynamic EQ to signed 16-bit and 24-bit PCM](deq-synthetic-pcm-output.md)
 - [Audio data near the end of XIP](xip-audio-tail.md)
 - [Dynamic EQ level and gain smoothing](xip-dynamic-eq-gain-update.md)
 - [Dynamic EQ blend and release](ram2-playback-dynamic-eq-blend.md)
@@ -222,6 +224,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Wear detection: reference updates and moving averages](capsensor-wear-working-differences.md)
 - [Wear detection: short and long medians](capsensor-wear-median-stability.md)
 - [Wear candidates and their separate persistence counters](capsensor-wear-persistence.md)
+- [Wear thresholds, retry and callback delivery](capsensor-wear-threshold-handoff.md)
 - [Wear detection: two history stability tests](capsensor-wear-history-stability.md)
 - [ANC and audio startup data](init-peripherals.md)
 - [Peripheral initializer records](init-peripheral-tail.md)
@@ -328,6 +331,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Sensor real FFT: paired interior bins](sensor-real-fft-interior-pairs.md)
 - [Sensor FFT ordered swaps and digit reversal](sensor-fft-permutation.md)
 - [Sensor complex FFT: the first split and the 64-point worker](sensor-complex-fft-radix-entry.md)
+- [Sensor radix-8 arithmetic and fused products](sensor-complex-fft-radix8-butterfly.md)
 - [FIR stage counters and coefficient updates](sensor-fir-stage-config.md)
 - [FIR controller snapshots and diagnostic cadence](sensor-fir-controller-snapshot.md)
 - [Sensor event and echo filter workspaces](sensor-event-aec-workspaces.md)
@@ -361,6 +365,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [LLAC rotations around the 120-pair transform](cp6-r120-rotation-wrapper.md)
 - [LLAC ten-pair arithmetic for the 110-pair transform](cp6-radix10-butterfly.md)
 - [LLAC eleven-pair arithmetic and accumulation order](cp6-radix11-butterfly.md)
+- [LLAC 110-point transform and output order](cp6-r110-joined-transform.md)
 - [LLAC numeric table consumers](cp6-numeric-tables.md)
 - [LLAC synthesis state and scalars](cp6-synthesis-state.md)
 - [LLAC post-transform arithmetic](cp6-post-transform-math.md)
@@ -402,6 +407,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [CP0 beamformer complex weights and output](cp0-beamformer-complex-output.md)
 - [CP0 beamformer output replacement and suffixes](cp0-beamformer-output-routing.md)
 - [CP0 alternate spectrum: power tracking and selection](cp0-beamformer-alternate-selection.md)
+- [CP0 beamformer: 32 nonzero control weights](cp0-beamformer-control-taper.md)
 - [CP0 voice frame handoff and worker order](cp0-voice-frame-dispatch.md)
 - [CP0 reference spectra and residual selection](cp0-cross-spectrum-cancellation.md)
 - [CP slot 0 module code](cp0-code.md)

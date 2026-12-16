@@ -4,6 +4,8 @@ English | [Русский](cp6-radix11-butterfly.ru.md) · [Mixed-radix layout](
 
 Stock **1.1.0.90** CP6 uses an eleven-point complex butterfly as the first stage of the 110-complex-pair transform for synthesis length **220**. Ten calls at `0x00204180..0x002041c8` enter `0x00202e68` on consecutive 88-byte groups. The kernel replaces all eleven pairs in place before the transpose at `0x002041cc`. This is the complete local eleven-point arithmetic, not the surrounding synthesis or a measured output.
 
+See also: [LLAC 110-point transform and output order](cp6-r110-joined-transform.md).
+
 ## Pair grouping and the exact accumulation order
 
 The first five complex sums and differences pair j with 11−j. At each k from 1 to 5, the sums are multiplied by signed cosine coefficients and the differences by signed sine coefficients. The kernel handles the partner output 11−k with the same center and opposite cross terms. Each five-term dot calculation starts with a **separately rounded product for j=2**, then uses fused terms at j=1, 3, 4 and 5, in that order. The imaginary output adds the signed sine contribution to x[0].im before adding the cosine sum; the real output instead adds the cosine sum first.

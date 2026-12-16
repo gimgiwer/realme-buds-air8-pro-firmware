@@ -4,6 +4,8 @@ English | [Русский](xip-playback-sync-records.ru.md) · [Playback clock c
 
 The stock image gives the local audio analysis and audio sync paths separate mutex records and handle slots. The playback correction then uses a specific binary32 sequence, including fused operations, not interchangeable expressions from the real-number PID formula. This pass concerns local state and arithmetic, not radio synchronization accuracy or a measured audio result.
 
+See also: [Playback synchronization: history and PID inputs](xip-playback-difference-history.md).
+
 ## Two records and the state they guard
 
 The setup routine at `0x0c1201dc` calls the analysis initializer at `0x0c120272` and the sync initializer at `0x0c120276`. Both check whether their handle is null before passing a static record to the same create wrapper at `0x0c1acce8`. The two four-word records contain a flash name pointer, raw attribute word `0x0b`, and two zero words for the optional control-block pointer and size fields. The initializer paths do not share the returned handle.

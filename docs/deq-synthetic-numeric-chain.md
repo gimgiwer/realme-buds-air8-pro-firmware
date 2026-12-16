@@ -4,6 +4,8 @@
 
 This offline check joins the stock 1.1.0.90 arithmetic from signed PCM input through band analysis, smoothing, construction of a type-8 row, and the float output biquad. It uses a synthetic **one-channel, one-band** context and stops at the float scratch after filtering, before dry/wet blending, PCM rounding or saturation. It does not execute firmware or establish which configuration, sample rate, frame size or filter is active on hardware.
 
+See also: [Dynamic EQ to signed 16-bit and 24-bit PCM](deq-synthetic-pcm-output.md).
+
 ## Join points
 
 | Step | Local input and output | Static witness |

@@ -4,6 +4,8 @@ English | [Русский](capsensor-wear-persistence.ru.md) · [Capacitive sens
 
 The normal wear worker in **1.1.0.90** does not use a single delay to change candidate 23 or 24. It uses separate runs of qualifying comparisons, a second pair of settling counters, and branches that can replace the working references. These are counts of selected software visits. Changing a working candidate is not the same as delivering a callback.
 
+See also: [Wear thresholds, retry and callback delivery](capsensor-wear-threshold-handoff.md).
+
 ## Three candidate-related counters
 
 | Counter | Threshold source | What is compared and written |

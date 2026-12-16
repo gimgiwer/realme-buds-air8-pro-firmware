@@ -91,6 +91,7 @@ def walk_contexts(d, rows):
             0x0C1B4D24)},
         ("Main XIP before sensor", 0x0C0E4260): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0E427A): 0x0C1B60C0,
+        ("Main XIP before sensor", 0x0C102C08): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0F5B82): 0x0C0F575C,
         ("Main XIP before sensor", 0x0C0F5C2A): 0x0C0F575C,
         **{("Main XIP before sensor", va): 0x0C1B60C0 for va in (
@@ -535,6 +536,16 @@ def walk_contexts(d, rows):
     # The ear-scan callback calls this spectral reducer at 0x0C0924FC
     # and 0x0C092510, checked by verify_xip_ear_scan_spectrum.
     main_roots.append(0x0C093E3C)
+    # Playback sync: difference-history update and the holdoff
+    # setter, getter and decrement. See verify_xip_playback_difference_history.
+    for site, dest in ((0x0C126296, 0x0C126B58), (0x0C1037C8, 0x0C1276C8),
+                       (0x0C1012DC, 0x0C1276F4), (0x0C1261EE, 0x0C127700)):
+        off = site - 0x0C018000
+        call = next(md.disasm(d[off:off+4], site, count=1), None)
+        if (call is None or call.mnemonic != "bl" or call.operands[0].type != ARM_OP_IMM
+                or call.operands[0].imm != dest):
+            raise ValueError(f"Unexpected playback sync call at {site:#x}")
+        main_roots.append(dest)
     # The voice capture callback directly calls this lane projection
     # wrapper at 0x0C1A796A, as checked by verify_xip_input_path_config.
     main_roots.append(0x0C0F627C)

@@ -4,6 +4,8 @@ English | [Русский](cp0-beamformer-alternate-selection.ru.md) · [Final o
 
 On the nonzero-control route of stock **1.1.0.90** slot 0, the alternate renderer selects one intact complex pair per bin. It weighs the two power comparisons using separate tracked sums from a fixed low-bin interval. The weights affect the choice, not the sample values copied to the output. This is the ordinary finite local path with initialized arrays and **N >= 16**, not a microphone assignment, an observed direction or a measured acoustic response.
 
+See also: [CP0 beamformer: 32 nonzero control weights](cp0-beamformer-control-taper.md).
+
 ## Reference window and the tracked sums
 
 The call `0x002057dc` passes X and Y in r1/r2, output in r3 and the count N as the fifth argument to `0x002046bc`. Each input bin is two binary32 words in real/imaginary order. The unrolled sums at `0x002046dc..0x00204962` read bins **2 through 15 inclusive** from each input, starting with the power of bin 2 plus stored positive zero. The sequence then adds each power in ascending bin order, with a binary32-rounded addition for each bin. It is a sum, with no division by the 14-bin count. A bin power is `FMA32(re,re,b32(im*im))`.

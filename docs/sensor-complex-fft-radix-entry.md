@@ -4,6 +4,8 @@ English | [Русский](sensor-complex-fft-radix-entry.ru.md) · [Real FFT la
 
 The forward real FFT in stock **1.1.0.90** uses half-length complex transforms. The three stored lengths all reach the same 64-complex radix-8 worker, but the 128- and 256-complex cases first combine respectively two and four contiguous sections. These are local memory and arithmetic stages, not three different audio modes. The formulas below describe their finite mathematical values and positions; they do not claim a bit-exact port of every binary32 addition and FMA.
 
+See also: [Sensor radix-8 arithmetic and fused products](sensor-complex-fft-radix8-butterfly.md).
+
 ## The three routes
 
 At `0x00540fdc..0x00540ff0` the forward caller reads the descriptor's halfword complex size `M`. Index `k` in the working buffer means two adjacent binary32 words, real then imaginary, so 64 complex values occupy 512 bytes. The table pointer copied into the descriptor is at `+4`; its pair `T_M[k]=(c_k,s_k)` is stored as cosine then sine **without negation**, representing the forward multiplier `W_M[k]=c_k-i s_k`.
