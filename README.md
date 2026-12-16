@@ -48,6 +48,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [Playback synchronization guards and PID arithmetic](docs/xip-playback-sync-records.md).
 - [CP8 synthesis window coefficients](docs/cp8-window-coefficient-quantization.md).
 - [Fractional clock steps for playback and capture](docs/xip-codec-fractional-step.md).
+- [LHDC v5 synthesis rotations and scratch reuse](docs/cp8-synthesis-rotations.md).
 
 </details>
 
@@ -86,6 +87,7 @@ The map covers every byte by address. It does not mean every function has been d
 - [Software gain from the callback to PCM](docs/xip-playback-software-gain-route.md).
 - [Ear scan spectrum and averaging](docs/xip-ear-scan-spectrum.md).
 - [Hearing compensation shelf coefficients](docs/hearing-compensation-shelf-coefficients.md).
+- [Logarithm and exponential in PCM gain](docs/ram2-pcm-log-exp.md).
 
 </details>
 
@@ -146,6 +148,8 @@ The map covers every byte by address. It does not mean every function has been d
 - [CP0 local voice analysis arithmetic](docs/cp0-voice-analysis-arithmetic.md).
 - [CP0 spectral means and residual restore](docs/cp0-local-spectral-reduction.md).
 - [CP0 spectral statistics and reset gate](docs/cp0-spectral-normalization.md).
+- [CP0 signed-16 sigmoid and tanh arithmetic](docs/cp0-quantized-activation.md).
+- [Voice workspace and overlapping STFT copies](docs/ram1-voice-work-and-overlap-copy.md).
 
 </details>
 
@@ -208,6 +212,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Pilot delay and trend thresholds](docs/xip-anc-assist-pilot-config.md).
 - [Wind and leakage parameter selection](docs/xip-anc-assist-leak-wd-config.md).
 - [Partial updates before the full configuration copy](docs/xip-anc-assist-update-copy.md).
+- [Pilot phase and quarter-wave lookup](docs/xip-pilot-quarter-wave.md).
 
 </details>
 
@@ -233,6 +238,7 @@ The [operator index](docs/init-audio-state.md#operator-index) maps 18 names to t
 - [Sensor DSP timing and report counters](docs/sensor-dsp-reporting.md).
 - [Sensor biquad type selection and gain](docs/sensor-biquad-design.md).
 - [Optional gain in the sensor echo canceller](docs/sensor-aec-optional-gain.md).
+- [FIR stage counters and coefficient updates](docs/sensor-fir-stage-config.md).
 
 </details>
 
@@ -459,6 +465,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Блокировки при синхронизации воспроизведения и арифметика ПИД](docs/xip-playback-sync-records.ru.md).
 - [Коэффициенты окна синтеза на CP8](docs/cp8-window-coefficient-quantization.ru.md).
 - [Дробный шаг частоты для воспроизведения и записи](docs/xip-codec-fractional-step.ru.md).
+- [Вращения и повторное использование буферов синтеза LHDC v5](docs/cp8-synthesis-rotations.ru.md).
 
 </details>
 
@@ -497,6 +504,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Программное усиление от обработчика до отсчётов PCM](docs/xip-playback-software-gain-route.ru.md).
 - [Спектр и усреднение при сканировании уха](docs/xip-ear-scan-spectrum.ru.md).
 - [Коэффициенты полочных фильтров коррекции слуха](docs/hearing-compensation-shelf-coefficients.ru.md).
+- [Логарифм и экспонента в регулировке усиления PCM](docs/ram2-pcm-log-exp.ru.md).
 
 </details>
 
@@ -557,6 +565,8 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Локальная арифметика анализа голоса на CP0](docs/cp0-voice-analysis-arithmetic.ru.md).
 - [Спектральные средние и восстановление сигнала на CP0](docs/cp0-local-spectral-reduction.ru.md).
 - [Спектральная статистика CP0 и условие сброса](docs/cp0-spectral-normalization.ru.md).
+- [Арифметика сигмоиды и tanh с выходом int16 на CP0](docs/cp0-quantized-activation.ru.md).
+- [Рабочая память обработки речи и копирование с перекрытием в STFT](docs/ram1-voice-work-and-overlap-copy.ru.md).
 
 </details>
 
@@ -619,6 +629,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Задержка опорного сигнала и пороги тренда](docs/xip-anc-assist-pilot-config.ru.md).
 - [Выбор параметров для ветра и утечки](docs/xip-anc-assist-leak-wd-config.ru.md).
 - [Частичные обновления перед полным копированием конфигурации](docs/xip-anc-assist-update-copy.ru.md).
+- [Фаза опорного сигнала и таблица четверти периода](docs/xip-pilot-quarter-wave.ru.md).
 
 </details>
 
@@ -644,6 +655,7 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Время обработки и счётчики отчёта сенсорного DSP](docs/sensor-dsp-reporting.ru.md).
 - [Выбор типа и усиление биквадратного фильтра датчика](docs/sensor-biquad-design.ru.md).
 - [Дополнительное усиление в эхокомпенсаторе сенсорного ядра](docs/sensor-aec-optional-gain.ru.md).
+- [Счётчики этапов FIR и обновление коэффициентов](docs/sensor-fir-stage-config.ru.md).
 
 </details>
 

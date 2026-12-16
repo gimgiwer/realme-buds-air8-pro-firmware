@@ -8,6 +8,8 @@ In **1.1.0.90** the FIR-LMS routine processes **240-sample input frames** but pr
 
 See also: [Five input planes and two high-pass sections](xip-fir-assist-front-end.md).
 
+See also: [FIR stage counters and coefficient updates](sensor-fir-stage-config.md).
+
 ## Call graph anchors
 
 The table gives one direct `BL` and one reference to a diagnostic name for each entry. Code addresses use the sensor Thumb view. The file column is the entry's offset in the unpacked image. No device code was run.

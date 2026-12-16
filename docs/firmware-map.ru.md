@@ -69,10 +69,10 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 | Контекст | Начальные точки | Начальные точки и уникальные цели прямых вызовов | Инструкции | Уникальные байты |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 280 | 3480 | 201263 | 548788 |
+| Main MCU | 287 | 3491 | 202066 | 551324 |
 | Sensor hub | 52 | 517 | 51191 | 150724 |
 | CP base | 12 | 13 | 489 | 1204 |
-| CP overlay 0 | 50 | 152 | 16740 | 51036 |
+| CP overlay 0 | 52 | 154 | 16894 | 51600 |
 | CP overlay 1 | 15 | 35 | 1186 | 3048 |
 | CP overlay 4 | 17 | 53 | 1521 | 3912 |
 | CP overlay 6 | 15 | 100 | 16305 | 49374 |
@@ -130,6 +130,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Программное усиление от обработчика до отсчётов PCM](xip-playback-software-gain-route.ru.md)
 - [Спектр и усреднение при сканировании уха](xip-ear-scan-spectrum.ru.md)
 - [Коэффициенты полочных фильтров коррекции слуха](hearing-compensation-shelf-coefficients.ru.md)
+- [Логарифм и экспонента в регулировке усиления PCM](ram2-pcm-log-exp.ru.md)
 
 **Звонки, обработка речи и CP0**
 
@@ -154,6 +155,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Захват и кодирование речи](voice-audio.ru.md)
 - [Функции голосовой обработки в верхней RAM](upper-ram-voice-init.ru.md)
 - [Сброс буферов голосового DSP](xip-voice-buffer-reset.ru.md)
+- [Рабочая память обработки речи и копирование с перекрытием в STFT](ram1-voice-work-and-overlap-copy.ru.md)
 
 **Голосовой DSP: 18 операторов в прошивке**
 
@@ -193,6 +195,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Задержка опорного сигнала и пороги тренда](xip-anc-assist-pilot-config.ru.md)
 - [Выбор параметров для ветра и утечки](xip-anc-assist-leak-wd-config.ru.md)
 - [Частичные обновления перед полным копированием конфигурации](xip-anc-assist-update-copy.ru.md)
+- [Фаза опорного сигнала и таблица четверти периода](xip-pilot-quarter-wave.ru.md)
 
 **Касания, посадка, заряд и кейс**
 
@@ -287,6 +290,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Время обработки и счётчики отчёта сенсорного DSP](sensor-dsp-reporting.ru.md)
 - [Выбор типа и усиление биквадратного фильтра датчика](sensor-biquad-design.ru.md)
 - [Дополнительное усиление в эхокомпенсаторе сенсорного ядра](sensor-aec-optional-gain.ru.md)
+- [Счётчики этапов FIR и обновление коэффициентов](sensor-fir-stage-config.ru.md)
 
 </details>
 
@@ -319,6 +323,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Подготовка PCM на выходе AAC](aac-pcm-local-staging.ru.md)
 - [Интерполяция показательной функции огибающей на CP6](cp6-envelope-exponent-interpolation.ru.md)
 - [Коэффициенты окна синтеза на CP8](cp8-window-coefficient-quantization.ru.md)
+- [Вращения и повторное использование буферов синтеза LHDC v5](cp8-synthesis-rotations.ru.md)
 
 **Эквалайзер, усиление и пространственный звук**
 
@@ -344,6 +349,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Локальная арифметика анализа голоса на CP0](cp0-voice-analysis-arithmetic.ru.md)
 - [Спектральные средние и восстановление сигнала на CP0](cp0-local-spectral-reduction.ru.md)
 - [Спектральная статистика CP0 и условие сброса](cp0-spectral-normalization.ru.md)
+- [Арифметика сигмоиды и tanh с выходом int16 на CP0](cp0-quantized-activation.ru.md)
 
 **Голосовой DSP: 18 операторов в прошивке**
 

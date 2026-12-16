@@ -4,6 +4,8 @@ English | [Русский](xip-pcm-gain-curves.ru.md) · [Prompt gain targets an
 
 The local PCM gain updater at `0x0c0e099c` in 1.1.0.90 selects five gain curves. The PCM consumer calls it before applying the resulting gain to a group of sample words. This report reconstructs four additional modes and the default branch. The mode value identifies code paths, not user-selectable options or a curve observed during a prompt.
 
+See also: [Logarithm and exponential in PCM gain](ram2-pcm-log-exp.md).
+
 ## Conditions and arithmetic
 
 The mode byte is at slot +`0x04`. The current gain, starting gain and latched target are at +`0x10`, +`0x14` and +`0x18`. The shared exit at `0x0c0e0a24` updates the current gain and increments the unsigned step word at +`0x0c`. The finite-step test at `0x0c0e09a4..0x0c0e09b2` precedes dispatch for modes 0–2 only. If the count at +`0x08` is zero or the signed step is at least that count, `0x0c0e09c4` copies the target into current gain and returns **without** incrementing. Modes 3 and 4 bypass this test. Any mode byte above 4 also copies the target, but goes through the incrementing exit.

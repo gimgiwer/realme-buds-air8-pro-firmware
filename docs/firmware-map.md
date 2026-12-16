@@ -69,10 +69,10 @@ Seeds include reset, visible exception pointers, previously checked audio/DSP an
 
 | Context | Roots | Roots + distinct direct call targets | Instructions visited | Distinct bytes visited |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 280 | 3480 | 201263 | 548788 |
+| Main MCU | 287 | 3491 | 202066 | 551324 |
 | Sensor hub | 52 | 517 | 51191 | 150724 |
 | CP base | 12 | 13 | 489 | 1204 |
-| CP overlay 0 | 50 | 152 | 16740 | 51036 |
+| CP overlay 0 | 52 | 154 | 16894 | 51600 |
 | CP overlay 1 | 15 | 35 | 1186 | 3048 |
 | CP overlay 4 | 17 | 53 | 1521 | 3912 |
 | CP overlay 6 | 15 | 100 | 16305 | 49374 |
@@ -130,6 +130,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Software gain from the callback to PCM](xip-playback-software-gain-route.md)
 - [Ear scan spectrum and averaging](xip-ear-scan-spectrum.md)
 - [Hearing compensation shelf coefficients](hearing-compensation-shelf-coefficients.md)
+- [Logarithm and exponential in PCM gain](ram2-pcm-log-exp.md)
 
 **Call audio, voice processing and CP0**
 
@@ -154,6 +155,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Voice capture and encoding](voice-audio.md)
 - [Upper-RAM voice processing helpers](upper-ram-voice-init.md)
 - [Voice DSP buffer reset](xip-voice-buffer-reset.md)
+- [Voice workspace and overlapping STFT copies](ram1-voice-work-and-overlap-copy.md)
 
 **Voice DSP: 18 compiled operators**
 
@@ -193,6 +195,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Pilot delay and trend thresholds](xip-anc-assist-pilot-config.md)
 - [Wind and leakage parameter selection](xip-anc-assist-leak-wd-config.md)
 - [Partial updates before the full configuration copy](xip-anc-assist-update-copy.md)
+- [Pilot phase and quarter-wave lookup](xip-pilot-quarter-wave.md)
 
 **Touch, wear, battery and case**
 
@@ -287,6 +290,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Sensor DSP timing and report counters](sensor-dsp-reporting.md)
 - [Sensor biquad type selection and gain](sensor-biquad-design.md)
 - [Optional gain in the sensor echo canceller](sensor-aec-optional-gain.md)
+- [FIR stage counters and coefficient updates](sensor-fir-stage-config.md)
 
 </details>
 
@@ -319,6 +323,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [AAC local PCM staging](aac-pcm-local-staging.md)
 - [CP6 envelope exponent interpolation](cp6-envelope-exponent-interpolation.md)
 - [CP8 synthesis window coefficients](cp8-window-coefficient-quantization.md)
+- [LHDC v5 synthesis rotations and scratch reuse](cp8-synthesis-rotations.md)
 
 **EQ, gain and spatial audio**
 
@@ -344,6 +349,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [CP0 local voice analysis arithmetic](cp0-voice-analysis-arithmetic.md)
 - [CP0 spectral means and residual restore](cp0-local-spectral-reduction.md)
 - [CP0 spectral statistics and reset gate](cp0-spectral-normalization.md)
+- [CP0 signed-16 sigmoid and tanh arithmetic](cp0-quantized-activation.md)
 
 **Voice DSP: 18 compiled operators**
 

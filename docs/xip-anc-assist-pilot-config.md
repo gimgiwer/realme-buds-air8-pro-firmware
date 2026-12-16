@@ -4,6 +4,8 @@
 
 In stock firmware 1.1.0.90, four scalar settings and two threshold arrays in `AncAssistConfig` feed the local pilot-processing branch. Their locations and defaults below are verified from the stock initialized bytes, not read from a running device. The stored bucket-enable flag is **0**. This report does not establish an active pilot, a physical input identity, an acoustic level or a user-selectable ANC mode.
 
+See also: [Pilot phase and quarter-wave lookup](xip-pilot-quarter-wave.md).
+
 ## Configuration source and copies
 
 Let C start at file `0x241c50` (initialized address `0x200cbccc`). The existing ANC constructor copies the complete block at `0x0c1b4c4a`. If C+0x2c is nonzero, its local setup calls the pilot reset helper at `0x0c1b4d06` → `0x0c0e3404`. That helper copies **188 bytes** starting at C+0x250 into its local pilot object P. The config-update path `0x0c0e21d0` compares the old and incoming words at +0x2c, +0x260 and +0x2bc. A difference at any of those locations takes the early 188-byte subrange copy at `0x0c0e226a` and pilot reset at `0x0c0e227c`, before the full-block copy. The separate copy of **72 bytes** from +0x208 at `0x0c0e2232` is gated by a change at +0x28; that copy alone does not identify roles for its individual words.

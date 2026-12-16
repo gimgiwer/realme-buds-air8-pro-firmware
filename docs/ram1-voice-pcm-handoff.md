@@ -4,6 +4,8 @@ English | [Русский](ram1-voice-pcm-handoff.ru.md) · [Capture adapter](ma
 
 In **1.1.0.90** the direct call path passes four near-input pointers, one far-input pointer and one output pointer to the voice process in **three pointer vectors**. Its five PCM planes map to logical stream keys in the order **1, 2, 0, 0x0101, 0x0200**, not in the order of the converter's ports. The far-input role is a software interface role; this pass does not identify physical microphones or the electrical or acoustic source of the far-input signal.
 
+See also: [Voice workspace and overlapping STFT copies](ram1-voice-work-and-overlap-copy.md).
+
 ## Four packed capture lanes become five planes
 
 Use A, B, C and D for the four signed-16 positions in each interleaved group **after** the optional local rate conversion. At `0x0c0ffcd0..0x0c0ffcf6` the reader advances eight bytes per group, compacts A/B/C in place with a six-byte group stride and writes D to a two-byte-stride scratch buffer. The buffer pointer is loaded from `0x200fe6fc` at `0x0c0ffcc2`. On the checked setup at `0x0c10035c..0x0c10036c` that slot is assigned the returned working-buffer pointer; it is not the literal address of the fixed D plane. The resulting compacted count is three times the group's count. Neither the split nor the copies below scale or mix the samples.

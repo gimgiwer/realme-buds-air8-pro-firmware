@@ -87,6 +87,8 @@ def walk_contexts(d, rows):
             0x0C0E24C4, 0x0C0E2674, 0x0C0E33AE, 0x0C0E3548,
             0x0C0F6FA6, 0x0C0F74C6, 0x0C0F7B04, 0x0C1B4D1A,
             0x0C1B4D24)},
+        ("Main XIP before sensor", 0x0C0E4260): 0x0C1B60C0,
+        ("Main XIP before sensor", 0x0C0E427A): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C0F5C2A): 0x0C0F575C,
         **{("Main XIP before sensor", va): 0x0C1B60C0 for va in (
             0x0C0DE26C, 0x0C0F5762, 0x0C0F66E8, 0x0C0F6944,
@@ -306,6 +308,20 @@ def walk_contexts(d, rows):
     ]
     # Verified voice scene PCM buffer shims.
     main_roots += [0x200B3010, 0x200B3014]
+    # Explicit RAM aliases for the resident voice callback, its separate
+    # STFT move helper and the two finite-input PCM gain math cores.
+    # See verify_ram1_voice_work_and_overlap_copy and verify_ram2_pcm_log_exp.
+    if unpack_from("<I", d, 0x19D6BC)[0] != 0x002B3019:
+        raise ValueError("Unexpected STFT move veneer")
+    main_roots += [0x200B2FE0, 0x200B3018, 0x200B9C60, 0x200B9EDC]
+    # Voice workspace callback and the one local arm shared by the first
+    # two checked TBB entries. Other entries are not seeded by proximity.
+    if unpack_from("<I", d, 0x004CC4)[0] != 0x002B2AE9 or d[0x0049B0:0x0049B2] != b"\x2f\x2f":
+        raise ValueError("Unexpected voice workspace callback or table prefix")
+    main_roots += [0x200B2AE8, 0x200B2B5E]
+    # Direct local tail branch at 0x0C0F7144; the quarter-wave table
+    # itself is data (verify_xip_pilot_quarter_wave).
+    main_roots.append(0x0C0E24F0)
     # Upper-RAM audio DSP and wrapper roots from verified call/descriptor edges.
     main_roots += [
         0x2015C088, 0x2015C0E0, 0x2015C104, 0x2015C164, 0x2015C19C, 0x2015C1D4,
@@ -539,6 +555,9 @@ def walk_contexts(d, rows):
     if lec_kernels != [0x00202B01, 0x00202D65]:
         raise ValueError("Unexpected LEC kernel")
     cp0_roots = [
+        # Signed-16 sigmoid and tanh table wrappers; their shared arithmetic
+        # helper is reached by direct branches (verify_cp0_quantized_activation).
+        0x00202A7C, 0x00202ACC,
         *lec_kernels,
         *fft_methods,
         *numeric, *temporal_kernels,

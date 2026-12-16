@@ -6,6 +6,8 @@ In **1.1.0.90** the ordinary slot-8 output path builds its own rotation and wind
 
 See also: [LHDC v5 fixed-point data and operations](cp8-fixed-point-detail.md).
 
+See also: [LHDC v5 synthesis rotations and scratch reuse](cp8-synthesis-rotations.md).
+
 ## Setup and output calls
 
 | Caller → callee | Observed role |
