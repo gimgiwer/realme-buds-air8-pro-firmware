@@ -4,6 +4,8 @@ English | [Русский](cp0-real-fft-mirror-fold.ru.md) · [Real FFT construc
 
 Stock **1.1.0.90**. The linked Vocplus real FFT for effective N=256 or 512 uses a separate real-bin stage around the complex transform. The forward stage folds pairs after the complex work; the inverse stage unfolds before the pair permutation and the complex stages. This reconstructs that middle step and its two end bins. It is not a reconstruction of every complex butterfly or a claim of bit-exact round-trip behavior.
 
+See also: [CP0 FFT: reordering complex pairs](cp0-fft-pair-permutation.md).
+
 ## Which pairs and which coefficient row
 
 Let K=N/2 and M=N/4. The constructor supplies M to both row builders at `0x002041de` and `0x002041ea`. The first stores M in metadata word 0 at `0x00203afe`; the second stores M in word 1 at `0x00203ba6`. The second row **C** starts N bytes after the first at `0x002041e2`. This is a generated binary32 row, not another stored coefficient blob. The core at `0x00203c2c` reads both metadata words and forms stride **(2M)/K=1** for these two sizes. Its forward endpoints for the two sizes pass the quotient through `0x00203cd2` or `0x002040b2`, and the inverse computes it at `0x00203dc0`.

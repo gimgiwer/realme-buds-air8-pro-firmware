@@ -4,6 +4,8 @@ English | [Русский](cp6-envelope-trig-basis.ru.md) · [Envelope interpola
 
 In stock firmware **1.1.0.90**, the floating-point arithmetic before LLAC envelope interpolation reads 69 binary32 words in three directly referenced literal spans. The 67 full-scale entries match rounded signed sine values on a π/32 grid; the two other entries are positive zero and a half-scale sine. These are stored instruction operands, not samples or coefficients generated at runtime. The analysis below traces the literals and their local arithmetic only.
 
+See also: [LLAC: 16 envelope knots and the inverse cosine transform](cp6-envelope-knot-cosine-composition.md).
+
 ## The knot buffer and its next reader
 
 At `0x00200f76` the caller sets r7 to the channel object plus `0x6b0` and passes it in r1 at `0x00200f82`. The call at `0x00200f86` reaches `0x00206e84`, which retains that pointer in r6 at `0x00206e90`. Result stores at `0x00207c18`, `0x00207c1c` and `0x00207c20` write through r6 at offsets `0x20`, `0x38` and `0x3c`. When the caller reaches `0x00200f9c`, r0 holds the same knot buffer and r2 points to the separate output at channel plus `0x6f0`. The next worker `0x00207ef0` expands the 16 knots toward the 64-value envelope. This does not describe the earlier source of any knot input.

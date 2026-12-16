@@ -6,6 +6,8 @@ The ordinary event path in stock 1.1.0.90 generates its own 256-point real-trans
 
 See also: [Sensor window power and reference level](sensor-event-window-power.md).
 
+See also: [Sensor FFT: the even-length boundary in radix 4](sensor-event-radix4-even-span.md).
+
 ## Descriptor and forward twiddle generation
 
 The event constructor supplies N=256 from E+0x40 at `0x004c8a50..0x004c8a54` to `0x00557818`, which calls `0x004cdc84`. The latter keeps a buffer W of **3N binary32 words** and a separate **128-byte factor record**. In the nominal branch, the first candidate from the existing factor search order is **4**. Dividing the remaining length repeatedly gives **256→64→16→4→1**. The four stores at `0x004cdd90/0x004cdda6/0x004cddba/0x004cdd78` put **[4, 4, 4, 4]** in the factor record starting at +8. The record's first two words become **(256, 4)** at `0x004cde40/0x004cde44`.

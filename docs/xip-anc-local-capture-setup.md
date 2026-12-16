@@ -4,6 +4,8 @@ English | [Русский](xip-anc-local-capture-setup.ru.md) · [Capture storag
 
 Stock 1.1.0.90 separates an **84-byte setup record**, a **112-byte local slot** and a **5,076-byte stored ANC configuration**. The first is copied into the second. It contains a pointer to a descriptor, not the contents of the 5,076-byte block. A different 2,720-byte copy later in the same routine concerns an IIR coefficient bank.
 
+See also: [MCPP audio setup: five application mutex slots](xip-mcpp-audio-synchronization.md).
+
 ## Two inputs to the descriptor
 
 The getter at `0x0c0f89f8` returns the fixed nonzero address `0x200f6d30`. The conversion at `0x0c0f7784` reads signed 32-bit words **0, 1 and 3**, not three consecutive words. It converts each to binary32 and stores the three results at `0x200f2310`. The other branch would write three copies of 512, but this getter does not return a null pointer. These are local values of unknown units.

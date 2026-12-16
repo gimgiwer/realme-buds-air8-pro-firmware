@@ -69,7 +69,7 @@ Seeds include reset, visible exception pointers, previously checked audio/DSP an
 
 | Context | Roots | Roots + distinct direct call targets | Instructions visited | Distinct bytes visited |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 326 | 3654 | 209300 | 571622 |
+| Main MCU | 326 | 3654 | 209281 | 571584 |
 | Sensor hub | 55 | 520 | 51135 | 150626 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
@@ -122,6 +122,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Dynamic EQ sample order and filter state](upper-ram-deq-output-biquad.md)
 - [Dynamic EQ per-band levels and state](upper-ram-deq-band-analysis.md)
 - [Dynamic EQ initial gains and envelope coefficients](xip-deq-setup-envelope-coefficients.md)
+- [Playback dynamic EQ: buffer sizes and lifetime](xip-playback-deq-workspaces.md)
 - [Dynamic EQ from a synthetic input to the filtered samples](deq-synthetic-numeric-chain.md)
 - [Dynamic EQ to signed 16-bit and 24-bit PCM](deq-synthetic-pcm-output.md)
 - [Audio data near the end of XIP](xip-audio-tail.md)
@@ -179,6 +180,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Voice scene history and decisions](xip-voice-scene-analysis.md)
 - [Voice sample format conversion](xip-voice-format-conversion.md)
 - [Voice STFT input lanes](xip-voice-stft-analysis-module.md)
+- [Voice echo cancellation: reference level and update decision](xip-lec-reference-update-gate.md)
 - [Voice inverse transform and overlap](xip-stft-synthesis-lanes.md)
 - [Crossfades between voice EQ profiles](xip-multi-eq-transitions.md)
 - [Call compressor gain and smoothing](xip-call-drc-gain.md)
@@ -237,6 +239,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [ANC mailbox: five internal dispatch cases](xip-anc-mailbox-dispatch.md)
 - [ANC: which row changes use both ramps?](xip-anc-mode-transition-matrix.md)
 - [ANC capture: local setup and result handler](xip-anc-local-capture-setup.md)
+- [MCPP audio setup: five application mutex slots](xip-mcpp-audio-synchronization.md)
 
 **Touch, wear, battery and case**
 
@@ -382,6 +385,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Sensor event and echo filter workspaces](sensor-event-aec-workspaces.md)
 - [Sensor echo cancellation: input scales and output rounding](sensor-aec-capture-numeric-contract.md)
 - [Sensor event FFT plan and generated twiddles](sensor-event-fft-plan.md)
+- [Sensor FFT: the even-length boundary in radix 4](sensor-event-radix4-even-span.md)
 - [Sensor window power and reference level](sensor-event-window-power.md)
 - [Sensor window energy by hop phase](sensor-window-overlap-energy.md)
 
@@ -424,6 +428,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [LLAC local sample staging](cp6-local-sample-staging.md)
 - [CP6 envelope exponent interpolation](cp6-envelope-exponent-interpolation.md)
 - [LLAC envelope: signed sine coefficients and fused sums](cp6-envelope-trig-basis.md)
+- [LLAC: 16 envelope knots and the inverse cosine transform](cp6-envelope-knot-cosine-composition.md)
 - [LHDC v5 nominal DSP data](cp8-data-map.md)
 - [LHDC v5 nominal DSP kernels](cp8-dsp-code.md)
 - [LHDC v5 twiddle generation and rounding](cp8-generated-twiddles.md)
@@ -476,6 +481,7 @@ The biggest remaining gaps are indirect call and jump-table recovery, exact func
 - [Resident codec-overlay audio utilities](cp0-audio-utilities.md)
 - [CP0 FFT construction, packing and scaling](cp0-audio-transform.md)
 - [CP0 real FFT: mirrored bins and endpoints](cp0-real-fft-mirror-fold.md)
+- [CP0 FFT: reordering complex pairs](cp0-fft-pair-permutation.md)
 - [CP0 voice DSP math](cp0-voice-nominal-math.md)
 - [CP0 four-band RMS and held ratios](cp0-ratio-smoothing.md)
 - [CP0 voice setup: conversion of gain and power factors](cp0-voice-setup-scalar-maps.md)

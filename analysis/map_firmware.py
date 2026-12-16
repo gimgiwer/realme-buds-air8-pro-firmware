@@ -75,6 +75,13 @@ def walk_contexts(d, rows):
     # Specific terminal paths reached through independently checked veneers.
     # Do not assume that arbitrary assertion-looking calls fail to return.
     in_context_terminal_calls = {
+        # Exact terminal calls in the dynamic EQ buffer helpers.
+        ("Main XIP before sensor", 0x0C0DDF4A): 0x0C1B60C0,
+        ("Main XIP before sensor", 0x0C0DDF76): 0x0C1B60C0,
+        ("Main XIP before sensor", 0x0C1A3BAA): 0x0C1B60C0,
+        # Exact terminal exits from client and per-user mutex setup.
+        ("Main XIP before sensor", 0x0C10FAB2): 0x0C1B60C0,
+        ("Main XIP before sensor", 0x0C11046C): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C1B467E): 0x0C1B60C0,
         # Specific diagnostic exits from the bud event helpers only.
         ("Main XIP before sensor", 0x0C1435EE): 0x0C1B60C0,

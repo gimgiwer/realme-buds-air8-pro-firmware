@@ -69,7 +69,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 | Контекст | Начальные точки | Начальные точки и уникальные цели прямых вызовов | Инструкции | Уникальные байты |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 326 | 3654 | 209300 | 571622 |
+| Main MCU | 326 | 3654 | 209281 | 571584 |
 | Sensor hub | 55 | 520 | 51135 | 150626 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
@@ -122,6 +122,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Порядок вычисления отсчётов и состояние динамического эквалайзера](upper-ram-deq-output-biquad.ru.md)
 - [Уровни и состояние отдельных полос динамического эквалайзера](upper-ram-deq-band-analysis.ru.md)
 - [Начальные усиления и коэффициенты огибающей динамического эквалайзера](xip-deq-setup-envelope-coefficients.ru.md)
+- [Динамический эквалайзер: размеры и время жизни буферов](xip-playback-deq-workspaces.ru.md)
 - [Динамический эквалайзер: от синтетического входа до фильтрации](deq-synthetic-numeric-chain.ru.md)
 - [Выход динамического эквалайзера в 16- и 24-битном PCM](deq-synthetic-pcm-output.ru.md)
 - [Данные аудиотракта в конце XIP](xip-audio-tail.ru.md)
@@ -179,6 +180,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [История и определение звуковой обстановки](xip-voice-scene-analysis.ru.md)
 - [Преобразование форматов речевых отсчётов](xip-voice-format-conversion.ru.md)
 - [Входные каналы оконного преобразования Фурье](xip-voice-stft-analysis-module.ru.md)
+- [Эхоподавление в звонках: опорный уровень и условие обновления](xip-lec-reference-update-gate.ru.md)
 - [Обратное преобразование и перекрытие речевых блоков](xip-stft-synthesis-lanes.ru.md)
 - [Плавная смена профилей голосового эквалайзера](xip-multi-eq-transitions.ru.md)
 - [Усиление и сглаживание в компрессоре для звонков](xip-call-drc-gain.ru.md)
@@ -237,6 +239,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Очередь ANC: пять внутренних ветвей обработки](xip-anc-mailbox-dispatch.ru.md)
 - [ANC: когда выполняются обе плавные фазы?](xip-anc-mode-transition-matrix.ru.md)
 - [Захват ANC: локальная настройка и обработчик результата](xip-anc-local-capture-setup.ru.md)
+- [Настройка звука MCPP: пять мьютексов приложения](xip-mcpp-audio-synchronization.ru.md)
 
 **Касания, посадка, заряд и кейс**
 
@@ -382,6 +385,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Рабочая память обработки событий и эхокомпенсации](sensor-event-aec-workspaces.ru.md)
 - [Эхоподавление датчика: масштабы входа и округление выхода](sensor-aec-capture-numeric-contract.ru.md)
 - [План БПФ для событий и расчёт поворотных множителей](sensor-event-fft-plan.ru.md)
+- [БПФ датчика: граница чётного участка на этапе по основанию 4](sensor-event-radix4-even-span.ru.md)
 - [Мощность оконного сигнала и опорный уровень](sensor-event-window-power.ru.md)
 - [Энергия перекрывающихся окон по фазам шага](sensor-window-overlap-energy.ru.md)
 
@@ -424,6 +428,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Локальная подготовка отсчётов LLAC](cp6-local-sample-staging.ru.md)
 - [Интерполяция показательной функции огибающей на CP6](cp6-envelope-exponent-interpolation.ru.md)
 - [Огибающая LLAC: коэффициенты синуса со знаком и слитные суммы](cp6-envelope-trig-basis.ru.md)
+- [LLAC: 16 узлов огибающей и обратное косинусное преобразование](cp6-envelope-knot-cosine-composition.ru.md)
 - [Данные штатного DSP LHDC v5](cp8-data-map.ru.md)
 - [Штатные ядра DSP LHDC v5](cp8-dsp-code.ru.md)
 - [Расчёт и округление поворотных множителей LHDC v5](cp8-generated-twiddles.ru.md)
@@ -476,6 +481,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Аудиофункции базового оверлея CP](cp0-audio-utilities.ru.md)
 - [БПФ на CP0: настройка, упаковка и масштабирование](cp0-audio-transform.ru.md)
 - [Вещественное БПФ на CP0: зеркальные пары и крайние частоты](cp0-real-fft-mirror-fold.ru.md)
+- [БПФ на CP0: перестановка комплексных пар](cp0-fft-pair-permutation.ru.md)
 - [Вычисления голосового DSP на CP0](cp0-voice-nominal-math.ru.md)
 - [Среднеквадратичные значения и отношения в четырёх полосах CP0](cp0-ratio-smoothing.ru.md)
 - [Настройка речи на CP0: пересчёт коэффициентов усиления и мощности](cp0-voice-setup-scalar-maps.ru.md)
