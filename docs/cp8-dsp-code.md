@@ -4,6 +4,8 @@ English | [Русский](cp8-dsp-code.ru.md) · [Slot 8 data](cp8-data-map.md)
 
 In **1.1.0.90** the ordinary slot-8 output path builds its own rotation and window coefficients, then combines a complex transform with a fixed-point windowed output stage. This page traces synthesis arithmetic and **204 bytes of typed instruction literals in 17 disjoint spans**. It does not interpret frame fields, claim a public codec mode, or measure an earbud's output. Code addresses use the CP execution alias; the file intervals below are half-open offsets in the unpacked image.
 
+See also: [LHDC v5 fixed-point data and operations](cp8-fixed-point-detail.md).
+
 ## Setup and output calls
 
 | Caller → callee | Observed role |

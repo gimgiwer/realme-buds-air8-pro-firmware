@@ -4,6 +4,8 @@ English | [Русский](xip-peripheral-dispatch.ru.md) · [Firmware map](firm
 
 Verified islands within unpacked file range `0x0cd0ee..0x0d2e54` of firmware **1.1.0.90**. Add `0x0c018000` for the Main MCU instruction view or `0x2c018000` for the flash data view. File intervals are half-open. The findings are static: they do not prove which callbacks are used in a normal session or how the product UI labels their behaviors.
 
+See also: [Local XIP audio state and callbacks](xip-audio-state-islands.md).
+
 ## Named catalogue and callable entries
 
 The veneer at `0x0c0eae54` supplies the label `TL_` and pointer `0x2c21c698` (file `0x204698`) to registration helper `0x0c0f1f58`. The latter checks four 12-byte RAM slots starting at `0x200e04bc`; it stores the label arguments and catalogue pointer in the first free slot. This slot count is not a count of catalogue entries.

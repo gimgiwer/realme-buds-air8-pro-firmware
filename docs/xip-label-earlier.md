@@ -19,6 +19,8 @@ This pass types **318 bytes** of the **1.1.0.90** unpacked image. Fourteen NUL-t
 
 See also: [XIP codec HAL audio labels](xip-codec-hal-labels.md).
 
+See also: [XIP local ANC and audio worker labels](xip-anc-worker-labels.md).
+
 ## Same bytes, two uses in ANC
 
 The thread descriptor at file `0x205a50` points to the full `app_anc` name at `0x1a18e0`. The module registrar instead loads the pointer at `0x0c0f719e` and passes it at `0x0c0f71ac`: this pointer targets **four bytes later**, at `0x1a18e4`, spelling `anc`. The registrar saves it in the runtime table at `0x200e7204`.

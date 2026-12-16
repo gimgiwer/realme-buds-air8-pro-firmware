@@ -6,6 +6,8 @@ Within the previously unclassified `0x23e254..0x243a7c` interval, **25 non-overl
 
 See also: [ANC and audio startup data](init-peripherals.md).
 
+See also: [Local UI and audio initializers](init-ui-audio-defaults.md).
+
 ## Hearing and ear-canal processing
 
 | File range | RAM start | Evidence |

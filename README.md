@@ -85,6 +85,12 @@ OTA image for firmware `1.1.0.90`, reported by the repository author as captured
 - [Sensor hub DSP tables and consumers](docs/sensor2-dsp-tables.md).
 - [Audio and peripheral initialization records](docs/init-audio-peripheral-state.md).
 - [RAM1 voice DSP helpers](docs/ram1-voice-dsp.md).
+- [LHDC v5 fixed-point data and operations](docs/cp8-fixed-point-detail.md).
+- [Local UI and audio initializers](docs/init-ui-audio-defaults.md).
+- [XIP local ANC and audio worker labels](docs/xip-anc-worker-labels.md).
+- [Sensor hub numeric helpers](docs/sensor0-numeric-math.md).
+- [SBC and AAC nominal audio helpers](docs/sbc-aac-kernels.md).
+- [Local XIP audio state and callbacks](docs/xip-audio-state-islands.md).
 
 ## File metadata
 
@@ -267,6 +273,12 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [Таблицы DSP и их потребители в sensor_hub](docs/sensor2-dsp-tables.ru.md).
 - [Начальные записи аудио и периферии](docs/init-audio-peripheral-state.ru.md).
 - [Функции голосового DSP в RAM1](docs/ram1-voice-dsp.ru.md).
+- [Данные и операции LHDC v5 с фиксированной точкой](docs/cp8-fixed-point-detail.ru.md).
+- [Начальные данные интерфейса и аудио](docs/init-ui-audio-defaults.ru.md).
+- [Метки локальных потоков ANC и аудио в XIP](docs/xip-anc-worker-labels.ru.md).
+- [Вычислительные функции sensor_hub](docs/sensor0-numeric-math.ru.md).
+- [Штатные аудиофункции SBC и AAC](docs/sbc-aac-kernels.ru.md).
+- [Локальные состояния и функции аудио в XIP](docs/xip-audio-state-islands.ru.md).
 
 OTA: **1 454 206 байт**, 19 потоков LZMA1. После распаковки: **2 377 308 байт**. Идентификатор изделия `0x066C12`, контрольная сумма контейнера `0x4E9CC64B`. [Хеши и пример распаковки](#file-metadata). [Статическая проверка](#reproduce-the-static-checks) читает файл и не запускает прошивку.
 

@@ -4,6 +4,8 @@ English | [Русский](sbc-aac-data.ru.md) · [CP audio](cp-audio.md) · [Co
 
 In firmware **1.1.0.90**, newly verified ordinary audio data in CP slots 1 (SBC) and 4 (AAC-LC) consists of **15 referenced diagnostics/name strings, 455 bytes**. An SBC wrapper also copies a separate **32-byte all-unity default** from Main RAM2, not from either slot. The checked workers cross veneers to code outside the unpacked image, so this evidence does not expose their backend internals or prove which DSP windows are used there.
 
+See also: [SBC and AAC nominal audio helpers](sbc-aac-kernels.md).
+
 ## Stored descriptor versus working state
 
 All file ranges below are half-open offsets in the unpacked image. Both overlays use the instruction base `0x00200b80` and initialized data base `0x20010300`; the slot number determines the physical image offset.

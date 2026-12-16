@@ -68,9 +68,11 @@ def walk_contexts(d, rows):
     # Specific terminal paths reached through independently checked veneers.
     # Do not assume that arbitrary assertion-looking calls fail to return.
     in_context_terminal_calls = {
+        ("Main XIP before sensor", 0x0C0E1DBA): 0x0C1B60C0,
         ("Main XIP before sensor", 0x0C1ABB34): 0x0C1B60C0,
         **{("Sensor segment 0", va): 0x00543298 for va in (
-            0x005491B2, 0x005491BA, 0x005493F6, 0x00549638, 0x00549640)},
+            0x005491B2, 0x005491BA, 0x005493F6, 0x00549638, 0x00549640,
+            0x00557730, 0x005577CC)},
     }
     # Proven unconditional CP0 calls to the external terminal path; the
     # Slot-0 walker uses the RAM alias while the evidence uses exec addresses.
@@ -84,6 +86,7 @@ def walk_contexts(d, rows):
     }
     # Bounds are from the referenced reports/checkers, never guessed by a scan.
     relative_tables = {
+        ("Main XIP before sensor", 0x0C0E13E4): (0x0C93E8, 9, 2),
         ("Sensor segment 4", 0x4C071C): (0x1E7F2C, 8, 1),
         ("Sensor segment 4", 0x4C18E6): (0x1E90F6, 5, 1),
         ("Sensor segment 4", 0x4C4744): (0x1EBF54, 8, 1),
@@ -96,6 +99,7 @@ def walk_contexts(d, rows):
         ("Sensor segment 0", 0x54897E): (0x1D1822, 12, 1),
         ("Sensor segment 0", 0x54A1E8): (0x1D308C, 9, 1),
         ("Sensor segment 0", 0x54B3D2): (0x1D4276, 9, 2),
+        ("Sensor segment 0", 0x5575E8): (0x1E048C, 8, 1),
         ("Main XIP before sensor", 0x0C0E6D70): (0x0CED74, 3, 1),
         ("Main XIP before sensor", 0x0C0E6D84): (0x0CED88, 4, 1),
         ("Main XIP before sensor", 0x0C0E705A): (0x0CF05E, 8, 1),
@@ -132,9 +136,9 @@ def walk_contexts(d, rows):
             p = off+va-base
             if MAIN_LITERAL_POOL[0] <= p < MAIN_LITERAL_POOL[1]:
                 continue
-            # CP8's synthesizer reads this entire pool as literals;
-            # only the known numerical operands receive semantic annotations.
-            if name == "CP text 8" and 0x040090 <= p < 0x0400A8:
+            # CP8's adaptive and synthesis helpers use these exact literal pools;
+            # only the understood operands receive semantic annotations.
+            if name == "CP text 8" and (0x03D324 <= p < 0x03D330 or 0x040090 <= p < 0x0400A8):
                 continue
             i = next(md.disasm(d[p:p+min(4,end-va)],va,count=1),None)
             if i is None:
@@ -165,6 +169,7 @@ def walk_contexts(d, rows):
                     q.append((nxt,n_it))
                 continue
             if ((name == "CP text 0" and va - 0x1FE00000 in cp0_terminal_calls)
+                    or (name == "CP text 1" and va == 0x20001496)
                     or (name == "Main RAM1" and va in ram1_terminal_calls)
                     or (name == "Main RAM2" and va in (
                         0x200C2D68, 0x200C2DFC, 0x200C2E06, 0x200C2E10, 0x200C36D2, 0x200C36DC,
@@ -289,6 +294,8 @@ def walk_contexts(d, rows):
     main_roots += [0x200C3D08, 0x200C3D14, 0x200C3D6C, 0x200C438C]
     # Verified double-precision reduction target of the RAM2 veneer.
     main_roots += [0x0C1B32A8]
+    # Verified normal call state readers and playback EQ.
+    main_roots += [0x0C0EAB8C, 0x0C0EAB98, 0x0C0E1A20, 0x0C0E1CF4]
     # Module-1 prompt callback installed by the ordinary audio service.
     main_roots += [0x0C0FF8FC]
     # Call-audio plugin callbacks and timing helpers reached via XIP veneers.
@@ -346,7 +353,7 @@ def walk_contexts(d, rows):
         0x00209AAC, 0x00209AC8, 0x00209C40, 0x0020D49C, 0x0020DE44,
     ]
     for i,roots in {0:cp0_roots,
-                    1:[],4:[],6:[],8:[0x002061A4,0x0020651C,0x00208F74]}.items():
+                    1:[],4:[0x00200BF0,0x00200C00],6:[],8:[0x002061A4,0x0020651C,0x00208F74]}.items():
         name = f"CP text {i}"
         if i in tables:
             off,callback = tables[i]

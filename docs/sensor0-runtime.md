@@ -10,6 +10,8 @@ identify physical microphone channels.
 
 See also: [Sensor DSP dispatch tables](sensor4-modes.md).
 
+See also: [Sensor hub numeric helpers](sensor0-numeric-math.md).
+
 ## Audio callbacks resolved by user ID
 
 The capture dispatcher `0x00549188` uses its bounded table at
