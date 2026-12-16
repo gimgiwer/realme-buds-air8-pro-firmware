@@ -4,6 +4,8 @@ English | [Русский](xip-anc-fade-and-slot-reset.ru.md) · [Gain banks and
 
 Stock 1.1.0.90 has two different local operations. The fade changes **bank 1 alone** for each selected slot. The mode-change helper can assign **all five banks** in a single slot to zero or one. Neither operation overwrites that slot's separate final multiplier.
 
+See also: [ANC mailbox: five internal dispatch cases](xip-anc-mailbox-dispatch.md).
+
 ## From 511/512 down to zero
 
 At `0x0c0f85c2`, `0x0c0f863e` and `0x0c0f897c`, calls to the presence-mask helper are immediately followed by calls to `0x0c0f98b0`. Unlike the upward ramp, this function does not initialize all eight slots. Its local level starts at one, independent of the current bank contents. It subtracts 1/512 **before** sending the first pair.

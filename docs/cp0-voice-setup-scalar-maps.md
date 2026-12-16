@@ -4,6 +4,8 @@ English | [Русский](cp0-voice-setup-scalar-maps.ru.md) · [Ratio consumer
 
 Stock unpacked **1.1.0.90**, ordinary slot-0 local audio setup. The post-filter uses one power helper to initialize eight scalars; the beamformer uses separate log and exp helpers for two related expressions. These are compiled operations. No stock parameter values, physical units, active preset or on-device behavior are inferred here.
 
+See also: [CP0 postfilter: reference magnitudes and band inputs](cp0-postfilter-reference-band-input.md).
+
 ## Post-filter: cap and numerator are separate
 
 The parent loads the workspace previously saved at parent +`0xf0`, sets the source pointer to parent +`0x6c`, and tail-branches at `0x00207220` to `0x002068bc`. The latter copies `0x6c` bytes to the private record pointed to by C+`0x64`; call that record **P**. It then processes four paired iterations `0x002068da..0x00206916`. Both reads use the same old index even though the count increments before the second load.

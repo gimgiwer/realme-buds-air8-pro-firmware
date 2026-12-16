@@ -69,7 +69,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 
 | Контекст | Начальные точки | Начальные точки и уникальные цели прямых вызовов | Инструкции | Уникальные байты |
 | --- | ---: | ---: | ---: | ---: |
-| Main MCU | 322 | 3585 | 206145 | 562484 |
+| Main MCU | 322 | 3646 | 208651 | 569572 |
 | Sensor hub | 55 | 520 | 51142 | 150640 |
 | CP base | 12 | 13 | 489 | 1204 |
 | CP overlay 0 | 59 | 162 | 17195 | 52474 |
@@ -132,6 +132,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Преобразование усиления записи, основного выхода и DAC2](xip-codec-gain-quantizers.ru.md)
 - [Уровень воспроизведения и коэффициенты огибающей](xip-playback-level-envelope.ru.md)
 - [Программное усиление от обработчика до отсчётов PCM](xip-playback-software-gain-route.ru.md)
+- [Усиление PCM в раздельных каналах данных](xip-pointer-array-pcm-gain.ru.md)
 - [Логарифм и экспонента в регулировке усиления PCM](ram2-pcm-log-exp.ru.md)
 - [Выбор ЦАП и частоты воспроизведения](xip-playback-dac-rate-paths.ru.md)
 - [Проверка смещения ЦАП и усиление при воспроизведении](xip-playback-dc-compensation.ru.md)
@@ -224,6 +225,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Записи режимов ANC и маски присутствия](xip-anc-mode-records.ru.md)
 - [Банки усиления ANC и нарастание за 512 шагов](xip-anc-gain-banks.ru.md)
 - [Затухание ANC и сброс позиции во всех банках](xip-anc-fade-and-slot-reset.ru.md)
+- [Очередь ANC: пять внутренних ветвей обработки](xip-anc-mailbox-dispatch.ru.md)
 
 **Касания, посадка, заряд и кейс**
 
@@ -235,6 +237,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Ёмкостный датчик: сортировка полей и готовность данных](capsensor-sample-snapshot.ru.md)
 - [Определение посадки: две проверки стабильности истории](capsensor-wear-history-stability.ru.md)
 - [Подавление дребезга: устойчивые состояния и сбросы](xip-key-debounce-state.ru.md)
+- [Уровень заряда: три отдельных счётчика условий](xip-battery-local-qualification.ru.md)
 - [Начальные данные ANC и аудиотракта](init-peripherals.ru.md)
 - [Начальные записи периферии](init-peripheral-tail.ru.md)
 - [Начальные записи аудио и периферии](init-audio-peripheral-state.ru.md)
@@ -347,6 +350,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Время обработки и счётчики отчёта сенсорного DSP](sensor-dsp-reporting.ru.md)
 - [Выбор типа и усиление биквадратного фильтра датчика](sensor-biquad-design.ru.md)
 - [Биквадратные секции датчика: полосовые, режекторные и всепропускающие фильтры](sensor-biquad-band-notch-allpass.ru.md)
+- [Биквадратные секции датчика: пиковый и полочные фильтры](sensor-biquad-peak-and-shelves.ru.md)
 - [Дополнительное усиление в эхокомпенсаторе сенсорного ядра](sensor-aec-optional-gain.ru.md)
 - [Получение коэффициентов фильтра из эхокомпенсатора датчика](sensor-aec-tap-extraction.ru.md)
 - [Эхокомпенсация: веса секций фильтра](sensor-aec-partition-weights.ru.md)
@@ -405,6 +409,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Расчёт и округление поворотных множителей LHDC v5](cp8-generated-twiddles.ru.md)
 - [Данные и операции LHDC v5 с фиксированной точкой](cp8-fixed-point-detail.ru.md)
 - [LHDC v5: подготовка показателя и расчёт усиления](cp8-conditioned-exponential-gain.ru.md)
+- [LHDC v5: адаптивный шаг группы до сглаживания](cp8-group-step-recurrence.ru.md)
 - [Преобразование выходных данных LHDC v5](cp8-local-audio-math.ru.md)
 - [Заполнение пропусков в спектре LHDC v5](cp8-spectral-zero-run-fill.ru.md)
 - [Коэффициенты окна синтеза на CP8](cp8-window-coefficient-quantization.ru.md)
@@ -451,6 +456,7 @@ python3 analysis/map_firmware.py unpacked.bin --thumb
 - [Вычисления голосового DSP на CP0](cp0-voice-nominal-math.ru.md)
 - [Среднеквадратичные значения и отношения в четырёх полосах CP0](cp0-ratio-smoothing.ru.md)
 - [Настройка речи на CP0: пересчёт коэффициентов усиления и мощности](cp0-voice-setup-scalar-maps.ru.md)
+- [Постфильтр CP0: модули опорного спектра и входы полос](cp0-postfilter-reference-band-input.ru.md)
 - [Интерполяция усиления по частотным отсчётам CP0](cp0-band-gain-interpolation.ru.md)
 - [Локальное восстановление PCM на CP0](cp0-local-audio-math.ru.md)
 - [Литералы голосовых фильтров CP0](cp0-voice-filter-literals.ru.md)

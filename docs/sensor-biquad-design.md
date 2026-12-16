@@ -4,7 +4,7 @@ English | [Русский](sensor-biquad-design.ru.md) · [Bounded design dispat
 
 The sensor low-pass and high-pass branches are reachable through a preset initializer, not just entries in a compile-time jump table. The ordinary initializer preserves the preset's type when the input frequency is below half the sample rate. It then installs the two feedback coefficients with their signs reversed because the runtime recurrence adds its stored feedback terms.
 
-See also: [Sensor biquads: band-pass, notch and all-pass responses](sensor-biquad-band-notch-allpass.md).
+The shared initializer uses [type 0 as a generated fallback](sensor-biquad-nyquist-fallback.md) and type 1 for raw coefficients. The generated filter families are 2/3 (low-pass and high-pass, below), [4/5/6/7 (two band-pass forms, notch and all-pass)](sensor-biquad-band-notch-allpass.md) and [8/9/10 (peak and low/high shelves)](sensor-biquad-peak-and-shelves.md). The traced resampler preset uses type 1 and the 32 kHz transfer-function preset uses 2/3. Compiled alternatives are not evidence of stock selection.
 
 ## Which type reaches the design
 

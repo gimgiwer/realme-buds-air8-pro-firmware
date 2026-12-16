@@ -75,6 +75,13 @@ def walk_contexts(d, rows):
     # Specific terminal paths reached through independently checked veneers.
     # Do not assume that arbitrary assertion-looking calls fail to return.
     in_context_terminal_calls = {
+        # Exact terminal calls reached after resolving app_anc's TBB.
+        # Literal pools must not be reached by linear fall-through.
+        **{("Main XIP before sensor", va): 0x0C1B60C0 for va in (
+            0x0C0F504A, 0x0C0F86FE, 0x0C0F8708, 0x0C0F8712,
+            0x0C10F9F0, 0x0C10FA0C, 0x0C10FA28, 0x0C10FC08,
+            0x0C10FCB0, 0x0C10FCB8, 0x0C10FCC0, 0x0C110246,
+            0x0C11025A, 0x0C110618)},
         # Exact terminal calls in the local ANC gain-bank routines.
         **{("Main XIP before sensor", va): 0x0C1B60C0 for va in (
             0x0C0F8D8E, 0x0C0F8E42, 0x0C0F8EF8, 0x0C0F8FAA, 0x0C0F9032)},
@@ -130,6 +137,8 @@ def walk_contexts(d, rows):
     }
     # Bounds are from the referenced reports/checkers, never guessed by a scan.
     relative_tables = {
+        # The local app_anc thread tests unsigned index <= 4.
+        ("Main XIP before sensor", 0x0C0F876C): (0x0E0770, 5, 1),
         # Gesture state: unsigned index at most 42, then 43 halfword displacements.
         ("Main XIP before sensor", 0x0C10D3BE): (0x0F53C2, 43, 2),
         ("Main XIP before sensor", 0x0C0E09BA): (0x0C89BE, 5, 1),
