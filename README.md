@@ -105,6 +105,11 @@ The map covers every byte by address. It does not mean every function has been d
 - [CHUNK output layout](docs/xip-chunk-operator.md).
 - [CONCAT memory layouts](docs/xip-concat-operator.md).
 - [FEATNORM and per-row RMS](docs/xip-feature-normalization.md).
+- [DEPTH_CONV1 setup and numeric handoff](docs/xip-depth-conv1-operator.md).
+- [LAYER_NORM2 and row statistics](docs/xip-layer-normalization.md).
+- [FC input and output layout](docs/xip-fc-operator.md).
+- [LSTM setup and local state](docs/xip-lstm-operator.md).
+- [B_GRU setup and local state](docs/xip-bgru-operator.md).
 
 </details>
 
@@ -431,6 +436,11 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - [CHUNK: разбиение выходных данных](docs/xip-chunk-operator.ru.md).
 - [CONCAT: способы объединения данных](docs/xip-concat-operator.ru.md).
 - [FEATNORM: нормализация по среднеквадратичному значению строки](docs/xip-feature-normalization.ru.md).
+- [DEPTH_CONV1: настройка и передача данных на вычисление](docs/xip-depth-conv1-operator.ru.md).
+- [LAYER_NORM2: статистика по строкам](docs/xip-layer-normalization.ru.md).
+- [FC: размещение входных и выходных данных](docs/xip-fc-operator.ru.md).
+- [LSTM: настройка и локальное состояние](docs/xip-lstm-operator.ru.md).
+- [B_GRU: настройка и локальное состояние](docs/xip-bgru-operator.ru.md).
 
 </details>
 

@@ -347,6 +347,17 @@ def walk_contexts(d, rows):
     ]:
         raise ValueError("Unexpected compiled DSP operator entry")
     main_roots += operators
+    # DEPTH_CONV1, LAYER_NORM2, FC, LSTM and B_GRU constructor/run pairs.
+    extra_operators = [unpack_from("<I", d, off)[0] for off in (
+        0x207324, 0x0F1A88, 0x2073A0, 0x0F2578, 0x20735C, 0x0F1EFC,
+        0x2073BC, 0x0F2704, 0x207280, 0x0F107C,
+    )]
+    if extra_operators != [
+        0x0C1099F5, 0x0C109AA1, 0x0C10A501, 0x0C10A585, 0x0C109E9D, 0x0C109F0D,
+        0x0C10A695, 0x0C10A719, 0x0C109009, 0x0C10908D,
+    ]:
+        raise ValueError("Unexpected voice DSP constructor or run pointer")
+    main_roots += extra_operators
     # Indirect targets verified by verify_sensor_callbacks.py.
     sensor_capture = unpack_from("<5I", d, 0x1E53AC)
     sensor_task8 = unpack_from("<I", d, 0x1E6010)[0]
@@ -383,7 +394,13 @@ def walk_contexts(d, rows):
 
     tables = {1:(0x50C28,0x002011F8),4:(0x50ED8,0x00201284),
               6:(0x59C2C,0x00208C6C),8:(0x5A674,0x00200B88)}
+    # Numeric kernels behind the two verified depth and row-normalization
+    # veneers. The FC dot-product kernel was already reachable.
+    numeric = [unpack_from("<I", d, off)[0] for off in (0x19D3AC, 0x19D5BC)]
+    if numeric != [0x00201D05, 0x00202225]:
+        raise ValueError("Unexpected slot-0 numeric veneer")
     cp0_roots = [
+        *numeric,
         # Nominal MCU veneers into CP0 sample headroom and RMS.
         0x00207F38, 0x00207FE4, 0x00208088,
         0x00200B84, 0x00205670, 0x00207698, 0x002056F0, 0x00205730,
