@@ -700,6 +700,10 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 - Sensors and controls: BES capacitive sensor (`CAPSENSOR`) for touch (`TOUCHSET`), [gesture settings and volume slide](docs/gesture-settings.md) (`GETSLIDE`), and [in-ear wear detection](docs/capsensor.md) (sensor codes 23/24); NTC thermal monitoring (`NTCTEMP`); and [case-related input](docs/peripherals.md) and voltage telemetry.
 - Connectivity: BES IBRT TWS with role switching (`ROLESW`), [dual-device multipoint](docs/multipoint.md) (`bt_callback_is_support_multipoint_ibrt`), [A2DP buffering and a post-chopping timer](docs/a2dp-latency-factor.md) (`SET_LATENCYFACTOR`; not proof of a functioning low-latency mode), and Google Fast Pair / finding-related code. The factory `FINDE` label is not evidence that the consumer finding feature is active.
 
+## License
+
+Original analysis scripts (`analysis/`) and documentation (`docs/`, `README.md`) are licensed under the GNU General Public License v3.0 or later ([LICENSE](LICENSE)). Alternative or commercial licensing terms are available upon request for portions owned by the project author. Please contact [gimgiwer](https://github.com/gimgiwer). The captured OTA firmware binary (`realme Buds Air8 Pro&643&1.1.0.90.bin`) remains the property of its respective copyright holders (realme / OPPO / Bestechnic).
+
 ## Русский
 
 Образ штатного OTA-обновления **realme Buds Air 8 Pro 1.1.0.90**. По сведениям автора репозитория, пакет получен из приложения Realme Link на Android. Разбор относится к этому образу, а не ко всем версиям прошивки и ревизиям устройства.
@@ -1300,5 +1304,9 @@ A2DP sink capability descriptors sit at unpacked offset `0x209ebc`. The table co
 OTA: **1 454 206 байт**, 19 потоков LZMA1. После распаковки: **2 377 308 байт**. Идентификатор изделия `0x066C12`, контрольная сумма контейнера `0x4E9CC64B`. [Хеши и пример распаковки](#file-metadata). [Статическая проверка](#reproduce-the-static-checks) читает файл и не запускает прошивку.
 
 В бинарнике подтверждаются цель сборки `best1502p`, RTX5, отдельная прошивка `sensor_hub` и пять непустых оверлеев, в том числе Elevoc и четыре варианта декодирования A2DP. В таблице A2DP есть SBC, AAC и два профиля LHDC. Владелец сообщил, что LHDC lossless проверяли и он не заработал. [Проверка связности декодера](docs/lhdc-lossless.ru.md) показала, что флаг влияет на выделение буферов, но не выбирает отдельный декодер в проверенном тракте.
+
+## Лицензия
+
+Оригинальные скрипты анализа (`analysis/`) и документация (`docs/`, `README.md`) распространяются под лицензией GNU General Public License v3.0 или более поздней версии ([LICENSE](LICENSE)). Для частей, принадлежащих автору проекта, по запросу доступны альтернативные или коммерческие условия лицензирования — свяжитесь с [gimgiwer](https://github.com/gimgiwer). Бинарный образ OTA-прошивки (`realme Buds Air8 Pro&643&1.1.0.90.bin`) остаётся собственностью соответствующих правообладателей (realme / OPPO / Bestechnic).
 
 [К английской версии](#english)
